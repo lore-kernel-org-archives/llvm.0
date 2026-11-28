@@ -1,49 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795883170;
-	b=b7oEk7P4F+ahrtOhZHdQ90esZ5RimZIOtg5sG7mKmtd3nqdcEC2HLyeOrlw8DMFUU0Ve
-	 bTrTJl7B86Ydb012MUNGxpQE9m5pSDUanWgbI5twQpYMwn6q5AV/PspgcVX4WL/5U8lBh
-	 0OzBwtYPaDkDud7tzOGZ8kYSu3XukagtGHwQ2kNErTqC6iqH2LFBCA9ak3Ym+xh5hFGUA
-	 2U1M/vnd73uWVXuYRo6TCLmX2yDJRwTPhPNI3CDDXKYz5kbWGqGWpyIj+SF3D2kfAUjp8
-	 w603fYHdOSCUppCkWzmW5x85P5KoiUT4Or9ONIA+HOB+VS8mY6DYs2yIC3DAEwWfsAQ==
+	t=1795889886;
+	b=hbg6wS0gVUokELFrIHAp0D/m1RjCK4uNN/QcKvhsxRKxU+ghtMvNTOuJzZJYaNDT7B9e
+	 EDbgjBpqO/42GY6k7PQHfXZPq9Ao8P+qRp4TFhfPEM0KTxsWY8lIRyekcQevlh1AKqjwb
+	 QlUmHXs3vcOJ7SCo99+5Ox4D2+HXJk2bVVroOqingrk1K5nnpZ9Pcu1OVeq7Uo2EYyDWB
+	 slcx8E1tigLCfrmPGxzqW+ax0a5veHkiXSibfucBTjtgNXQCUjIBCeyurP+e7TqkUF4+J
+	 it3dmYZPt0xyjXQ2o0fX2/do08tPmKBebctfcYomXtBHa8juEO3C5BZX6EYvp/b71Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795883170;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0Ic80AEaRx36IaB+hMrIQN80NyUsmhjyvx3E1suBk1g=;
-	b=i2xIGYDzyziLPE/Sfw5PhozXmGIbnmht5p2Tf59MCLSUVnSKy7zWX8p88Lj9NKANsa7Q
-	 TRWZ61OruSsAQHV1YR/36bm5Dy36UP6MtQ4iyPRpDPdcZlQi8617eiWgkz6WBzqb2Rmdt
-	 jJ93nW+T8+ggUtwXko6SON5Ffu1oK74dYkfUnic5nq1En/vXV9vGNvtU4hKJyFb35nmu8
-	 05xmlMNVJuhlGj8t3xNSnkZ0XC9QLpu27B1z2U+iaCqnoyHjjTI6XPKDGi/HrZ1AO+Rj4
-	 CaAh2lTVH1vBUWa1FqRV+NEnJmmVQfx1kR60ZgWL2heRmzfCTo7S8Kmkqwtv9xYmSjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795889886;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VVnA5YxQ1Mmq6kpjtuxNv+ttsrz1B52F8Es3Cheg/1A=;
+	b=f+S/2qAv7GPihdC8I+wftW82GCFSNz33k5rmA1MAfXv09NZqZ1k9whOZjAt07t29MzNa
+	 NKu+0Cjw39SAo0VuIAv4hWk02yBNqxuiFGSg0Pm3edBGt+CBMMu4NxgK3r3oZ0QhBZP6y
+	 Q5qhp4MPzNj8aKhD0Ljw8nTY2ksOxe/9Wk/9xdZzPk6Hl00Ygai1QIseS1bB3x0zVoNow
+	 j6KJwCQ9nVzUPYposO2MFFi54UgGuEAaR7B7P/0xqp+XYjIy+YXqzC2JLpPaLGYz119Ro
+	 v2R2vsKPJPoVwWagqiR43osSPx+6SZ0tUmsJZbCdd3Y1S4JBYs9HaWvet23+sVhFhtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8wF0dD+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i8psJqW+;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE55606A321
-	for <llvm@lists.linux.dev>; Sat, 28 Nov 2026 16:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2421606A321;
+	Sat, 28 Nov 2026 18:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2421606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8wF0dD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2A101F00893;
-	Sat, 28 Nov 2026 16:26:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795883170;
-	bh=0Ic80AEaRx36IaB+hMrIQN80NyUsmhjyvx3E1suBk1g=;
-	h=From:Date:Subject:To:Cc;
-	b=S8wF0dD+DCNopucU0gLQ0JpZZVzjFaCn7IJf3Rux+O4FovmcAVov4P5t/nrN07NSZ
-	 v23I7ioNRbCbKTHnuJxvw1LHQo9ZcGQagLtYCZ2GCHmSOBTGqHEiUKsu01sa9+virt
-	 QZDfLztl9/epcOOBzSEj4JaL14e8D2vxcIvoZsQOpeAO9xI3jeALVrO38YiHnVGWfx
-	 3e7fEVoVY4gAmpR6tNgizYHto3Jex4bE5f2xCCQkCanwVrS50sH+EtgJWHVtl5pFd8
-	 bIX1FAzxk5aRQ6GSCq6JudOJ3AqQx08O4Aeks1HMJ0FTxZ7V/JhtbwXGm1wkYdCrxh
-	 SKfn/w7mJChdA==
-From: Nathan Chancellor <nathan@kernel.org>
-Date: Sat, 28 Nov 2026 09:25:57 -0700
-Subject: [PATCH] drm/amdgpu: Initialize data to NULL in
- imu_v13_0_program_rlc_ram()
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i8psJqW+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795889885; x=1827425885;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BZfQcEPEYgmIKKxGUb8tUAPMb8VluDs9fTdDh7HqTSI=;
+  b=i8psJqW+eEXbOPW+VRzX6CYSWvSJiCqQbtu2ySEio30GAqCjQ44g2Vnx
+   YJ7enad1fxL//57EisJLHSVsmPX1OxxOE6uou/uAJB/JyetNLo0zPLv8l
+   EouXf3ts2CzLmOhpCfw8VPj/NDNKyS/SuZ3F5RmejvqZ54fP/MdXpsGUt
+   msyeBPrtg7iiI26NCKnhN+SpCtTxKD1k6uzrNXVw6Iwq7pfGMwxDYWNfq
+   gGgaDn/j8PcQNsCgDXpYyIWgG7yBahL1KJz/BpQhmHLFFjEN63Kkei6RJ
+   9SARq4GbQaDQIWAMvsEcoDU6mdM+V6sm4WBZfrfg0NcebGiZCZ7gllnZw
+   g==;
+X-CSE-ConnectionGUID: MBrObvw8T82n7zi6mdhlQA==
+X-CSE-MsgGUID: mUO0SPPoTH6jzXiHtIjcAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4609097"
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="4609097"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 10:18:04 -0800
+X-CSE-ConnectionGUID: M7QcB7OgStGDMs5piBe6+g==
+X-CSE-MsgGUID: CMIkDLBIQDq02Jj85m8Q0A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="12967123"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 28 Nov 2026 10:18:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXMzk-00000001Xnu-1CNw;
+	Sat, 28 Nov 2026 18:17:56 +0000
+Date: Sun, 29 Nov 2026 02:17:15 +0800
+From: kernel test robot <lkp@intel.com>
+To: Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Akash Goel <akash.goel@arm.com>,
+	Karunika Choo <karunika.choo@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	=?iso-8859-1?Q?Adri=E1n?= Larumbe <adrian.larumbe@collabora.com>
+Subject: Re: [PATCH v8 2/3] drm/panthor: Implement performance counter
+ firmware sampling
+Message-ID: <20261129020435.CX9TkdVz-lkp@intel.com>
+References: <20261126-panthor-performance-counters-v8-2-6e7db0ec33f5@arm.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -53,73 +97,126 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXNTQ6CMBBA4auQWTsJrdJYr2IIKcyAY6SS/hAj4
- e5WXX6b9zaIHIQjXKoNAq8S5ekL1KGC4eb8xChUDLrWRil9RjfTtGTMXrwkcQ95MyG55FDm3K3
- q2NVoG9Pb02gaSwSltAQe5fW7XNu/Y+7vPKRvGvb9A0sbSqKHAAAA
-X-Change-ID: 20261128-amdgpu-uninitialized-data-imu_v13_0-956b94f659dd
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>, Frank Min <Frank.Min@amd.com>, 
- Likun Gao <Likun.Gao@amd.com>, amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, llvm@lists.linux.dev, 
- Nathan Chancellor <nathan@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1917; i=nathan@kernel.org;
- h=from:subject:message-id; bh=gBmpC7sVg3kQTwjqKfmrRg3ricTg1VnhwUHCCU43UDk=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNncDHOMq2PmfbxjXjyzQ4YtvTRLwcnDLO77FOsrFuev7
- ordHre6o5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEzElY3hn52h3nHe8wIzoxKi
- Tp63//GZ3TozuTrSOtbGhO+8lt6FtYwMLxSb2LoPeD9M2XjgqTLjnbJJbq0twa+br53U/vmh6+1
- ZBgA=
-X-Developer-Key: i=nathan@kernel.org; a=openpgp;
- fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-panthor-performance-counters-v8-2-6e7db0ec33f5@arm.com>
 
-Clang warns (or errors with CONFIG_WERROR=y / W=e):
+Hi Lukas,
 
-  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is uninitialized when used here [-Werror,-Wuninitialized]
-    264 |                         program_imu_rlc_ram(adev, data, (const u32)size);
-        |                                                   ^~~~
+kernel test robot noticed the following build warnings:
 
-It is not wrong that data is passed to program_imu_rlc_ram()
-uninitialized but since this warning happens early in clang's frontend,
-it cannot see program_imu_rlc_ram() is meber called due to r being
--EINVAL and even if it were, data would not be dereferenced because size
-is 0, so it is never actually used uninitialized.
+[auto build test WARNING on 97429bac371273886238bfcf63d78e7405cacb46]
 
-It is bad form to pass uninitialized values to functions even if they
-are not used, so just initialize data to NULL to silence the warning, as
-it will need to be properly set up when support for calling
-program_imu_rlc_ram() is added.
+url:    https://github.com/intel-lab-lkp/linux/commits/Lukas-Zapolskas/drm-panthor-Add-perf-setup-and-session-management/20261126-205737
+base:   97429bac371273886238bfcf63d78e7405cacb46
+patch link:    https://lore.kernel.org/r/20261126-panthor-performance-counters-v8-2-6e7db0ec33f5%40arm.com
+patch subject: [PATCH v8 2/3] drm/panthor: Implement performance counter firmware sampling
+config: arm-randconfig-1000-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129020435.CX9TkdVz-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project a9b3c3f36e3a7aa55863319fc716f9665aa13fd1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129020435.CX9TkdVz-lkp@intel.com/reproduce)
 
-Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
----
- drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129020435.CX9TkdVz-lkp@intel.com/
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-index aea418be444a..eb18c7d3e120 100644
---- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-@@ -253,7 +253,7 @@ static void program_imu_rlc_ram(struct amdgpu_device *adev,
- static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
- {
- 	u32 reg_data, size = 0;
--	const u32 *data;
-+	const u32 *data = NULL;
- 	int r = -EINVAL;
- 
- 	WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
+All warnings (new ones prefixed by >>):
 
----
-base-commit: fc652f23f1c3c727e561ca66bafd58000208e3a9
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-change-id: 20261128-amdgpu-uninitialized-data-imu_v13_0-956b94f659dd
+>> drivers/gpu/drm/panthor/panthor_perf.c:419:6: warning: shift count >= width of type [-Wshift-count-overflow]
+     419 |         if (GLB_PERFCNT_FW_SIZE(glb_iface->control->perfcnt_size))
+         |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/gpu/drm/panthor/panthor_fw.h:201:40: note: expanded from macro 'GLB_PERFCNT_FW_SIZE'
+     201 | #define GLB_PERFCNT_FW_SIZE(x) (((x) & GENMASK(32, 16)) >> 8)
+         |                                        ^~~~~~~~~~~~~~~
+   include/linux/bits.h:51:24: note: expanded from macro 'GENMASK'
+      51 | #define GENMASK(h, l)           GENMASK_TYPE(unsigned long, h, l)
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/bits.h:49:20: note: expanded from macro 'GENMASK_TYPE'
+      49 |               type_max(t) >> (BITS_PER_TYPE(t) - 1 - (h)))))
+         |                           ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/gpu/drm/panthor/panthor_perf.c:476:4: warning: format specifies type 'unsigned long' but the argument has type 'size_t' (aka 'unsigned int') [-Wformat]
+     475 |                         "Perf BO expected min size %lu, passed BO with size %lu\n",
+         |                                                    ~~~
+         |                                                    %zu
+     476 |                         min_size, obj->size);
+         |                         ^~~~~~~~
+   include/drm/drm_print.h:628:46: note: expanded from macro 'drm_err'
+     628 |         __drm_printk((drm), err,, "*ERROR* " fmt, ##__VA_ARGS__)
+         |                                              ~~~    ^~~~~~~~~~~
+   include/drm/drm_print.h:615:55: note: expanded from macro '__drm_printk'
+     615 |         dev_##level##type(__drm_to_dev(drm), "[drm] " fmt, ##__VA_ARGS__)
+         |                                                       ~~~    ^~~~~~~~~~~
+   include/linux/dev_printk.h:154:65: note: expanded from macro 'dev_err'
+     154 |         dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |                                                                ~~~     ^~~~~~~~~~~
+   include/linux/dev_printk.h:110:23: note: expanded from macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                              ~~~    ^~~~~~~~~~~
+   drivers/gpu/drm/panthor/panthor_perf.c:476:14: warning: format specifies type 'unsigned long' but the argument has type 'size_t' (aka 'unsigned int') [-Wformat]
+     475 |                         "Perf BO expected min size %lu, passed BO with size %lu\n",
+         |                                                                             ~~~
+         |                                                                             %zu
+     476 |                         min_size, obj->size);
+         |                                   ^~~~~~~~~
+   include/drm/drm_print.h:628:46: note: expanded from macro 'drm_err'
+     628 |         __drm_printk((drm), err,, "*ERROR* " fmt, ##__VA_ARGS__)
+         |                                              ~~~    ^~~~~~~~~~~
+   include/drm/drm_print.h:615:55: note: expanded from macro '__drm_printk'
+     615 |         dev_##level##type(__drm_to_dev(drm), "[drm] " fmt, ##__VA_ARGS__)
+         |                                                       ~~~    ^~~~~~~~~~~
+   include/linux/dev_printk.h:154:65: note: expanded from macro 'dev_err'
+     154 |         dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
+         |                                                                ~~~     ^~~~~~~~~~~
+   include/linux/dev_printk.h:110:23: note: expanded from macro 'dev_printk_index_wrap'
+     110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+         |                              ~~~    ^~~~~~~~~~~
+   drivers/gpu/drm/panthor/panthor_perf.c:682:19: warning: shift count >= width of type [-Wshift-count-overflow]
+     682 |         size_t fw_size = GLB_PERFCNT_FW_SIZE(glb_iface->control->perfcnt_size);
+         |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/gpu/drm/panthor/panthor_fw.h:201:40: note: expanded from macro 'GLB_PERFCNT_FW_SIZE'
+     201 | #define GLB_PERFCNT_FW_SIZE(x) (((x) & GENMASK(32, 16)) >> 8)
+         |                                        ^~~~~~~~~~~~~~~
+   include/linux/bits.h:51:24: note: expanded from macro 'GENMASK'
+      51 | #define GENMASK(h, l)           GENMASK_TYPE(unsigned long, h, l)
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/bits.h:49:20: note: expanded from macro 'GENMASK_TYPE'
+      49 |               type_max(t) >> (BITS_PER_TYPE(t) - 1 - (h)))))
+         |                           ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 warnings generated.
 
-Best regards,
---  
-Cheers,
-Nathan
 
+vim +419 drivers/gpu/drm/panthor/panthor_perf.c
+
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  401  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  402  static void panthor_perf_info_init(struct panthor_device *const ptdev)
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  403  {
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  404  	struct panthor_fw_global_iface *glb_iface = panthor_fw_get_glb_iface(ptdev);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  405  	struct drm_panthor_perf_info *const perf_info = &ptdev->perf_info;
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  406  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  407  	if (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) < 11) {
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  408  		perf_info->counters_per_block = PANTHOR_PERF_COUNTERS_PER_BLOCK;
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  409  	} else {
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  410  		u32 features = panthor_gpu_get_prfcnt_features(ptdev);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  411  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  412  		perf_info->counters_per_block = PRFCNT_FEATURES_COUNTER_BLOCK_SIZE(features) /
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  413  			PANTHOR_HW_COUNTER_SIZE;
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  414  	}
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  415  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  416  	perf_info->sample_header_size = sizeof(struct drm_panthor_perf_sample_header);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  417  	perf_info->block_header_size = sizeof(struct drm_panthor_perf_block_header);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  418  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26 @419  	if (GLB_PERFCNT_FW_SIZE(glb_iface->control->perfcnt_size))
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  420  		perf_info->fw_blocks = 1;
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  421  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  422  	perf_info->cshw_blocks = 1;
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  423  	perf_info->tiler_blocks = 1;
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  424  	perf_info->memsys_blocks = GPU_MEM_FEATURES_L2_SLICES(ptdev->gpu_info.mem_features);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  425  	perf_info->shader_blocks = hweight64(ptdev->gpu_info.shader_present);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  426  
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  427  	perf_info->sample_size = session_get_sample_size(perf_info);
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  428  }
+90bd67db5fef5b3 Lukas Zapolskas 2026-11-26  429  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
