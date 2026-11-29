@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968533;
-	b=KZzKtgZW+MlLJdAKHt8eX99i8/El+sv24r9nw5hXiSy9qM6zj5WzsOZPdsmdWAfgpkGQ
-	 ILIOUv65Hm1VFvsvblUZm75nwwnIDmZ/hZcXH5wjmkAxj1t5HdvYrw73N9RiEiqFgPOZO
-	 sCDH2f9jEU3/T2aZ9uzWSzULVcSWe4nNRN7/n0c462bm0IxlxTW6roMTZA5LAZsquBZMx
-	 72/qHzKPhhY+kdq9GUNfumI9wEriFRC9BZJkpVDYxKYk0C6PGROy/ZceV9qOBWA7zDj9i
-	 DrUlSNZk7ZeiMgWq5tUPLQ7wnsmYMDMmxSOVnH7pBTg/gHQkjOqI0OZhJ/BAoiWDSyA==
+	t=1795975209;
+	b=fkd5NZzzvbZPY4zvHTqK/vWp6QaNf3ETsAJkCtV37QPwXt/lSMsDuRrKF0DQfvE4SxjI
+	 w3LBFr629vKYrMz+kQnpH1q16QJ3Ey14iTr2/KjYOXUsotATG7j5O4hUx3cS3PGdOWL4T
+	 Hd59l7jZvhUwmk07uET+8g5LaVCNdQARs5vyalO8GXxWPxuSArUGK8iSXXbJMgmcjQNDY
+	 Tp090tQpB+vBx+ayU2H8FzQzBEoaSIlHF9Vhm9VeRGvY8+8Ek2unqrQoRcjlotaa3aJG3
+	 VA9uhkJK5fMrsLPXPk1jTb9nI7SBf/qOUO8VWdaGp9TXBV1XcCzTQ9mi0Wk5nb+xJrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968533;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Al1cSEnp0UNnV4Uf9ytEE9Yz9F7H5QC1Gg/4U2lcXWQ=;
-	b=claRrUQObFj4lF8CGqi8+H6FbHYHUycD8oIkmS6w+QpCHck+Nx7c5pRvaKHSqLfcnqm0
-	 07yN0ejQzQTYMXZ9/zzb1KNafwhRMxbmsiTfwEb4hLwbbvw8jt8pKqzJyyxy0/ya1WGvU
-	 XrHTwgLDgiT/DiCs2935uF1R+sLJHsNJis0yPpdhlBM5T6S/rDwPIyd4nep8l6Dl+PKSx
-	 eTkuO/3m+r/TXwa0V9aoLCAVpNA3idNszudHgAcCp/R+QBeoAIctMESrgziMeYYs/PmYE
-	 K4E8NpzukI3dwVlyQwEwT3vSvucKSCXWZwClh6AD9JyHA6sBLmi/SOB+0Hn5LrlJ9GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=7PHM64Lpl6dIuTc9JHJ3riPuvzfd+EKv/ZPV2CFFRjE=;
+	b=oiCcJDz+LFTdtFc0ilwbQ1kUZcmbAGhrZaylmt9oDdRUchpKIT7pFlK2Xyvhc6KAWz+0
+	 3M7bLtGzgjSxB2FK0pFKdCeYFCXEDrBJSAqHBbn74OChcxVqyCzTUionF7hxtTzjSWD4v
+	 5LDG7XHuPflouRoCF6JHipPjjEd6RWo/ShP3jDU2Pn9br/SKzr9OUgGM9wtvkiPmCDzs+
+	 iSOyRtPFB3BqDR3NYLpo9CSHRfmkp5SQGy0hGrFWGd3JyyVWCQrxZIGCn4pK9V3mYgFci
+	 1QEoWF6TdrxtGbQ617n/o9kfIqksWDAfTZRo7EtT2+ptqhn6uAnGwY9QvS1kMdK/EWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y07DVo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF61606A31C;
-	Sun, 29 Nov 2026 16:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF61606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4CB606A684;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795968532; x=1827504532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mKL7Dim8hXlKD81egwg7peSIhRl2oQ/rMA3wIDCvCnU=;
-  b=Iv7LmhQbOkesxftGFeT8WKc13WbiucNIBetw+Ry7T9HIgQMgXXHUERC2
-   dv4/UoW7ApaUjrj5exEM1bt5+WOS3gWAG1npYWvkZJsR4lRvEylR5PFdq
-   Nul4gt4r/rBpEfDuFW5dzbqsLdaD2vSY7b9F6tV87iwfqSlJqCoj9hi/2
-   URi6hXaZzdmLHsBxTPpDbbo7Qul7CclvPyayYFRGMKVXJ4DKed95W0FaX
-   45Yga8pYB9b1vpP5k3THBXURp6qQCSac6tn9hg/AJPLZ2CU3F4JnwKc1x
-   3S0DAuKzm1l/hU9Qlj0Ghi3JerAfLuWb+7g/bSeQ84R/n1XpyGLTtqzy8
-   Q==;
-X-CSE-ConnectionGUID: Y7i28inBRFO+5x/A2wZRqw==
-X-CSE-MsgGUID: VmQqAK4yS+eXnT9KfdVL9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709617"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709617"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:08:51 -0800
-X-CSE-ConnectionGUID: yEuoheQERE2kBnwawa6yRg==
-X-CSE-MsgGUID: bh1Rh2qBQ+uDP0aSCzkbwQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12655678"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 08:08:48 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXhSH-00000001ZAV-1IJy;
-	Sun, 29 Nov 2026 16:08:45 +0000
-Date: Mon, 30 Nov 2026 00:08:41 +0800
-From: kernel test robot <lkp@intel.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca,
-	leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
-	hdanton@sina.com,
-	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-Message-ID: <20261130000118.mvVQ8b5B-lkp@intel.com>
-References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y07DVo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87AD51F0092B;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795975208;
+	bh=7PHM64Lpl6dIuTc9JHJ3riPuvzfd+EKv/ZPV2CFFRjE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=L0Y07DVoxHFtQVd7vlgWS57Ju8nYxUL4EbLXayQvrKLG7lqkQiDXzy0qX3iUMCUU0
+	 L/+D/zJLAXgYfDnikpGrqLJmFNDbp0Jw2Hy20gMDELlHBtAskRX/+afTT6R+zucm96
+	 GjTnXXiRhzeURWBFiG1vqt6Eg6yLbQVMXqq/45aAMOOqErB2cqZWC/LU3v+k3h89a1
+	 YoiF7O/G4soLM/zRCEpJTrBNr6Z1k1BPzwNeoUdSqeqmJeybZvBrbeKYTJO8TGCUT4
+	 3A3Jpt00Z6mSB4HfC+Z6dPm63i+cyvoTIk42NI0D/S7xjAqOD2L+vGJIi3cgiIXIXl
+	 Q//C6ejtYBnMw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 716FB392E9E2;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -89,57 +53,45 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: marvell: prestera: Fix skb leak on error in
+ prestera_rxtx_xmit()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179597520699.2381430.12406197956467251967.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 18:00:06 +0000
+References: <20261122045305.17511-1-irogers@google.com>
+In-Reply-To: <20261122045305.17511-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: enachman@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
-Hi Aibing,
+Hello:
 
-kernel test robot noticed the following build errors:
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-[auto build test ERROR on net/main]
+On Sat, 21 Nov 2026 20:53:05 -0800 you wrote:
+> prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
+> driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
+> When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
+> returns NET_XMIT_DROP (0x01) without freeing skb.
+> 
+> Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
+> dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
+> driver has already consumed or freed the skb, leaking the packet buffer.
+> 
+> [...]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
-patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-config: s390-defconfig (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/reproduce)
+Here is the summary with links:
+  - [net,v2] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
+    https://git.kernel.org/netdev/net/c/ab65bae7b4d7
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130000118.mvVQ8b5B-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> net/rds/ib.c:408:14: error: use of undeclared identifier 'rds_ib_probe_pending'; did you mean 'rds_destroy_pending'?
-     408 |         atomic_dec(&rds_ib_probe_pending);
-         |                     ^~~~~~~~~~~~~~~~~~~~
-         |                     rds_destroy_pending
-   net/rds/rds.h:997:20: note: 'rds_destroy_pending' declared here
-     997 | static inline bool rds_destroy_pending(struct rds_connection *conn)
-         |                    ^
-   1 error generated.
-
-
-vim +408 net/rds/ib.c
-
-   398	
-   399	static void rds_ib_destroy_id_work(struct work_struct *work)
-   400	{
-   401		struct rds_ib_destroy_work *w =
-   402			container_of(work, struct rds_ib_destroy_work, work);
-   403	
-   404		rdma_destroy_id(w->cm_id);
-   405		kfree(w);
-   406	
-   407		/* Matched by the decrement in this function. */
- > 408		atomic_dec(&rds_ib_probe_pending);
-   409	}
-   410	
-
+You are awesome, thank you!
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
