@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958620;
-	b=lxQxSIcZMtuIXuKBjxlgaFcZBB++mcKlE3T+yapsPkd5Y79TYmZDXs6GmcRiL2b+n4Nu
-	 B2I7gc6i/sLPknWGT+e7TphI79ap9vwKhMIIUa2BF/PFiNNhOOC5dAI7qth966wRyuHHG
-	 RH5XNkpNZW4XDJuo2ju84KrIMvfZQ9VaBclUAOmZRqtZXVOOrR0kHP6JflBGtXJFeSJbR
-	 2KBzGN5IANkl3hpKD1tlbntIL/4i9yGOaLBfSm4Hxou9QJMiFA7/2BVkk/B/FG9dVxY2l
-	 kNEkec822ZG4J7FIX+2uMOZKwiO2zM09V6V8LdMox6k5R+526C6UaOUIcEVQdgpVvDg==
+	t=1795968533;
+	b=KZzKtgZW+MlLJdAKHt8eX99i8/El+sv24r9nw5hXiSy9qM6zj5WzsOZPdsmdWAfgpkGQ
+	 ILIOUv65Hm1VFvsvblUZm75nwwnIDmZ/hZcXH5wjmkAxj1t5HdvYrw73N9RiEiqFgPOZO
+	 sCDH2f9jEU3/T2aZ9uzWSzULVcSWe4nNRN7/n0c462bm0IxlxTW6roMTZA5LAZsquBZMx
+	 72/qHzKPhhY+kdq9GUNfumI9wEriFRC9BZJkpVDYxKYk0C6PGROy/ZceV9qOBWA7zDj9i
+	 DrUlSNZk7ZeiMgWq5tUPLQ7wnsmYMDMmxSOVnH7pBTg/gHQkjOqI0OZhJ/BAoiWDSyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958620;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=C9uKug8YsY30/c5qBqeGoAtr4CvhC/JE1jKAM7+Zj54=;
-	b=yzlYSUG7gEmAC1BDJko5Be2VfcIh5uYsGPas5cJkA0ZsnoZ+2JCfoQVlb/n7ah4OjkCB
-	 2kTLtKJX+wNkf/UQqfGP5fCil1lc1LdIdumKoZFkmJLnJG7gg+H5oIVui4jj7EKLYaQTX
-	 XuOlO9xkXSY6zAqp1PgVYRi3mJFQs4P91o18Xgn1r7XxgADIUv4b+3A73cvmSPfWNeqoS
-	 JRLgIjNZUcgFNVUTjccagUeQTbTJuozAZ8NRXs2ABYuzJLZX/htWBgHO2hriy4qmOIXDm
-	 BlI51UNGE2mvitR7vEMBqa1ZlEIdB8KrU1Zk3aFw80y+Mq/xXXe6WrqscwxB9I50X3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968533;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Al1cSEnp0UNnV4Uf9ytEE9Yz9F7H5QC1Gg/4U2lcXWQ=;
+	b=claRrUQObFj4lF8CGqi8+H6FbHYHUycD8oIkmS6w+QpCHck+Nx7c5pRvaKHSqLfcnqm0
+	 07yN0ejQzQTYMXZ9/zzb1KNafwhRMxbmsiTfwEb4hLwbbvw8jt8pKqzJyyxy0/ya1WGvU
+	 XrHTwgLDgiT/DiCs2935uF1R+sLJHsNJis0yPpdhlBM5T6S/rDwPIyd4nep8l6Dl+PKSx
+	 eTkuO/3m+r/TXwa0V9aoLCAVpNA3idNszudHgAcCp/R+QBeoAIctMESrgziMeYYs/PmYE
+	 K4E8NpzukI3dwVlyQwEwT3vSvucKSCXWZwClh6AD9JyHA6sBLmi/SOB+0Hn5LrlJ9GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=VW95Pvu3;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FCA606A31C
-	for <llvm@lists.linux.dev>; Sun, 29 Nov 2026 13:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FCA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF61606A31C;
+	Sun, 29 Nov 2026 16:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF61606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=VW95Pvu3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1795958618; x=1796217818;
-	bh=C9uKug8YsY30/c5qBqeGoAtr4CvhC/JE1jKAM7+Zj54=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VW95Pvu34lYs41Qtu/TC7PbjpHgeEmydqb5t0c8mRPl9NN68V/zWYCIk35f5/903a
-	 M5Z6T88NM4UUcbhmfUnCTUf+MHnY1gm9vAImxtM8HIvYrj+FWhUJbNZkgGEjfULNjD
-	 EORSF3Pt+uMZcNGqu8GXbE49jd3vJcisx1/VJFjT444IGwoLyI7dg8juPUkVUqpoiX
-	 8APOT55Am9qCYae6NSLapaszSr70aG7r1hlaBvsM5EZZsKvuU1vmW7aswYkS34fcjY
-	 GlEJzDntU01iajGGybcZmh+mt9BvEbuiqnsV0RGEdsy0qAX9QeP06qbthsEr/SLMRz
-	 /OHU+1PHWSBGg==
-Date: Sun, 29 Nov 2026 13:23:33 +0000
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: Haruka Amakawa <macchacat@pm.me>
-Cc: Breno Leitao <leitao@debian.org>, Andreas Hindborg <a.hindborg@kernel.org>, Slawomir Stepien <sst@poczta.fm>, William Chuang <founder@logarcheon.com>, Roy <rongh7426@gmail.com>, linux-fsdevel@vger.kernel.org, linux-usb@vger.kernel.org, target-devel@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com, Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
-Subject: Re: [PATCH RFC v3] configfs: don't lock the root inode in configfs_depend_item_unlocked()
-Message-ID: <DC84RzKfckmiafrYLvhq6tSVs-mKwIhzAS9cXzOen2z8rhHvJpbvahq-at76-v5QFhi06nfrxQzO6sXhlK4YLR9WoNNPLD9pgcvD7su_1Kw=@pm.me>
-In-Reply-To: <2026112946-curing-bankroll-840b@gregkh>
-References: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me> <2026112946-curing-bankroll-840b@gregkh>
-Feedback-ID: 234364414:user:proton
-X-Pm-Message-ID: 9a96a2dffdac75582792dab0008c64cc24334b97
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795968532; x=1827504532;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mKL7Dim8hXlKD81egwg7peSIhRl2oQ/rMA3wIDCvCnU=;
+  b=Iv7LmhQbOkesxftGFeT8WKc13WbiucNIBetw+Ry7T9HIgQMgXXHUERC2
+   dv4/UoW7ApaUjrj5exEM1bt5+WOS3gWAG1npYWvkZJsR4lRvEylR5PFdq
+   Nul4gt4r/rBpEfDuFW5dzbqsLdaD2vSY7b9F6tV87iwfqSlJqCoj9hi/2
+   URi6hXaZzdmLHsBxTPpDbbo7Qul7CclvPyayYFRGMKVXJ4DKed95W0FaX
+   45Yga8pYB9b1vpP5k3THBXURp6qQCSac6tn9hg/AJPLZ2CU3F4JnwKc1x
+   3S0DAuKzm1l/hU9Qlj0Ghi3JerAfLuWb+7g/bSeQ84R/n1XpyGLTtqzy8
+   Q==;
+X-CSE-ConnectionGUID: Y7i28inBRFO+5x/A2wZRqw==
+X-CSE-MsgGUID: VmQqAK4yS+eXnT9KfdVL9g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709617"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4709617"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:08:51 -0800
+X-CSE-ConnectionGUID: yEuoheQERE2kBnwawa6yRg==
+X-CSE-MsgGUID: bh1Rh2qBQ+uDP0aSCzkbwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12655678"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 08:08:48 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXhSH-00000001ZAV-1IJy;
+	Sun, 29 Nov 2026 16:08:45 +0000
+Date: Mon, 30 Nov 2026 00:08:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca,
+	leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
+	hdanton@sina.com,
+	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+Message-ID: <20261130000118.mvVQ8b5B-lkp@intel.com>
+References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -64,13 +89,57 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 
-On Sun, Nov 29, 2026 at 10:18 PM Greg Kroah-Hartman <gregkh@linuxfoundation=
-.org> wrote:
-> Please please slow down, there is no rush.  At the least, wait 24 hours
-> between patches, usually longer, especially for stuff like RFC ones...
+Hi Aibing,
 
-Understood, sorry for the churn (and to the LLVM folks for the stray
-Cc). I'll wait for review on this version before sending anything else.
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on net/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
+patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+config: s390-defconfig (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130000118.mvVQ8b5B-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> net/rds/ib.c:408:14: error: use of undeclared identifier 'rds_ib_probe_pending'; did you mean 'rds_destroy_pending'?
+     408 |         atomic_dec(&rds_ib_probe_pending);
+         |                     ^~~~~~~~~~~~~~~~~~~~
+         |                     rds_destroy_pending
+   net/rds/rds.h:997:20: note: 'rds_destroy_pending' declared here
+     997 | static inline bool rds_destroy_pending(struct rds_connection *conn)
+         |                    ^
+   1 error generated.
+
+
+vim +408 net/rds/ib.c
+
+   398	
+   399	static void rds_ib_destroy_id_work(struct work_struct *work)
+   400	{
+   401		struct rds_ib_destroy_work *w =
+   402			container_of(work, struct rds_ib_destroy_work, work);
+   403	
+   404		rdma_destroy_id(w->cm_id);
+   405		kfree(w);
+   406	
+   407		/* Matched by the decrement in this function. */
+ > 408		atomic_dec(&rds_ib_probe_pending);
+   409	}
+   410	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
