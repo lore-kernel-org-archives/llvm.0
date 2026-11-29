@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912599;
-	b=jl+gQ/h4JRbcCtXiSnIiK7443P70REclRdhhiTcpF8ZOK+WerJQtAwuxGJgYb5b4tYi7
-	 fPFBafU0qMJagEhTbCbO1GeEL4jA9rgpHssp4qhztNoYGtVoX9Hy3LSH2scO/G3HxLYZ+
-	 L4+3Vo3WJestIgkkFPfc1HWKydz/3DmF75PJOD1xgZ2AzxdgIh3XX/mYlFksMrnB87vq/
-	 0NRQhp7xYeyPxTnkr9/nRRqmhwSAHQFgOXhKjl+/N21ykaUdVIR7NfjHe+TZtAKWSCwBm
-	 dxu4d9z6T3fAFqSKqa0K745ONtERyTM4czgWJc/yWEq2IZlnZ8/3X1rUrkhFmT14vyA==
+	t=1795913738;
+	b=K/5b6OoiyVLZPvq3gkd0h9GOSHUGoAWOn9Pdj1pxPsasUbxUmUZHKWjP5BBYqI/H0ftb
+	 aIS54i0rt2CKP0C86e8T+ML1w9/dZxKC0/xljtuHAdjMD2IgPFwTHOs/1ogSnEajbQ5LI
+	 mU2TJY+/HXbcWje34YvqsGEc6mup3lV00ZzzU5h2dULWtssnJk1CrkQA0TGkyBJ49fngS
+	 wkpur3ru4tX6pGxWe/b4AiE3bEJ3DF4UYy3D/em1ktpRThwxquqzmv7uPLw0gssqqeoWv
+	 g2z3BtA51q2DgoXRwCMe7PE0q/VGcwBrhyOAphrn6FHxITwDnF/nR4QQTEvGtMnN7yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912599;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+fzp2/88NdYkpwUPKKl8KDmXyevdtAxoMSKmzUw4sME=;
-	b=zsq2p8SbaZoNOsceZ9vfF3apJbCTQkJ0kkd+eezkUFvVrAxlBHit5u7dgEDDazNizUC8
-	 COxjNBRakWO9fExcwWgx4pbxZA2563TA/3+ZrkyzFvGpQcYFYGesvlnn1EyJRnEKuk0ms
-	 pVlGZSpEHfPWUu7K1cdAbbGdLyCocyKDhpSk5cDmuj7A/DMsPoQb8+3MiZ1Bpt/7vU6dt
-	 a3nj4bJorvJlhMNZbaiugDaQpT50MtxyI1N0WFnfGXeiT3/6m8ksyfimev+LC8+LAs7ia
-	 9Mutx1TCflMTJPl9FzKuMo/6558F10DiplCSEmH92uEjK+vuCqpUWPWepocICynN7Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795913738;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BHHHL6fvQ9YVlyMg5vjWWuVfocn6B3SBEqZ3a026HH4=;
+	b=XXlWIoUdFIaKCMFS3aadInYWsQY2V9V7kYyxehxaUCAPfFukDbj10zHtyQGtsXih8FNT
+	 YD2fJna1iwzPVaImzMlHie/xXz4YhNHqCMP7XPIkko+1dUzXi6Ff+AA2tHg0jAUx3KdNa
+	 GIY86UoylQ2kt9D0q+ETcT4LMRA/CGvIM9mcZXIoEEddLiG4rWUgbM7YqgyqlIc+pcuWw
+	 v7bwbvLw1Mg7eoaLMGuwzNCOT3Qwz9vpzaUJeN6tzYLNR2uLptRWGt3bE41jKfbWRBT3Z
+	 nIMaVHBU8ELMtdOhym2bVBy+kUSnkpmGBnjUo9/GcaKklJwJQIq0kcVWKxn8H1VBCHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ7cQ0kf;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRf01XEp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9EA606A323;
-	Sun, 29 Nov 2026 00:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E9EA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E8B606A323;
+	Sun, 29 Nov 2026 00:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ7cQ0kf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795912599; x=1827448599;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8XvjrPCC9wQqod3MJciZh24ynHhqd+2hT/B5wzQ3DaA=;
-  b=LZ7cQ0kf2PG6T8hImuLH/ufpFVAVgtUMXuIDcwsUloP1qMUXWg+ZzwWZ
-   1S0XEIo+t04cVBAq2bo2aK1Uji9Rrb6Lzi+P/hciCai2rM6/PQk6US2lk
-   UOKwrfT0lqntNVqAOj6sOWNla3vFbphd4mPEwgFq8MdUDO6PpktSMUMBb
-   IVlCmj3zUNKVEZdw6HJes5rvy0wZoys9yl0oVoY33gGapIE0xRXXG+s8a
-   YzPKehxmlVNyr0BPKEsfuBRtlhRYcXVqsW1jPqm9wgYaSf0SYZ2vTgTTp
-   4mhPEgzhQIQA4aryiQd28vKq3hNJrOgarsSr3W9oHasZyt3E0TTd6dWlI
-   Q==;
-X-CSE-ConnectionGUID: ESxy8r/1T7uhFYkCweaI1A==
-X-CSE-MsgGUID: IlUbZ2nNSDOzgNq9vZXBNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4624071"
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4624071"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 16:36:38 -0800
-X-CSE-ConnectionGUID: fuQxkAxmQ4mcyre/431kqA==
-X-CSE-MsgGUID: 33P1xuPpQGWzS2jmbhLG/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="12774911"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa005.fm.intel.com with ESMTP; 28 Nov 2026 16:36:35 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXSu8-00000001YBh-0Txn;
-	Sun, 29 Nov 2026 00:36:32 +0000
-Date: Sun, 29 Nov 2026 08:36:04 +0800
-From: kernel test robot <lkp@intel.com>
-To: Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
-Message-ID: <20261129082229.8EW1ds3V-lkp@intel.com>
-References: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRf01XEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 632A61F000C1;
+	Sun, 29 Nov 2026 00:55:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795913738;
+	bh=BHHHL6fvQ9YVlyMg5vjWWuVfocn6B3SBEqZ3a026HH4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fRf01XEpNRhgx3r/NqRYabZAz+oUJXJJRBGw4x6z6unwVIEhdq1EV15NHZnOpwtmG
+	 eqeC48vor4i7y4ahybWH87A6PZRLWWadqJCCG2PXrUkBt4QRpppos+LfXe+JkULFPd
+	 kT8oWBedtCB+jpcN6RMwt3XfuU/FZDuH5g0h6kUWhSyHsKySCugwERQyh+sLo5L+9a
+	 b9buo8k49VwRSyVQ3wj4bs2OBxjGbXOGE2NAnJ57eJLgGneA2GQ9bfXKEuNhUCUxv5
+	 5+5QS+mKPDoHy/ZkTlvpQ1p0yUPScJLeYVWGvsE3JQyqhw+x3ncN9G6FPgckYO5vzl
+	 wK4z3UY03ASoQ==
+Subject: Re: [PATCH net-next v3] tg3: Avoid writing uninitialized MII_CTRL1000
+ in tg3_phy_reset_5703_4_5()
+From: netdev-bot+sashiko@kernel.org
+To: irogers@google.com
+Cc: pavan.chebbi@broadcom.com, michael.chan@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
+Date: Sun, 29 Nov 2026 00:55:36 +0000
+Message-ID: <179591373694.3135.13755573347057829013@kernel.org>
+In-Reply-To: <20261125004231.1007868-1-irogers@google.com>
+References: <20261125004231.1007868-1-irogers@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -87,79 +64,110 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
 
-Hi Patrick,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-kernel test robot noticed the following build errors:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-[auto build test ERROR on 9437ee8b6cf607e883b36e44bd755968daaebd48]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Patrick-Delaunay/dt-bindings-power-st-add-STM32MP-PM-domain/20261127-191825
-base:   9437ee8b6cf607e883b36e44bd755968daaebd48
-patch link:    https://lore.kernel.org/r/20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310%40changeid
-patch subject: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
-config: i386-buildonly-randconfig-1005-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129082229.8EW1ds3V-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129082229.8EW1ds3V-lkp@intel.com/reproduce)
+- [Medium] In tg3_phy_reset_5703_4_5()
+  (drivers/net/ethernet/broadcom/tg3.c), the new phy9_orig_set flag is…
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129082229.8EW1ds3V-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/pmdomain/core.c:986:13: error: use of undeclared identifier 'pm_wq'
-     986 |         queue_work(pm_wq, &genpd->power_off_work);
-         |                    ^~~~~
->> drivers/pmdomain/core.c:1247:26: error: no member named 'ignore_children' in 'struct dev_pm_info'
-    1247 |                 if (!dev || dev->power.ignore_children)
-         |                             ~~~~~~~~~~ ^
->> drivers/pmdomain/core.c:3915:17: error: no member named 'runtime_error' in 'struct dev_pm_info'
-    3915 |         if (dev->power.runtime_error)
-         |             ~~~~~~~~~~ ^
->> drivers/pmdomain/core.c:3917:22: error: no member named 'disable_depth' in 'struct dev_pm_info'
-    3917 |         else if (dev->power.disable_depth)
-         |                  ~~~~~~~~~~ ^
->> drivers/pmdomain/core.c:3919:22: error: no member named 'runtime_status' in 'struct dev_pm_info'
-    3919 |         else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
-         |                  ~~~~~~~~~~ ^
-   drivers/pmdomain/core.c:3920:32: error: no member named 'runtime_status' in 'struct dev_pm_info'
-    3920 |                 p = status_lookup[dev->power.runtime_status];
-         |                                   ~~~~~~~~~~ ^
-   6 errors generated.
 --
->> drivers/pmdomain/governor.c:90:18: error: no member named 'ignore_children' in 'struct dev_pm_info'
-      90 |         if (!dev->power.ignore_children)
-         |              ~~~~~~~~~~ ^
-   1 error generated.
 
-Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for PM_GENERIC_DOMAINS
-   Depends on [n]: PM [=n]
-   Selected by [y]:
-   - STM32MP_PM_DOMAIN [=y] && (ARCH_STM32 || COMPILE_TEST [=y])
+tg3: Avoid writing uninitialized MII_CTRL1000 in tg3_phy_reset_5703_4_5()
 
+This patch adds a phy9_orig_set flag to tg3_phy_reset_5703_4_5(). The
+flag records that MII_CTRL1000 was read, and the post-loop restore of
+MII_CTRL1000 now only happens when the flag is set. It also
+zero-initializes phy9_orig to quiet Clang's -Wconditional-uninitialized
+warning.
 
-vim +/pm_wq +986 drivers/pmdomain/core.c
+> diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
+> index 95827df4cf6a1..21d21fb2b0161 100644
+> --- a/drivers/net/ethernet/broadcom/tg3.c
+> +++ b/drivers/net/ethernet/broadcom/tg3.c
 
-c8f0ea45169c57 drivers/base/power/domain.c Geert Uytterhoeven 2014-11-10  976  
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  977  /**
-86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  978   * genpd_queue_power_off_work - Queue up the execution of genpd_power_off().
-a3d09c73492e57 drivers/base/power/domain.c Moritz Fischer     2016-01-27  979   * @genpd: PM domain to power off.
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  980   *
-86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  981   * Queue up the execution of genpd_power_off() unless it's already been done
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  982   * before.
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  983   */
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  984  static void genpd_queue_power_off_work(struct generic_pm_domain *genpd)
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  985  {
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02 @986  	queue_work(pm_wq, &genpd->power_off_work);
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  987  }
-29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  988  
+[ ... ]
+
+> @@ -2571,6 +2572,7 @@ static int tg3_phy_reset_5703_4_5(struct tg3 *tp)
+>  		/* Set to master mode.  */
+>  		if (tg3_readphy(tp, MII_CTRL1000, &phy9_orig))
+>  			continue;
+> +		phy9_orig_set = true;
+>  
+>  		tg3_writephy(tp, MII_CTRL1000,
+>  			     CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER);
+> @@ -2598,7 +2600,8 @@ static int tg3_phy_reset_5703_4_5(struct tg3 *tp)
+>  
+>  	tg3_phy_toggle_auxctl_smdsp(tp, false);
+>  
+> -	tg3_writephy(tp, MII_CTRL1000, phy9_orig);
+> +	if (phy9_orig_set)
+> +		tg3_writephy(tp, MII_CTRL1000, phy9_orig);
+
+[Severity: Medium]
+Can this still write 0 to MII_CTRL1000 when phy9_orig_set is true?
+
+Once phy9_orig_set is set it stays set. But every pass of the retry loop
+reads MII_CTRL1000 straight into phy9_orig. __tg3_readphy() clears the
+output before the MDIO transaction and only fills it in on success:
+
+drivers/net/ethernet/broadcom/tg3.c:__tg3_readphy() {
+    ...
+	*val = 0x0;
+    ...
+	ret = -EBUSY;
+	if (loops != 0) {
+		*val = frame_val & MI_COM_DATA_MASK;
+		ret = 0;
+	}
+    ...
+}
+
+So consider this sequence:
+
+  iteration N:   tg3_readphy(MII_CTRL1000) succeeds, phy9_orig_set = true
+                 tg3_phy_write_and_check_testpat() fails, loop retries
+  iteration N+k: tg3_readphy(MII_TG3_EXT_CTRL) succeeds
+                 tg3_readphy(MII_CTRL1000) times out, phy9_orig = 0
+                 continue (phy9_orig_set is still true)
+  no later iteration succeeds
+
+Here the guarded restore writes 0 to MII_CTRL1000. That clears the
+1000BASE-T advertisement and the master/slave settings.
+
+The commit message says:
+
+    Track whether MII_CTRL1000 was successfully read with a phy9_orig_set
+    flag and only restore MII_CTRL1000 when phy9_orig_set is true
+
+In this case, though, the value being restored comes from a read that
+failed.
+
+Would it work to read into a temporary and latch phy9_orig only on the
+first successful read? For example:
+
+	if (tg3_readphy(tp, MII_CTRL1000, &tmp))
+		continue;
+	if (!phy9_orig_set) {
+		phy9_orig = tmp;
+		phy9_orig_set = true;
+	}
+
+That would also stop later iterations from replacing the saved value with
+the CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER value the loop itself wrote
+on an earlier pass.
+
+>  
+>  	err = tg3_readphy(tp, MII_TG3_EXT_CTRL, &reg32);
+>  	if (err)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125004231.1007868-1-irogers%40google.com
