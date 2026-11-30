@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057097;
-	b=3yfCwXb3f5UTK4ufA5DvLvclUj3XtCvgpF/G95UO5etIi8cVYD7R7efCmSasvYMe7zAB
-	 t//ib3A+GC1nHTPWScZR+39+7ST7mydNTzlyiPzBeMKUabSB5gcs5mzCLgNRnKOLLj46O
-	 4ABSOHc5zAhJMbpGFwrd438qzns+DVSOIEaLy1PeK0ojQzvp9XHgVg4krFvaMcSRFg5dj
-	 COeybWVqQ4eEt200BItEEyq6tpWvKJgUN+mT4lUN0eYxbs24ng5NjohkvSzKNxFbjkEw9
-	 nQBaawotO6zEeKxfFEjrYj6ZzyraNN3i0JeAvBZZRvPb8Is8+doRhS3zbFJm47zHwHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057097;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
-	b=zdSMfX2iuH55eZO2+ZIPuLJGEujsiPSUAyDI9wt2QWWrerAsAuxGP0oriYJie4usbwko
-	 g2VIUQ6spvcKq09MzaLn5jN+Srwgif/djGGg87bsNK6UIEegGa28P9dNlvHQv0tfQ6Ggv
-	 7kGvTH5NbdT+iWDEOpQ4rXaguwuk4jsyBKY0KKT3NTurQWpdOliS3jqsouFviG/fwDKzP
-	 fxYMx2zgsuFQN5BXttOqVLQ8JbJll8kMJ2vAxaUyn5eZx/oAruzr5QmRJze2LGkRal/3x
-	 Qvfdy5dLkeCc3Ab1ucqVlz7zGvwbLlk34tN7g4CQhFPegvDvFJehisHnkX6Qz9+0BDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796057932;
+	b=1QH+7IeD59d2tGFJ1qrHxa3ur6FmzUL3K+HwIovnOWq1QGgVhATwMwRIq2Teevlv1hlt
+	 78sygZkyDtql3j3xzav/Fz/kk0Qxr0a+IdUooiW5HL4WLGRooIeZIUfmuy5VgJ2lyYCsa
+	 bAxHOuywHDOCgm0PCeOeIUSPk7sbxs8s4jC22wKCGwCxcSyQr/J94IZioSXlCtHbOaXtw
+	 oPLtNgGUxFukiE28hrFdu6QNiRykdgbvCIT+90f8oui/IeJxIGAZyeX5Z9FCN7F5F336Y
+	 D9feSUiLPu/DprhhqrGwik6Ss49/L+WjZAoUXUKHwM/XKjL6eK0NLUBFNPk6nwEthaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
+	b=S39KhGrOt8lprPZ+OiTMaHAGLuj4CuIVTw0MoMPqKQDnT74nsMp6riAd/wkiTN+3m7g6
+	 SVsRrzZKFxB0npIx9AG9Oh/WPYn6H1zWox8qpCNu8q14EckREX2u0NRetgwLnw5syua84
+	 aoWym1+DSEA+t5Fv+ev9f0MKnPz7HtW5aB6UVZFMP+TdHrWubgXnBKQFUFmJ41a4SHXSy
+	 +YC837JoLngkQxCrK1cTAI4iw5Mn0Db7061UdGGRabgbUVpAeo/kLT9Cal14V38FkCctB
+	 ofCJOZ1VAP3wJOeSwwBlJSwr7hMWGRz+P2s8pPBJKUWht+QIow7hoM1RPnts0OxE+Cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Qb/oJy0h";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3318606A320;
-	Mon, 30 Nov 2026 16:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3318606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F34606A31C
+	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 16:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F34606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qb/oJy0h
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-48e5cee008bso341860fac.2
+        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 08:58:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796057931; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YU/siWP/m7NrGJoYFhBdG2XN86Bgku1uqdVoxoPMCVnZ6TRrjn6UhyosJa9gVCb7Br
+         6ZgG428b/PzpBNEIVynoP/FcvH/DNXAaEn6k/6/CErFvLyzY8Yb5UTlG0a2oSyqMkhTF
+         NofL02ZNlJSWg/cG4sji5YrNRgd5UkM+Lfj1Z23yvSp9kts0sfSclrttj/SZoqnGo38p
+         JGeMMW12l5yEbtUuQWyUCFYPYIQuEA/L7Zjbr5k9y4MMVdVCsqDjjy1zlEqKnh/ZAotL
+         aUJBmLNH7HJdQ+UfngDgQCt2RtfpzfA67+wyGZEjXo/KnZij8MYncoRPFhMyxs7fIrNS
+         26qA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
+        fh=kHCXdw0oTI4/4woPXybUxlSt7m1VhNDPIMxgx49238g=;
+        b=ko2KSGyFqM3LeinPDPiuP09EVqtC9Rpu5kaU92CMfR0lceO658LU2OxqZaWKyHwDmX
+         G/hcwqhgdGbTelAMuXt2RswkndxvAJ3oD44t8pZPSiUsn5qSzTJ8AYkTmuo14m1KWv4S
+         1Qn7KbYiuw0OLg2jtJKPppcE/m3XL3IbNMOOg0Ra+VlYF5CTarBHsyQyN4WsBHPrJJR5
+         6hLhPX+M+3TtUh1HlnA22l+jCss1dQGWbqgjwjX8cri7n3vSn6kD04yAIPgYrM5zoRYx
+         kVhqxr7WsCxQEs4nfWlnQDVsweXbBXOsHPm0rCpf22/SQ8mUm39MTZmzYtwAqOOEjXMH
+         wuGw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796057097; x=1827593097;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
-  b=eqy+qoQLb1xq5K+MtlN9cDjP+kp5vqoCmKrkBDuprsHk1b7PfXsFBEgg
-   UlL5vybgVF6yg3edVnZkNnhikF2iTWaxPzuiYzC9jKBukxvosRNwS26kG
-   SQeVrq1QZcqPN6EmIEvoroqFhIfX5P3mQzkvMuBskovMNxh7T6nIUW7Li
-   LHWt3Sg+sXKn03fTLKwsIQSHAM51UJQioXRcmEwU1SJxGlJ6IM3yqWji4
-   UvXF+TpsSp8ClRtjk0HutbJwAXBzm97Ngv2uKJimLf4kSHriPKNuyuFew
-   KXHu6SfIjvUTKzTB1vLKCZ8r9Ajdm2LwidpvSTH3eBqQFHwX67MBVvC7x
-   A==;
-X-CSE-ConnectionGUID: nKsGC1ykTninjAtzCBoxaA==
-X-CSE-MsgGUID: MSnqifMSRbqpyVfM8lrOuQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4862237"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4862237"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
-X-CSE-ConnectionGUID: PlX77PWdQziu+9lwjAqdXQ==
-X-CSE-MsgGUID: rZKmiKTJSiKkCZkGxLfFRw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4478265"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xY4Uk-00000001bAR-1350;
-	Mon, 30 Nov 2026 16:44:50 +0000
-Date: Tue, 1 Dec 2026 00:44:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Paul Cercueil <paul.cercueil@bootlin.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: Re: [PATCH v6 2/2] clk: Search clocks of ACPI device with its
- companion device
-Message-ID: <20261201003418.VGtmNGd5-lkp@intel.com>
-References: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+        d=gmail.com; s=20260707; t=1796057931; x=1796662731; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
+        b=Qb/oJy0hO3XElj3OTtIhusfPMc++C1mf3QlN4h9eXHwkyqOw6ZSIAY5fpEUMXZKbWF
+         w7Ms5R/lVejOzuiPD+rx65U+V+3OuIdcwR67HUfDkf0eUDoRLkn+uUvpPDShYmY2g+BF
+         oT15VvIr58PleWfDTIwZohUqbYMzAXfo1eBXKCWTvAh4cIv1cZAOC2NB4qXPgKDdWxlc
+         JlabpJa17mOtqyjPJMqMxi/E8nwyZ1VlI10mfKtF8rV05fwHfi5RT9LK9Mfv57+MgwbZ
+         FegpaUu+sC4lHSPMIN5GhNDAgjcZYhlxyuD5gBugtIlwSas82ge2bdTMWd+ukqXIfYpO
+         hj8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057931; x=1796662731;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
+        b=ErQb1P2rgpajqfncJ0fNIVLDyG+79Acq3RKiumiAaMWMZLC5Iq5soQBY/6U/lsEKRN
+         WhoPH2YByML/k2jeIhqvxQhnBKxldxefwotmjs2m6lArPV4TIk2iTauuoKi+ThxBPgDt
+         OprqziCKbscTY/DVQRd5q172WAPrkNYH0+H/dkPdBuFd5Ks0CzFS7UpJPMHPFVapZGyk
+         HnUdzRty8YpYyv98Kq2oXw37mva4pqGRpJQRcEkM7JUotg8xyK4q6Kzo10YAmz1VP8mv
+         uzB422CpW+cWUvHygGIbWvpmoVCRw+5T0G436g2dD1DceIyWFk7SzxbU/P+VrdqjSZkY
+         YdHw==
+X-Forwarded-Encrypted: i=1; AL+hErF8qIJPvwXudI91RI81Uji4KmsqF1ZLQnC3VJTtvE3bJZ1+BygD7P5qoYJLh1lxz7YA6Oxq@lists.linux.dev
+X-Gm-Message-State: APuU4Z+0Ig2DZsKqpVTrSmTkJNIdtgeOO/hMaRl131npkPpU/4X194L7
+	LnP/pTy2kF2DnBA/zP6yrGOXvOzr6q0xNn1QxgmAFC6IhiN51gekQMCPOIyZJp3HQI/a/qDRob8
+	AC8eR+WkuPHEEvOtI3qMmZTUJNcKWPOY=
+X-Gm-Gg: AZFdTZdIDx0me8blt4Df61wdtUsaKEV2ngTig2O2gvLlN9FiJ+vy5ZLFQqWPt84gVDg
+	XmU3EzSUqKiXAxrBGxG5gkSBqEtgPWySFwoswkOWVvN72ZRgw3RAUtGbejF7qar0cWQtlUbHWRM
+	9a1MrTMjsmJVVN2p+yVUSMp0T87NQXJueAClt9BWpnBQ81cFm1yy0qylckEsR4Iap3kKeGbrBk7
+	90/XqbD/FISz8/jXvDIIFOCW788svA3cCNzHgO+FVi4RWx+ia9xBgqvpl20ffmqcTytXs0QzMBE
+	xkptWt/J5gKXPYSoguCFQQ6E/WG3lkqJSbkW35YBU2YAcu5Q9bFg6ZrTHHe5thtPT/Zj8dI8qPl
+	aRdZCop9wX08e/9naVfGBE1d0jcVteX3kjJnNiLoOxIBfG8kQF2osF7BUqgtFDM/nm6jJMFx70f
+	ByKySSneApvgT3pfCLfSMSbei+TqewJbAsettDNlz3DM+/XChNnee0FxjilHE=
+X-Received: by 2002:a05:6808:c123:b0:53a:5069:cdef with SMTP id
+ 5614622812f47-57a09b0c52emr53798720b6e.4.1796057931201; Mon, 30 Nov 2026
+ 08:58:51 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -90,73 +105,81 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+References: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
+In-Reply-To: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Mon, 30 Nov 2026 11:58:38 -0500
+X-Gm-Features: Aa3M54qQ2_t2r-Q7H-5aY0bYIlzSx6zMcVw42E7jPjHHu6xolRDIcN7gyiFX_GQ
+Message-ID: <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: Initialize data to NULL in imu_v13_0_program_rlc_ram()
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Hawking Zhang <Hawking.Zhang@amd.com>, Frank Min <Frank.Min@amd.com>, Likun Gao <Likun.Gao@amd.com>, 
+	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Paul,
+On Sat, Nov 28, 2026 at 11:26=E2=80=AFAM Nathan Chancellor <nathan@kernel.o=
+rg> wrote:
+>
+> Clang warns (or errors with CONFIG_WERROR=3Dy / W=3De):
+>
+>   drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' i=
+s uninitialized when used here [-Werror,-Wuninitialized]
+>     264 |                         program_imu_rlc_ram(adev, data, (const =
+u32)size);
+>         |                                                   ^~~~
+>
+> It is not wrong that data is passed to program_imu_rlc_ram()
+> uninitialized but since this warning happens early in clang's frontend,
+> it cannot see program_imu_rlc_ram() is meber called due to r being
+> -EINVAL and even if it were, data would not be dereferenced because size
+> is 0, so it is never actually used uninitialized.
+>
+> It is bad form to pass uninitialized values to functions even if they
+> are not used, so just initialize data to NULL to silence the warning, as
+> it will need to be properly set up when support for calling
+> program_imu_rlc_ram() is added.
+>
+> Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
+> Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 
-kernel test robot noticed the following build errors:
+I already squashed the identical change into the original patch last week.
 
-[auto build test ERROR on rafael-pm/linux-next]
-[also build test ERROR on rafael-pm/bleeding-edge linus/master v7.4-rc5 next-20261127]
-[cannot apply to arm/for-next arm/fixes rmk-arm/clkdev]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Thanks,
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Paul-Cercueil/ACPI-Add-basic-support-for-ACPI-6-5-fixed-clock-resources/20261130-132826
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git linux-next
-patch link:    https://lore.kernel.org/r/20261130122827.157946-3-paul.cercueil%40bootlin.com
-patch subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/reproduce)
+Alex
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003418.VGtmNGd5-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/clk/clkdev.c:116:22: error: incomplete definition of type 'struct acpi_device'
-     116 |                 clk = clk_get(&adev->dev, con_id);
-         |                                ~~~~^
-   include/linux/device/bus.h:222:8: note: forward declaration of 'struct acpi_device'
-     222 | struct acpi_device;
-         |        ^
-   1 error generated.
-
-
-vim +116 drivers/clk/clkdev.c
-
-   100	
-   101	struct clk *clk_get(struct device *dev, const char *con_id)
-   102	{
-   103		const char *dev_id = dev ? dev_name(dev) : NULL;
-   104		struct acpi_device *adev;
-   105		struct clk_hw *hw;
-   106		struct clk *clk;
-   107	
-   108		if (dev && dev->of_node) {
-   109			hw = of_clk_get_hw(dev->of_node, 0, con_id);
-   110			if (!IS_ERR(hw) || PTR_ERR(hw) == -EPROBE_DEFER)
-   111				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
-   112		}
-   113	
-   114		if (dev && has_acpi_companion(dev)) {
-   115			adev = ACPI_COMPANION(dev);
- > 116			clk = clk_get(&adev->dev, con_id);
-   117			if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
-   118				return clk;
-   119		}
-   120	
-   121		return __clk_get_sys(dev, dev_id, con_id);
-   122	}
-   123	EXPORT_SYMBOL(clk_get);
-   124	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> ---
+>  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd=
+/amdgpu/imu_v13_0.c
+> index aea418be444a..eb18c7d3e120 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+> @@ -253,7 +253,7 @@ static void program_imu_rlc_ram(struct amdgpu_device =
+*adev,
+>  static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
+>  {
+>         u32 reg_data, size =3D 0;
+> -       const u32 *data;
+> +       const u32 *data =3D NULL;
+>         int r =3D -EINVAL;
+>
+>         WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
+>
+> ---
+> base-commit: fc652f23f1c3c727e561ca66bafd58000208e3a9
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.=
+git master
+> change-id: 20261128-amdgpu-uninitialized-data-imu_v13_0-956b94f659dd
+>
+> Best regards,
+> --
+> Cheers,
+> Nathan
+>
