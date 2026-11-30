@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079293;
-	b=BUB+gfwPS5Tob5/sdUMg9FhXfVDb19ygRv8AH+LbN/A6lspKsdnUWkDlmckYS6nMG06M
-	 WluXEO5m5+Gd2GsiI7Wu2tNfMLafS4W9crVUj0duepu/Yz4oA+oFG95AAdrrAtralNY0V
-	 P5/af/FmbYlwBlxPX50C7RM2xPzAj1gs0fEWifV2T8x9AZBI2i/vi39UcHuquwb5QDOos
-	 xSS9ei2Ie7OKTKnambl+8d5sL6ZcNzMzBYnSYVGbsCjqgcy2PuG6XDZGhp0tLRyMS6i8o
-	 HLgQBgXROwam+5LXi+ZjArMyUzodrNwuASsvjp3MV9dXojIb3Xgb8X6wlkNiWjUdADA==
+	t=1796079295;
+	b=BZleLDZHV+UbH22T/IAvztfH7YfrU13TcvWCd0GWNvQ+kmv4RsKfeoC25FIJWnpiV+uS
+	 pPJkhLrlc1+LDJHIzLIl/Em2zCxL3Qx4QE5B/rJcX3OReYdUAeMNTkA1dnetAnYMLBSvy
+	 l9nosIE4bZOt8mg5YWOuz/dJAGlZaMOY82gtQaeV7Dv+pf7cLCo8mHncQi6uLd4A5CC32
+	 MFUTw/wE8eFCH0qwn5rb1YNwwYPpFdroUL8j9J7S4nWUUYueKexRFBeiJ8jQ4F3N28rPB
+	 CJ9eHHgNnDCr9rLkJX8hORyAiicx936Nc0NB6CjqtJRd8qWofTlEILFdVQkVGlr4lPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KbICkevpfedwMtmTY6AZtjvmDW2M4FZ2Ai+xfVfunyU=;
-	b=dmhPV1GzeL5nX63A1h3OOH7/Z/yN2iJvoG6HBo362x1zPKLLxAFtJbc8Q2nKrZyBwU1Q
-	 9TFtghbB+42gCDBzcppI8MHsNG2dmrWfFA+OU2K5AXWhQTyh6JSj4pcs9yJtanX0QzyF6
-	 tj46nCLqoX4PBpN+cBU1ECXi4kbng7flkT1GiRrzWlapHUG7/gQDpsVbOkp+KNXWkKk8t
-	 oMQRu6EpnwP754DN7oPUj3WcYH2CiEK2fbJPJ+zZowV+jouqZ03j6P7gIFrIn22R49FlO
-	 RzN32vUSCEIJEhhZJziw9XoL1H+mA26Wf3b6lMT9+/RQ9qnikrMTzCbU5Cwe6YtxNXA==
+	bh=kqYRPjiLDtXwpkSmlgnYXk6QWlcT9ZYui+7MMwnmtTI=;
+	b=SorSOKrEgMjBH/mU/NA8YN7jLF3WoH1NqKUeOrUu5hq+keavaKv8bXK1T07dCGld87pj
+	 mMUQKrYvCdUSme05S9cPaF0EMucTZdFzubK3XNLNSG4Sky2qqDWOQBhYpKVX68YrbhD7E
+	 2+4aS/v4HJ6kmxysf/k/3PYogHe7mIlmfbpv5s/bvCt67lGzTwiDgvOO5wvqmc62bmysc
+	 0HGcqu+hGNANGqt9kgLGbgVP2TF4piInBor1JOpOoDZUDafm3xiKjuYTmEIWMVLrckgQu
+	 uQwlSWfIK4v2vz5dPG6tZmnjKUvD2iH/YM7Kz8FkYiScI850X8DGxd8V9hsRWpD/FnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fj1M/F8m";
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hj0Gs72P;
 	arc=none smtp.remote-ip=74.125.82.197
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A583606A31A
-	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 22:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A583606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62FA606A335
+	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 22:54:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62FA606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fj1M/F8m
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3854627c1c8so14210155eec.1
-        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 14:54:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hj0Gs72P
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so2217785eec.0
+        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 14:54:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079292; x=1796684092; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796079294; x=1796684094; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KbICkevpfedwMtmTY6AZtjvmDW2M4FZ2Ai+xfVfunyU=;
-        b=fj1M/F8m4cGk4xJ1XeuDMy73i9pA84K3NxCwLTOoURI4gGMwjAuBx/edUdU0wGTrHR
-         rMrGdLYnReId2qWtvjgSy24LgTpkL/+X+hW+Lc98t6PXqp9bffPej3i3dImKzZhh/Lza
-         FeuohU6LvnY0NYzXdbEuHIxLifPAw/w0jaOuDwuITYT4UIaskx7ZDHLtU/zBgglIrhcm
-         jIKTOTBz7J4MCcVNypbQKv06djGTk/qc9TvYSdr0S3FgKz+/sl3Xstj/fKMunaIWl5n5
-         9rT27HbjFWFNxgqlhjfbC8I3L5ns2uFvW6om+GOnjA0Bzt2KEhRwyzR3TRN7V+0zFK79
-         Y/4w==
+        bh=kqYRPjiLDtXwpkSmlgnYXk6QWlcT9ZYui+7MMwnmtTI=;
+        b=hj0Gs72PPGWV0hmmT+VCxVvnFjX7qb0GcxtG0A7Y+mc4p0qAKmwrbdsENk2yzTOjuk
+         5HV+G1k2lRDz0pG6cBrXUQVWDFiLftQNeZz458WApETKM5P8hzsdX36pC1DBeEMw71H6
+         1I2bFn7Jx6kNzPsHG9ZinxbCXWhmQ7uRl88BNlw6hOARD5LY4P4f9wqtEe6GL812NAT2
+         9n1L2hygBKSNszJqLLwbcO+n+cd4lwdaK2G7GWs9yD14WKGXp1pb2sv0qGD3p224+qOb
+         gmtN8Ua93x8G61bKPoYCKK8n9rU9iHzYXKU9F+vCCvAalyERywkcopqYIHfV7QAzlT99
+         H0Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079292; x=1796684092;
+        d=1e100.net; s=20260707; t=1796079294; x=1796684094;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KbICkevpfedwMtmTY6AZtjvmDW2M4FZ2Ai+xfVfunyU=;
-        b=wj38raSgOEL81S19FvWULDe7AaPvUywb9/GDTaawXFLW254SYLCfRWQ2rdWgltM9PC
-         HH/SSG93ADtdyJr5ybtEXZ6CrwWuIcs9iCw+JzkGKr4Mmgot5perKwfR59/oyE+9nD6p
-         XiC6y7NVYKOUjpQ+PyWfAlIGcjFR3I6D+0J8o77s3BvTKixj3dqQ+VoJk2jO8mvAIxLy
-         HYKFIBavzNK8s2k5ez/bRU85IuQOD5fkEvjM9LL+oYM7YLmNuNMYVNgbGB1XPx6bEWg6
-         TXfwgfK0/CR896CD7NIuqq9APtpYiHP1X1NFBcNYkUum0Hv1WnnbI3BiF12xSzXmgFzS
-         ONHw==
-X-Forwarded-Encrypted: i=1; AL+hErHdHu/b/40B8QZgrWPfdWGvu27UNauUhOLmgkbhhyYZmEkyTrdR/KLbfqwndW6bKaoxBDsf@lists.linux.dev
-X-Gm-Message-State: APuU4Z//+dtdEQLOvnCHc50T8Vrftg6ME5H22WPiMEjB3KjXrsOGjDSk
-	M2fn/oJ+nbsDDHe7dA9ihl4ZPveVdEVpaBz/AIqex8AIENxSQnv3gufwDQ+PiQaap6MqnMK51AI
-	TX+sB/KHQXg==
-X-Received: from dyvj19-n1.prod.google.com ([2002:a05:693c:87d3:10b0:386:9d73:d06d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:714:b0:379:730d:db52
- with SMTP id 5a478bee46e88-3857045098amr32399035eec.32.1796079291511; Mon, 30
- Nov 2026 14:54:51 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:25 -0800
+        bh=kqYRPjiLDtXwpkSmlgnYXk6QWlcT9ZYui+7MMwnmtTI=;
+        b=rF/8Uc56EVm9Yt0s3Rhw3B7tfKNGFNlR0hP11ajD0tkpNfgu0jQcykU+igHxS+eeUE
+         7X2AIaVI9rVwQOKu8JbzO4wctKQx4j+TFTgNVZBduuVtDd/PyanW8QF2DCwZG47pCjQz
+         quBRcs7875/t5y20o7fXx2wfr5NqJz+BZWteLKs94mTtCViVEvYN4D3o22ayloiJERZ9
+         FQVMWsarGyjI8xaEswZsY/VGez/8PS3aMhBQRRsiqQ6J160nrEktrEMoGMD18RCO/Azs
+         QMq1GucxyxgQVlYBAdqLTvRPuP6Eean6Flb7K/twmef5K0CQwvPbh7xiXx9x0hd8E69g
+         kjCg==
+X-Forwarded-Encrypted: i=1; AL+hErFjzZ3VVBx8lTjKBxK75QECIOtkPNfcaj9gDuwzOJX3USLYpkopszAwQVeaZT7F2c2gfdLJ@lists.linux.dev
+X-Gm-Message-State: APuU4Z86URh4vV0mZldNg0/PD6+ocuiQn97AP5wGIziDM55V+XB4FX9+
+	rZZ/TIgivyuFWClw2DpAA+fQtzirSYwOYSSVJ2/4XuOSgdw5lxB7X3lqY/LNj/og1hi38tJGlHD
+	uhOVIVQPbvQ==
+X-Received: from dycpz9.prod.google.com ([2002:a05:7300:fe09:b0:376:93cf:d6ce])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:8957:10b0:386:b089:3520
+ with SMTP id 5a478bee46e88-386b0893ad4mr25751722eec.19.1796079293768; Mon, 30
+ Nov 2026 14:54:53 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:26 -0800
 In-Reply-To: <20261130225428.99361-1-irogers@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -81,14 +81,15 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130225428.99361-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225428.99361-10-irogers@google.com>
-Subject: [PATCH 09/10] phy: sunplus: usb2: Set .owner = THIS_MODULE
+Message-ID: <20261130225428.99361-11-irogers@google.com>
+Subject: [PATCH 10/10] phy: tegra: mphy: Set .owner = THIS_MODULE
 From: Ian Rogers <irogers@google.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
 	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Vincent Shih <vincent.sunplus@gmail.com>, linux-usb@vger.kernel.org
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Kartik Rajput <kkartik@nvidia.com>, linux-tegra@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
@@ -98,27 +99,35 @@ phy_create() cannot populate ops->owner at runtime, and
 try_module_get(NULL) returns true without incrementing the module
 reference count.
 
-Set .owner = THIS_MODULE in sp_uphy_ops, found with Clang's
-require_explicit_initialization attribute.
+Set .owner = THIS_MODULE in tegra_mphy_rx_ops and tegra_mphy_tx_ops,
+found with Clang's require_explicit_initialization attribute.
 
-Fixes: 99d9ccd97385 ("phy: usb: Add USB2.0 phy driver for Sunplus SP7021")
+Fixes: 256cb243f4c2 ("phy: tegra: Add Tegra264 MPHY driver")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/phy/sunplus/phy-sunplus-usb2.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/phy/tegra/phy-tegra-mphy.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/phy/sunplus/phy-sunplus-usb2.c b/drivers/phy/sunplus/phy-sunplus-usb2.c
-index 6fe096ff1e43..15c068ae48c1 100644
---- a/drivers/phy/sunplus/phy-sunplus-usb2.c
-+++ b/drivers/phy/sunplus/phy-sunplus-usb2.c
-@@ -227,6 +227,7 @@ static const struct phy_ops sp_uphy_ops = {
- 	.power_on	= sp_uphy_power_on,
- 	.power_off	= sp_uphy_power_off,
- 	.exit		= sp_uphy_exit,
-+	.owner		= THIS_MODULE,
+diff --git a/drivers/phy/tegra/phy-tegra-mphy.c b/drivers/phy/tegra/phy-tegra-mphy.c
+index 17722aaaa361..a054c102229a 100644
+--- a/drivers/phy/tegra/phy-tegra-mphy.c
++++ b/drivers/phy/tegra/phy-tegra-mphy.c
+@@ -276,6 +276,7 @@ static const struct phy_ops tegra_mphy_rx_ops = {
+ 	.power_off = tegra_mphy_rx_power_off,
+ 	.configure = tegra_mphy_rx_configure,
+ 	.calibrate = tegra_mphy_rx_calibrate,
++	.owner = THIS_MODULE,
  };
  
- static const struct of_device_id sp_uphy_dt_ids[] = {
+ static int tegra_mphy_tx_configure(struct phy *phy, union phy_configure_opts *opts)
+@@ -339,6 +340,7 @@ static int tegra_mphy_tx_calibrate(struct phy *phy)
+ static const struct phy_ops tegra_mphy_tx_ops = {
+ 	.configure = tegra_mphy_tx_configure,
+ 	.calibrate = tegra_mphy_tx_calibrate,
++	.owner = THIS_MODULE,
+ };
+ 
+ static struct phy *tegra_mphy_xlate(struct device *dev, const struct of_phandle_args *args)
 -- 
 2.56.1.839.g22a8290db9-goog
 
