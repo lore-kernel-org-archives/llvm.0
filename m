@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082456;
-	b=gfaolhC4iyFYZ8uFT8hdlzrAEMJv0VhzsK3oUqHFgfQyqD73w/q4ElHUcWU7p1VfrjxL
-	 3qcN9Yua6dnp7+anHnUfQz1tAJxx7IKPMYFenuVwArqwQT7Q7sJ6+n44bWvdwdedVJryD
-	 zcBwcgy113In02uiz8S5OasH3OZR7jwfQ2vE0zqrEIsXxmcmZjPREtIsYGL/axJb327E3
-	 k7KgecxrIU5SjTzJ9ePa6stJ/XN852hvzX/QDKe9GsTvrlgrnwEjLhF2OfSyEM5DNxAPU
-	 IqbfOF0xkgtQmdX3m8R0ggbVh7DOT3HoULFIV33XK/CCgeqQhVC8jj3fKHWLdTjDylA==
+	t=1796082459;
+	b=iYlQ7MRiPryia13+DDcc3zbmaRp0ReVoHruDJZctNLeF/L9xIZPWxdt4vXJuGF1t3Xmw
+	 5e4zK9kJ9gslGjbiWjLEyPtMkeYgdVNHYoIGOZVcCdTqj8hKemNDZvJKoBtDxLA4LCv5O
+	 VvdmjMQAWeRWHXp1jSSYuOl3bCmbA6vO7kchgJBbPaDhhQJAVT1XHY2Gjwy4nIPPI5/00
+	 /9GApKJK2a9v5xsnzZvMmk8WNOgVtU23ddqiKswGMP8tPs5OBTu1RjBiiIKY36U3K+FH+
+	 gXecT2BoDI8oSq8jc7fTwUNKT3RPtwf+yXe45pUcssQjqI7/vE6Osh3od+51u5nRxMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082459;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rMgGKCL4q3dYBOheD2SpcsKzyODRVp6Y11V14UdrXAs=;
-	b=xFxkwg4x7Xa/GQPsRtA+k5i3VSdKGpVxW05aOYN2oxDfjxWEVtmC9jaXZk4VFV4ah94R
-	 +D7f+d6HiOowjksQmPo+sKCHuDWMdhMKRn9a9sOKLADYlPtsS4UIsDaKUVEZtfcxyJcnr
-	 UBH5VKk6AQh6Q6GrEKoLmK75p9I0AlPF8cDIL2y0iBI281iM2Le/nJqavnOS1TB7jkyBB
-	 YPqMaxbbEAJmM/n+OeGGi2RpUcOiCsmVYQbCbUvrGsjAhqOR6BSX1ScJHsVZj7G7l4g7m
-	 Og++Jyla50rWSQz0ycz9zfsK/bEqOwCS5CbDxfg4PF8aAyDbCbo+D0FxpoT0O6u6vFA==
+	bh=j2Ct9/fQqnfPO56804LeVRNuEuW1RPq5noSLHPgRrX4=;
+	b=CAP0SwME7qheKlpYp+ZUm+C1HrDjmradAgHRw6gu73+IYZ3xGxBpKWH3J8pZRjHYJ0Le
+	 wrfQCwNakS7yRD1yChmQZTDxwCDKF9qjZrqdPY8sG/x27LOAz8t0ON8lWII2Erj+DNMfq
+	 YFu78lWRs5zheJSVbxamyJl7V+W02qlsR7dKB1ER3Y2Defo066Sqw/Y1Vy1lcUGrE3yfL
+	 2LaY0unrwxxYihPPK7KMT9cSDTSa7vf+lryvBuGGTUzbE5MaLlJWuXAnuH9bhp/XlllGX
+	 TMbs5h+UEi8eJ+oMA0payBszAFl4NfmiV73Zia5jZwtaRRv8EjKpe9wt/GOwPYzCdwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+IGre+V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYJ21b0X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F74606A686;
-	Mon, 30 Nov 2026 23:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17795606A339;
+	Mon, 30 Nov 2026 23:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+IGre+V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C9E1F0089C;
-	Mon, 30 Nov 2026 23:47:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYJ21b0X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B611F00897;
+	Mon, 30 Nov 2026 23:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082456;
-	bh=rMgGKCL4q3dYBOheD2SpcsKzyODRVp6Y11V14UdrXAs=;
+	s=k20260515; t=1796082458;
+	bh=j2Ct9/fQqnfPO56804LeVRNuEuW1RPq5noSLHPgRrX4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h+IGre+VdN22GZsef/SNoCa92QOl42dnO1ARPRt+APLRtWUU8wr0qAz0VsrOZh7n/
-	 D9nsRoadXubTK9dTAw+wq75Hhc6mgbovwFjxu99lGoWryyMEo2w52lQujp2CvPv78x
-	 hCuRSvtfCQ2+o81bMUysW8vfyHu8Abt4rQIjTX/kz8gfbyCsqqFEykGGcFlu4e3FTV
-	 +v11WOyqq35hGSA+gLlXu3kiRkQNI7XT1H/R60zzSy+h3JlmDkHPvMFWRifVISvWhL
-	 UI50A0uD0eHD6A03f7xjeUIOGo3Nc/OCxs/1ogylSB4lCXLIHA5rGR1dfE2EF0hzb4
-	 FbhqBeTPKYQZQ==
-Subject: Re: [PATCH net-next v23 03/15] net: phylink: introduce internal
- phylink PCS handling
+	b=EYJ21b0XbWCoDWKHJ2IJB+c0qbehb+NlJlA31lsvHLuGUax2Acmhu2vajIagMFAB9
+	 4sickvy0HyQ+ytdnJ1/fIpdq+3hRld+rV2Et0N8ic6GqlwkkAEjtXWihwqsewq3Awa
+	 0JB+fiKhO+6u6AhZbXOSwPWkSnnZSlUA7EA+YCfzvSCMtm3HyaAgSB0MWpUQQ4zUl2
+	 wmdFBBlP1vRo1hLRCznmDKIObD6iBC2XxlRWccRrrkcIACschI8NshI0QJ4k/UUAfz
+	 hTPva7igPTskd1CQU5uck0IVsLjfx/xYgnvGqc4QMM/aDVF+nhxFfR7KCyKDfZCoWf
+	 U3f4w43FpZztQ==
+Subject: Re: [PATCH net-next v23 04/15] net: pcs: implement Firmware node
+ support for PCS driver
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,10 +55,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:47:34 +0000
-Message-ID: <179608245404.3146.9305144543922362163@kernel.org>
-In-Reply-To: <20261129230558.612526-4-ansuelsmth@gmail.com>
-References: <20261129230558.612526-4-ansuelsmth@gmail.com>
+Date: Mon, 30 Nov 2026 23:47:36 +0000
+Message-ID: <179608245661.3146.13401336858923870000@kernel.org>
+In-Reply-To: <20261129230558.612526-5-ansuelsmth@gmail.com>
+References: <20261129230558.612526-5-ansuelsmth@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,10 +72,10 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,220 +83,273 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In PCS-list mode, phylink chooses a PCS in three places, and
-  they disagree when no listed PCS supports a mode that needs one.
-- [Medium] phylink_destroy() (drivers/net/phy/phylink.c:2375-2376) now
-  calls phylink_detach_pcss() before cancel_work_sync(&pl->resolve).
-- [Low] net: phylink: duplicated PCS lookup logic across three functions
+- [Medium] The new helpers make `#pcs-cells` mandatory on every PCS node
+  that `pcs-handle` points to.
+- [Low] `fwnode_phylink_pcs_count()` (drivers/net/pcs/pcs.c:229-241)
+  stops at the first non-zero return from…
+- [Low] Concern: `fwnode_pcs_get()`/`fwnode_phylink_pcs_parse()` hand out
+  raw `struct phylink_pcs` pointers with no reference count or put API,…
+- [Low] The `!CONFIG_FWNODE_PCS` stubs in include/linux/pcs/pcs.h return
+  different error codes from the real implementation for the same…
+- [Low] `fwnode_parse_pcsspec()` has a name-based lookup branch (`if
+  (name)` → `fwnode_property_match_string(fwnode, "pcs-handle-names",…
+- [Low] include/linux/pcs/pcs-provider.h does not compile on its own.
 
 --
 
-net: phylink: introduce internal phylink PCS handling
+net: pcs: implement Firmware node support for PCS driver
 
-This adds a PCS list to phylink as an alternative to .mac_select_pcs. The
-MAC fills an array through .fill_available_pcs. The modes that need a
-dedicated PCS are described by a new pcs_interfaces bitmap. PCS selection
-in validation, inband caps and major config walks that list, and the PCS
-teardown is shared between phylink_destroy() and the phylink_create()
-error path.
+This adds a small provider API. PCS drivers can register PCS instances
+against a firmware node with an xlate callback, and a devm variant is
+included. Consumers get fwnode_pcs_get(), and MAC drivers get
+fwnode_phylink_pcs_count() and fwnode_phylink_pcs_parse() for PCS
+described through the "pcs-handle" property.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 20759fe47eaa7..35e82cccd39a2 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-
-[ ... ]
-
-> @@ -536,6 +559,21 @@ static int phylink_validate_mac_and_pcs(struct phylink *pl,
->  		pcs = pl->mac_ops->mac_select_pcs(pl->config, state->interface);
->  		if (IS_ERR(pcs))
->  			return PTR_ERR(pcs);
-> +	/*
-> +	 * Find a PCS in available PCS list for the requested interface.
-> +	 *
-> +	 * Skip searching if the MAC doesn't require a dedicated PCS for
-> +	 * the requested interface.
-> +	 */
-> +	} else if (test_bit(state->interface, pl->config->pcs_interfaces)) {
-> +		struct phylink_pcs *tmp;
-> +
-> +		list_for_each_entry(tmp, &pl->pcs_list, list) {
-> +			if (!phylink_validate_pcs_interface(tmp, state->interface)) {
-> +				pcs = tmp;
-> +				break;
-> +			}
-> +		}
->  	}
->  
->  	if (pcs) {
-
-[Severity: Low]
-The same PCS selection is now open-coded three times: here in
-phylink_validate_mac_and_pcs(), in phylink_inband_caps() and in
-phylink_major_config(). Each copy tests pl->config->pcs_interfaces,
-walks pl->pcs_list and takes the first entry that
-phylink_validate_pcs_interface() accepts.
-
-The copies already disagree on what a miss means.
-phylink_major_config() fails the major config when no PCS on the list
-matches. phylink_validate_mac_and_pcs() and phylink_inband_caps() leave
-pcs as NULL and carry on as if the mode needed no PCS at all.
-
-Any later change to the selection rule would also have to be repeated
-in all three places. Preferring the currently active PCS would be one
-example of such a change.
-
-Could this be factored into a single helper, something like
-phylink_find_pcs(pl, interface), that also covers the .mac_select_pcs
-branch? The callers would then share one place that decides what a
-missing PCS for a pcs_interfaces mode means.
-
-[Severity: Medium]
-What happens here when a mode is set in pcs_interfaces but no PCS on
-pl->pcs_list supports it? pcs stays NULL, the check falls through to the
-MAC capabilities only, and phylink_validate_mac_and_pcs() returns success.
-phylink_inband_caps() does the same thing and returns 0.
-
-phylink_major_config() treats the same case as fatal:
-
-    if (!pcs) {
-        phylink_err(pl, "couldn't find a PCS for %s\n", ...);
-        pl->major_config_failed = true;
-        return;
-    }
-
-The comment in phylink_parse_supported_interfaces() says it keeps phylink
-from accepting a PCS-only mode without a PCS. However, the function starts
-by copying config->supported_interfaces unchanged, and after that it only
-ORs PCS modes in:
-
-    phy_interface_copy(pl->supported_interfaces,
-                       pl->config->supported_interfaces);
-
-phylink_create() rejects an empty config->supported_interfaces before any
-PCS is merged. The kernel-doc says supported_interfaces covers modes
-"supported by the MAC/PCS". So PCS-required modes end up in
-config->supported_interfaces anyway.
-
-Later in the series, Documentation/networking/pcs.rst describes
-pcs_interfaces as a subset of supported_interfaces. Also,
-airoha_setup_phylink() sets pcs_interfaces equal to supported_interfaces.
-That makes the filtering a no-op.
-
-Suppose the PCS list is empty, for example because a fwnode PCS provider
-has not probed yet, or it doesn't cover a given mode. Could ethtool then
-advertise link modes that can't be configured, and could SFP/PHY
-interface selection pick a mode with no PCS?
-
-If that happens, the link would stay down with "couldn't find a PCS" on
-every resolve. pl->pcs would still point at the previous PCS, while
-phylink_resolve() goes on updating pl->link_config.interface.
-
-The SFP -EAGAIN deferral added later in the series, in
-phylink_sfp_module_insert(), tests caps->interfaces against
-pl->supported_interfaces. For airoha that test would never fire.
-
-Should pcs_interfaces modes that no listed PCS supports be removed from
-pl->supported_interfaces? Or should validation fail in the same way
-phylink_major_config() does?
+> diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+> new file mode 100644
+> index 0000000000000..a0b3681db54bf
+> --- /dev/null
+> +++ b/drivers/net/pcs/pcs.c
+> @@ -0,0 +1,279 @@
 
 [ ... ]
 
-> @@ -2042,6 +2168,62 @@ EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
-
-[ ... ]
-
-> +static void phylink_detach_pcss(struct phylink *pl)
+> +static void fwnode_pcs_free_provider(struct fwnode_pcs_provider *pp)
 > +{
 > +	struct phylink_pcs *pcs, *tmp;
 > +
-> +	mutex_lock(&pl->state_mutex);
-> +
-> +	mutex_lock(&phylink_pcs_ownership_mutex);
-> +	/* Remove every PCS from phylink PCS list */
-> +	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
-> +		rcu_assign_pointer(pcs->phylink, NULL);
-> +		list_del(&pcs->list);
+> +	mutex_lock(&fwnode_pcs_mutex);
+> +	list_for_each_entry_safe(pcs, tmp, &pp->pcss, provider_list) {
+> +		list_del(&pcs->provider_list);
+> +		pcs->provider = NULL;
 > +	}
-> +
-> +	if (pl->pcs) {
-> +		rcu_assign_pointer(pl->pcs->phylink, NULL);
-> +		WRITE_ONCE(pl->pcs, NULL);
-> +	}
-> +	mutex_unlock(&phylink_pcs_ownership_mutex);
-> +
-> +	/*
-> +	 * Unconditionally wait for readers that may have obtained this
-> +	 * phylink through a PCS while phylink_major_config() was clearing
-> +	 * the association.
-> +	 */
-> +	synchronize_rcu();
-> +
-> +	mutex_unlock(&pl->state_mutex);
-> +}
+> +	mutex_unlock(&fwnode_pcs_mutex);
+
+[Severity: Low]
+fwnode_pcs_get() and fwnode_phylink_pcs_parse() return raw struct
+phylink_pcs pointers. They take no reference and there is no put API.
+On removal this only clears pcs->provider and provider_list.
+
+Could a consumer that stored the pointer keep using it after the provider
+frees its PCS?
+
+This patch has no consumer yet. Later in the series, "net: phylink:
+support PCS provider release" makes fwnode_pcs_del_provider() call a
+FWNODE_PCS_PROVIDER_DEL notifier before fwnode_pcs_free_provider().
+phylink handles that notifier under pcs_list_mutex, so the intended
+consumer is covered.
+
+That leaves a non-phylink caller of the exported fwnode_pcs_get(), and
+there is none in the tree. Would it help to document that such callers
+have to handle provider removal themselves?
 
 [ ... ]
 
-> @@ -2167,17 +2372,9 @@ void phylink_destroy(struct phylink *pl)
->  	if (pl->link_gpio)
->  		gpiod_put(pl->link_gpio);
->  
-> -	if (pl->pcs)
-> -		rcu_assign_pointer(pl->pcs->phylink, NULL);
-> -
-> -	/*
-> -	 * Unconditionally wait for readers that may have obtained this
-> -	 * phylink through a PCS while phylink_major_config() was clearing
-> -	 * the association.
-> -	 */
-> -	synchronize_rcu();
-> -
-> +	phylink_detach_pcss(pl);
->  	cancel_work_sync(&pl->resolve);
+> +static int fwnode_parse_pcsspec(const struct fwnode_handle *fwnode,
+> +				unsigned int index, const char *name,
+> +				struct fwnode_reference_args *out_args)
+> +{
+> +	if (!fwnode)
+> +		return -EINVAL;
 > +
->  	kfree(pl);
->  }
+> +	if (name) {
+> +		int ret;
+> +
+> +		ret = fwnode_property_match_string(fwnode, "pcs-handle-names",
+> +						   name);
+
+[Severity: Low]
+This isn't a bug, but can this branch ever run? __fwnode_pcs_get() has
+only one caller, fwnode_pcs_get(), and it always passes con_id as NULL:
+
+    return __fwnode_pcs_get(fwnode, index, NULL);
+
+Neither this patch nor the rest of the series adds a by-name lookup API,
+and the commit message doesn't mention name-based lookup.
+
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		index = ret;
+> +	}
+> +
+> +	return fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +						  "#pcs-cells", 0, index,
+> +						  out_args);
+> +}
 
 [Severity: Medium]
-Can the resolve work link a PCS back to pl after phylink_detach_pcss()
-has run?
+Does a non-NULL nargs_prop here make #pcs-cells mandatory on every node
+that pcs-handle points to?
 
-phylink_detach_pcss() clears every pcs->phylink and now also sets pl->pcs
-to NULL. It then calls synchronize_rcu() and drops state_mutex. A resolve
-work item that was pending, or blocked on state_mutex, runs after that.
+On OF, of_fwnode_get_reference_args() does:
 
-phylink_resolve() calls phylink_major_config() whenever
-pl->force_major_config is set, even with PHYLINK_DISABLE_STOPPED set. On
-the .mac_select_pcs path pl->pcs is now NULL, so pcs_changed is true and
-this runs:
+	if (nargs_prop)
+		ret = of_parse_phandle_with_args(to_of_node(fwnode), prop,
+						 nargs_prop, index, &of_args);
+	else
+		ret = of_parse_phandle_with_fixed_args(to_of_node(fwnode), prop,
+						       nargs, index, &of_args);
 
-    if (pcs)
-        rcu_assign_pointer(pcs->phylink, pl);
+So the nargs = 0 fallback is never used. of_parse_phandle_with_args()
+uses a cell_count of -1. If the target node has no #pcs-cells,
+of_phandle_iterator_next() logs "could not get #pcs-cells" and returns
+-EINVAL.
 
-cancel_work_sync() then waits for the worker to finish, and kfree(pl)
-frees the instance while pcs->phylink still points to it. A later
-phylink_pcs_change() on that PCS would rcu_dereference(pcs->phylink) and
-read pl->pcs from freed memory.
+The generic binding in ethernet-controller.yaml describes pcs-handle as
+bare phandles and doesn't mention #pcs-cells:
 
-Both preconditions appear reachable:
+  pcs-handle:
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    items:
+      maxItems: 1
 
-- force_major_config can stay set on a stopped port.
-  phylink_replay_link_end() sets it, but no resolve is queued while STOPPED
-  is set. sja1105_static_config_reload() runs replay begin/end on every
-  available port, including ports that are down.
+None of the in-tree DTS files that use pcs-handle set #pcs-cells on the
+referenced node.
 
-- The work can be queued after phylink_stop() calls flush_work(), because
-  phylink_run_resolve() checks phylink_disable_state without locking.
+On such a DT, wouldn't fwnode_pcs_get() return -EINVAL and
+fwnode_phylink_pcs_count() return 0? fwnode_phylink_pcs_parse() would
+pass the fwnode_property_present() check and then return -EINVAL to the
+MAC.
 
-Before this patch, pl->pcs stayed set during destroy. Re-selecting the
-same PCS gave pcs_changed == false, so the PCS was not linked again.
+The commit message says these helpers are:
 
-I couldn't find an in-tree driver where all of these conditions hold at
-once, so this may be theoretical for now.
+    "provided for MAC drivers that declare PCS in DT or ACPI"
 
-Would it make sense to cancel the resolve work before calling
-phylink_detach_pcss()? That would apply here and in the phylink_create()
-error path, which uses the same order.
+but no existing PCS description seems to work with them.
+
+The custom xlate case also conflicts with the generic schema. Later in
+the series the Airoha binding gives airoha,an7581-pcs-pcie
+#pcs-cells = <1>, so a consumer needs pcs-handle = <&pcs N>. That is two
+cells per item, but ethernet-controller.yaml still has items: maxItems: 1
+at the end of the series.
+
+Should the lookup fall back to 0 cells when #pcs-cells is absent? Or
+should the generic binding be updated in a way that still covers
+existing DTs?
+
+[ ... ]
+
+> +unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+> +{
+> +	struct fwnode_reference_args out_args;
+> +	unsigned int index = 0;
+> +	int ret;
+> +
+> +	while (true) {
+> +		ret = fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +							 "#pcs-cells", 0, index,
+> +							 &out_args);
+> +		/* We expect to reach an -ENOENT error while counting */
+> +		if (ret)
+> +			break;
+
+[Severity: Low]
+Is any error supposed to end the count here, or only -ENOENT? A missing
+#pcs-cells, a phandle that doesn't resolve, or a malformed cell count
+gives -EINVAL. In that case this returns the partial index, and the
+caller can't tell that anything went wrong.
+
+fwnode_phylink_pcs_parse() returns that same -EINVAL for the same node,
+so the two helpers disagree. The kernel-doc also says this counts all
+PCS references in the firmware node.
+
+Later in the series airoha_eth.c sets config->num_possible_pcs from
+fwnode_phylink_pcs_count(). A short count means the later entries are
+never scanned.
+
+A count of 0 makes phylink_create() fail with "pcs_interfaces,
+num_possible_pcs and fill_available_pcs must be set together" instead
+of reporting the real parse error.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+> new file mode 100644
+> index 0000000000000..6b03a635f73c0
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs-provider.h
+> @@ -0,0 +1,72 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef __LINUX_PCS_PROVIDER_H
+> +#define __LINUX_PCS_PROVIDER_H
+> +
+> +struct fwnode_pcs_provider;
+> +
+
+[ ... ]
+
+> +struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
+> +					    void *data);
+
+[Severity: Low]
+This header has no includes and forward-declares only struct
+fwnode_pcs_provider. Its prototypes also use struct
+fwnode_reference_args, struct fwnode_handle, struct device and struct
+phylink_pcs.
+
+If a provider includes it before linux/fwnode.h, linux/device.h and
+linux/phylink.h, won't GCC warn that those structs are declared inside
+the parameter list? It would then report conflicting types against the
+real declarations.
+
+pcs.h has !CONFIG_FWNODE_PCS stubs, but this header doesn't, and pcs.o
+is only built for obj-$(CONFIG_FWNODE_PCS). Would a provider driver that
+doesn't select FWNODE_PCS fail to link against
+fwnode_pcs_add_provider(), devm_fwnode_pcs_add_provider() and
+fwnode_pcs_simple_xlate()?
+
+The users in this series only avoid both problems through their include
+order and the select FWNODE_PCS in PCS_AIROHA.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+> new file mode 100644
+> index 0000000000000..b3bb158002d5a
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs.h
+> @@ -0,0 +1,74 @@
+
+[ ... ]
+
+> +#else
+> +static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+> +						 unsigned int index)
+> +{
+> +	return ERR_PTR(-ENOENT);
+> +}
+> +
+> +static inline unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+> +{
+> +	return 0;
+> +}
+> +
+> +static inline int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
+> +					   struct phylink_pcs **available_pcs,
+> +					   unsigned int num_pcs)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+
+[Severity: Low]
+Should these stubs return the same error codes as the real
+implementation?
+
+The fwnode_pcs_get() stub returns -ENOENT. fwnode_phylink_pcs_parse()
+treats that code as the end of the pcs-handle list, while the kernel-doc
+gives -ENODEV for "no PCS available".
+
+The fwnode_phylink_pcs_parse() stub returns -EOPNOTSUPP. The real
+function returns -ENODEV when pcs-handle is absent:
+
+	if (!fwnode_property_present(fwnode, "pcs-handle"))
+		return -ENODEV;
+
+With FWNODE_PCS=n, a caller that treats -ENODEV as "no PCS described"
+would get -EOPNOTSUPP instead. The only in-tree consumer selects
+FWNODE_PCS, so nothing is affected today.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
