@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796057932;
-	b=1QH+7IeD59d2tGFJ1qrHxa3ur6FmzUL3K+HwIovnOWq1QGgVhATwMwRIq2Teevlv1hlt
-	 78sygZkyDtql3j3xzav/Fz/kk0Qxr0a+IdUooiW5HL4WLGRooIeZIUfmuy5VgJ2lyYCsa
-	 bAxHOuywHDOCgm0PCeOeIUSPk7sbxs8s4jC22wKCGwCxcSyQr/J94IZioSXlCtHbOaXtw
-	 oPLtNgGUxFukiE28hrFdu6QNiRykdgbvCIT+90f8oui/IeJxIGAZyeX5Z9FCN7F5F336Y
-	 D9feSUiLPu/DprhhqrGwik6Ss49/L+WjZAoUXUKHwM/XKjL6eK0NLUBFNPk6nwEthaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057932;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796061099;
+	b=YuAyNpE+w+LaIBWf7S8Q2O/9BEfrAdwX39AeB4QDdABnzS6Wwlg+YrbUkHkERTuePWe+
+	 6+SFb4EtRiRGkLTx3jCjz+h5AOZepjCnVCs6oQOcyhhq3NW3HFAHeRirSw2npV1P9qvpX
+	 4m+mkrgmdopNCEMVvGRodHwt23YoPjMypF+Ip6Q7Ad9pKor9hgHq+QSSNac2qE5CZt4BQ
+	 9/YdqI51XrP39iqmoELpxitOjlKuAiQiRWoM4z8tXORADHalJL0ULXvJHK0ywi2/bnn9+
+	 RcSpq5HQSPURbVHIhi9G8+Wnzd5IHhk4smMZdEBcT4z5jZlBlsFTBLw5+jUNVRbXzLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061099;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
-	b=S39KhGrOt8lprPZ+OiTMaHAGLuj4CuIVTw0MoMPqKQDnT74nsMp6riAd/wkiTN+3m7g6
-	 SVsRrzZKFxB0npIx9AG9Oh/WPYn6H1zWox8qpCNu8q14EckREX2u0NRetgwLnw5syua84
-	 aoWym1+DSEA+t5Fv+ev9f0MKnPz7HtW5aB6UVZFMP+TdHrWubgXnBKQFUFmJ41a4SHXSy
-	 +YC837JoLngkQxCrK1cTAI4iw5Mn0Db7061UdGGRabgbUVpAeo/kLT9Cal14V38FkCctB
-	 ofCJOZ1VAP3wJOeSwwBlJSwr7hMWGRz+P2s8pPBJKUWht+QIow7hoM1RPnts0OxE+Cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Qb/oJy0h";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:Subject:
+	 From:To:Cc:Content-Type;
+	bh=eAOABzB+o/NlsmKBey7ZWNapcW4iywkF5bKvbpMlmeQ=;
+	b=ugmns1vV/XVAbGKN+LoGHKAVNJUM0Kg2e0EscE2x4XqXcjDsD48m1p8ojFzjZqIZQvy4
+	 sbdiu9vnfgqd8KWjFzQOx3L1dRXKgZuPQxu0IzcxNWL5EWf2W2+9S+12GGGL8er1btRP7
+	 lODeJTlQcKrFrx5LeizKB3Jethewg1enLRA9iQT4E/TYka++JWTwtTE95qSAC2WN8vPWw
+	 vGDs4jr6rWaZGPr8rqv1T1lWnYwEMUd92jcRKwtNQVaP2KIeN1aDCFZwFDQyvbWvbUKCJ
+	 lspWrWR4bulF8f9s6uXVBotUl5Axw9fBQF2bxjU1teVOrO1jjcGh/6hP1NeUsqK9Zgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ardb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VX5f7Tg8;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F34606A31C
-	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 16:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F34606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92B0606A31C
+	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 17:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B92B0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ardb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qb/oJy0h
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-48e5cee008bso341860fac.2
-        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 08:58:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796057931; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YU/siWP/m7NrGJoYFhBdG2XN86Bgku1uqdVoxoPMCVnZ6TRrjn6UhyosJa9gVCb7Br
-         6ZgG428b/PzpBNEIVynoP/FcvH/DNXAaEn6k/6/CErFvLyzY8Yb5UTlG0a2oSyqMkhTF
-         NofL02ZNlJSWg/cG4sji5YrNRgd5UkM+Lfj1Z23yvSp9kts0sfSclrttj/SZoqnGo38p
-         JGeMMW12l5yEbtUuQWyUCFYPYIQuEA/L7Zjbr5k9y4MMVdVCsqDjjy1zlEqKnh/ZAotL
-         aUJBmLNH7HJdQ+UfngDgQCt2RtfpzfA67+wyGZEjXo/KnZij8MYncoRPFhMyxs7fIrNS
-         26qA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
-        fh=kHCXdw0oTI4/4woPXybUxlSt7m1VhNDPIMxgx49238g=;
-        b=ko2KSGyFqM3LeinPDPiuP09EVqtC9Rpu5kaU92CMfR0lceO658LU2OxqZaWKyHwDmX
-         G/hcwqhgdGbTelAMuXt2RswkndxvAJ3oD44t8pZPSiUsn5qSzTJ8AYkTmuo14m1KWv4S
-         1Qn7KbYiuw0OLg2jtJKPppcE/m3XL3IbNMOOg0Ra+VlYF5CTarBHsyQyN4WsBHPrJJR5
-         6hLhPX+M+3TtUh1HlnA22l+jCss1dQGWbqgjwjX8cri7n3vSn6kD04yAIPgYrM5zoRYx
-         kVhqxr7WsCxQEs4nfWlnQDVsweXbBXOsHPm0rCpf22/SQ8mUm39MTZmzYtwAqOOEjXMH
-         wuGw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VX5f7Tg8
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso88885285e9.2
+        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 09:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057931; x=1796662731; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
-        b=Qb/oJy0hO3XElj3OTtIhusfPMc++C1mf3QlN4h9eXHwkyqOw6ZSIAY5fpEUMXZKbWF
-         w7Ms5R/lVejOzuiPD+rx65U+V+3OuIdcwR67HUfDkf0eUDoRLkn+uUvpPDShYmY2g+BF
-         oT15VvIr58PleWfDTIwZohUqbYMzAXfo1eBXKCWTvAh4cIv1cZAOC2NB4qXPgKDdWxlc
-         JlabpJa17mOtqyjPJMqMxi/E8nwyZ1VlI10mfKtF8rV05fwHfi5RT9LK9Mfv57+MgwbZ
-         FegpaUu+sC4lHSPMIN5GhNDAgjcZYhlxyuD5gBugtIlwSas82ge2bdTMWd+ukqXIfYpO
-         hj8Q==
+        d=google.com; s=20260707; t=1796061097; x=1796665897; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eAOABzB+o/NlsmKBey7ZWNapcW4iywkF5bKvbpMlmeQ=;
+        b=VX5f7Tg8RkscYKlHcGOAQlzFXqWqwee4A/ZVSURjSzFoXyXAhMoiFXYRqrn5mL5uBb
+         zVqkm/eZeicZZycrpcGNI7vtpezLyf9Pkd4VIL1WiVPmQcHYPmPzTvGEj54pk8CmTBIl
+         6OTXRHr0dhe6FjizDibC/bf2emS18nonikfGNot7I/xSewwvGgWw22Uu994vU3Q9faom
+         Q2RPDJxaXJsPNpEptFLINbg7Tkv0MB35cHr2PcqQxlOirULlXIJnzjWkNCEHm/3+15R0
+         Crjj22xoPOTJCOwbgv3PZcH8/5EyPhdPQ2ywqDag4LAv4sIYTemKBxN7+4PtgtHtBTuH
+         lmbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057931; x=1796662731;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796061097; x=1796665897;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
-        b=ErQb1P2rgpajqfncJ0fNIVLDyG+79Acq3RKiumiAaMWMZLC5Iq5soQBY/6U/lsEKRN
-         WhoPH2YByML/k2jeIhqvxQhnBKxldxefwotmjs2m6lArPV4TIk2iTauuoKi+ThxBPgDt
-         OprqziCKbscTY/DVQRd5q172WAPrkNYH0+H/dkPdBuFd5Ks0CzFS7UpJPMHPFVapZGyk
-         HnUdzRty8YpYyv98Kq2oXw37mva4pqGRpJQRcEkM7JUotg8xyK4q6Kzo10YAmz1VP8mv
-         uzB422CpW+cWUvHygGIbWvpmoVCRw+5T0G436g2dD1DceIyWFk7SzxbU/P+VrdqjSZkY
-         YdHw==
-X-Forwarded-Encrypted: i=1; AL+hErF8qIJPvwXudI91RI81Uji4KmsqF1ZLQnC3VJTtvE3bJZ1+BygD7P5qoYJLh1lxz7YA6Oxq@lists.linux.dev
-X-Gm-Message-State: APuU4Z+0Ig2DZsKqpVTrSmTkJNIdtgeOO/hMaRl131npkPpU/4X194L7
-	LnP/pTy2kF2DnBA/zP6yrGOXvOzr6q0xNn1QxgmAFC6IhiN51gekQMCPOIyZJp3HQI/a/qDRob8
-	AC8eR+WkuPHEEvOtI3qMmZTUJNcKWPOY=
-X-Gm-Gg: AZFdTZdIDx0me8blt4Df61wdtUsaKEV2ngTig2O2gvLlN9FiJ+vy5ZLFQqWPt84gVDg
-	XmU3EzSUqKiXAxrBGxG5gkSBqEtgPWySFwoswkOWVvN72ZRgw3RAUtGbejF7qar0cWQtlUbHWRM
-	9a1MrTMjsmJVVN2p+yVUSMp0T87NQXJueAClt9BWpnBQ81cFm1yy0qylckEsR4Iap3kKeGbrBk7
-	90/XqbD/FISz8/jXvDIIFOCW788svA3cCNzHgO+FVi4RWx+ia9xBgqvpl20ffmqcTytXs0QzMBE
-	xkptWt/J5gKXPYSoguCFQQ6E/WG3lkqJSbkW35YBU2YAcu5Q9bFg6ZrTHHe5thtPT/Zj8dI8qPl
-	aRdZCop9wX08e/9naVfGBE1d0jcVteX3kjJnNiLoOxIBfG8kQF2osF7BUqgtFDM/nm6jJMFx70f
-	ByKySSneApvgT3pfCLfSMSbei+TqewJbAsettDNlz3DM+/XChNnee0FxjilHE=
-X-Received: by 2002:a05:6808:c123:b0:53a:5069:cdef with SMTP id
- 5614622812f47-57a09b0c52emr53798720b6e.4.1796057931201; Mon, 30 Nov 2026
- 08:58:51 -0800 (PST)
+        bh=eAOABzB+o/NlsmKBey7ZWNapcW4iywkF5bKvbpMlmeQ=;
+        b=Ff6ZlyW/yZwxlrOqT4HI+ZdHO/WQ+G5vLFr6vJipoSxQHzjKFX4DtTL8ivf/WS9ccV
+         jOiaPKag93absbxqLATOJW+0zpiANIe9uBmCDOarzEXRyn7f1Haq9i4XX/zQfZb/dHrq
+         K/BrmwoZi3UMM6SNGztsvLJD3SmBi9DtGk73Uv8++Bw/7hfiqMfZ6ICZf02i/o/vb9hh
+         huxsOe/7ejyfvHdu5zKRpizR7mAt/+FyOSe4QnqF5OnIOzF/VqpqAlWHv/Poo8VAH4TW
+         VqwMsTfapRTP+hHHWWxM4I0Qf8ZO5GrmIH0k16Pa1RIAK1cKt/c4JdyVehUb3Sl3WktU
+         qs4g==
+X-Forwarded-Encrypted: i=1; AL+hErE7bIdDQWSG/l7ehDcpx9xK0M9mHEjIaiSh7d4xPlyJjTspNdxVGQWxxHlqIiHZLHWkzfyt@lists.linux.dev
+X-Gm-Message-State: APuU4Z8JlY1JurHekuFpb2T1K0bwo6YcHAUUxNWZhYWN6Y7D6EynIZpS
+	d+FF8xMc14F81pkH8ofWcMjg33wnJMQILjIz3+8TqpxGO/P1NgxBd0yqFc9hPmu215vejFTkfA=
+	=
+X-Received: from wmaw11.prod.google.com ([2002:a05:600c:6d4b:b0:4ae:7292:22a7])
+ (user=ardb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:3103:b0:4bb:69d8:3e92
+ with SMTP id 5b1f17b1804b1-4bb8881f095mr715598975e9.29.1796061096907; Mon, 30
+ Nov 2026 09:51:36 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:51:22 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -104,82 +76,103 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
-In-Reply-To: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Mon, 30 Nov 2026 11:58:38 -0500
-X-Gm-Features: Aa3M54qQ2_t2r-Q7H-5aY0bYIlzSx6zMcVw42E7jPjHHu6xolRDIcN7gyiFX_GQ
-Message-ID: <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: Initialize data to NULL in imu_v13_0_program_rlc_ram()
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Hawking Zhang <Hawking.Zhang@amd.com>, Frank Min <Frank.Min@amd.com>, Likun Gao <Likun.Gao@amd.com>, 
-	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	llvm@lists.linux.dev
+Mime-Version: 1.0
+X-Developer-Key: i=ardb@kernel.org; a=openpgp; fpr=F43D03328115A198C90016883D200E9CA6329909
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3882; i=ardb@kernel.org;
+ h=from:subject; bh=Ejfj8eZRNQZ0LIezhb5Onm/F1OuErTk7yDNlyYI9HQI=;
+ b=owGbwMvMwCVmkMcZplerG8N4Wi2JIZt3+6yU5TIXHrHJ+C+rnvD+INuKD0b3T17z5pwwbaulj
+ n3M1+WRHaUsDGJcDLJiiiwCs/++23l6olSt8yxZmDmsTCBDGLg4BWAi6TcY/krvcJCTqDiw4fta
+ 6fTUueJ/Rb8f/LqjWO+VaXzAvA7n/10M/yukOEqbQuYvrd776Mcn6+Mz3m1fYJM7s0RC/9ZE06N er7kB
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130175121.1358891-2-ardb+git@google.com>
+Subject: [PATCH] arm64: Fix transient negative image size observed by the linker
+From: Ard Biesheuvel <ardb+git@google.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: catalin.marinas@arm.com, will@kernel.org, llvm@lists.linux.dev, 
+	arnd@arndb.de, Ard Biesheuvel <ardb@kernel.org>, kernel test robot <lkp@intel.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 11:26=E2=80=AFAM Nathan Chancellor <nathan@kernel.o=
-rg> wrote:
->
-> Clang warns (or errors with CONFIG_WERROR=3Dy / W=3De):
->
->   drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' i=
-s uninitialized when used here [-Werror,-Wuninitialized]
->     264 |                         program_imu_rlc_ram(adev, data, (const =
-u32)size);
->         |                                                   ^~~~
->
-> It is not wrong that data is passed to program_imu_rlc_ram()
-> uninitialized but since this warning happens early in clang's frontend,
-> it cannot see program_imu_rlc_ram() is meber called due to r being
-> -EINVAL and even if it were, data would not be dereferenced because size
-> is 0, so it is never actually used uninitialized.
->
-> It is bad form to pass uninitialized values to functions even if they
-> are not used, so just initialize data to NULL to silence the warning, as
-> it will need to be properly set up when support for calling
-> program_imu_rlc_ram() is added.
->
-> Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-> Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-I already squashed the identical change into the original patch last week.
+LLD occasionally errors out with a mysterious 'assignment to symbol foo
+does not converge', usually with a 16k page size kernel config.
 
-Thanks,
+This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
+macro using a preliminary value for _end that is below KIMAGE_VADDR,
+resulting in the difference to become negative. Subsequent passes
+usually recover from this, but not always, hence the config-dependent
+error.
 
-Alex
+So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
+address is smaller than or equal to the start address. This never
+occurs on the linker passes that matter, but prevents the iterative
+algorithm that LLD implements from diverging.
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd=
-/amdgpu/imu_v13_0.c
-> index aea418be444a..eb18c7d3e120 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> @@ -253,7 +253,7 @@ static void program_imu_rlc_ram(struct amdgpu_device =
-*adev,
->  static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
->  {
->         u32 reg_data, size =3D 0;
-> -       const u32 *data;
-> +       const u32 *data =3D NULL;
->         int r =3D -EINVAL;
->
->         WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
->
-> ---
-> base-commit: fc652f23f1c3c727e561ca66bafd58000208e3a9
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.=
-git master
-> change-id: 20261128-amdgpu-uninitialized-data-imu_v13_0-956b94f659dd
->
-> Best regards,
-> --
-> Cheers,
-> Nathan
->
+This reverts commit dc0a08394804 ("arm64: Work around convergence
+issue with LLD linker"), which is superseded by this change.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+---
+ arch/arm64/include/asm/kernel-pgtable.h | 13 +++++++++++--
+ arch/arm64/kernel/image-vars.h          | 11 -----------
+ 2 files changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/arch/arm64/include/asm/kernel-pgtable.h b/arch/arm64/include/asm/kernel-pgtable.h
+index 229ee7976f69..929b5ac39981 100644
+--- a/arch/arm64/include/asm/kernel-pgtable.h
++++ b/arch/arm64/include/asm/kernel-pgtable.h
+@@ -42,8 +42,17 @@
+  */
+ #define EXTRA_PAGE	__is_defined(CONFIG_RELOCATABLE)
+ 
++/*
++ * LLD may evaluate SPAN_NR_ENTRIES() before _end has assumed its final value,
++ * and if the chosen preliminary value happens to be below KIMAGE_VADDR, the
++ * linker may go off into the weeds due to the negative result, ultimately
++ * leading to a 'assignment to symbol foo does not converge' error.
++ *
++ * Work around this by ensuring that SPAN_NR_ENTRIES() returns '1' in such
++ * transient cases. The final pass will observe the correct result.
++ */
+ #define SPAN_NR_ENTRIES(vstart, vend, shift) \
+-	((((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
++	((vend) <= (vstart) ? 1 : (((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
+ 
+ #define EARLY_ENTRIES(lvl, vstart, vend) \
+ 	SPAN_NR_ENTRIES(vstart, vend, SWAPPER_BLOCK_SHIFT + lvl * PTDESC_TABLE_SHIFT)
+@@ -58,7 +67,7 @@
+ #define INIT_DIR_SIZE (PAGE_SIZE * (EARLY_PAGES(SWAPPER_PGTABLE_LEVELS, KIMAGE_VADDR, _end, EXTRA_PAGE) \
+ 				    + EARLY_SEGMENT_EXTRA_PAGES))
+ 
+-#define INIT_IDMAP_DIR_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, KIMAGE_VADDR, kimage_limit, 1))
++#define INIT_IDMAP_DIR_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, KIMAGE_VADDR, _end, 1))
+ #define INIT_IDMAP_DIR_SIZE	((INIT_IDMAP_DIR_PAGES + EARLY_IDMAP_EXTRA_PAGES) * PAGE_SIZE)
+ 
+ #define INIT_IDMAP_FDT_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, 0UL, UL(MAX_FDT_SIZE), 1) - 1)
+diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
+index 19d602e45523..7fc1417aab14 100644
+--- a/arch/arm64/kernel/image-vars.h
++++ b/arch/arm64/kernel/image-vars.h
+@@ -154,17 +154,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
+ _kernel_codesize = ABSOLUTE(__inittext_end - _text);
+ #endif
+ 
+-/*
+- * LLD will occasionally error out with a '__init_end does not converge' error
+- * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in a
+- * circular dependency. Counter this by dimensioning the initial IDMAP page
+- * tables based on kimage_limit, which is defined such that its value should
+- * not change as a result of the initdata segment being pushed over a 64k
+- * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that its
+- * value doesn't change by more than 2M between linker passes.
+- */
+-kimage_limit = ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
+-
+ #undef ASSERT
+ 
+ #endif /* __ARM64_KERNEL_IMAGE_VARS_H */
+-- 
+2.56.1.839.g22a8290db9-goog
+
