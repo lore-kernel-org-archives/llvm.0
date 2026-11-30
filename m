@@ -1,101 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796068999;
-	b=iISFODA0TpWVsAwXaZhSKBI8LJOq2mXaJI49f210Gu9gK1zozGdZHlDgAKiH8BG6gKD9
-	 QDpQCFSdddzYRatMwMRv4knSWGcLeXICqoJpPO/BrccKCm+W4hdj4qGtvHAYB+raEha1Y
-	 fUyKeGC9WfHOCMy013Gs68KEh+fNoHVgHifStHPUWaxb2118UbUTkE547v5eBwm3Vhwz5
-	 EuBYGqnWuC3rurhzdlMECzFxZLyoD+IRXGd/f2EULq/kL3z/GQp1yBJoiydfBlUpPWWSC
-	 U6xdPU9kBREt1qNj6oyuHuz9Uj+htUfSAQ8oS8zv2vBV0HtO5E/gMKh0GIFKaAvePkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068999;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796076091;
+	b=GskKdFHMuCibsVmFRaXm/gy5VxWwh5L2i+HQMmjjgxaYE51f/+RzZQMIZhetBK52q22g
+	 WH6tniO/z7nbOOxce7qgZjEDhWid0zfC2uDQAze+YYzX7UzOoa4Xmu8feQObu56A61n8h
+	 c9pjB8Gs5R7sWCITdyXfopEGvll9wPnxA2ZM3WMgyNRYKjaExh44O/BzKIMU2RP7V4plA
+	 8JGJcRFhZFGk9yiV7VdUM9zrA2q2xW23bbrKhGIgb4Gb/hIbkchpj6pIv6kgJxAmxItJM
+	 TK95Cx507UU+C5gPkv9W+nPHVRaAjrYvCB7FZjX1Fe3odzwU37X5+zH5f6u6F4hOciw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076091;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
-	b=TkOl7b1Ey44nh0k9ifIKoWnOUf31sZqmKy5q7h+XmrNHewmWoFvFc1mLfL0THIXA/X/j
-	 M5XBboPMAhXpIy83XVJZaiAMtpESfT9+lnUX1YCLmbLP8vscmGqM1xNqdvuf9/EoNaSAL
-	 0+LThnuyMo96kvu47hokNYgpy9sqxTDWtlJkH6xaIXjFbfnEUgPJxDMBLiJiwet4i8VHJ
-	 QAFAji8h2/UqAZQPNzr1HC+uG2oQd2lMTKgTrp/AUh2iZLSU9KmQ+dUspc5n/FZ3ECDL1
-	 dHGHddcdP3R1aveZ1LvIS4/AP5/qXTYrpTytnis9fkOhkMaHACchwc0sKooeP4x1GHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Pty4eB3p/OJmEByQhW69YBZOv+f3Kna44RyhpRVyf8I=;
+	b=p66aW4cptv4qFMWw7rVALQCI3lnCJQ9K9EudPrSr6MDdXMRKM416DEJrEGqe5Cpw62D2
+	 MnycE67vEZbNiryKtvaQhm70Plen6S9eNbo6pI2bWrKOOBnCHaBq5LicimwYpvP4Dn6ag
+	 SY4nK4w1QqCA7AwJAu7DAENrAOQMz0QLcdnvkPhtot2DKV4nJGzv8Vpv8kQvjDS8sTsC+
+	 jFoVgTDo4Re3WIpkxkHgi+pEcoGa0uJN9Wq3ZVQpK67NAGMI1sB5yZwDFb6KTEwkdn80f
+	 Hhy8PYrxQ8cWqlCyQQUy1/IldtdWvwIMNSR+IAQZQZPKqQw5fasZragykELrY6Mbo4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrBYoP6e;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmGDMj8N;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0F4606A31A
-	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 20:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0F4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A381606A325
+	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 22:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A381606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrBYoP6e
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-703e2625ce6so410083eaf.0
-        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 12:03:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796068998; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B4by2k0SpYjCdFbS3Z3sHCkIIy8IkdOZ2xwi4z1pZhIvsZ5nNYxx4F1Wlxoft+mXD8
-         3jGef20XCnRnTw7BESZz9isTWSYslymA21jcATlpaZOtC5bs1t4v3TvK9HNe5VYeYcdf
-         g6+nYlJCwZUFA+mgonbbml9pMrpZav8fgNruOVvX1Cwud1Fm65XgJjzYKWT+pDLJsYLq
-         rLVcHDYewihvlp2icaxLVQK1ad1YgBJtcO7WW/3y/HHSqZKCVMG+/FVQRuI79d3r7SCn
-         3H/tURpoRoxztZhvrk3HvZfTvUKGo7buUJfjjkj0lIEpABMJKLeveSsQH451Jr5jRP2i
-         /1vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
-        fh=jBkoFZTUwcPCDbwqLUPw73JU5tcfB5FWjpLHtPWzJGE=;
-        b=kF0hxvpc6KBD+25Dt0xk4W2PLFRsDKQ/CHFsnEBrN80WOwdBCn4lt3RzcXt3UBwP1n
-         8OgFZrUs6cN8zTUOMm7W2brWD1n+xJyZpOzkVtyI/bcPXSDD50B5+jvMST8n3eKcuqE0
-         /MPveOvDOu/AkStdrIOM1y+20377uMdE5b2NCpvQ9k9zJxq3VxbLpt93s8sMtuuOOZX6
-         6sz+rQQstbGThdllfB1TUCv0/YfuciSp1i/JC8qvk/3wW1J5mtrWEzdmSNb81GHQ9yAs
-         mp+h7S88IZZhqW+grCdt5z4es4/eP/00K6YoRzm5WmDapFey+nGFzLOpCD6FazPm0l96
-         Y6Ug==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fmGDMj8N
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so50877975e9.2
+        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 14:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796068998; x=1796673798; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796076090; x=1796680890; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
-        b=jrBYoP6ec0Z8oc/aij7B3DPjNSpGIp2JG1GFxlAfoEcWZElNDJfftA/H+41sWqBQYz
-         Zbq39yps7hfD8/81ijlpcJ+0KzlqvJO91c+5gILK7+pJppQFPRGmqOrrZPG57DtWOAiq
-         TUNYKhXPiDtzD3sXaa6SChwWQNbQxxfMlmLLgCO/ch8KhDksEdDhgdpNdLk7tX3s8g3r
-         3Owt6wVCbPNRsukdYUIrzslf1TDt8mxRacpoTltu1qoAAvp5YMd/LRDkVe14094GaCA7
-         RdMCfFOibvV50DYAeZtD7iiIY1hfxf9LtTl2+iyYj20cGK5OvPi/TKul79/9hJGR6Ay6
-         OMFA==
+        bh=Pty4eB3p/OJmEByQhW69YBZOv+f3Kna44RyhpRVyf8I=;
+        b=fmGDMj8NGzM61WFr6fKOPEbxQS5o0xuRi7UTeQHLE8l9INFOJEz1FGAgmBu/3mr399
+         bmPVuOWL9HKTLVdTlbIGoJE6zEUaZtQQ3ErDcAdgyX5DgGo1+ENVMbJcWcmadCupcG8U
+         KzzMMQMxkO/fAKm8oFpOTnaLbiUbjPdT4VrUyXyj4SQ7Fmvo4dBzcLfyxMG5NUQjjCqg
+         WoJ4dHM0OitmfDuin53XDwIvisF+z+lgWY4Ve5KrVyDSEM4+GfVYthW35SrqsLlkQivC
+         18bLME2gxmrbZ8+Vv3PzPa3Ss+X0PdekyfdWGUJH07fJtHR4296Xv2K9q8UvCjP0Fpel
+         MBvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796068998; x=1796673798;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796076090; x=1796680890;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
-        b=cb0jMOoibnBTCHIc6v4HMss362zkj8tgF2PjyquNs4kM4gELSOoJxBwlcXIpWX3sCs
-         7cc0a/odEvkOHsGbLViYgM8yr3ZmsqENUoUVca3Q2Vq6e7TWdv3Rba0JcoCI6hixkEA3
-         8Yll5AZPCj9exjSEcR5LLwvlkpRenvCk9687Bpk8hBcPKy3l1YeZZ44rNkOEBzGMgJc2
-         oRGWk9BE83xqBX/kTpcQzHSQw+YsBrDK0yBzw3cpOnMx5FUKElEPMVDmLws1OscJ/UGM
-         4KcFlwLZ04MMXm2FFluuSF55usN0PEWKU0xUD/2cwmwk+3eai2wP0Vm3IYv1oCwgFsqq
-         X1gQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcVemvBxCvy6WVSV+6ZjRFWHu2RUubqg8Sa6tvz9sLz+8jduUahwvOJZBoP72L85EupQQR@lists.linux.dev
-X-Gm-Message-State: APuU4Z93gW/NdN0sZrKcfQK3c7jJSWfj2PduBnWCv+W6FhnOOOPRt9jI
-	sgjKi+ytdiWA/J0/2bx4DXSFaiRWLl3P9PWXs3ebT7uRBMf8uJyUptALOq77USRV9yRlC1169w4
-	At1ypkxeE1E89/NILSzcEWbyjQoAxhDE=
-X-Gm-Gg: AZFdTZeqmHAmgb95xzD/jrlX+hNpS71P7SOWkA71ZMbX5zEYyTLrwvaWv1Mhsy7vn9r
-	+FyaWtzF2jb4Xouj7d93uwaVY61CKdQNSemlrXTmlavvNX1nipGKtucvCAG7TrcGyuWUC9idYah
-	j5egJMQkaZ/ZMzMQfs1XtBf6ekjMRT7sF3gR1tDJoIZyNiGkT18Fv9nbGc1G6wp4X8ZcrZ3WIXJ
-	ndmHG3u5METs9g7/icMEztAjoJ4VsDIWKC0kgFKk35c/lCsX0jLHePD5u9p1SE3zk2YZCUk+N8m
-	djbvsnZ+xZTtffxalPMMbpXbfthuXvWHYNAXHGX0uqWGuwhGZylCUYmUeHenPwwsGH6k66KvVBr
-	0XyZ/mwv7aPBsVLim2jZYL5rb9JZ7aK+77xpd0eufIiXrb9grpzbhIBE7cO4kyE6BbZdYhEbniJ
-	b5oEiYSqAK3D9C9WAXsNOu7lJ+67zD6drxxbsWcOTALkc456RPdHqtxqhOfAA=
-X-Received: by 2002:a05:6820:7092:20b0:71b:c1a8:c624 with SMTP id
- 006d021491bc7-71bc1a9043bmr2154158eaf.2.1796068997815; Mon, 30 Nov 2026
- 12:03:17 -0800 (PST)
+        bh=Pty4eB3p/OJmEByQhW69YBZOv+f3Kna44RyhpRVyf8I=;
+        b=cZo5nUnUUbiTg7wP9KqlZZuc05Bx1qnD13e3DPFRVUN6TI62ReZWvytl/GKh968oUS
+         qWOUy2JpsuKpPPv42YEQJb/UJ2N+eFBjp0pbCMkV8E3C4HeXMDZ7dMq0cvpTdhc9OiUu
+         PQs09EyMbFbKoGOTKt7Y+EqQJX6tM1XyXeQXSquivj3NNcTgRtAZ5X/+NRknTySwzoHH
+         3iO/veBoBR6sO0Ay72Ns9Qn+igvUQiIO/3JaLqt4eB58Svoohf+fl1XkTgaEmJ314hLG
+         X5d3w6Z60roQVY9xKqNPetDsqGECTFct7Dw3EC26b7qGpjgbykOWCwBXcfLZ7Zd1gxqe
+         fWfA==
+X-Forwarded-Encrypted: i=1; AL+hErGFUm+SylfwlZBVDXLyKH4CjRee+7BRJKnjF+QeNjByj/luhwHPLgfsTP5yAqPJctPEL2jL@lists.linux.dev
+X-Gm-Message-State: APuU4Z8/IMaAlkXTHxqw7C4w/6PZTDO/xeSsGJ2iWA3p5uTkKzP3UP/O
+	lYIjztTZvLOJ+r/iwHhqJ0GaSF8SKQjsdnMWBsb2fEgs+isaZbaNw/CT
+X-Gm-Gg: AZFdTZd+XeCq4zq/nwIb/e6Ck+GncHDTdqzGCc6gv97PSK4mNxLM5w+okVwQf1/a8Ev
+	sOy5hgDUGKIdEu5A5CMW1pK3DGOEC27VNALHTY0rgGAwC/+eRdOY+ftGUKWW+2MAITwjrHNn4xR
+	nX/q6gA5b9SZ1EJBpG8QQA+CtEOMwb3oFsroqMNuJDEfaVNq2Db1AoTt/LUkcNE1y2GoNXH3xcH
+	Tr1e7SRfCC9DZfdedIIKKs3ad4m4aOzHbIwiw11uT8YqZSizkbFGxlztq+VoVl5gHjxkC5xgLZy
+	4MJMHlrnHfQ4FG6r4ho3nTSmdApZG/GiyL9hcYAuRV+ZS2yEIYCXchCJOQ2KMrv98snYIgQl1St
+	32Cb5RNDTcmVbFOlvM1SDvd2vEPEIDymCkOOi3t6xtq1tR4DkyngdjhoipbJKOT4Cjt9ntO55QF
+	aEmtAajLl8QKLQyqn705x8Tlw+UFsRNtj6qhumdmFNGGTlm6oK5RSOl1AGZdwOTMH8B0imz6RoP
+	Oh3a4JhkA9i3mmxm/UL0Z/TLn50/wCWFO5spz9KScjoI3qUyvyRZzACDlQQaOZsYThI7AwCP3uz
+	gFhMP96aMaG1sPvmnEw+GWuWVV5oC7wIVLHtC5EtBFTKEUZvxVmBAE7r33X/7y/3Fg==
+X-Received: by 2002:a05:600c:a08b:b0:4a5:87b3:ddc1 with SMTP id 5b1f17b1804b1-4bb88922c52mr649440175e9.13.1796076089477;
+        Mon, 30 Nov 2026 14:01:29 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853c9170sm1016757685e9.14.2026.11.30.14.01.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:01:29 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:01:23 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
+ Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
+ <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
+ Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261130220123.1cb380db@pumpkin>
+In-Reply-To: <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -105,65 +110,266 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
- <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com> <20261130195618.GA1098533@ax162>
-In-Reply-To: <20261130195618.GA1098533@ax162>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Mon, 30 Nov 2026 15:03:05 -0500
-X-Gm-Features: Aa3M54qDOh7Pg_pAZ6bBsn9GBXOtC9W1P6zMVPcMPc0FNHfwGOZsKQ7TjhDM_UA
-Message-ID: <CADnq5_PhcPdA9bn7ECOxrD3ffQLW401YV6Df5yE68tw-KT94mw@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: Initialize data to NULL in imu_v13_0_program_rlc_ram()
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Hawking Zhang <Hawking.Zhang@amd.com>, Frank Min <Frank.Min@amd.com>, Likun Gao <Likun.Gao@amd.com>, 
-	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 2:56=E2=80=AFPM Nathan Chancellor <nathan@kernel.or=
-g> wrote:
->
-> On Mon, Nov 30, 2026 at 11:58:38AM -0500, Alex Deucher wrote:
-> > On Sat, Nov 28, 2026 at 11:26=E2=80=AFAM Nathan Chancellor <nathan@kern=
-el.org> wrote:
-> > >
-> > > Clang warns (or errors with CONFIG_WERROR=3Dy / W=3De):
-> > >
-> > >   drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'dat=
-a' is uninitialized when used here [-Werror,-Wuninitialized]
-> > >     264 |                         program_imu_rlc_ram(adev, data, (co=
-nst u32)size);
-> > >         |                                                   ^~~~
-> > >
-> > > It is not wrong that data is passed to program_imu_rlc_ram()
-> > > uninitialized but since this warning happens early in clang's fronten=
-d,
-> > > it cannot see program_imu_rlc_ram() is meber called due to r being
-> > > -EINVAL and even if it were, data would not be dereferenced because s=
-ize
-> > > is 0, so it is never actually used uninitialized.
-> > >
-> > > It is bad form to pass uninitialized values to functions even if they
-> > > are not used, so just initialize data to NULL to silence the warning,=
- as
-> > > it will need to be properly set up when support for calling
-> > > program_imu_rlc_ram() is added.
-> > >
-> > > Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-> > > Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-> >
-> > I already squashed the identical change into the original patch last we=
-ek.
->
-> Ah, my apologies. I used the tree that -next pulls in as a base (the
-> drm-next branch of your agd5f/linux.git) but I see now that the
-> drm-amdgpu-next branch of drm/amdgpu/kernel has the correction. Sorry
-> for the noise. I assume a sync will happen at some point to make this go
-> away for -next?
+On Mon, 30 Nov 2026 18:58:11 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-Yes.  Sorry.  I forgot to update the agd5f/linux.git mirror when I
-updated the drm/amdgpu branch.  Will do it now.
+> Le 25/11/2026 =C3=A0 18:40, Nysal Jan K.A. a =C3=A9crit=C2=A0:
+> > Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
+> > little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
+> > instructions.
+> >=20
+> > This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
+> > __update_freelist_fast() path and provides kmalloc_nolock() required by
+> > BPF task-local storage and arena allocations.
+> > Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
+> > page as required by quadword load/store instructions.
+> >=20
+> > The lqarx and stqcx. instructions require a consecutive even/odd
+> > register pair, with the most significant 64 bits in the even register
+> > and the least significant 64 bits in the odd register. Leverage GCC's
+> > PTI mode variable attribute to allow the compiler to allocate suitable
+> > register pairs. On little-endian, the halves are swapped to match the
+> > memory layout.
+> >=20
+> > Link: https://github.com/linuxppc/issues/issues/463
+> > Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=3D106895
+> > Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> > ---
+> >   arch/powerpc/Kconfig                   |  8 ++++
+> >   arch/powerpc/include/asm/cmpxchg.h     | 60 ++++++++++++++++++++++++++
+> >   arch/powerpc/platforms/Kconfig.cputype |  3 ++
+> >   3 files changed, 71 insertions(+)
+> >=20
+> > diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> > index c3b6cd655606..79cda056dfc4 100644
+> > --- a/arch/powerpc/Kconfig
+> > +++ b/arch/powerpc/Kconfig
+> > @@ -15,6 +15,9 @@ config CC_HAS_PCREL
+> >   	# do pcrel yet.
+> >   	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=3Dpower10 -mpcrel)
+> >  =20
+> > +config CC_HAS_PTI_MODE_VAR_ATTR
+> > +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __at=
+tribute__((__mode__(PTI))); }' | $(CC) -x c - -c -o /dev/null)
+> > +
+> >   config 32BIT
+> >   	bool
+> >   	default y if PPC32
+> > @@ -214,6 +217,7 @@ config PPC
+> >   	select GENERIC_PCI_IOMAP		if PCI
+> >   	select GENERIC_SMP_IDLE_THREAD
+> >   	select HAS_IOPORT			if PCI
+> > +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIA=
+N && CC_HAS_PTI_MODE_VAR_ATTR
+> >   	select HAVE_ARCH_AUDITSYSCALL
+> >   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+> >   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> > @@ -234,6 +238,7 @@ config PPC
+> >   	select HAVE_ARCH_SECCOMP_FILTER
+> >   	select HAVE_ARCH_TRACEHOOK
+> >   	select HAVE_ASM_MODVERSIONS
+> > +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && =
+CC_HAS_PTI_MODE_VAR_ATTR
+> >   	select HAVE_CONTEXT_TRACKING_USER
+> >   	select HAVE_C_RECORDMCOUNT
+> >   	select HAVE_DEBUG_KMEMLEAK
+> > @@ -341,6 +346,9 @@ config PPC_BARRIER_NOSPEC
+> >   config PPC_HAS_LBARX_LHARX
+> >   	bool
+> >  =20
+> > +config PPC_HAS_LQARX
+> > +	bool
+> > +
+> >   config EARLY_PRINTK
+> >   	bool
+> >   	default y
+> > diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/=
+asm/cmpxchg.h
+> > index dbb50c06f0bf..b3164c3c0b81 100644
+> > --- a/arch/powerpc/include/asm/cmpxchg.h
+> > +++ b/arch/powerpc/include/asm/cmpxchg.h
+> > @@ -6,6 +6,7 @@
+> >   #include <linux/compiler.h>
+> >   #include <asm/synch.h>
+> >   #include <linux/bug.h>
+> > +#include <linux/types.h>
+> >  =20
+> >   #ifdef __BIG_ENDIAN
+> >   #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_=
+BYTE)
+> > @@ -617,6 +618,65 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, u=
+nsigned long new)
+> >   }
+> >   #endif
+> >  =20
+> > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> > +union __u128_halves {
+> > +	u128 full __mode(PTI);
+> > +	struct {
+> > +		u64 low, high;
+> > +	};
+> > +};
+> > +
+> > +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> > +static __always_inline u128					\
+> > +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> > +{								\
+> > +	union __u128_halves tmp, r, o =3D { .full =3D (old) };	\
+> > +								\
+> > +	__asm__ __volatile__ (					\
+> > +	entry_mb						\
+> > +"1:     lqarx   %[r],0,%[ptr]\n"				\
+> > +"       xor     %L[t],%L[r],%[ol]\n"				\
+> > +"       xor     %[t],%[r],%[oh]\n"				\
+> > +"       or.     %[t],%[t],%L[t]\n"				\
+> > +"       bne-    2f\n"						\
+> > +"       mr      %L[t],%[n]\n"					\
+> > +"       mr      %[t],%L[n]\n"					\
+> > +"       stqcx.  %[t],0,%[ptr]\n"				\
+> > +"       bne-    1b\n"						\
+> > +	exit_mb							\
+> > +"2:     mr      %[t],%[r]\n"					\
+> > +"       mr      %[r],%L[r]\n"					\
+> > +"       mr      %L[r],%[t]\n"					\
+> > +	: [r] "=3D&r" (r.full),					\
+> > +	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
+> > +	: [ptr] "r" (p),					\
+> > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> > +	  [n] "r" (new)						\
+> > +	: "cc", "memory");					\ =20
+>=20
+> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no=20
+> direct hidden memory modification in the sequence.
+>=20
+> > +								\
+> > +	return r.full;						\
+> > +} =20
+>=20
+> You get much better code if you leave the last three 'mr' to the=20
+> compiler, something like the following IIUC:
+>=20
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h=20
+> b/arch/powerpc/include/asm/cmpxchg.h
+> index efd7261a4a53..1770d48a11b9 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old,=20
+> u128 new)	\
+>   "       stqcx.  %[t],0,%[ptr]\n"				\
+>   "       bne-    1b\n"						\
+>   	exit_mb							\
+> -"2:     mr      %[t],%[r]\n"					\
+> -"       mr      %[r],%L[r]\n"					\
+> -"       mr      %L[r],%[t]\n"					\
+> +"2:\n"								\
+>   	: [r] "=3D&r" (r.full),					\
+>   	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
+>   	: [ptr] "r" (p),					\
+> @@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old,=20
+> u128 new)	\
+>   	  [n] "r" (new)						\
+>   	: "cc", "memory");					\
+>   								\
+> +	tmp.low =3D r.low;					\
+> +	r.low =3D r.high;						\
+> +	r.high =3D tmp.low;					\
+> +								\
+>   	return r.full;						\
 
-Alex
+Or even just:
+	return (u128)r.low << 64 | r.high;
+
+I missed it earlier, but you don't need the instructions to
+word-swap [n] (aka new) either.
+Just get the compiler to allocate them the correct way around (aka swapped).
+
+It does look as though your struct/union naming is wrong.
+I think the first u64 is the low numbered register and the high 64 bits
+(so doesn't really match a u128 for LE).
+So you need to do o =3D { .low =3D old, .high =3D old >> 64 }
+
+This is also a real function: u128 f(void *p, u128 old, u128 new).
+It looks like that uses r3 for p, r4 for old.lo, r5 for old.hi and r6/r7 fo=
+r new.
+That doesn't help code generation, I think you need new.hi in an even numbe=
+red
+register.
+Actually is using _PTI here even worth the effort at all.
+Since it is a real function you know where the values start and which
+registers can be used - so just use asm to define register numbers that
+minimise the number of register-register moves and sort out an order
+for the arguments that makes life easy.
+It might mean you need a C wrapper that swaps things around.
+Something like:
+u128 _cmpxchg(u64 o_hi, u64 o_lo, u64 n_hi, u64 n_lo, u128 *p);
+#define cmpxchg128(p, old, new) ({ \
+	u128 _old =3D old, _new =3D new; \
+	_cmpxchg(old >> 64, old, new >> 64, new, p);})
+
+But maybe that isn't quite right.
+
+
+David
+
+>   }
+>   #else
+>=20
+>=20
+> > +
+> > +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> > +__CMPXCHG128(_local, ,)
+> > +
+> > +#undef __CMPXCHG128
+> > +
+> > +#define system_has_cmpxchg128() 1
+> > +
+> > +#define arch_cmpxchg128(ptr, o, n)				\
+> > +({								\
+> > +	BUILD_BUG_ON(sizeof(*(ptr)) !=3D 16);			\
+> > +	__cmpxchg_u128((ptr), (o), (n));			\
+> > +})
+> > +
+> > +#define arch_cmpxchg128_local(ptr, o, n)			\
+> > +({								\
+> > +	BUILD_BUG_ON(sizeof(*(ptr)) !=3D 16);			\
+> > +	__cmpxchg_u128_local((ptr), (o), (n));			\
+> > +})
+> > +#endif
+> > +
+> >   static __always_inline unsigned long
+> >   __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+> >   	  unsigned int size)
+> > diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/plat=
+forms/Kconfig.cputype
+> > index f0adbf7ecb7f..a42fd4c64159 100644
+> > --- a/arch/powerpc/platforms/Kconfig.cputype
+> > +++ b/arch/powerpc/platforms/Kconfig.cputype
+> > @@ -163,12 +163,14 @@ config POWER8_CPU
+> >   	select ARCH_HAS_FAST_MULTIPLIER
+> >   	select PPC_64S_HASH_MMU
+> >   	select PPC_HAS_LBARX_LHARX
+> > +	select PPC_HAS_LQARX
+> >  =20
+> >   config POWER9_CPU
+> >   	bool "POWER9"
+> >   	depends on PPC_BOOK3S_64
+> >   	select ARCH_HAS_FAST_MULTIPLIER
+> >   	select PPC_HAS_LBARX_LHARX
+> > +	select PPC_HAS_LQARX
+> >  =20
+> >   config POWER10_CPU
+> >   	bool "POWER10"
+> > @@ -176,6 +178,7 @@ config POWER10_CPU
+> >   	select ARCH_HAS_FAST_MULTIPLIER
+> >   	select PPC_HAVE_PREFIXED_SUPPORT
+> >   	select PPC_HAVE_PCREL_SUPPORT
+> > +	select PPC_HAS_LQARX
+> >  =20
+> >   config E5500_CPU
+> >   	bool "Freescale e5500" =20
+>=20
+>=20
+
