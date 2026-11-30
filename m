@@ -1,81 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057096;
-	b=QPEZz6/Ck/5waEkFzxpDTgyxaFNHtVejp8yCsJCJnXvXK//ZOX/m94fmyCn6OXQOnn+o
-	 y0p6Wyl5v6UO9E86v+zoKEm/DugkbPotY+UKhXiBGzjHmDTr8sUyCkoOZM6g4ixVLLzDd
-	 e4emCTbowB7HM2ew6oLuN9gziGl+lHmwC26eEFpeCuZSjeLe5eUx5LPOQZ+kPeoCKVYgr
-	 bzFqt14SNSQSCKGuHPAwAslLeSwhOrwEiMKDwuDXLNGX6MMFa35JzUhu6JJjFcnUaw0xT
-	 XFRR4CE37dCG6G/ZuFqZuCs+G1x6E5qC7lzv6L9UUhmUQ5pEp+tr5Kn2WPI5O3qhYWw==
+	t=1796057097;
+	b=3yfCwXb3f5UTK4ufA5DvLvclUj3XtCvgpF/G95UO5etIi8cVYD7R7efCmSasvYMe7zAB
+	 t//ib3A+GC1nHTPWScZR+39+7ST7mydNTzlyiPzBeMKUabSB5gcs5mzCLgNRnKOLLj46O
+	 4ABSOHc5zAhJMbpGFwrd438qzns+DVSOIEaLy1PeK0ojQzvp9XHgVg4krFvaMcSRFg5dj
+	 COeybWVqQ4eEt200BItEEyq6tpWvKJgUN+mT4lUN0eYxbs24ng5NjohkvSzKNxFbjkEw9
+	 nQBaawotO6zEeKxfFEjrYj6ZzyraNN3i0JeAvBZZRvPb8Is8+doRhS3zbFJm47zHwHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057097;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=vtNT9bP9sB8rOqk15C7t1PHi+XbNGK2leRSnfBzZ5l8=;
-	b=dewlyJxSKULpUQgfv7AUU3oY8YAIolFpjpwU32ngSXh7pE/Ic4JKQViag289BYuVJmwE
-	 gn/mLxjqW4Vg5K4QoCSIWm3jjKH5mqvGs/c6XPU1XOMJimoxda7vrE+wxzOPmTimV8lsp
-	 rU63p+rRdmC3Sfwpben6gIHc+mYzI3tVSz0I3h1QUaevxSDvPG1m4KLrN5FwtmLh3Y4I3
-	 UC9K7S43UKWeLQkLNGI7YbFBNl38moLZF/SzEI/1cWRGKb/1Mx8Y5zegKHH7qxGPBa1u+
-	 gp7/B9SWLuUP20YKot3jeV6iK51ST5B/evQ2L+xwLyuD1V0qEYF/1mWzl12vkXIf4wA==
+	bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
+	b=zdSMfX2iuH55eZO2+ZIPuLJGEujsiPSUAyDI9wt2QWWrerAsAuxGP0oriYJie4usbwko
+	 g2VIUQ6spvcKq09MzaLn5jN+Srwgif/djGGg87bsNK6UIEegGa28P9dNlvHQv0tfQ6Ggv
+	 7kGvTH5NbdT+iWDEOpQ4rXaguwuk4jsyBKY0KKT3NTurQWpdOliS3jqsouFviG/fwDKzP
+	 fxYMx2zgsuFQN5BXttOqVLQ8JbJll8kMJ2vAxaUyn5eZx/oAruzr5QmRJze2LGkRal/3x
+	 Qvfdy5dLkeCc3Ab1ucqVlz7zGvwbLlk34tN7g4CQhFPegvDvFJehisHnkX6Qz9+0BDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wmvcg+QA;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406E0606A31C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3318606A320;
 	Mon, 30 Nov 2026 16:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406E0606A31C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3318606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wmvcg+QA
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796057096; x=1827593096;
+  t=1796057097; x=1827593097;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=vtNT9bP9sB8rOqk15C7t1PHi+XbNGK2leRSnfBzZ5l8=;
-  b=Wmvcg+QAbvGRwPjcAiskcXwdeYcTu+zjbzKVys8xUcgp0BRavY+FfW1Z
-   lcopqAlA4wD7WyCah8MP8b0F8788pFWpNGHxJSing8QvLlhxUXObn5hKj
-   4imVOblURJuNmkeNGnXNAkTUulNfTTUN9hnP7D7NM4kMHx8P9Tj9oqedt
-   CdLWNScxr49kSAntwbhV7VIHXCLDZh41qpMltlHNHrZIM2zuaDdZO0yeT
-   fF33Lu6NnmNjlS8SIKd8zpXzKXrrGGG5lvCVHxuQ/fjqUvoVVfeOK1h+Q
-   9BbIv8OEcJx6AiC6s6ZdByyKCj2QYxhEyQ3T47robGftc52mnPdGr2nXb
-   w==;
-X-CSE-ConnectionGUID: pdl3tvy1SRq4ZVGKh/iLEw==
-X-CSE-MsgGUID: g2B5gnQTTWSpa36JTYrbEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4957280"
+  bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
+  b=eqy+qoQLb1xq5K+MtlN9cDjP+kp5vqoCmKrkBDuprsHk1b7PfXsFBEgg
+   UlL5vybgVF6yg3edVnZkNnhikF2iTWaxPzuiYzC9jKBukxvosRNwS26kG
+   SQeVrq1QZcqPN6EmIEvoroqFhIfX5P3mQzkvMuBskovMNxh7T6nIUW7Li
+   LHWt3Sg+sXKn03fTLKwsIQSHAM51UJQioXRcmEwU1SJxGlJ6IM3yqWji4
+   UvXF+TpsSp8ClRtjk0HutbJwAXBzm97Ngv2uKJimLf4kSHriPKNuyuFew
+   KXHu6SfIjvUTKzTB1vLKCZ8r9Ajdm2LwidpvSTH3eBqQFHwX67MBVvC7x
+   A==;
+X-CSE-ConnectionGUID: nKsGC1ykTninjAtzCBoxaA==
+X-CSE-MsgGUID: MSnqifMSRbqpyVfM8lrOuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4862237"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4957280"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
-X-CSE-ConnectionGUID: gQLSs4O+SoyIzn+P7vxmFg==
-X-CSE-MsgGUID: htaJzGQPTHiBCxASZzcegw==
+   d="scan'208";a="4862237"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
+X-CSE-ConnectionGUID: PlX77PWdQziu+9lwjAqdXQ==
+X-CSE-MsgGUID: rZKmiKTJSiKkCZkGxLfFRw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13358644"
+   d="scan'208";a="4478265"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
+  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xY4Uk-00000001bAP-0xn5;
+	id 1xY4Uk-00000001bAR-1350;
 	Mon, 30 Nov 2026 16:44:50 +0000
-Date: Tue, 1 Dec 2026 00:44:21 +0800
+Date: Tue, 1 Dec 2026 00:44:19 +0800
 From: kernel test robot <lkp@intel.com>
-To: Edward Adam Davis <eadavis@sina.com>,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, djwong@kernel.org,
-	jack@suse.cz, krisman@kernel.org, linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com, tytso@mit.edu
-Subject: Re: [PATCH] ext4: Add validity checks for the casefold feature
-Message-ID: <20261201003713.BSu5NSdv-lkp@intel.com>
-References: <20261130110526.116017-1-eadavis@sina.com>
+To: Paul Cercueil <paul.cercueil@bootlin.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: Re: [PATCH v6 2/2] clk: Search clocks of ACPI device with its
+ companion device
+Message-ID: <20261201003418.VGtmNGd5-lkp@intel.com>
+References: <20261130122827.157946-3-paul.cercueil@bootlin.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -87,175 +92,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130110526.116017-1-eadavis@sina.com>
+In-Reply-To: <20261130122827.157946-3-paul.cercueil@bootlin.com>
 
-Hi Edward,
+Hi Paul,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on tytso-ext4/dev]
-[also build test ERROR on linus/master v7.4-rc5 next-20261127]
+[auto build test ERROR on rafael-pm/linux-next]
+[also build test ERROR on rafael-pm/bleeding-edge linus/master v7.4-rc5 next-20261127]
+[cannot apply to arm/for-next arm/fixes rmk-arm/clkdev]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/ext4-Add-validity-checks-for-the-casefold-feature/20261130-190526
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
-patch link:    https://lore.kernel.org/r/20261130110526.116017-1-eadavis%40sina.com
-patch subject: [PATCH] ext4: Add validity checks for the casefold feature
-config: um-x86_64_defconfig (https://download.01.org/0day-ci/archive/20261201/20261201003713.BSu5NSdv-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003713.BSu5NSdv-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Paul-Cercueil/ACPI-Add-basic-support-for-ACPI-6-5-fixed-clock-resources/20261130-132826
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git linux-next
+patch link:    https://lore.kernel.org/r/20261130122827.157946-3-paul.cercueil%40bootlin.com
+patch subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003713.BSu5NSdv-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003418.VGtmNGd5-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> fs/ext4/ioctl.c:1470:13: error: no member named 's_encoding' in 'struct super_block'
-    1470 |                      !sb->s_encoding))
-         |                       ~~  ^
+>> drivers/clk/clkdev.c:116:22: error: incomplete definition of type 'struct acpi_device'
+     116 |                 clk = clk_get(&adev->dev, con_id);
+         |                                ~~~~^
+   include/linux/device/bus.h:222:8: note: forward declaration of 'struct acpi_device'
+     222 | struct acpi_device;
+         |        ^
    1 error generated.
 
 
-vim +1470 fs/ext4/ioctl.c
+vim +116 drivers/clk/clkdev.c
 
-  1404	
-  1405	static int ext4_validate_tune_sb_params(struct super_block *sb,
-  1406						struct ext4_tune_sb_params *params)
-  1407	{
-  1408		struct ext4_sb_info *sbi = EXT4_SB(sb);
-  1409		struct ext4_super_block *es = sbi->s_es;
-  1410		int enabling_casefold = 0;
-  1411	
-  1412		if (strnlen(params->mount_opts, sizeof(params->mount_opts)) ==
-  1413		    sizeof(params->mount_opts))
-  1414			return -E2BIG;
-  1415	
-  1416		if ((params->set_flags & ~TUNE_OPS_SUPPORTED) != 0)
-  1417			return -EOPNOTSUPP;
-  1418	
-  1419		if ((params->set_flags & EXT4_TUNE_FL_ERRORS_BEHAVIOR) &&
-  1420		    (params->errors_behavior > EXT4_ERRORS_PANIC))
-  1421			return -EINVAL;
-  1422	
-  1423		if ((params->set_flags & EXT4_TUNE_FL_RESERVED_BLOCKS) &&
-  1424		    (params->reserved_blocks > ext4_blocks_count(sbi->s_es) / 2))
-  1425			return -EINVAL;
-  1426		if ((params->set_flags & EXT4_TUNE_FL_DEF_HASH_ALG) &&
-  1427		    ((params->def_hash_alg > DX_HASH_LAST) ||
-  1428		     (params->def_hash_alg == DX_HASH_SIPHASH)))
-  1429			return -EINVAL;
-  1430		if ((params->set_flags & EXT4_TUNE_FL_FEATURES) &&
-  1431		    (params->set_flags & EXT4_TUNE_FL_EDIT_FEATURES))
-  1432			return -EINVAL;
-  1433	
-  1434		if (params->set_flags & EXT4_TUNE_FL_FEATURES) {
-  1435			params->set_feature_compat_mask =
-  1436				params->feature_compat &
-  1437				~le32_to_cpu(es->s_feature_compat);
-  1438			params->set_feature_incompat_mask =
-  1439				params->feature_incompat &
-  1440				~le32_to_cpu(es->s_feature_incompat);
-  1441			params->set_feature_ro_compat_mask =
-  1442				params->feature_ro_compat &
-  1443				~le32_to_cpu(es->s_feature_ro_compat);
-  1444			params->clear_feature_compat_mask =
-  1445				~params->feature_compat &
-  1446				le32_to_cpu(es->s_feature_compat);
-  1447			params->clear_feature_incompat_mask =
-  1448				~params->feature_incompat &
-  1449				le32_to_cpu(es->s_feature_incompat);
-  1450			params->clear_feature_ro_compat_mask =
-  1451				~params->feature_ro_compat &
-  1452				le32_to_cpu(es->s_feature_ro_compat);
-  1453			params->set_flags |= EXT4_TUNE_FL_EDIT_FEATURES;
-  1454		}
-  1455		if (params->set_flags & EXT4_TUNE_FL_EDIT_FEATURES) {
-  1456			if ((params->set_feature_compat_mask &
-  1457			     ~EXT4_TUNE_SET_COMPAT_SUPP) ||
-  1458			    (params->set_feature_incompat_mask &
-  1459			     ~EXT4_TUNE_SET_INCOMPAT_SUPP) ||
-  1460			    (params->set_feature_ro_compat_mask &
-  1461			     ~EXT4_TUNE_SET_RO_COMPAT_SUPP) ||
-  1462			    (params->clear_feature_compat_mask &
-  1463			     ~EXT4_TUNE_CLEAR_COMPAT_SUPP) ||
-  1464			    (params->clear_feature_incompat_mask &
-  1465			     ~EXT4_TUNE_CLEAR_INCOMPAT_SUPP) ||
-  1466			    (params->clear_feature_ro_compat_mask &
-  1467			     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP) ||
-  1468			    (params->set_feature_incompat_mask &
-  1469			     EXT4_FEATURE_INCOMPAT_CASEFOLD &&
-> 1470			     !sb->s_encoding))
-  1471				return -EOPNOTSUPP;
-  1472	
-  1473			/*
-  1474			 * Filter out the features that are already set from
-  1475			 * the set_mask.
-  1476			 */
-  1477			params->set_feature_compat_mask &=
-  1478				~le32_to_cpu(es->s_feature_compat);
-  1479			params->set_feature_incompat_mask &=
-  1480				~le32_to_cpu(es->s_feature_incompat);
-  1481			params->set_feature_ro_compat_mask &=
-  1482				~le32_to_cpu(es->s_feature_ro_compat);
-  1483			if (params->set_feature_incompat_mask &
-  1484			    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
-  1485				enabling_casefold = 1;
-  1486				if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
-  1487					params->encoding = EXT4_ENC_UTF8_12_1;
-  1488					params->set_flags |= EXT4_TUNE_FL_ENCODING;
-  1489				}
-  1490				if (!(params->set_flags &
-  1491				      EXT4_TUNE_FL_ENCODING_FLAGS)) {
-  1492					params->encoding_flags = 0;
-  1493					params->set_flags |=
-  1494						EXT4_TUNE_FL_ENCODING_FLAGS;
-  1495				}
-  1496			}
-  1497			if (params->set_feature_compat_mask &
-  1498			    EXT4_FEATURE_COMPAT_DIR_INDEX) {
-  1499				uuid_t uu;
-  1500	
-  1501				memcpy(&uu, sbi->s_hash_seed, UUID_SIZE);
-  1502				if (uuid_is_null(&uu))
-  1503					generate_random_uuid((char *)&sbi->s_hash_seed);
-  1504				if (params->set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
-  1505					sbi->s_def_hash_version = params->def_hash_alg;
-  1506				else if (sbi->s_def_hash_version == 0)
-  1507					sbi->s_def_hash_version = DX_HASH_HALF_MD4;
-  1508				if (!(es->s_flags &
-  1509				      cpu_to_le32(EXT2_FLAGS_UNSIGNED_HASH)) &&
-  1510				    !(es->s_flags &
-  1511				      cpu_to_le32(EXT2_FLAGS_SIGNED_HASH))) {
-  1512	#ifdef __CHAR_UNSIGNED__
-  1513					sbi->s_hash_unsigned = 3;
-  1514	#else
-  1515					sbi->s_hash_unsigned = 0;
-  1516	#endif
-  1517				}
-  1518			}
-  1519		}
-  1520		if (params->set_flags & EXT4_TUNE_FL_ENCODING) {
-  1521			if (!enabling_casefold)
-  1522				return -EINVAL;
-  1523			if (params->encoding == 0)
-  1524				params->encoding = EXT4_ENC_UTF8_12_1;
-  1525			else if (params->encoding != EXT4_ENC_UTF8_12_1)
-  1526				return -EINVAL;
-  1527		}
-  1528		if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS) {
-  1529			if (!enabling_casefold)
-  1530				return -EINVAL;
-  1531			if (params->encoding_flags & ~SB_ENC_SUPP_MASK)
-  1532				return -EINVAL;
-  1533		}
-  1534	
-  1535		return 0;
-  1536	}
-  1537	
+   100	
+   101	struct clk *clk_get(struct device *dev, const char *con_id)
+   102	{
+   103		const char *dev_id = dev ? dev_name(dev) : NULL;
+   104		struct acpi_device *adev;
+   105		struct clk_hw *hw;
+   106		struct clk *clk;
+   107	
+   108		if (dev && dev->of_node) {
+   109			hw = of_clk_get_hw(dev->of_node, 0, con_id);
+   110			if (!IS_ERR(hw) || PTR_ERR(hw) == -EPROBE_DEFER)
+   111				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
+   112		}
+   113	
+   114		if (dev && has_acpi_companion(dev)) {
+   115			adev = ACPI_COMPANION(dev);
+ > 116			clk = clk_get(&adev->dev, con_id);
+   117			if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
+   118				return clk;
+   119		}
+   120	
+   121		return __clk_get_sys(dev, dev_id, con_id);
+   122	}
+   123	EXPORT_SYMBOL(clk_get);
+   124	
 
 -- 
 0-DAY CI Kernel Test Service
