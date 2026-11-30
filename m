@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795995748;
-	b=L3Id89iVTpSX0sk3eG5Lt3enZL6xwZUvP+86tpmAEQvOcGrIbkuRAR/PmBsWsvMWhLvi
-	 e6RwvLnIyWwFlzAlHGpf8onPqfsZOcrEayIWYqXbvuk7LNgcSX0a/z9KbqD4CdhuESFLp
-	 L9dpOwPZQeFdV+YDPdDz16kKjFf/w5rYd0MLfQ4IjRThvkRMZC1cboF3Ec/rrQSW08CW/
-	 ykKZajQxFlAcrvD65cHvrDRCCuThW8q0cvCmcHJYc2f98VfDbYbxZpF3MqMsPK98vt62O
-	 S7blibu0sIGu7E6wFSrYwle4UFWqpeWd5LG7ALugYKdaOcLGbg1Xm7L7lN0qnHpShpw==
+	t=1796000746;
+	b=3ULXvnSEt6MyAegFqM+s1UgbEySOG7+n9+DW/aKDnZ8NvEwP/VI3DecVragiOcCh9gpn
+	 T6T+J1P33WfgAjNSysizLvsgFllEmXcFY5pmF7e1vWOKUcral9Qk4tRZt6uBz6Wo4K9/o
+	 t6SlwTlxsj2oYpSmIOeRzYxTrP07tJ5Nj0mDoUc0x50QIEDEftZ2LyssgtsEg4lziuFI+
+	 pgIlsRzn/KPw4YmlHhCclE0nTinOwpcxcjS/m1ScQcgox2Uv297YZmvHRgJkDrNSPfMIA
+	 Px/k3XeUH4C8grgkyzx2Igng3PcA/FGdLKehXrp/nxrxmAT3p7SN5phYP0joJCO+uHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795995748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2Til04peOjmWa4GA0bMLoxw9E0qwLsgF5lTI1fwNOdc=;
-	b=CrQYniIZ5jt1HXAAXwu/IKCEEUrceCh1VETKltlkiGgnBER+8JJKPPnlRMfe0fEGgo8X
-	 PelldJC046Nzfr8mEB3FUiInVxofEKTs1/5JBBKci3ZKFOPhSxC6o5dDti0ou8SKCKwLw
-	 4+NhcWSMDLWiZbUrN2836fD7ypoop/TenN9K44/p3uJQWiHzdzvjyfcsakY0PvWaC99+z
-	 C0MBiX6/tbounQfcs82Uqjfg4tOgkIWh5gmAIoa9ooYPRdHSculNKcPGpShrhPtMWwjYE
-	 sbrFQe5cPUOsm6vHDnztiNDtsPrDyUgNLxShCnK+IIc3TYUV9BH1zop4j5K9SKzbMgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000746;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LXppZzmpwISW+1jNx+fJ6zNUUg3qWrmRgaX8H+Jp0HM=;
+	b=EHZ9TUeK4dn4DdBHw634X5MxusDHm5DEDkhQmGS84eFaRMC7xH1Yx6x7iRI2kDeT+UL6
+	 GiBZVZtwXAXApJH2KwQWJoDq31Rzd9CAQKHFKfjb7ePmOH76W7i+NEeK26eLbfx+Ttozp
+	 DwVO5JlKC6KC6K3nk0mSolvWwk/q5hglHyGTMUjC4F/uzC3E/M8oSOu5kZSQLK15Eb1o2
+	 9pH8Ej7LE+r6LpcaYaKIkJv7ePOk097++8MW6/V+/ZffZvNDO2n1MVUlYnYPVJYVjFJf1
+	 TtERi9w1ZF9gB+bROCxfy5/+NhVIAV3zuwoDNWhYdSYUjgDGFWVF+C7QSdC/sfFpLOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=O2CEKVzq;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dCXR71hn;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1909F606A31C
-	for <llvm@lists.linux.dev>; Sun, 29 Nov 2026 23:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1909F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A746606A31C;
+	Mon, 30 Nov 2026 01:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A746606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=O2CEKVzq
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso90879565e9.0
-        for <llvm@lists.linux.dev>; Sun, 29 Nov 2026 15:42:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795995745; x=1796600545; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2Til04peOjmWa4GA0bMLoxw9E0qwLsgF5lTI1fwNOdc=;
-        b=O2CEKVzqu9cd9paKq0CaZHZIt5h9s2at5MOp0rhY1ddlamds4jsZp8aCr6o/v9exyP
-         M5m3k5+FnlwvK+Dy3T0hkqi4d4AI3XQRfLU9wIJf3iv4n0ejFr+O8ETdlG8zCBu1UVG0
-         rNps7OEkIw1WfJm3kz/dg8pJzhzXyTfK6TgQ0lYfm/wlMTI167dTLpULn5ZXa78QYPo5
-         H4Zsxpr01JOWbKawt3LpUjM393phg/M4wLaO60C3WTB8LMffwYWwmF8b0fc7G6OWGQD9
-         Df3B4c2oVnPNCoUiEiXDeaYlyjn85aCjnlV3FwVLgZIM+XhhD/xgbK8MtsHCq7dbHCbi
-         dUEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795995745; x=1796600545;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2Til04peOjmWa4GA0bMLoxw9E0qwLsgF5lTI1fwNOdc=;
-        b=QlKv7ofe+upv3LOnepYSCcKBNMRpG+AhLNXKFjzx1c7wLzo+p9+1hOMAEUW7hwr3p8
-         7fnHNeszvRMwdhTehOinomdZ04NxwM/46nXns4hXvpYQOoD/ilJNRbbkuhbgAz4N9xTX
-         slJrm39N85AH2F22ky0zRGafLJYsSPbjJAk3CPDF4zjHm1p7aU2t4NYhWx9pdTUjT1gr
-         0LD05KYdkWl4+Hw0CnCnifzHd+JDuZX6RoFd4rRBACgM1ohnAz6QQhgwuhzZDIMJEBjK
-         8vx+4Mm2HDuAWy3AD5MppIkOWUt6RUHpA/4FzIkqqWgRgd+pgO4zd424K626AAw4W6jp
-         7lmw==
-X-Forwarded-Encrypted: i=1; AL+hErGB/0l94+TWj3mRVZsq1TzdadB7ugOMzPyuwIwCjjIan1Aaa0wtuE9jFKjxLGLAGWUA9SAq@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Spe0zvwwZAVfjuP/f+YiW0f1ta4GuI8V7dcgx1AvjAGmWWblx
-	uyBr6OeX7vKRkHkvxiKoT2y8Gg3bAzGlGzWB5BN9hNdgwh2h1KEpbA+CtrD+DS8cZgI=
-X-Gm-Gg: AZFdTZfPp1SGA4eZnk4RKw72xEFOlAjejjhxxiu7B10rHIUVW6ALwY3LZViQZQIIpoB
-	Yx3jiBjlYCwTRHjUXQoUnaUBULz6JQ9+RDCKAm8UlU9eyNZsp6DynSmbE5ByQBN9P49lgaH98nr
-	0pIO7MBhkarnf920RJiRd+laRAHpdXjmIvBXssDCnA2v44XoEpZiGbHZnMDL1zgib0uiQPheKtq
-	e2H/xCcaO1lji/5yqwNsfVlYPsrsX1nqZH6QQJ8i4pOROffyWAzlz79hStFNIE6eWfH2i9bKYQd
-	QihOprcDAWGr6HICP97MHGLBuG1PQGEo+2/0IoExF2rQIwO7bbsKrRjoHvoYN7JEXdzeNSDeThy
-	H7+PvpZPBG0PEYevUZ21S6J8nbSczKUxxUGPSPXGm8IFsiJ/TKB+0SjLrW4IMura8VXEJnBIC6e
-	W+TIYi7wq08cNI8jOFFUutYfwKDEsPP68VfaNAHie2/F4L7lhqyqtUrghosR5SpYMJOHL5rjS5q
-	NSUNX0ZgE6g77AvFtWFh5zF1A5iW1DQD6tYhwi/MYGUttfM+7ZyZnjE/GqmWMBGzG5NpNSXVPHs
-	6Y7S8bCHHhuDwuyA7OHdqk5LugANKAiRQ+ZUPFvtfSYARTIHZHknPgMndtNnSZjQsWkYxF8JHLV
-	rkuHgio+Aan6eN28rJlpLXvZZ7cF6hQ==
-X-Received: by 2002:a05:600c:37c9:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bb888251b4mr560645965e9.32.1795995745030;
-        Sun, 29 Nov 2026 15:42:25 -0800 (PST)
-Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm61150208f8f.42.2026.11.29.15.42.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:42:23 -0800 (PST)
-Date: Sun, 29 Nov 2026 23:42:18 +0000
-From: Qais Yousef <qyousef@layalina.io>
-To: kernel test robot <lkp@intel.com>
-Cc: Ingo Molnar <mingo@kernel.org>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, 
-	Christian Loehle <christian.loehle@arm.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org, 
-	Kayra Cizmeci <kayracizmeci@gmail.com>, Wei Wang <wvw@google.com>
-Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
- imbalanced uclamp_rq
-Message-ID: <awy2AZTSruULXO-e@aerith>
-References: <20261129184052.15594-4-qyousef@layalina.io>
- <20261130065142.jL2yjqPL-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dCXR71hn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796000745; x=1827536745;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=riUZFWjxImRt9DWRtjHHAazZM8MdYtQO+cBp8ufV1OI=;
+  b=dCXR71hnbeZJj3WRilelFKUIVQK4FdBx4BsJDqqGqj/7J1QNh0wP+kz3
+   bSQRx2/wKEbAePdQmRX3oLHCu2R4i5PhSUBdagwXnrCwwiY8hiEXiOrFY
+   2Uk/68EAwZd3QVrTeilZUVX9XNG3CH2oy7JObk9IcejMHa9xkANZpIYeR
+   yV+SpWtT1+RjUqDJ4euc4GJwk5E1AB5rbvtH3/QEJwv5KorKHeNv/iALN
+   N+u/FbHX1dT0bC9MLzO6XYK3YB2e6YJvP9rDDGiewszL3djpRBbdTxRLF
+   SZOBM5HklM49HOEnJX7FP3na4LmPeqjDJalGz4Ziw5gsBKhUz8fqQwmZc
+   g==;
+X-CSE-ConnectionGUID: 0pSv2YYxRESJYJiAy12Oag==
+X-CSE-MsgGUID: ciAtl5vxTcW6Q/vOBB82Dg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4816848"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4816848"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:05:45 -0800
+X-CSE-ConnectionGUID: FY693HxNRESx2Ck3LubYqA==
+X-CSE-MsgGUID: 9mwDNUCkTgaAP8g+k6A3KQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12974101"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa001.jf.intel.com with ESMTP; 29 Nov 2026 17:05:40 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXppp-00000001ZlJ-03Lq;
+	Mon, 30 Nov 2026 01:05:37 +0000
+Date: Mon, 30 Nov 2026 09:05:01 +0800
+From: kernel test robot <lkp@intel.com>
+To: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	linux-phy@lists.infradead.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Thanh Quan <thanh.quan.xn@renesas.com>,
+	Phong Hoang <phong.hoang.wz@renesas.com>,
+	Hai Pham <hai.pham.ud@renesas.com>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Rob Herring <robh@kernel.org>,
+	Tam Nguyen <tam.nguyen.xa@renesas.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
+	Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
+ driver for R-Car X5H
+Message-ID: <20261130085824.jctLCHNP-lkp@intel.com>
+References: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -102,83 +102,88 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130065142.jL2yjqPL-lkp@intel.com>
+In-Reply-To: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
 
-On 11/30/26 07:03, kernel test robot wrote:
-> Hi Qais,
-> 
-> kernel test robot noticed the following build warnings:
-> 
-> [auto build test WARNING on tip/sched/core]
-> [also build test WARNING on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
-> [cannot apply to tip/auto-latest]
-> [If your patch is applied to the wrong git tree, kindly drop us a note.
-> And when submitting patch, we suggest to use '--base' as documented in
-> https://git-scm.com/docs/git-format-patch#_base_tree_information]
-> 
-> url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
-> base:   tip/sched/core
-> patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
-> patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
-> config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/config)
-> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261130065142.jL2yjqPL-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>):
-> 
-> >> kernel/sched/fair.c:7948:6: warning: no previous prototype for function 'task_is_throttled' [-Wmissing-prototypes]
->     7948 | bool task_is_throttled(struct task_struct *p) { return false; }
->          |      ^
->    kernel/sched/fair.c:7948:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
->     7948 | bool task_is_throttled(struct task_struct *p) { return false; }
->          | ^
->          | static 
->    1 warning generated.
-> 
+Hi Marek,
 
-This was also caught by Sashiko. Below should fix it.
+kernel test robot noticed the following build warnings:
 
---->8---
+[auto build test WARNING on phy/next]
+[also build test WARNING on geert-renesas-devel/next soc/for-next linus/master v7.4-rc4 next-20261127]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 479707e252317..ca1c3e2fce9ae 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -7945,7 +7945,6 @@ static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
- static inline void sync_throttle(struct task_group *tg, int cpu) {}
- static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
- static void task_throttle_setup_work(struct task_struct *p) {}
--bool task_is_throttled(struct task_struct *p) { return false; }
- static void dequeue_throttled_task(struct task_struct *p, int flags) {}
- static bool enqueue_throttled_task(struct task_struct *p) { return false; }
- static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
-@@ -7987,6 +7986,11 @@ bool cfs_task_bw_constrained(struct task_struct *p)
- {
- 	return false;
- }
-+
-+bool task_is_throttled(struct task_struct *p)
-+{
-+	return false;
-+}
- #endif
- #endif /* !CONFIG_CFS_BANDWIDTH */
- 
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 40a39f0a2731b..ca2fefb0450e3 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -623,6 +623,7 @@ static inline int sched_group_set_idle(struct task_group *tg, long idle) { retur
- struct cfs_bandwidth { };
- 
- static inline bool cfs_task_bw_constrained(struct task_struct *p) { return false; }
-+static inline bool task_is_throttled(struct task_struct *p) { return false; }
- 
- #endif /* !CONFIG_CGROUP_SCHED */
+url:    https://github.com/intel-lab-lkp/linux/commits/Marek-Vasut/phy-renesas-Add-Renesas-Multi-Protocol-PHY-driver-for-R-Car-X5H/20261129-183704
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/phy/linux-phy.git next
+patch link:    https://lore.kernel.org/r/20261129173739.282027-2-marek.vasut%2Brenesas%40mailbox.org
+patch subject: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
+config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261130/20261130085824.jctLCHNP-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130085824.jctLCHNP-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130085824.jctLCHNP-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:455:13: warning: variable 'tx_ack' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+     455 |         } else if (priv->num_lanes[phy->id] == 8) {
+         |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:466:11: note: uninitialized use occurs here
+     466 |         return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
+         |                  ^~~~~~
+   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:455:9: note: remove the 'if' if its condition is always true
+     455 |         } else if (priv->num_lanes[phy->id] == 8) {
+         |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:445:20: note: initialize the variable 'tx_ack' to silence this warning
+     445 |         u32 rx_ack, tx_ack;
+         |                           ^
+         |                            = 0
+   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:584:12: warning: unused function 'mp_phy_suspend' [-Wunused-function]
+     584 | static int mp_phy_suspend(struct device *dev)
+         |            ^~~~~~~~~~~~~~
+   drivers/phy/renesas/phy-rcar-gen5-mpphy.c:635:12: warning: unused function 'mp_phy_resume' [-Wunused-function]
+     635 | static int mp_phy_resume(struct device *dev)
+         |            ^~~~~~~~~~~~~
+   3 warnings generated.
+
+
+vim +455 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
+
+   441	
+   442	static int mp_phy_read_poll_pcie4(struct phy *phy)
+   443	{
+   444		struct mp_phy_priv *priv = phy_get_drvdata(phy);
+   445		u32 rx_ack, tx_ack;
+   446	
+   447		if (priv->num_lanes[phy->id] == 2) {
+   448			tx_ack = readl(priv->base + MPPHY_PXTXREQ(2 * phy->id));
+   449			rx_ack = readl(priv->base + MPPHY_PXRXREQ1(2 * phy->id));
+   450		} else if (priv->num_lanes[phy->id] == 4) {
+   451			tx_ack = readl(priv->base + MPPHY_PXTXREQ(2 * phy->id)) &
+   452				 readl(priv->base + MPPHY_PXTXREQ((2 * phy->id) + 1));
+   453			rx_ack = readl(priv->base + MPPHY_PXRXREQ1(2 * phy->id)) &
+   454				 readl(priv->base + MPPHY_PXRXREQ1((2 * phy->id) + 1));
+ > 455		} else if (priv->num_lanes[phy->id] == 8) {
+   456			tx_ack = readl(priv->base + MPPHY_PXTXREQ(0)) &
+   457				 readl(priv->base + MPPHY_PXTXREQ(1)) &
+   458				 readl(priv->base + MPPHY_PXTXREQ(2)) &
+   459				 readl(priv->base + MPPHY_PXTXREQ(3));
+   460			rx_ack = readl(priv->base + MPPHY_PXRXREQ1(0)) &
+   461				 readl(priv->base + MPPHY_PXRXREQ1(1)) &
+   462				 readl(priv->base + MPPHY_PXRXREQ1(2)) &
+   463				 readl(priv->base + MPPHY_PXRXREQ1(3));
+   464		}
+   465	
+   466		return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
+   467	}
+   468	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
