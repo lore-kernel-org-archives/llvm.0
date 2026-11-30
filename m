@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082471;
-	b=Lo2g4REglR5yzo7xJgrAjZifO9rudCmV+NXoT6VUlhunl7mSd8pap3K5LgSjDY24UqWN
-	 0BCi4cMHdexYe1vtsWMOz55YcssGqB7TuBSHuyn4ZJITBGPfBP7wi8I7izSC/AAhgOU7V
-	 YzVFTIXexSsm4wqRxpsgCzzEOzXMsgTym2FJ/MXap+aZU4Mf4cjCIqnvZccGLVGz74cFi
-	 xBgBCZcDWwG6W94knKBAu6FMr9lKVJ/yTg5qn/WkPh3MV1BjlMZ3kqevEF78bdaIFvHZp
-	 4gOj/Vod6F25aKOumxgmWhW82oVGvscWIq80h7LxXTwslf5iSZimn8xZNu+2467nm5w==
+	t=1796082473;
+	b=GCTa8zmj3PUlT5/eMzl0WQT2qKhfBKLxyxlmgxfSQ8Z6abezBQJQdDsp2GkrrfgvHk2T
+	 txLjg52mj/6tj7jb7p9ZU6nY96AurgZ5Ok9Ac/PIzY6Cjoeg06VB7ce3m+/IRyjSdxZkE
+	 nSdJ+2i1nwPK3fgzGW3HulF/Yp2QneexJGzlArFFSEUQdAJpukNFGGC1s+4+I8jXkXnWb
+	 EfoZO61enwogx9KEcDBad2KAJ0/U/TRZ9Fh6RfG4gK8s6RwsFxjqtiZJhvvB0tWWvTAQF
+	 26hFejEoEOetCDY6Uhm4an0lSRGqi6H0DhlRT+TSwT3MQrcGguSAgFv32eIBbJ1v3Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082473;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8isanyi8GUDpGWv/+53wK4c8mXSTJRB6YEiizcbrlcU=;
-	b=Y6VVrKqqEjJBrYl94ZciMMZPIAPhZrE9JK3WhrH6i1sypYyL1FHj696aHcmzpmR1ZNzC
-	 DAIiKJhEWPN4eLH8+UgyiP5B5Rbot3KTB6qQIXREWEMBqHVHvBhuSlfFgfCC+exnt2esg
-	 SBfE7XajLeI037Z/E4pg6fJDrfnnkWyuh07iOR0TBF2pdjDVL7cpe2H+bx5QTw/e5tjAx
-	 SReuqGaSqhBR1/jCRBTf5nxcfYrlYTbddcYDt6M9C9nA7M1FIN9UBP7NxEFm/3OQ1TwAc
-	 fVIf9GcDE4+iZ9RdqEOhO78hZmh1nVk6xIRSbfj2OjblStQwqR0Jx/wIZoaQMIXa6SA==
+	bh=jyKKxd1maa3F9Oi1WBVTuWcwZabBuobyC5JUKTTjgEs=;
+	b=Pg+wdsobpnFfoGH4ttLIsqRc8FP6qnMx6It6sToCWHVUagYtMBUjX3cZQ9c9HNpMgrYr
+	 cVh7QV49yCYeKvlA6f2rMUa8l5B6HnoDuqQ2/BDEFJUJmLnW8GNSXt6WpAvtDAz7Qqh1J
+	 +HybfW/brMOp0+VDfIHQRB1tFVJ+8rhU39HxQSqc/hpcd8RRvILrVAMUgMyNo2U3DmBBr
+	 Bfzs2cPrWv8xzwj/TevfA+EUfC2qg4B4L/G4cjD4VfVSQBHLpyY57mrrcM857Hvn93y50
+	 qHlwcDhR/05ZcKxwjFIBWovgpToitvzb1s4A4dO0wdk1BeIovKuDMzsfC70T9xN70YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATtiFFhH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmlQxSPJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EDF606A33D;
-	Mon, 30 Nov 2026 23:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C7F606A32E;
+	Mon, 30 Nov 2026 23:47:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATtiFFhH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EEB1F000C1;
-	Mon, 30 Nov 2026 23:47:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmlQxSPJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A941F00927;
+	Mon, 30 Nov 2026 23:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082471;
-	bh=8isanyi8GUDpGWv/+53wK4c8mXSTJRB6YEiizcbrlcU=;
+	s=k20260515; t=1796082473;
+	bh=jyKKxd1maa3F9Oi1WBVTuWcwZabBuobyC5JUKTTjgEs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ATtiFFhHVC+A6AxgsTJ9FxL3Eoa82dUcbDXtL0AJgIxK2FHrGv8cAWuBmhbjl7qeS
-	 Svthwob3BRHA0kkSwRMC4Y0GoRuECnZ9q1M8VE09WZWHOTAOVLLhI7SDA0neeGlo+V
-	 0No3BnPv8PldKHQjvjTguSB9f1b+oBMOPSwarEwaot9pVQKNadbPJ2XbszmkvSBN1J
-	 MgakOKp+CvahVpn/VOlgOT+1rlm3JH4wscXU1lBNquDD+bcKbuuBwu6M4nt2QdGOEy
-	 Nqc1fBdI+wGNcRWR5m3hQWjtcSAzY9i5c19y/J4caF1agq63HiVkV67tjOR7Vww2SE
-	 KOAt6jTaxz7Sg==
-Subject:
- Re: [PATCH net-next v23 09/15] net: phylink: support late PCS provider attach
+	b=dmlQxSPJNhwqAl0DkLsbfVgTRfFCaH6VVPf8Lf9t4wYvYk2sApzDcvEIh4m+8HPEk
+	 OlZ1k1A0rKDuZ/9up6WAps+LtWf3mRDoiV+38HewePL00LYjF/dPsg731D+R9uTUTv
+	 6YDc8PhyH6MEQmVtQWtv1Xxig2XB9A6/PN/frjeGg26O53mHZQBKBDNHkbGGwjELqF
+	 aYYAPCxUEPyn4Ei0RhtYpoaWDiI/WrKl3df4WvBcjtEwJz6uPgNoWgDGpY0ZKbAdNJ
+	 /yB/w0ce9johMI9E0SgIajzzHykFO3jQZuZ5XnGrSTxZ5N3St6RgXgh36wGyyoHZSL
+	 hwFw0Q6M4X9Uw==
+Subject: Re: [PATCH net-next v23 10/15] net: Document PCS subsystem
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:47:48 +0000
-Message-ID: <179608246894.3146.869946902212130641@kernel.org>
-In-Reply-To: <20261129230558.612526-10-ansuelsmth@gmail.com>
-References: <20261129230558.612526-10-ansuelsmth@gmail.com>
-X-sashiko-severity: High
+Date: Mon, 30 Nov 2026 23:47:51 +0000
+Message-ID: <179608247135.3146.5515172354102212593@kernel.org>
+In-Reply-To: <20261129230558.612526-11-ansuelsmth@gmail.com>
+References: <20261129230558.612526-11-ansuelsmth@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: llvm@lists.linux.dev
@@ -75,7 +74,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,275 +82,250 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: phylink: phylink_parse_supported_interfaces() keeps
-  unavailable PCS modes
-- [High] net: phylink: phylink_create() fails for in-band links with late
-  PCS
-- [Medium] The late-PCS SFP recovery added by this patch only covers
-  modules with caps->may_have_phy == false.
-- [Medium] phylink_sfp_module_insert()
-  (drivers/net/phy/phylink.c:4820-4826) now returns -EAGAIN for a non-…
-- [Medium] net: phylink: stale sfp_cage_port capabilities after late PCS
-  attach
+- [Medium] The consumer example in Documentation/networking/pcs.rst
+  (mac_setup_phylink, lines ~137-147) sets config->num_possible_pcs =…
+- [Medium] pcs.rst (lines 72-73) says ``supported_interfaces`` "describes
+  all interface modes supported by the MAC, whereas ``pcs_interfaces``…
+- [Low] pcs.rst (lines 68-70) says "A PCS is considered eligible when the
+  requested interface mode is present in both ``pcs_interfaces`` in…
+- [Low] The 'Late PCS registration handling' section of pcs.rst
+  misdescribes the implementation in several places, and some cross-…
+- [Low] pcs.rst line 165 says "Ownership of PCS is held by phylink." Read
+  as a lifetime statement, this contradicts the implementation and the…
 
 --
 
-net: phylink: support late PCS provider attach
+net: Document PCS subsystem
 
-This adds a FWNODE_PCS_PROVIDER_ADD notification. With it, a phylink
-instance can pick up a PCS provider that registers after phylink_create(),
-and it then refreshes supported_interfaces and link capabilities. Optical
-SFP insertion is deferred with -EAGAIN when the module's only usable
-interfaces need a PCS, and the insertion is retried once a PCS is added.
+This commit adds Documentation/networking/pcs.rst. It documents the new
+PCS subsystem, the fwnode producer/consumer API and how phylink handles
+late PCS registration. It also updates the sfp-phylink migration guide to
+use num_possible_pcs and fill_available_pcs instead of mac_select_pcs.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 6dde0eae0e73a..3471ba8d5ba6f 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-
-[ ... ]
-
-> @@ -4789,6 +4817,14 @@ static int phylink_sfp_module_insert(void *upstream,
->  	ASSERT_RTNL();
->  
->  	caps = sfp_get_module_caps(pl->sfp_bus);
-> +	/* A late PCS may provide the module's only usable interface */
-> +	if (!caps->may_have_phy &&
-> +	    !bitmap_intersects(caps->interfaces, pl->supported_interfaces,
-> +			       PHY_INTERFACE_MODE_MAX) &&
-> +	    bitmap_intersects(caps->interfaces, pl->config->pcs_interfaces,
-> +			      PHY_INTERFACE_MODE_MAX))
-> +		return -EAGAIN;
-
-[Severity: High]
-Can this condition ever evaluate to true?
-
-phylink_parse_supported_interfaces() starts from a copy of
-pl->config->supported_interfaces. It then ORs in pcs_interfaces modes
-for each PCS on pl->pcs_list, and it never removes anything.
-
-Documentation/networking/pcs.rst describes the two masks this way:
-config->supported_interfaces lists every mode the MAC supports, and
-config->pcs_interfaces is the subset of those that need a PCS.
-airoha_setup_phylink() follows that and copies supported_interfaces
-into pcs_interfaces.
-
-If pcs_interfaces is a subset of config->supported_interfaces, every
-PCS-required mode is always set in pl->supported_interfaces, whether
-or not pl->pcs_list is empty. A module interface that intersects
-pl->config->pcs_interfaces then also intersects
-pl->supported_interfaces, so the -EAGAIN branch can never be taken.
-An optical module inserted before its PCS provider probes is
-configured immediately instead of being deferred.
-
-Validation does not catch this either. phylink_validate_mac_and_pcs()
-searches pl->pcs_list when the interface is in pcs_interfaces. If no
-PCS matches, it leaves pcs NULL and validates against the MAC
-capabilities alone. phylink_sfp_config_optical() can therefore select
-and configure a PCS-required interface with no PCS attached.
-
-The same applies when the attached PCS supports only some of the
-modes. For example, the airoha USB PCS tops out at 2500BASE-X, while
-the MAC sets 10GBASE-R and USXGMII in both masks.
-
-The comment in phylink_parse_supported_interfaces() suggests the
-intent is to advertise PCS-only modes only once a PCS can serve them.
-Which contract is intended here? If pcs_interfaces may overlap
-config->supported_interfaces, should that overlap be masked out of the
-initial copy? And should phylink_validate_mac_and_pcs() fail when no
-PCS on pl->pcs_list accepts a pcs_interfaces mode?
-
-[Severity: Medium]
-Does late PCS attach also cover modules that have caps->may_have_phy set?
-
-Copper modules (1000BASE-T/SGMII, 10GBASE-T) and quirked fibre modules
-skip this deferral and return 0. Their interface setup happens later in
-SFP_S_INIT_PHY, after the netdev is up.
-
-Suppose the PCS-only host mode (SGMII, for example) is still missing from
-pl->supported_interfaces at that point. One of two things happens. In the
-first case, phylink_sfp_connect_phy() takes a snapshot:
-
-    phy_interface_and(phy->host_interfaces, phylink_sfp_interfaces,
-                      pl->supported_interfaces);
-
-and phylink_sfp_config_phy() then fails. In the second case, no PHY is
-found, so phylink_sfp_module_start() falls through to:
-
-    ret = phylink_sfp_config_optical(pl);
-    if (ret)
-        goto del_mod_port;
-
-which fails with "unsupported SFP module: no common interface modes".
-Either way, sfp_sm_main() moves the socket to SFP_S_FAIL.
-
-When the PCS provider registers later, the path is
-phylink_update_pcs()->phylink_sfp_retry_module()->sfp_retry_module(),
-and sfp_retry_module() only acts in WAITDEV:
-
-    if (sfp->sm_mod_state == SFP_MOD_WAITDEV)
-        __sfp_sm_event(sfp, SFP_E_UPSTREAM_RETRY);
-
-These modules are already past WAITDEV, so nothing retries them. The link
-stays down until ifdown/ifup or a re-plug.
-
-These modules behave the same as before the patch, and the commit message
-limits the deferral to optical modules. Is this gap intended, given that
-the goal is late PCS provider attach?
-
-[Severity: Medium]
-What happens to the module if a suitable PCS never shows up?
-
-This check only uses the static config->pcs_interfaces mask. It does not
-check that a provider exists, or that any PCS supports the module's
-interface. On -EAGAIN, sfp_sm_module() leaves the module in
-SFP_MOD_WAITDEV:
-
-    err = sfp_module_insert(sfp->sfp_bus, &sfp->id,
-                            sfp->quirk);
-    if (err == -EAGAIN)
-        break;
-
-WAITDEV is entered with sfp_sm_mod_next(sfp, SFP_MOD_WAITDEV, 0), so no
-timer is armed. A retry can come from only two places. One is
-phylink_update_pcs():
-
-    if (rescan && added && ret > 0)
-        phylink_sfp_retry_module(pl);
-
-The other is phylink_pcs_finish_init() when an update is pending. Both
-need a PCS to be added to this phylink instance.
-
-A suitable PCS may never arrive. The PCS driver may not be built, may fail
-to probe, or may be missing from DT. A PCS may also attach without
-supporting the module's interface, and then every retry returns -EAGAIN
-again.
-
-In those cases the module stays in WAITDEV indefinitely, TX_DISABLE stays
-asserted and high-power mode is never enabled. Nothing is logged.
-
-Before this patch the same module failed in phylink_sfp_config_optical()
-with "unsupported SFP module: no common interface modes" and moved to
-SFP_MOD_ERROR.
-
-This branch can only trigger when the MAC leaves PCS-required modes out of
-config->supported_interfaces. A MAC such as airoha copies
-supported_interfaces into pcs_interfaces, so it cannot reach it.
-
-Could a message be logged when insertion is deferred here? Alternatively,
-could the old error path be kept for the case where no PCS can provide the
-interface?
+> diff --git a/Documentation/networking/pcs.rst b/Documentation/networking/pcs.rst
+> new file mode 100644
+> index 0000000000000..03b7de73a1065
+> --- /dev/null
+> +++ b/Documentation/networking/pcs.rst
+> @@ -0,0 +1,257 @@
 
 [ ... ]
 
-> @@ -2672,10 +2690,12 @@ static int phylink_update_pcs(struct phylink *pl, bool rescan)
->  	}
->  
->  	mutex_unlock(&pl->state_mutex);
-> -	if (rescan) {
-> +	if (resolve) {
->  		if (phydev)
->  			mutex_unlock(&phydev->lock);
->  		mutex_unlock(&pl->phydev_mutex);
-> +		if (rescan && added && ret > 0)
-> +			phylink_sfp_retry_module(pl);
->  		rtnl_unlock();
->  	}
->  
+> +A PCS is considered eligible when the requested interface mode is present
+> +in both ``pcs_interfaces`` in :c:struct:`phylink_config` struct and
+> +``supported_interfaces`` in :c:struct:`phylink_pcs` struct.
+
+[Severity: Low]
+Is this eligibility rule complete? phylink_validate_pcs_interface() in
+drivers/net/phy/phylink.c treats an empty PCS mask as a wildcard:
+
+    if (phy_interface_empty(pcs->supported_interfaces))
+        return 0;
+
+phylink_parse_supported_interfaces() also skips the AND in that case:
+
+    if (!phy_interface_empty(pcs->supported_interfaces))
+        phy_interface_and(pcs_interfaces, pcs_interfaces,
+                          pcs->supported_interfaces);
+
+So a provider that leaves supported_interfaces empty gets selected for every
+mode in pcs_interfaces, not for none of them.
+
+Could this paragraph, and maybe the struct phylink_pcs kernel-doc, mention
+the empty-mask behaviour?
+
+> +``supported_interfaces`` describes all interface modes supported by the MAC,
+> +whereas ``pcs_interfaces`` identifies the subset that require PCS selection.
 
 [Severity: Medium]
-Is the SFP cage port refreshed when a late PCS extends
-pl->supported_interfaces?
+Does this match how phylink builds pl->supported_interfaces?
 
-phylink_register_sfp() runs inside phylink_create() and calls
-phylink_create_sfp_cage_port(). That function sets the cage port's
-masks once, from the supported_interfaces that exist at that point:
+The previous paragraph names supported_interfaces in struct phylink_pcs. The
+kernel-doc in include/linux/phylink.h describes that field as the modes
+"supported by this PCS", not by the MAC.
 
-    phy_interface_and(port->interfaces, pl->supported_interfaces,
-                      phylink_sfp_interfaces);
-    phy_port_update_supported(port);
+The model also seems to be the opposite of what the code expects.
+phylink_parse_supported_interfaces() assumes PCS-only modes are absent from
+config->supported_interfaces:
 
-This runs before phylink_pcs_finish_init() and before any
-FWNODE_PCS_PROVIDER_ADD notification can be handled.
+    phy_interface_copy(pl->supported_interfaces,
+                       pl->config->supported_interfaces);
 
-When the PCS appears later, phylink_update_pcs() and
-phylink_pcs_finish_init() rebuild pl->supported_interfaces with
-phylink_parse_supported_interfaces() and then call
-phylink_sfp_retry_module(). The interfaces and supported masks of
-pl->sfp_cage_port are never recomputed, so they keep the pre-PCS
-values.
+    /*
+     * Only add PCS-supported modes that phylink will select a PCS for.
+     * Otherwise, phylink may accept a PCS-only mode and configure it without
+     * a PCS.
+     */
 
-The module deferred by the new -EAGAIN check is, by construction, one
-whose caps->interfaces do not intersect the old
-pl->supported_interfaces. They therefore do not intersect the cage
-port's interfaces either. When the retried module reaches
-phylink_sfp_module_start(), phylink_add_sfp_mod_port() does:
+phylink_sfp_module_insert() only defers when the module's interfaces miss
+pl->supported_interfaces:
 
-    phy_interface_and(interfaces, pl->sfp_cage_port->interfaces,
-                      caps->interfaces);
-    phy_caps_linkmode_filter_ifaces(port->supported, caps->link_modes,
-                                    interfaces);
+    if (!caps->may_have_phy &&
+        !bitmap_intersects(caps->interfaces, pl->supported_interfaces,
+                           PHY_INTERFACE_MODE_MAX) &&
+        bitmap_intersects(caps->interfaces, pl->config->pcs_interfaces,
+                          PHY_INTERFACE_MODE_MAX))
+        return -EAGAIN;
 
-The result is an empty interfaces mask, and pl->mod_port->supported
-ends up with no link modes. The cage port also never gains the
-PCS-backed interfaces and link modes. The phy_port topology that
-userspace sees then does not match the link that is actually running.
+This paragraph makes pcs_interfaces a subset of config->supported_interfaces,
+and the mac_setup_phylink() example below sets USXGMII in both masks. In
+that case USXGMII is always in pl->supported_interfaces.
 
-Should the cage port masks be recomputed wherever
-phylink_parse_supported_interfaces() runs after the SFP bus has been
-registered? Or should phylink_add_sfp_mod_port() derive its mask from
-the current pl->supported_interfaces instead?
+Wouldn't that mean three things?
+
+- The -EAGAIN deferral and the sfp_upstream_retry_module() retry described
+  in the late registration section can never trigger.
+- phylink_validate_mac_and_pcs() accepts USXGMII without a PCS.
+- phylink_major_config() then fails with "couldn't find a PCS".
+
+Step 13 of sfp-phylink.rst still tells readers to fill supported_interfaces
+with what "your MAC and all PCS associated with this MAC are capable of",
+which points the same way.
 
 [ ... ]
 
-> @@ -2797,7 +2821,8 @@ static void phylink_pcs_finish_init(struct phylink *pl)
->  		mutex_lock(&phy->lock);
->  	mutex_lock(&pl->state_mutex);
->  
-> -	if (pl->pcs_state == PCS_STATE_INIT_PENDING) {
-> +	pending = pl->pcs_state == PCS_STATE_INIT_PENDING;
-> +	if (pending) {
->  		phylink_parse_supported_interfaces(pl);
->  		phylink_update_capabilities(pl, &pl->link_config);
->  	}
+> +      // Parse possible PCS and fill num_possible_pcs
+> +      config->num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(&netdev->dev));
+> +      config->fill_available_pcs = mac_fill_available_pcs;
+> +
+> +      __set_bit(PHY_INTERFACE_MODE_INTERNAL, config->supported_interfaces);
+> +      __set_bit(PHY_INTERFACE_MODE_SGMII, config->supported_interfaces);
+> +      __set_bit(PHY_INTERFACE_MODE_1000BASEX, config->supported_interfaces);
+> +      __set_bit(PHY_INTERFACE_MODE_USXGMII, config->supported_interfaces);
+> +
+> +      // PCS required only for USXGMII
+> +      __set_bit(PHY_INTERFACE_MODE_USXGMII, config->pcs_interfaces);
+> +
+> +      phylink = phylink_create(config, //...
 
-[Severity: High]
-What happens on an in-band link whose initial interface needs a PCS
-that has not registered yet?
+[Severity: Medium]
+What happens with this example when fwnode_phylink_pcs_count() returns 0?
+That happens when the node has no pcs-handle. It also always happens with
+CONFIG_FWNODE_PCS=n, where the stub is:
 
-Consider a MAC that leaves the PCS-required mode out of
-config->supported_interfaces, which is the case late attach is meant
-for. phylink_create() calls phylink_update_pcs(pl, false) while
-pl->pcs_list is still empty. As a result, pl->supported_interfaces
-does not contain pl->link_config.interface.
+    static inline unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+    {
+        return 0;
+    }
 
-phylink_create() then calls phylink_parse_mode(). For MLO_AN_INBAND
-(managed = "in-band-status" or config->default_an_inband, the usual
-setup for SFP cages), this reaches phylink_parse_inband_capabilities().
-There, __phylink_validate() returns early:
+fill_available_pcs and pcs_interfaces are still set unconditionally, so
+phylink_create() rejects the configuration:
 
-    if (!test_bit(state->interface, interfaces))
-        return -EINVAL;
+    if (has_pcs_interfaces != has_pcs_callback ||
+        has_pcs_interfaces != has_pcs_count) {
+        dev_err(config->dev,
+                "phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
+        return ERR_PTR(-EINVAL);
+    }
 
-phylink_parse_mode() propagates the error, and phylink_create() jumps
-to unregister_pcs_notify. This happens before phylink_register_sfp(),
-before phylink_pcs_finish_init(), and before any
-FWNODE_PCS_PROVIDER_ADD can be handled. The INIT_PENDING handling
-added here therefore never gets to run. If the provider probes after
-the MAC, or concurrently with phylink_create(), the MAC probe simply
-fails.
+A driver that copies this example would then fail to probe, even for SGMII,
+1000BASE-X and INTERNAL, which the example says need no PCS. PHYLINK does
+not select FWNODE_PCS.
 
-The same early return also affects the generic branch of
-phylink_update_capabilities() during the initial phylink_update_pcs().
-That branch fills pl->supported with linkmode_fill() and copies it
-into config->advertising. __phylink_validate() then bails out before
-masking anything, and pl->advertising is saved as all ones.
+Should the example set the PCS fields only when the count is non-zero? Should
+the text say that all three fields must be left unset when no PCS is
+described?
 
-Should phylink_parse_mode() tolerate an interface that is in
-config->pcs_interfaces but not yet backed by a PCS, and defer the
-in-band capability parsing until a PCS attaches? Or is late PCS attach
-not meant to support in-band links? If so, could the commit message
-say that?
+The example also takes the fwnode from &netdev->dev. It doesn't say that the
+netdev needs an fwnode assigned, so a count of 0 is more likely.
+
+Step 12 in sfp-phylink.rst only asks for num_possible_pcs and
+fill_available_pcs. Could it also mention pcs_interfaces? Following that
+step alone hits the same -EINVAL.
+
+[ ... ]
+
+> +The ``fill_available_pcs`` callback is called on :c:func:`phylink_create`
+> +and on provider notification and can be called multiple times.
+> +It's used to compose the available PCS list at the time of calling and
+> +will be called again when a PCS provider is released or a new one is attached.
+> +Ownership of PCS is held by phylink.
+
+[Severity: Low]
+Is the last sentence accurate? The fwnode_pcs_add_provider() kernel-doc in
+include/linux/pcs/pcs-provider.h, which this page renders in its API
+Reference, says the opposite:
+
+    * A PCS object belongs to one provider and must remain valid until that
+    * provider is removed.
+
+phylink never allocates, refcounts or frees struct phylink_pcs.
+phylink_add_pcs() only links the PCS into pl->pcs_list and sets
+pcs->phylink. fwnode_pcs_free_provider() only unlinks provider_list.
+
+If the intent is that phylink tracks which instance a PCS is attached to,
+could the sentence say that? As written, a provider author could free the PCS
+before fwnode_pcs_del_provider() runs, which would leave a dangling pointer
+in pl->pcs_list.
+
+[ ... ]
+
+> +Late PCS registration handling
+> +------------------------------
+> +
+> +It's possible that a PCS becomes available after the MAC finished probing.
+> +Contrary to the usual producer/consumer implementation, when a PCS is not
+> +registered and can't be found, the fwnode parser helper returns ``-ENODEV``
+> +instead of ``-EPROBE_DEFER``.
+
+[ ... ]
+
+> +The PCS fwnode implementation provides a notifier to which each phylink
+> +instance with a non-empty ``pcs_interfaces`` in :c:type:`phylink_config`
+> +registers. When a new PCS provider is registered, the notifier is called
+> +triggering the :c:func:`pcs_provider_notify` function.
+> +
+> +On receiving a PCS provider event, :c:func:`pcs_provider_notify` will
+> +reprase the available PCS by calling the ``fill_available_pcs`` callback
+> +and update the internal PCS list for the phylink instance with both the
+> +removed and the newly available PCS and a phylink major config is forced.
+
+[ ... ]
+
+> +In an SFP scenario, with no currently usable interface, phylink defers module
+> +insertion with ``-EAGAIN`` if the module supports an interface listed in
+> +``pcs_interfaces`` and the SFP socket waits with its transmitter disabled.
+> +After phylink adds a PCS to its list and refreshes its interface mask, it
+> +calls ``sfp_upstream_retry_module()`` and if there is usable interface,
+> +the SFP the module insertion is retried.
+
+[Severity: Low]
+A few statements in this section don't seem to match the implementation.
+
+fwnode_phylink_pcs_parse() doesn't return -ENODEV for an unregistered PCS.
+It skips those references and returns the number it found. It returns
+-ENODEV only when pcs-handle is absent, and the !CONFIG_FWNODE_PCS stub
+returns -EOPNOTSUPP. Was fwnode_pcs_get() the helper meant here?
+
+A major config isn't forced on every provider event. phylink_pcs_changed()
+only forces one when a major config was already pending or had failed:
+
+    if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state) &&
+        (pl->force_major_config || pl->major_config_failed)) {
+        pl->force_major_config = true;
+        pl->link_failed = true;
+    }
+
+During init it only marks PCS_STATE_INIT_PENDING, so adding a PCS to a
+working link doesn't trigger a reconfiguration.
+
+The SFP deferral in phylink_sfp_module_insert() also requires
+!caps->may_have_phy, so modules that may carry a PHY are never deferred.
+Should that condition be mentioned here?
+
+Some cross-references won't resolve:
+
+- pcs_provider_notify() is a static function in phylink.c, and no kernel-doc
+  directive pulls it in.
+- In step 12 of sfp-phylink.rst, num_possible_pcs and fill_available_pcs are
+  members of struct phylink_config, so the :c:var: and :c:func: roles won't
+  resolve them.
+
+There are also some typos:
+
+- "reprase" should be "reparse".
+- "the SFP the module insertion is retried" has a doubled "the".
+- There are doubled spaces in "helper  function" and "for  that".
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
