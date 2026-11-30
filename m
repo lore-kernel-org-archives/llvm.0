@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068583;
-	b=RoeJ25nEKFn/Q914TPsN6aLkXBfhj8RIPPTHJYEMQ91CeWzyakub2+r8tvo7U43F3Z3L
-	 9n2SEmC+xJSpx7nqW7p2X6dNKCRx0okw96xRhUbQvwbgNrjfhOBpcdJTOvmv4fUxhAC/3
-	 CBvymox0DzAK3RD2fXoEdlfwZSsQE/3AtKjIgZhDf6gGwtF6eW3zJlsLfc0Q1qmdYfZRg
-	 s05FQxs1oATldMhb8Q0fe0az3PGO7TmadHi0JBBBz6TNI2kPdwVorOXPD2sCay26mTrI4
-	 PRPElzAOHG/bopVIxBYPDFNkI8R3CzHis6MAXilKBoAO9/DPHKlKD5JXXmcCLE0fRhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068583;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=PAqt7CeL/AWFt/cV313V3J8oVEk2M/w0AIpRZVBMsYU=;
-	b=J6LMG2wYw+mDo6xD+na0c7wh8cGYWXZ52WFMgucqOJy+iEgahrIhEDG+7q7uNjjjHw9h
-	 bLfX/Q3KI55FRtIx1I60O663W0yV2/Ht0q2iOlot+WimNeZRyqAOJUOJLm/xxGnlhwTuD
-	 f6dmn3sAZrZ6B2RcXLG+e+E9Ypl/XdrHDqW2WK6UoYqv/1XkyBpubgfNeXJ2WR1E/BxZC
-	 nY4QW5gehgaTpW32P6Z13MakEFUTAAk/Rfw9dSWPFRWJQMxlJj5FPUZpRD5/w9FWoYjFw
-	 QaOnfRcbau2cVsshoRAN1y2vnypzFzF+vQJT6bnTZATuvTWJ9NTzvaTWkWUgOSeJ15w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHDclfta;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796068999;
+	b=iISFODA0TpWVsAwXaZhSKBI8LJOq2mXaJI49f210Gu9gK1zozGdZHlDgAKiH8BG6gKD9
+	 QDpQCFSdddzYRatMwMRv4knSWGcLeXICqoJpPO/BrccKCm+W4hdj4qGtvHAYB+raEha1Y
+	 fUyKeGC9WfHOCMy013Gs68KEh+fNoHVgHifStHPUWaxb2118UbUTkE547v5eBwm3Vhwz5
+	 EuBYGqnWuC3rurhzdlMECzFxZLyoD+IRXGd/f2EULq/kL3z/GQp1yBJoiydfBlUpPWWSC
+	 U6xdPU9kBREt1qNj6oyuHuz9Uj+htUfSAQ8oS8zv2vBV0HtO5E/gMKh0GIFKaAvePkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
+	b=TkOl7b1Ey44nh0k9ifIKoWnOUf31sZqmKy5q7h+XmrNHewmWoFvFc1mLfL0THIXA/X/j
+	 M5XBboPMAhXpIy83XVJZaiAMtpESfT9+lnUX1YCLmbLP8vscmGqM1xNqdvuf9/EoNaSAL
+	 0+LThnuyMo96kvu47hokNYgpy9sqxTDWtlJkH6xaIXjFbfnEUgPJxDMBLiJiwet4i8VHJ
+	 QAFAji8h2/UqAZQPNzr1HC+uG2oQd2lMTKgTrp/AUh2iZLSU9KmQ+dUspc5n/FZ3ECDL1
+	 dHGHddcdP3R1aveZ1LvIS4/AP5/qXTYrpTytnis9fkOhkMaHACchwc0sKooeP4x1GHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrBYoP6e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA79606A33A
-	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 19:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0F4606A31A
+	for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 20:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0F4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHDclfta
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8111F0089F;
-	Mon, 30 Nov 2026 19:56:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068583;
-	bh=PAqt7CeL/AWFt/cV313V3J8oVEk2M/w0AIpRZVBMsYU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SHDclftaG08EVef2m3HssWfMTVEOf+9efNXLD/w8hhkFwfd/n+X8U1x7Url0NIhyN
-	 1s9F1ppC8IQugh2Jz3b8rZ5MD7Plr+T9cVCectkCLZEbhMHZ/EqpUc6P1QkCot9i89
-	 4PtISYWrxjH8j1dElr0JfRCqiIYcAI8d2A2VwewgL7RViziz/XnWoztItpSmvxK43P
-	 XFpKCd8CgjDplkTQ/RQXfCpkvqHd6UtiNwmNNHX+jlbTy4VYJuoHq5LPcUa5Aktpgc
-	 osV9tH7bruq0Vwjpg8+OtYs5UcU8mpPO0dqO17cJNk7fwVgsEmNde9iIIdne8I7pAO
-	 d/6or1YlrPGHA==
-Date: Mon, 30 Nov 2026 12:56:18 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Alex Deucher <alexdeucher@gmail.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Frank Min <Frank.Min@amd.com>, Likun Gao <Likun.Gao@amd.com>,
-	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH] drm/amdgpu: Initialize data to NULL in
- imu_v13_0_program_rlc_ram()
-Message-ID: <20261130195618.GA1098533@ax162>
-References: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
- <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrBYoP6e
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-703e2625ce6so410083eaf.0
+        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 12:03:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796068998; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B4by2k0SpYjCdFbS3Z3sHCkIIy8IkdOZ2xwi4z1pZhIvsZ5nNYxx4F1Wlxoft+mXD8
+         3jGef20XCnRnTw7BESZz9isTWSYslymA21jcATlpaZOtC5bs1t4v3TvK9HNe5VYeYcdf
+         g6+nYlJCwZUFA+mgonbbml9pMrpZav8fgNruOVvX1Cwud1Fm65XgJjzYKWT+pDLJsYLq
+         rLVcHDYewihvlp2icaxLVQK1ad1YgBJtcO7WW/3y/HHSqZKCVMG+/FVQRuI79d3r7SCn
+         3H/tURpoRoxztZhvrk3HvZfTvUKGo7buUJfjjkj0lIEpABMJKLeveSsQH451Jr5jRP2i
+         /1vQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
+        fh=jBkoFZTUwcPCDbwqLUPw73JU5tcfB5FWjpLHtPWzJGE=;
+        b=kF0hxvpc6KBD+25Dt0xk4W2PLFRsDKQ/CHFsnEBrN80WOwdBCn4lt3RzcXt3UBwP1n
+         8OgFZrUs6cN8zTUOMm7W2brWD1n+xJyZpOzkVtyI/bcPXSDD50B5+jvMST8n3eKcuqE0
+         /MPveOvDOu/AkStdrIOM1y+20377uMdE5b2NCpvQ9k9zJxq3VxbLpt93s8sMtuuOOZX6
+         6sz+rQQstbGThdllfB1TUCv0/YfuciSp1i/JC8qvk/3wW1J5mtrWEzdmSNb81GHQ9yAs
+         mp+h7S88IZZhqW+grCdt5z4es4/eP/00K6YoRzm5WmDapFey+nGFzLOpCD6FazPm0l96
+         Y6Ug==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796068998; x=1796673798; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
+        b=jrBYoP6ec0Z8oc/aij7B3DPjNSpGIp2JG1GFxlAfoEcWZElNDJfftA/H+41sWqBQYz
+         Zbq39yps7hfD8/81ijlpcJ+0KzlqvJO91c+5gILK7+pJppQFPRGmqOrrZPG57DtWOAiq
+         TUNYKhXPiDtzD3sXaa6SChwWQNbQxxfMlmLLgCO/ch8KhDksEdDhgdpNdLk7tX3s8g3r
+         3Owt6wVCbPNRsukdYUIrzslf1TDt8mxRacpoTltu1qoAAvp5YMd/LRDkVe14094GaCA7
+         RdMCfFOibvV50DYAeZtD7iiIY1hfxf9LtTl2+iyYj20cGK5OvPi/TKul79/9hJGR6Ay6
+         OMFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796068998; x=1796673798;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Elp1skpWL0rDlKa029+rePbsr6C4anBwjEqAYRhzOa4=;
+        b=cb0jMOoibnBTCHIc6v4HMss362zkj8tgF2PjyquNs4kM4gELSOoJxBwlcXIpWX3sCs
+         7cc0a/odEvkOHsGbLViYgM8yr3ZmsqENUoUVca3Q2Vq6e7TWdv3Rba0JcoCI6hixkEA3
+         8Yll5AZPCj9exjSEcR5LLwvlkpRenvCk9687Bpk8hBcPKy3l1YeZZ44rNkOEBzGMgJc2
+         oRGWk9BE83xqBX/kTpcQzHSQw+YsBrDK0yBzw3cpOnMx5FUKElEPMVDmLws1OscJ/UGM
+         4KcFlwLZ04MMXm2FFluuSF55usN0PEWKU0xUD/2cwmwk+3eai2wP0Vm3IYv1oCwgFsqq
+         X1gQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcVemvBxCvy6WVSV+6ZjRFWHu2RUubqg8Sa6tvz9sLz+8jduUahwvOJZBoP72L85EupQQR@lists.linux.dev
+X-Gm-Message-State: APuU4Z93gW/NdN0sZrKcfQK3c7jJSWfj2PduBnWCv+W6FhnOOOPRt9jI
+	sgjKi+ytdiWA/J0/2bx4DXSFaiRWLl3P9PWXs3ebT7uRBMf8uJyUptALOq77USRV9yRlC1169w4
+	At1ypkxeE1E89/NILSzcEWbyjQoAxhDE=
+X-Gm-Gg: AZFdTZeqmHAmgb95xzD/jrlX+hNpS71P7SOWkA71ZMbX5zEYyTLrwvaWv1Mhsy7vn9r
+	+FyaWtzF2jb4Xouj7d93uwaVY61CKdQNSemlrXTmlavvNX1nipGKtucvCAG7TrcGyuWUC9idYah
+	j5egJMQkaZ/ZMzMQfs1XtBf6ekjMRT7sF3gR1tDJoIZyNiGkT18Fv9nbGc1G6wp4X8ZcrZ3WIXJ
+	ndmHG3u5METs9g7/icMEztAjoJ4VsDIWKC0kgFKk35c/lCsX0jLHePD5u9p1SE3zk2YZCUk+N8m
+	djbvsnZ+xZTtffxalPMMbpXbfthuXvWHYNAXHGX0uqWGuwhGZylCUYmUeHenPwwsGH6k66KvVBr
+	0XyZ/mwv7aPBsVLim2jZYL5rb9JZ7aK+77xpd0eufIiXrb9grpzbhIBE7cO4kyE6BbZdYhEbniJ
+	b5oEiYSqAK3D9C9WAXsNOu7lJ+67zD6drxxbsWcOTALkc456RPdHqtxqhOfAA=
+X-Received: by 2002:a05:6820:7092:20b0:71b:c1a8:c624 with SMTP id
+ 006d021491bc7-71bc1a9043bmr2154158eaf.2.1796068997815; Mon, 30 Nov 2026
+ 12:03:17 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -63,42 +105,65 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com>
+References: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
+ <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com> <20261130195618.GA1098533@ax162>
+In-Reply-To: <20261130195618.GA1098533@ax162>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Mon, 30 Nov 2026 15:03:05 -0500
+X-Gm-Features: Aa3M54qDOh7Pg_pAZ6bBsn9GBXOtC9W1P6zMVPcMPc0FNHfwGOZsKQ7TjhDM_UA
+Message-ID: <CADnq5_PhcPdA9bn7ECOxrD3ffQLW401YV6Df5yE68tw-KT94mw@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: Initialize data to NULL in imu_v13_0_program_rlc_ram()
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Hawking Zhang <Hawking.Zhang@amd.com>, Frank Min <Frank.Min@amd.com>, Likun Gao <Likun.Gao@amd.com>, 
+	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 11:58:38AM -0500, Alex Deucher wrote:
-> On Sat, Nov 28, 2026 at 11:26 AM Nathan Chancellor <nathan@kernel.org> wrote:
+On Mon, Nov 30, 2026 at 2:56=E2=80=AFPM Nathan Chancellor <nathan@kernel.or=
+g> wrote:
+>
+> On Mon, Nov 30, 2026 at 11:58:38AM -0500, Alex Deucher wrote:
+> > On Sat, Nov 28, 2026 at 11:26=E2=80=AFAM Nathan Chancellor <nathan@kern=
+el.org> wrote:
+> > >
+> > > Clang warns (or errors with CONFIG_WERROR=3Dy / W=3De):
+> > >
+> > >   drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'dat=
+a' is uninitialized when used here [-Werror,-Wuninitialized]
+> > >     264 |                         program_imu_rlc_ram(adev, data, (co=
+nst u32)size);
+> > >         |                                                   ^~~~
+> > >
+> > > It is not wrong that data is passed to program_imu_rlc_ram()
+> > > uninitialized but since this warning happens early in clang's fronten=
+d,
+> > > it cannot see program_imu_rlc_ram() is meber called due to r being
+> > > -EINVAL and even if it were, data would not be dereferenced because s=
+ize
+> > > is 0, so it is never actually used uninitialized.
+> > >
+> > > It is bad form to pass uninitialized values to functions even if they
+> > > are not used, so just initialize data to NULL to silence the warning,=
+ as
+> > > it will need to be properly set up when support for calling
+> > > program_imu_rlc_ram() is added.
+> > >
+> > > Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
+> > > Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 > >
-> > Clang warns (or errors with CONFIG_WERROR=y / W=e):
-> >
-> >   drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is uninitialized when used here [-Werror,-Wuninitialized]
-> >     264 |                         program_imu_rlc_ram(adev, data, (const u32)size);
-> >         |                                                   ^~~~
-> >
-> > It is not wrong that data is passed to program_imu_rlc_ram()
-> > uninitialized but since this warning happens early in clang's frontend,
-> > it cannot see program_imu_rlc_ram() is meber called due to r being
-> > -EINVAL and even if it were, data would not be dereferenced because size
-> > is 0, so it is never actually used uninitialized.
-> >
-> > It is bad form to pass uninitialized values to functions even if they
-> > are not used, so just initialize data to NULL to silence the warning, as
-> > it will need to be properly set up when support for calling
-> > program_imu_rlc_ram() is added.
-> >
-> > Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-> > Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-> 
-> I already squashed the identical change into the original patch last week.
+> > I already squashed the identical change into the original patch last we=
+ek.
+>
+> Ah, my apologies. I used the tree that -next pulls in as a base (the
+> drm-next branch of your agd5f/linux.git) but I see now that the
+> drm-amdgpu-next branch of drm/amdgpu/kernel has the correction. Sorry
+> for the noise. I assume a sync will happen at some point to make this go
+> away for -next?
 
-Ah, my apologies. I used the tree that -next pulls in as a base (the
-drm-next branch of your agd5f/linux.git) but I see now that the
-drm-amdgpu-next branch of drm/amdgpu/kernel has the correction. Sorry
-for the noise. I assume a sync will happen at some point to make this go
-away for -next?
+Yes.  Sorry.  I forgot to update the agd5f/linux.git mirror when I
+updated the drm/amdgpu branch.  Will do it now.
 
--- 
-Cheers,
-Nathan
+Alex
