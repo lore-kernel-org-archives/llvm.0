@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153072;
-	b=cAoRqHp+YJ+92fkJKeakYxGmb5k3SUZ3QkoQP9JPYbt1Ro4Qyr/dMeUY9yzLgPrm6AcY
-	 uzNAL8AfeTCax1r2f0VCSyhI+Lv4RSD5GoeBCQBDjgb2DeIq8eRXAGCYBP+wr0JwWPOAO
-	 us+qS1Z1bZWT47/nhcZvHVTK7YpLIw8htgIu+2lOhVOR2llAw/I1V3vHRX46mY6O88c8u
-	 D/vdg/kPPr2GOLiwDXP2Qb4KVGR4C/slmRmwL5YaranBNp1p02p6emoW72Z1F8PSnTku9
-	 7kOx106UDjEtpMTnMAwIXeR7xw5hosSp5UWycZ3WtVMOyo9CsiQ69ln2s3QAoFe41TA==
+	t=1796154284;
+	b=zmT5Vy9X/IFGQ1EIKnEeX83y+4RwUG9lvERhNhfXrY2xll6+dHDa/rQO2TwLnHt7ZFYe
+	 HeVeNvXVkFGjTeWzUNfD+GEbCIUfM6ijlF5gdw6ZnWHNibfZCEVuR++gMmLMNoKJPaYuB
+	 10ya7VaScf0l9ORK0yCYOZSjfqV+C+NZ4LFCiuxPKbCViOuei0IrAnkvn2RkeDY21Btt3
+	 ZrTZkqF9sgi940djbXl4ICIZzQPYGb3lXSZqVqjwswUyxA3k3F8lABEr8CWJknutRjDqO
+	 DmoxJwiZh+CjAE3mVNznZ0TtGl+Gw5oQa5Kxfl0V2BzDB/doutkACx1Ow3KD/AO7IbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154284;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,59 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=CWm9M5JW03vRLFcxQwD0Y7liZraU/AOX4lfWLL/xuOA=;
-	b=iEH14s4/9tRu+fUPKr11VqkQh54sWGFkuh498r8Gx7ekl4Tcl8XJl3Jc+2OvObjGgP4G
-	 7hYN9uLhOVGT8PUVfFoh8xYnX3HvRf4+j7vJJneIRra3llfonlklzhWxcG3pvz90Xa9ej
-	 XE3SikC+dGY3LENge4jGyJN0G/r7bv0aEAvXXIL4JcwPaAMthnoieaeiOzQ03zmWhbP06
-	 9JYj3wx5UITJ6TE5Xy20RJD5/LWYkEZyNqwAkG/FSx8TtgY7QOFlo5UW1c3TwqmT0gsZ6
-	 /8qttjeeeIsIXtuIf33tY4vyF05jEhmxrH+rUxDfcmOgarpRqzCevhCMJNMPW52pKcg==
+	bh=0HNJQbCiUscf9CGahkTFucuhC1Aa6+UWYRXWkJR/J6M=;
+	b=bOVXJk5EVtMUmZM5FfUtiyqxDLjoxCvFMFkMRNfRNcCgjIv7eyeKH05lKZs3FZnSiHbH
+	 Kh+qCetMA8ItfYewuKVwshIgwtgkfVCbQV7e4EcfH5c6SKmb9UFxxX8YIvMnMYxzX22ao
+	 SDDSV9ugSJ31Jfsn6zXznlAiyS80arzqgn497hxhYo5wyIqW1izjA8FWx9IXO18D4ynAZ
+	 bcaSPMvAZJbSXgvDZMWChGYoQoIcwZuDfA4coy30n81F1WiYoIR6tDi2oSULBdpsDuTyb
+	 yhHDUk2IlMde4hGv1yGpMSVniA3dXZtQ96bZRW7VSRPIgCh4IccHRKOgcKlB8ZfoS9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rFpNYUWa;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0SVeqD1w;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEB0606A31A
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 19:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEB0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC4E606A322
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 19:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC4E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rFpNYUWa
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0SVeqD1w
 Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
 	by cmsmtp with ESMTPS
-	id YSXbxarQ9VK9UYTSpx6Ddh; Tue, 01 Dec 2026 19:24:31 +0000
+	id YSXbxxeMgyb4YYTmNx0Oq3; Tue, 01 Dec 2026 19:44:44 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id YTSkxaSxTpcaYYTSlxOAjp; Tue, 01 Dec 2026 19:24:27 +0000
-X-Authority-Analysis: v=2.4 cv=N7IpF39B c=1 sm=1 tr=0 ts=6b0f1eee
+	id YTmMxb5BopcaYYTmMxOjQn; Tue, 01 Dec 2026 19:44:43 +0000
+X-Authority-Analysis: v=2.4 cv=N7IpF39B c=1 sm=1 tr=0 ts=6b0f23ab
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=1XWaLZrsAAAA:8 a=pGLkceISAAAA:8 a=bMVnmMekC2mqEqBlU7gA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=1XWaLZrsAAAA:8 a=pGLkceISAAAA:8 a=_jlGtV7tAAAA:8 a=FEOlrjFwxOxTNPX0PKkA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=CWm9M5JW03vRLFcxQwD0Y7liZraU/AOX4lfWLL/xuOA=; b=rFpNYUWaLXw9
-	IaYdmP8xgUF+xgZKZ8zOpl3m4zvUOT3SZVR/eIPxRujZs1Ymfv+wJ33s91hcjrDd/yDxVo2FYY7du
-	uHkBH7jZZuQ2IFX1QEdy09joVnbRK+6Z5MIekbj60gHW1otUxzg0CEg5PxcKEn2g0YJB9jtdi3d3l
-	ZdaqhphORVWeeB/dwDzIc61/RtkOq4z7pK8eBL/3bj+5afs89/Hddp7BQSW6nLPsm3YTzb7uAQSs5
-	wJOk2OfRsNcN2pbzA4yv/LvGgEM8ZIItsObBlt9R1OXXzapMJlVDTTplNVz752S6ed9OdNVZyZOj3
-	EDrgGVApqN1Se/Y3GqcrnA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43194)
+	List-Archive; bh=0HNJQbCiUscf9CGahkTFucuhC1Aa6+UWYRXWkJR/J6M=; b=0SVeqD1wFNXF
+	xyxBLmx4fdj57c4NzjEbc93yr+NUJh3Ofmkf5bj8Yl2jniSUL1XZlfeFNEI736LN6JCCPb29dcRcK
+	FIVzpTAmKjOMEuKD6nRjUFAk1Bqzk8w9pcUTENBSQl1SLlnr9a1QnZxJUd9hV87+hc8YgO6Gv+tQf
+	GgDA9Z94WqIoUlvPvajrOYNkN2uYoYGCR/yEMeO6AAfwc6W2sIPOWGBDdIXM0f2lIeJtRE7LYvPOL
+	bdHir1CgUn4zw0OQ1rGbCJgLhe4r3TKL3LTgzfvuTLm3BDmr74KzhEF8Q2qBRLkmOnnHcnDL3N5zR
+	Q4TOMcJz85oGS92QRO1ssQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47052)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xYTSk-00000001Leo-1ML2;
-	Wed, 02 Dec 2026 00:54:26 +0530
-Message-ID: <c58ee0fb-72e6-4307-bd8d-3921f458c661@roeck-us.net>
-Date: Tue, 1 Dec 2026 11:24:25 -0800
+	id 1xYTmM-00000001VES-0hCM;
+	Wed, 02 Dec 2026 01:14:42 +0530
+Message-ID: <0cb20041-13a2-4b10-a019-facefe8d18ee@roeck-us.net>
+Date: Tue, 1 Dec 2026 11:44:40 -0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,8 +80,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
  watchdog_ops
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Ian Rogers <irogers@google.com>
+To: Ian Rogers <irogers@google.com>,
+ Matti Vaittinen <mazziesaccount@gmail.com>
 Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
  Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
  llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
@@ -91,6 +92,7 @@ References: <20261130225410.98349-1-irogers@google.com>
  <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
  <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
  <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+ <CAP-5=fX4D3__103FD=LFoUF1khdGEWthehyUi-GvS-=AbtYtyA@mail.gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -136,7 +138,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+In-Reply-To: <CAP-5=fX4D3__103FD=LFoUF1khdGEWthehyUi-GvS-=AbtYtyA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -147,77 +149,109 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xYTSk-00000001Leo-1ML2
+X-Exim-ID: 1xYTmM-00000001VES-0hCM
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:43194
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47052
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 12
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfD1yn+VdEM9QCGsZ22f/WSUk1sUgMeZ2GpUXVO8yaNr3GXraALTznpSUzuQvGTI3+aweZPsFSr7chpa7kZGCd0SyJj7w13gbbkQ+b/YO5NKzhwGStQSf
- xunXcUrDP3SOBMROd4NK6G4vyP7i0J0UBJ2S3oEeZPjQRQoCElbqmWA+cY3vMQmehucvaxoFMmFbOzuCFx/BElp+2E8leJFHsOA=
+X-CMAE-Envelope: MS4xfIHau+FQxpNmLr7SAtMY9pfppqSFax+V/7rEqZHiX3Gi6stcOUxdifzZ35WO68JghPxhCV1D0VuUwjqICCMXogWjLGz+MHqP+Hm3URPlW5wbYJ+Qiuby
+ dk07/WeuUI9KG7Nd6NnL9BhgiUn5mgaXwRVjJtkJmzm4L31Iu6PNNgyZzzHMPFYk9FWcieeW3XsvimGntfvCCIuODbWtzMT7vlg=
 
-On 12/1/26 09:43, Matti Vaittinen wrote:
-> On 01/12/2026 19:19, Ian Rogers wrote:
->> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
->>>
->>> On 12/1/26 00:03, Matti Vaittinen wrote:
->>>> On 01/12/2026 00:54, Ian Rogers wrote:
->>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
->>>>> watchdog driver module from being unloaded while /dev/watchdog is open,
->>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
->>>>> try_module_get(NULL) succeeds without incrementing any module reference
->>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
->>>>> while the watchdog character device is open.
+On 12/1/26 10:02, Ian Rogers wrote:
+> On Tue, Dec 1, 2026 at 9:43 AM Matti Vaittinen <mazziesaccount@gmail.com> wrote:
+>>
+>> On 01/12/2026 19:19, Ian Rogers wrote:
+>>> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
+>>>>
+>>>> On 12/1/26 00:03, Matti Vaittinen wrote:
+>>>>> On 01/12/2026 00:54, Ian Rogers wrote:
+>>>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+>>>>>> watchdog driver module from being unloaded while /dev/watchdog is open,
+>>>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
+>>>>>> try_module_get(NULL) succeeds without incrementing any module reference
+>>>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+>>>>>> while the watchdog character device is open.
+>>>>>>
+>>>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+>>>>>> require_explicit_initialization attribute.
+>>>>>>
+>>>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+>>>>>> Signed-off-by: Ian Rogers <irogers@google.com>
 >>>>>
->>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
->>>>> require_explicit_initialization attribute.
+>>>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
 >>>>>
->>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
->>>>> Signed-off-by: Ian Rogers <irogers@google.com>
+>>>>> Thanks a lot!
+>>>>>
+>>>>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
+>>>>>
 >>>>
->>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
+>>>> or by moving ownership out of watchdog_ops (no idea though if/how
+>>>> that might work, and it sounds complicated).
+>>
+>> I was thinking something like renaming
+>> devm_watchdog_register_device() to
+>> __devm_watchdog_register_device()
+>>
+>> and adding a macro
+>> #define devm_watchdog_register_device(...)
+>>
+>> which fills the .owner with THIS_MODULE and calls the
+>> __devm_watchdog_register_device().
+>>
+>> Not sure how big of a hassle that would be though.
+>>
 >>>>
->>>> Thanks a lot!
->>>>
->>>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
->>>>
+>>>> It might be simpler to just add a check into the watchdog core
+>>>> and ensure that the owner is set when a watchdog is registered.
+>>
+>> I was considering this but if I understand it right, omitting setting
+>> the .owner is legitimate when driver is built-in. I couldn't figure out
+>> how the core could check if driver doing the registration was built as a
+>> module.
+>>
 >>>
->>> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
->>> or by moving ownership out of watchdog_ops (no idea though if/how
->>> that might work, and it sounds complicated).
-> 
-> I was thinking something like renaming
-> devm_watchdog_register_device() to
-> __devm_watchdog_register_device()
-> 
-> and adding a macro
-> #define devm_watchdog_register_device(...)
-> 
-> which fills the .owner with THIS_MODULE and calls the __devm_watchdog_register_device().
-> 
-
-That would only work if watchdog_ops is not constant, and I really
-would not want to change that.
-
-$ git grep "const struct watchdog_ops" | wc
-     152    1059   12427
-
-> Not sure how big of a hassle that would be though.
-> 
+>>> Hi Matti, Guenter,
 >>>
->>> It might be simpler to just add a check into the watchdog core
->>> and ensure that the owner is set when a watchdog is registered.
+>>> Thanks for the review and for applying the series (and fixing up the
+>>> extra Fixes tag on patch 1)!
+>>>
+>>> For preventing missing .owner in struct watchdog_ops going forward:
+>>> __must_init (wrapping Clang's require_explicit_initialization attribute)
+>>> just landed in driver-core-next / linux-next for v7.5:
+>>> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+>>>
+>>> Once that reaches v7.5-rc1, adding __must_init to
+>>> struct watchdog_ops::owner will catch any driver that omits .owner at
+>>> compile time on Clang 20+, including built-in or unprobed drivers where
+>>> a runtime check on registration wouldn't catch a NULL owner. I can send
+>>> that one-line follow-up patch once the macro is in mainline.
+>>
+
+Please do, and while at it please also mark `start` as mandatory.
+
+>> Does this work if there are drivers which can't be build as modules, and
+>> which are omitting the initialization (assuming that's allowed)? If yes,
+>> I am all for it. Do you know if there is a gcc equivalent?
 > 
-> I was considering this but if I understand it right, omitting setting the .owner is legitimate when driver is built-in. I couldn't figure out how the core could check if driver doing the registration was built as a module.
+> Sadly there isn't a gcc equivalent yet. With __must_init you can't
+> omit the initialization but you can initialize to NULL, which at least
+> requires a conscious decision that you want to omit the
+> initialization. You can use __must_init on structs in kernel and
+> module code.
 > 
 
-Oh, I don't know. I would think this should be an acceptable burden
-for the (I think) two watchdog drivers which must be built into
-the kernel.
+I am really not concerned about watchdog drivers which must be built into
+the kernel. AFAICS there are two of them. One (MPC5200_WDT) is not using
+the watchdog subsystem, and the other (RTD119X_WATCHDOG) already initializes
+.owner. THIS_MODULE is NULL for drivers built into the kernel, so
+the worst additional burden on driver developers would be the need
+to explicitly add ".owner = THIS_MODULE," to the driver.
 
 Thanks,
 Guenter
