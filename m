@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133162;
-	b=qk50cajozD1AlitUr6nVDO+9b1vmALJ8PwwjHEaVg+KIso9HZj2ners4SlYaG3IkwhxT
-	 BwitgJsMquXIxr5QYAfUOMm8l8BjjWxV2jHatPgH38c2BTCdJ9pZB1v0OFOXb4PO/KHy6
-	 1rE9hD9rl+wcm52mFH64h8curnucUgyUtQW3XDijF8DaLQwRarXaS5Qp3LR4ZrHm0wGRq
-	 50hsJQOr96hH57013TMU5zdUBuUgmxSZ0SXq0R5exDrATR8Nt3OebYWOOVCTU/c/58TWu
-	 zyePpsrtuQED3j6VznO9fjr+1AVTPAMsfiT6h2gAMivNYtTPYePV83wX5NnOXYpdbPA==
+	t=1796133483;
+	b=1nRE4buYbJPClurmDk96k1UiYhVtyYWyjokECzXAwvGh/VMM9RA//1ByUiy8TlEo2TMu
+	 KDsx2w8qndpGx/0YjvCfMb31tu897LSv3svG8FlUwM+tPkwXV9+hsR0adNC7lyqtyYBrg
+	 I5Qtr1PMMNWWLvFTyauDa3+o619NN2t2LaIsL1b6pI2pQ6ClO7re93er2QYkKREXnAZML
+	 vC5AX5MfKooo53VxLCs5rVn7JC7NWX3LHn24KtTmnPkkD0ustW9jWdymVL8L8JFV8OlrU
+	 cSt3E7Oksjwz3/6oJ4+o0jWtYAl/bh9QEyQMm0SQQ6sESXrv9WK9hyupNw9/yalc5PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133162;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9PEIYXj0AotTgYd0m6PAkU5uql6Rxgsuc4kPAZfSMWc=;
-	b=UCJbn9OpLx/etysSjRbpW5LBZor3GqjZ2A3Huuc5TXqDOIM0GUAADCHYIdJZkgjOjYR7
-	 YI1iyBye8ggJwudC6OYLquCpzgeYFEs/XP/nHhQ916tZMvitS+XS8bOEsEH0EpWfWW9W2
-	 f6IEWdl6FkUERuDVDQqVQozp7zBagqWzx3Rp6xgJafWj6Hq4U6LXd+FEjVU3ZjR0aztQg
-	 FDEf1SBo/5t9P121MZHGPRqdzm2QWSToVePBO9AqK9mYN7cnXhgF3YSS37pTQQtlfVqyS
-	 BLEV0Sg9uvdThY4xF65fE/lN9563pWv4dd6W64oRXqbptJl+dE4PN03jW3jU5ywTAdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133483;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
+	b=lvy8JBbHpb944Koq/rHnl6YgIMFVz3FNXZmQEkcdXojVW/JdLFif94xDYRq/r6mbEERe
+	 TlkP4UpH3+skI0Zk+l+9H/23P8PxT/eNwuTJZZ64Xtw699diUuUDs8ZGOIv9HC/ZmXwEk
+	 jZuNfnb6/GB5zL8khOuAP8ont0hVTf7CDDoNpGHoEuu3mmaAPy6cqND4Rvnnpipkxzo7X
+	 jyP4T7GWqb6joGqNXRAFPCJHkS1Yn+5/APe3bvggDuOG5q+WxHeJ2EPRAKEbyC8IEzFXr
+	 Ou9fl+PAdw+uiTyMizFG6ZpuSlNMehsWICHBxlLr8R9iItDLoAKBz8fiP5arwI9cw/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nvRDiwcn;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8BC3606A325
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 13:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8BC3606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4351606A31A;
+	Tue,  1 Dec 2026 13:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nvRDiwcn
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D5B4c248074;
-	Tue, 1 Dec 2026 13:52:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=9PEIYXj0AotTgYd0m6PAkU5uql6Rxg
-	suc4kPAZfSMWc=; b=nvRDiwcnhMjvTyc0ECEVNEaxs5S46bxsr/F6OcpD+zhUOW
-	OGAgWvzVa2KtM6sNhu3wKS+f1pZejdky9IMIH6Q8W+NP1HCy3vPKdvvTm1SOtkaV
-	p9rqkg/Nza6VYpwNt4zNOY4lsOxekTw26cxYT+ddqar6yIrIZ7Vxg1NueXfJjefd
-	nniu2Gr3uW26kruuqvjC+vk8XT8Dtb7TVgqAgXepSJPMfScApx6aWT8XiAo4F0sT
-	ZICpAJFkhmoNMefw4EpESD0u6YPkC34qpTQEwX6Huo3P8q2KuRpTntgT7Uk2w71J
-	ovkKkwxo3iOSZ86V8xWpcRP/ggrW3b8M+0BOFZKg==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt4wqe-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:52:13 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4JTW879884;
-	Tue, 1 Dec 2026 13:52:12 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvhfux-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:52:12 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1Dq8WK48103884
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 13:52:08 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 065A820071;
-	Tue,  1 Dec 2026 13:52:08 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 671E120069;
-	Tue,  1 Dec 2026 13:52:07 +0000 (GMT)
-Received: from localhost (unknown [9.43.118.134])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 13:52:07 +0000 (GMT)
-Date: Tue, 1 Dec 2026 19:22:06 +0530
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: linuxppc-dev@lists.ozlabs.org,
-        Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Ryan Roberts <ryan.roberts@arm.com>,
-        Andreas Larsson <andreas@gaisler.com>,
-        Usama Arif <usama.arif@linux.dev>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
- <20261125174035.1412724-2-nysal@linux.ibm.com>
- <20261126112714.021a3e66@pumpkin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCD31F008A0;
+	Tue,  1 Dec 2026 13:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796133482;
+	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mpsucTktj6mO8MvWP6aSCL9FAuQu1cZnYAIIGlHR5BYv/+xtP9Y6SEBbCkyGpoIlr
+	 WGEFjaMu9WJT7F8VhdchPxb8PrbBCYEcXQ0kxpfFqMwpv1t2DnvWGaaeAotzCFT+0c
+	 +JTBvfD7Cx5AKTlaN2o6kQRRWjiXMPhANc9BlQpnjkRATPUHBvHUIqkQULhSUbjwMO
+	 CBYPGZqH3tfjGrTLfiMi9wkfXKvn2VQNza6Yc0Ri5frS0SQNqHLih2RlTzqQ5IPhfX
+	 OLx3iHQzwo/CeSD2b5IbjzmwlPpkR3yjPazJWEpH1Lwnl3KDmXOuZkRIQi9ZVzHrz8
+	 EFxamiOnrZ58g==
+Message-ID: <d58cc9d7-e07f-4fef-aaa4-4faa9f5f6531@kernel.org>
+Date: Tue, 1 Dec 2026 14:57:51 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -110,110 +51,108 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126112714.021a3e66@pumpkin>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: ZeCta9S-pdDJl3R9OkbNFOGxd2AQ7EGW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX6O1yIwAsfg8w
- 2lMfM96gMdrg8GMqoYP1GXkoEMNHx1ZdHhsHq9aTywnbllnPBc41zZiN02gs19JFARVBPXJLsgR
- 0F72CzOpRAKM9VYj7mTVAU5lKrbeP9ZIPEcyYlyC9Rw5dXonHVVCf1L/iKQmHW1hx5GeMLI35/1
- TdadCIDVedoCJGym8jbEoPwxL6tYyfCLPtXvxHW/QNj2ILS70wRznaO/hysrLGAIKaIdj0/RQ5r
- cKi5LakGJ3oMUJQY0MGVyuPu8t9mYiVMeDHHKzYOQqtDceA1jdtANEHj22T0xiWmZaMoql51y/q
- rK8rm/JESxI4SNEakZxyRhnxGhUOnd+NWfg5wFTamcvHxoUnfQv0mLNwofhjgPBxs8GEWO2sBXU
- NQJYVfqEyJwnIarscqZuZwZKNWdTAsE9bSxq8u7s/mzGCJa7qPSWGJmNa4O9qA+SndsnW4s0UnI
- qcmcb1IGNRsAQQcLlNg==
-X-Proofpoint-GUID: ctO5sEg3gwFTheP-QbSty2uwWS4PeuU2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX8f6tD0IMoIIY
- ATFGqsYbTn1+dv2R0U54CoA2g5/Jf5RRxMQn5lu/ZvUa8SN3DLRy1cXKqLso2GRMmd59MCHtbrY
- cpgNKBrj9hG1H1As8DABhMAJPne82eo=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0ed10e cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=lbGONi-W_SEad9FIDd8A:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010054
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Tianyi Gao <tianyi@cloudflare.com>,
+ Stanislav Fomichev <sdf.kernel@gmail.com>, Jakub Kicinski <kuba@kernel.org>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
+ <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
+ <avTqb--WfUNBcEyN@devvm16445.scu0.facebook.com>
+ <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 11:27:14AM +0000, David Laight wrote:
-> On Wed, 25 Nov 2026 23:10:22 +0530
-> "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+
+On 11/12/26 00:46, Tianyi Gao wrote:
 > 
-> >  
-> > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
-> > +union __u128_halves {
-> > +	u128 full __mode(PTI);
-> > +	struct {
-> > +		u64 low, high;
+> On 11/11, Stanislav Fomichev wrote:
+[...]
 > 
-> There seems to be a mismatch between the register order that PTI
-> assigns and the one that C uses.
-> It might be less confusing to swap low and high in the above
-> and only use 'full' (probably renamed) in the asm statement.
+>> and slowly creeping more features into xdp making it
+>> more and more like skb.
 > 
-
-I can swap high and low here to indicate that it maps to the big-endian
-register layout if that makes it less confusing.
-
-> > +	};
-> > +};
-> > +
-> > +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
-> > +static __always_inline u128					\
-> > +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
-> > +{								\
-> > +	union __u128_halves tmp, r, o = { .full = (old) };	\
+> I will leave this to Jesper.
 > 
-> You don't need 'o' in a register pair, it might be better
-> to just have two u64 for the two halves.
->
+Stanislav, you made the key point yourself: an XDP prog that changes
+the packet needs a way to correct the HW offload info [3]. After a
+decap, the outer csum status no longer holds, and today BPF cannot
+flip it to NONE. The prog also cannot change a stripped VLAN tag.
 
-I'll make this change in v2.
+So this is not a new feature. It fixes what Jakub called "a known bug"
+[6]: after XDP changes the packet, the HW offload info is stale, and
+XDP has no way to tell the kernel which part it changed.
 
-> > +								\
-> > +	__asm__ __volatile__ (					\
-> > +	entry_mb						\
-> > +"1:     lqarx   %[r],0,%[ptr]\n"				\
-> > +"       xor     %L[t],%L[r],%[ol]\n"				\
-> > +"       xor     %[t],%[r],%[oh]\n"				\
-> > +"       or.     %[t],%[t],%L[t]\n"				\
-> > +"       bne-    2f\n"						\
-> > +"       mr      %L[t],%[n]\n"					\
-> > +"       mr      %[t],%L[n]\n"					\
-> > +"       stqcx.  %[t],0,%[ptr]\n"				\
-> > +"       bne-    1b\n"						\
-> > +	exit_mb							\
-> > +"2:     mr      %[t],%[r]\n"					\
-> > +"       mr      %[r],%L[r]\n"					\
-> > +"       mr      %L[r],%[t]\n"					\
-> 
-> If you leave this exchange to the C code it will likely get
-> optimised away.
-> 
+And it is not another metadata area. It is part of the xdp_frame. In
+Alexei's sketch, struct xdp_rx_meta sits right after struct xdp_frame,
+in the same cache line, and flag bits in xdp->flags say which fields
+are valid. It also has the same life as the xdp_frame. The prog writes
+only the values it changed. In my proposal [7], the driver fills the
+rest after the prog has run, and only for a frame that survives XDP.
+So XDP_DROP does not touch it, and XDP_DROP performance stays the same.
 
-I tried it out on godbolt and it does indeed look better.
+data_meta and this area have different owners and different readers:
+  - data_meta belongs to the BPF progs. They define the format, and
+    BPF progs (XDP, TC) or AF_XDP read it.
+  - This area belongs to the kernel. The kernel defines the format, and
+    the kernel reads it when it builds the skb.
+So they do not overlap. The kernel cannot use data_meta, because it
+does not know the format.
 
-> The same is true for the fallback code in the next patch
-> where you can use asm("r14") and asm("r15) for the two halves
-> of 'r' and then combine them with arithmetic for the return.
->
+A driver-local setter would also work, but only while the driver
+builds the skb itself, on XDP_PASS. It does not work after
+XDP_REDIRECT: the descriptor is recycled, and cpumap or veth builds
+the skb on another CPU. And it cannot support the mini-SKB direction
+[7], where the driver hands the xdp_frame to core code, and core code
+builds the skb. Core code cannot read driver-local state. A
+kernel-known area works in all three cases.
 
-Makes sense.
+On feature creep: yes, the xdp_frame grows towards a mini-SKB. But it
+only gets the fields that the skb needs from the HW offloads: hash,
+VLAN and csum, and later maybe RX timestamp and RX queue index. These
+are core skb fields, and they rarely change. So the list is short, and
+it stays short.
 
-> This would all be more readable with slightly longer variable names.
-> 
-> I'm sure the above and the fallback code could be made similar
-> enough to avoid the duplication.
-> 
+--Jesper
 
-There were some differences between both paths, I'll see if this is possible.
-Thanks for the review.
-
---Nysal
+[3] 
+https://lore.kernel.org/all/amEojEGsIGkUjIWn@devvm7509.cco0.facebook.com/
+[6] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
+[7] 
+https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
