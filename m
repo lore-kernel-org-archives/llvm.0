@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083477;
-	b=Oeoi04zr/fj+e+s6dw7SVdweSnniGQihq/k2EqxOISfLmmhRnbcaVEp/MXwr3QtViaEa
-	 SKvMIyJCv7TOj7sX7RdGjnZ8RXJUo0gaKc6DVXLHN9wF+uyc3cQVX3NTrBBvBHBg7vLvR
-	 wLzaNNRf+0jxxRFRqdGlV4PfBs2/bUFMux5Y2bKxYs8mQd1cMBZDDNspxhxrmcvbGvCz7
-	 +QDl+rA73UZkgY/p68EObPoD9M21H6xfkNu9sesEj1CTGwLep/d4/gMksCU4tSz9NgoCE
-	 MGs+YZWEq4MpDc4+0f3QKKz/nRhO1qZr5goqunu9Mx9wxRbsLskosVQDj6zhGa9QkKw==
+	t=1796083630;
+	b=pJ3PfvJMCZ7D22+Tz7C4TXdyCENLcdGgb9hH+npftwYmjDTXKk4kCQslFEBYx5C5nf3Q
+	 1mbZOXSVcvd/jMBZPosfjMxIDzwjNA6fnqq5MoJCaOj9lvQc+byg6NsWKzQu78+dQl/OH
+	 P4RLPia26RmU5DwT7u6qFX2RE1uHheXBYWihL/m/v+6wOVjzaf936483qSTnjBkYkgjI2
+	 AVkzONWrhBXLd1N1gZIw27dNGcc/iCcPu8c6RIa3pPRFnz3FJUYNXXN9ZyMMw0s2Z2lVN
+	 ctPyITYp+1shAeYSLuWJdDIhbyvJwtf/5Yy/uveG8MvRgbk4CCC5jEhANtBHuJVqx8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083477;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yrWYIoWIWV5FcGHxPzjR7V26JIn9gUQnNWxyDbkfNlI=;
-	b=r/bChgNO+pI3LrFOcSgOTh0ggoWPWZ8cwgCNz8bqG1HXmOHXeIiz0lkkcm8yg+8yrEhD
-	 eltLlLiyO6PEqvQthLw0+NRBteA1FVr8uKHkuKRc4Kk3qW5R6FkFr3J4G3Jvq8rEQpNA2
-	 60UB+EbEFZacfruWKpQnqkoCh/sQ1nOumh+E2cCT0dddKeU4LXqFNHp2JNhOAl/PqW6qZ
-	 GhqF9+A9o2oODfofx7eYOe5DNRmC3BDn7PhQuMUUWG38FkjbFhnMF5uUlJVLTlSCan2O1
-	 z8IuI63/OUVTRBxzV/VjF4AlcJ4kF3LoylQ1PVrjxRagXaLWYNRMzUAuWKcuJK26I+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083630;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
+	b=LGHkeUnCooaQCK2vNPup8RZf/OzaDHSockEwF5supgvNXaEeCo7Xy1OGRQmMGyFy7puA
+	 T451W3rkqGJ7W4HCnDZSH74zZm9E7/oB7u/C09UOiZ6f4UIS5sTYAQ0XT51eyNoSF635u
+	 owSRtJNEoi1AH3aBhYFAaNDPB7TV2F2uu/TA+KZzkoLN5nFGR+nLHUM173UrZ0XTTZ4wn
+	 Ly+Ibz9uULm4hSGEadN1LxLTMtkOBOjUF32MoGHHS31KAwsvaBEb6uV11D2Mos3kM9kUp
+	 jlK2p0SroEm0gZ7U8CqW8NCxGYtcgyVNrSGV174DTwJE7cue9Tjers7+HTqlooLlyTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L57D0nlI;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=koJDfCjv;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=WRRWME1N;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D24606A320
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 00:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D24606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490A5606A330
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 00:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490A5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L57D0nlI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796083475;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yrWYIoWIWV5FcGHxPzjR7V26JIn9gUQnNWxyDbkfNlI=;
-	b=L57D0nlIJx4rnmRTgA0Mfgmmbs+YDn62XzL8S178WjGDrm1XNKVXILhxOhQQjDq9X/UxYc
-	7aA9OHgvsVBROedZh6PoBvNpOT3iUgEKwyQqZbjLPEWoisy8fYd6/rBj0WvP6XTFaWUomi
-	Ah8qcltXfj8Hb54ptq2orFJBWHvfm/U=
-X-MC-Rep: binary re single
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-595-RF22YPZqN5-s-unUnmNhLw-1; Tue, 1 Dec 2026 00:04:33 +0000
-X-MC-Unique: RF22YPZqN5-s-unUnmNhLw-1
-X-Mimecast-MFC-AGG-ID: RF22YPZqN5-s-unUnmNhLw_1796083473
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d32f54d21so211030571cf.2
-        for <llvm@lists.linux.dev>; Mon, 30 Nov 2026 16:04:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796083473; x=1796688273;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qQB08N8nhku/+LIqYU6102gZCt12LndZBamzO3OC+xs=;
-        b=mI2l9ZHK76Wq4MhJW4B8snUAPdK0bV2HJi3Qy4aSCBG3aSfI1/jL6d2feuTRpRwmEt
-         OVb2G/Mzxai5xb7wuDwEH8SaRksG3cvM0na8HMQm+bZOSKMnfNS3CW7+GRm9VKcfGc5u
-         o8RqQ+OhwfW+dvebtVsly57py8Widu2XM6MtTLSR8JjbFRoPSx7Zg/vZL62OnCmZPRmP
-         AM+Lg9ZTzYAOpT01o1Xd0Ch51Q3dOtCU7ODRUA8TKwqLZS1yOuAU90y3BqyTW6XbJ7sA
-         n5Vl1UcgqeFyBjwUPJwOzREG8XpRI0Sdfa1en9KXaGhOvHXEr8vAsGk2eVZ/DlY0MY6a
-         +50Q==
-X-Forwarded-Encrypted: i=1; AL+hErFp003ZJpZb7uk+6m4VAsabhc2RNU0urVR8ieehyi0AuRqZaEedTWRLT99tbizKZlrVB5eB@lists.linux.dev
-X-Gm-Message-State: APuU4Z/EeT2a1zkJwHQdom/7WmBinwUqxfcoKBrlbr31iMaqlsKByx6Q
-	bHS6SLVbeIf/eBf4w51Idj848JBSCczDPK/4mRw93RoZuEivhv+Si+z+HwBYIcMiAUxRgFTocEu
-	H1veYqU+UHzmFAmP+JNNrOaVPKdCVg3GaB0bMxaJNh/eAIiYwBNu8JPY=
-X-Gm-Gg: AZFdTZfshaluMMS0TDdk28Ka3Tq7SlKg9yTpgdnTo58/XI3ggaty+kXPZaHPBHYGLyT
-	YMazc5FL5uiHB/5d/Rr1NusR8mBddZOdLW7zuoRxmUO3edkywhbygBJ6xnvZhrTBeZBTUhuzzLJ
-	KgFjv8RTQh8bINns7p/YW8jps66qp2/pZxTvzJlSUKv9bQSinHu2JBA1fe/2IXVj2EsaZKyiSIH
-	deqtrsgmH8ksoNrmtL6Jvnt6GD8rDDwM9dveOLFJl9CMZ/qMKqMuatuh1hoNfT3F0/CJyAQJ+xT
-	ufGMQeKpAgNx1cy6sgWtLf+ZFJF5AbmYCwvKF7DjF1+Pwbwd6v+t4Pqw1TEfcyYdknwRSm2rqYe
-	dtBGaqSVK6OpIyHd2vpHgIqIFdq7ruLKN3zJACOLxrG+3QgqesmE8BGQVsxktbIVcNmQBc7VNwN
-	2hPcww3Jxw06IkXA==
-X-Received: by 2002:a05:622a:2587:b0:55d:2c25:9c77 with SMTP id d75a77b69052e-55d76a8793fmr662219731cf.48.1796083473180;
-        Mon, 30 Nov 2026 16:04:33 -0800 (PST)
-X-Received: by 2002:a05:622a:2587:b0:55d:2c25:9c77 with SMTP id d75a77b69052e-55d76a8793fmr662219261cf.48.1796083472658;
-        Mon, 30 Nov 2026 16:04:32 -0800 (PST)
-Received: from [192.168.5.11] (pool-108-49-8-79.bstnma.east.verizon.net. [108.49.8.79])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78812968sm296016381cf.9.2026.11.30.16.04.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:04:31 -0800 (PST)
-Message-ID: <b428ecca73fe06438bbf676e8ef1176999308fb7.camel@redhat.com>
-Subject: Re: [PATCH 1/2] drm/nouveau: Handle NVIF_CONN_TV and fix error
- cleanup in nouveau_connector_create()
-From: lyude@redhat.com
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=koJDfCjv;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=WRRWME1N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796083629;
+ bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
+ b=koJDfCjvGUP+D5EVfXL/kgXg29VD7Ec2l3LLTltaZekPVPNVYGlvbEm/Sfq3CHOWfDDVdATng
+ jtPuspRqSM0pcfAbvROcHRupUN65Edkuk+/DH+kiWJwD81DV3pc8FiViQK6O04bYJLYbsJytFOr
+ 4QBu0NxbgvTDAoUdLlbJuEk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796083629;
+ bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
+ b=WRRWME1NDvYnSAoheqS+V20LgrYpWdMzsx6sGz2w8YNpk//v22/Gn+GHyQB+/kDBvAuYlonMG
+ xGjlhxrvm/awI6nCNyUvS3XbxlkK8h1BzIqvaKyE5yDaX+G5UtA3TLkcFulkV1Yq2R4JrPuwn4o
+ ByDkWzMNp9W7Zj769Rfkwo0=
+CFBL-Feedback-ID: 6b0e0f9f6969532758fc499e:7eada4d189622b9ee889428334236436
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0e0f9f6969532758fc499e
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.40
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <dddb8c0cd9922773e19446d32f15953305c72cdd.camel@maintainer.cc>
+Subject: Re: [PATCH 2/2] drm/nouveau/kms: Initialize primary_crc for RG CRC
+ capture on GB20x
+From: Lyude Paul <lyude.paul@maintainer.cc>
 To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
  <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
@@ -99,11 +75,13 @@ To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
 	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, Elkin Cruz
  <elkin@google.com>
-Date: Mon, 30 Nov 2026 19:04:30 -0500
-In-Reply-To: <f0db7ca640d19d1021b4031b08be426532425095.1795106937.git.irogers@google.com>
+Date: Mon, 30 Nov 2026 19:06:53 -0500
+In-Reply-To: <8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com>
 References: <cover.1795106937.git.irogers@google.com>
-	 <f0db7ca640d19d1021b4031b08be426532425095.1795106937.git.irogers@google.com>
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43)
+	 <8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -113,80 +91,47 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: AewuobaoR2da7u11M_Vk_7zn6UlomGR7W2EUW0QMJ8M_1796083473
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+
+Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
 
 On Thu, 2026-11-19 at 09:03 -0800, Ian Rogers wrote:
-> In nouveau_connector_create(), the switch translating nvif connector
-> types (nv_connector->conn.info.type) to DCB connector types omits
-> NVIF_CONN_TV, even though nvkm_uconn_new() maps DCB TV connectors to
-> NVIF_CONN_V0_TV -> NVIF_CONN_TV and the rest of nouveau_connector.c
-> handles DCB_CONNECTOR_TV_0.
+> In crcca7d_set_src(), selecting the "rg" CRC source passes
+> NV50_CRC_SOURCE_TYPE_RG, hitting the default case without
+> initializing
+> primary_crc before packing it into HEAD_SET_CRC_CONTROL's PRIMARY_CRC
+> field.
 >=20
-> Furthermore, the default branch returns NULL without destroying
-> nv_connector->conn or freeing nv_connector, whereas both callers
-> (nv50_display_create() and nv04_display_create()) check only
-> IS_ERR(connector) and immediately dereference connector on NULL.
+> Initialize primary_crc to
+> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE
+> in the default branch, matching crcc37d_set_src() where RG CRC
+> capture
+> leaves PRIMARY_CRC set to NONE.
 >=20
-> Map NVIF_CONN_TV to DCB_CONNECTOR_TV_0, and clean up nv_connector-
-> >conn
-> and nv_connector before returning ERR_PTR(-EINVAL) in the default
-> branch.
+> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
+> build. Verified by building
+> drivers/gpu/drm/nouveau/dispnv50/crcca7d.o
+> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
+> runtime-tested on NVIDIA Blackwell (GB20x) hardware.
 >=20
-> Found by enabling Clang's -Wswitch-enum on an x86_64 allyesconfig
-> build,
-> with AI coding assistant help to audit the warning and prepare the
-> fix.
-> Build-tested with Clang; not runtime-tested on NVIDIA GPU hardware.
->=20
-> Fixes: 8b7d92cad953 ("drm/nouveau/kms/nv50-: create connectors based
-> on nvkm info")
+> Fixes: 6cc6e08d4542 ("drm/nouveau/kms: add support for GB20x")
 > Signed-off-by: Ian Rogers <irogers@google.com>
 > ---
-> =C2=A0drivers/gpu/drm/nouveau/nouveau_connector.c | 7 ++++++-
-> =C2=A01 file changed, 6 insertions(+), 1 deletion(-)
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/crcca7d.c | 1 +
+> =C2=A01 file changed, 1 insertion(+)
 >=20
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c
-> b/drivers/gpu/drm/nouveau/nouveau_connector.c
-> index cc3caf8de64b..51580824df36 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-> @@ -1394,6 +1394,9 @@ nouveau_connector_create(struct drm_device
-> *dev, int index)
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> index 912f59aebe87..02db81e5c8a3 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> @@ -65,6 +65,7 @@ crcca7d_set_src(struct nv50_head *head, int or,
+> enum nv50_crc_source_type source
+> =C2=A0		primary_crc =3D
+> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_SF;
+> =C2=A0		break;
+> =C2=A0	default:
+> +		primary_crc =3D
+> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE;
+> =C2=A0		break;
+> =C2=A0	}
 > =C2=A0
-> =C2=A0=09=09switch (nv_connector->conn.info.type) {
-> =C2=A0=09=09case NVIF_CONN_VGA=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : type =3D D=
-CB_CONNECTOR_VGA;
-> break;
-> +=09=09case NVIF_CONN_TV:
-> +=09=09=09type =3D DCB_CONNECTOR_TV_0;
-> +=09=09=09break;
-
-Make sure that the formatting of patches that you send matches the
-formatting of the lines around it
-
-Also, this should be split into two patches.
-
-> =C2=A0=09=09case NVIF_CONN_DVI_I=C2=A0=C2=A0=C2=A0 : type =3D
-> DCB_CONNECTOR_DVI_I; break;
-> =C2=A0=09=09case NVIF_CONN_DVI_D=C2=A0=C2=A0=C2=A0 : type =3D
-> DCB_CONNECTOR_DVI_D; break;
-> =C2=A0=09=09case NVIF_CONN_LVDS=C2=A0=C2=A0=C2=A0=C2=A0 : type =3D DCB_CO=
-NNECTOR_LVDS;
-> break;
-> @@ -1403,7 +1406,9 @@ nouveau_connector_create(struct drm_device
-> *dev, int index)
-> =C2=A0=09=09case NVIF_CONN_HDMI=C2=A0=C2=A0=C2=A0=C2=A0 : type =3D
-> DCB_CONNECTOR_HDMI_0; break;
-> =C2=A0=09=09default:
-> =C2=A0=09=09=09WARN_ON(1);
-> -=09=09=09return NULL;
-> +=09=09=09nvif_conn_dtor(&nv_connector->conn);
-> +=09=09=09kfree(nv_connector);
-> +=09=09=09return ERR_PTR(-EINVAL);
-> =C2=A0=09=09}
-> =C2=A0
-> =C2=A0=09=09nv_connector->type =3D type;
