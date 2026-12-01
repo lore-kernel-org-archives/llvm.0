@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133483;
-	b=1nRE4buYbJPClurmDk96k1UiYhVtyYWyjokECzXAwvGh/VMM9RA//1ByUiy8TlEo2TMu
-	 KDsx2w8qndpGx/0YjvCfMb31tu897LSv3svG8FlUwM+tPkwXV9+hsR0adNC7lyqtyYBrg
-	 I5Qtr1PMMNWWLvFTyauDa3+o619NN2t2LaIsL1b6pI2pQ6ClO7re93er2QYkKREXnAZML
-	 vC5AX5MfKooo53VxLCs5rVn7JC7NWX3LHn24KtTmnPkkD0ustW9jWdymVL8L8JFV8OlrU
-	 cSt3E7Oksjwz3/6oJ4+o0jWtYAl/bh9QEyQMm0SQQ6sESXrv9WK9hyupNw9/yalc5PQ==
+	t=1796134422;
+	b=ycJ1n3hVc6Vtr5TQXUIC4i0U0OH68zwHh7YcguPW5peftyIvVHivTL7+XwstExqERND5
+	 8MFaBO6xPPTqo/nMlMajsCLNxnVn7kdF9wlHbYA5/IbPDsH+dwxXI9MXiK3XUjA3UA+22
+	 GgqrbukE6Oe3ZTGaga0M9srK4WZezSN51MRZuFFjKHaqr7KpWdYKmets7psfg429db5mF
+	 IIqly/4YwqSAbpGYCLPzEyAbs8+OaBTA1ckmr6/5G7uE8thErdZYtW8ww152lrp/FQ4sA
+	 H6iC7a4lJ9xoI/9FzZzQ9mrG6DbvF6DaQ/HrE+G7Wh/mmqb7ar5KFdPyQuN574098eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133483;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	b=lvy8JBbHpb944Koq/rHnl6YgIMFVz3FNXZmQEkcdXojVW/JdLFif94xDYRq/r6mbEERe
-	 TlkP4UpH3+skI0Zk+l+9H/23P8PxT/eNwuTJZZ64Xtw699diUuUDs8ZGOIv9HC/ZmXwEk
-	 jZuNfnb6/GB5zL8khOuAP8ont0hVTf7CDDoNpGHoEuu3mmaAPy6cqND4Rvnnpipkxzo7X
-	 jyP4T7GWqb6joGqNXRAFPCJHkS1Yn+5/APe3bvggDuOG5q+WxHeJ2EPRAKEbyC8IEzFXr
-	 Ou9fl+PAdw+uiTyMizFG6ZpuSlNMehsWICHBxlLr8R9iItDLoAKBz8fiP5arwI9cw/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134422;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=f7Jv3uPPkmhlwjP1c/MF7Q/r7wFx3PPub9LctEC7jjg=;
+	b=SBm45ImGnIhecuwLJuP0cZISS1L4IsT3+hXo16OVdNQ0bkJ6El7KDMl5MN0KcwT2PBik
+	 CJQ/vUlANCWB2xnxWyjdDKRFI7JHFhoUd9m7YPxaPv/x32zya8fWm2YOa7/iExM9x5vmk
+	 B7MXjmZKY/YqbTG7Wbr4Uy49boNYycQt3Gfoads0E/TO8Z9JVuQRrPfsd6eG88cgSqSmS
+	 YlW1iowJ9Ngx5T6tlFHaf7wj11juVqFS1rhuWCfOQrC4fghDHnddgbu/eHJ4lVAUra3WO
+	 IPLnxfFT6UhGNurctnbkkYz/s92LWvEL+InENpRB3T9jGmuOimv3a86cuyzjAkiMN3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4351606A31A;
-	Tue,  1 Dec 2026 13:58:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rScyWoEJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C321B606A31A
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C321B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCD31F008A0;
-	Tue,  1 Dec 2026 13:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133482;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mpsucTktj6mO8MvWP6aSCL9FAuQu1cZnYAIIGlHR5BYv/+xtP9Y6SEBbCkyGpoIlr
-	 WGEFjaMu9WJT7F8VhdchPxb8PrbBCYEcXQ0kxpfFqMwpv1t2DnvWGaaeAotzCFT+0c
-	 +JTBvfD7Cx5AKTlaN2o6kQRRWjiXMPhANc9BlQpnjkRATPUHBvHUIqkQULhSUbjwMO
-	 CBYPGZqH3tfjGrTLfiMi9wkfXKvn2VQNza6Yc0Ri5frS0SQNqHLih2RlTzqQ5IPhfX
-	 OLx3iHQzwo/CeSD2b5IbjzmwlPpkR3yjPazJWEpH1Lwnl3KDmXOuZkRIQi9ZVzHrz8
-	 EFxamiOnrZ58g==
-Message-ID: <d58cc9d7-e07f-4fef-aaa4-4faa9f5f6531@kernel.org>
-Date: Tue, 1 Dec 2026 14:57:51 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rScyWoEJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 08EC6152B;
+	Tue,  1 Dec 2026 06:13:37 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C23613F86F;
+	Tue,  1 Dec 2026 06:13:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796134419; bh=6j7fk2Uvx7iVa/IO+e7d8IQavY44xl9jMHl+KapcDlI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rScyWoEJ5NnB26AVLF4cI0RPGuZtAHYLei9fk9CYShkBvvEyyoHiZWW4Q4aVdh93b
+	 jr8pT2F1f2XxLWZI4pLK+MOlyexylr+zOMPVLA1nshbew+D4mHnJpAQbPK3b48DtJR
+	 Sd7GM1zyHX/JBeSzXzpofpwqwd+Pzv49DPT4r/28=
+Date: Tue, 1 Dec 2026 14:13:36 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Ard Biesheuvel <ardb+git@google.com>
+Cc: linux-arm-kernel@lists.infradead.org, will@kernel.org,
+	llvm@lists.linux.dev, arnd@arndb.de,
+	Ard Biesheuvel <ardb@kernel.org>, kernel test robot <lkp@intel.com>
+Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the
+ linker
+Message-ID: <aw7WEI-nv8qEQijg@arm.com>
+References: <20261130175121.1358891-2-ardb+git@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -51,108 +61,96 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Tianyi Gao <tianyi@cloudflare.com>,
- Stanislav Fomichev <sdf.kernel@gmail.com>, Jakub Kicinski <kuba@kernel.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
- <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
- <avTqb--WfUNBcEyN@devvm16445.scu0.facebook.com>
- <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130175121.1358891-2-ardb+git@google.com>
 
+Hi Ard,
 
-On 11/12/26 00:46, Tianyi Gao wrote:
+On Mon, Nov 30, 2026 at 06:51:22PM +0100, Ard Biesheuvel wrote:
+> From: Ard Biesheuvel <ardb@kernel.org>
 > 
-> On 11/11, Stanislav Fomichev wrote:
-[...]
+> LLD occasionally errors out with a mysterious 'assignment to symbol foo
+> does not converge', usually with a 16k page size kernel config.
 > 
->> and slowly creeping more features into xdp making it
->> more and more like skb.
+> This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
+> macro using a preliminary value for _end that is below KIMAGE_VADDR,
+> resulting in the difference to become negative. Subsequent passes
+> usually recover from this, but not always, hence the config-dependent
+> error.
 > 
-> I will leave this to Jesper.
+> So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
+> address is smaller than or equal to the start address. This never
+> occurs on the linker passes that matter, but prevents the iterative
+> algorithm that LLD implements from diverging.
 > 
-Stanislav, you made the key point yourself: an XDP prog that changes
-the packet needs a way to correct the HW offload info [3]. After a
-decap, the outer csum status no longer holds, and today BPF cannot
-flip it to NONE. The prog also cannot change a stripped VLAN tag.
+> This reverts commit dc0a08394804 ("arm64: Work around convergence
+> issue with LLD linker"), which is superseded by this change.
+> 
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
 
-So this is not a new feature. It fixes what Jakub called "a known bug"
-[6]: after XDP changes the packet, the HW offload info is stale, and
-XDP has no way to tell the kernel which part it changed.
+Is this happening with your efi-zboot-elf branch only or mainline as
+well? If the latter, we'd need a Fixes tag and cc stable. I'm not sure
+what Arnd tested on.
 
-And it is not another metadata area. It is part of the xdp_frame. In
-Alexei's sketch, struct xdp_rx_meta sits right after struct xdp_frame,
-in the same cache line, and flag bits in xdp->flags say which fields
-are valid. It also has the same life as the xdp_frame. The prog writes
-only the values it changed. In my proposal [7], the driver fills the
-rest after the prog has run, and only for a frame that survives XDP.
-So XDP_DROP does not touch it, and XDP_DROP performance stays the same.
+Your branch moves the INIT_IDMAP_DIR_SIZE and INIT_DIR_SIZE reservations
+inside the sections and they depend on _end. IIUC, they become part of
+the section size and moving '.' backwards is an error. I found another
+report on your branch, not sure it's related but it looks like it's
+caused by wrapped values:
 
-data_meta and this area have different owners and different readers:
-  - data_meta belongs to the BPF progs. They define the format, and
-    BPF progs (XDP, TC) or AF_XDP read it.
-  - This area belongs to the kernel. The kernel defines the format, and
-    the kernel reads it when it builds the skb.
-So they do not overlap. The kernel cannot use data_meta, because it
-does not know the format.
+https://lore.kernel.org/all/20261120005637.8iy6yHZU-lkp@intel.com/
 
-A driver-local setter would also work, but only while the driver
-builds the skb itself, on XDP_PASS. It does not work after
-XDP_REDIRECT: the descriptor is recycled, and cpumap or veth builds
-the skb on another CPU. And it cannot support the mini-SKB direction
-[7], where the driver hands the xdp_frame to core code, and core code
-builds the skb. Core code cannot read driver-local state. A
-kernel-known area works in all three cases.
+> diff --git a/arch/arm64/include/asm/kernel-pgtable.h b/arch/arm64/include/asm/kernel-pgtable.h
+> index 229ee7976f69..929b5ac39981 100644
+> --- a/arch/arm64/include/asm/kernel-pgtable.h
+> +++ b/arch/arm64/include/asm/kernel-pgtable.h
+> @@ -42,8 +42,17 @@
+>   */
+>  #define EXTRA_PAGE	__is_defined(CONFIG_RELOCATABLE)
+>  
+> +/*
+> + * LLD may evaluate SPAN_NR_ENTRIES() before _end has assumed its final value,
+> + * and if the chosen preliminary value happens to be below KIMAGE_VADDR, the
+> + * linker may go off into the weeds due to the negative result, ultimately
+> + * leading to a 'assignment to symbol foo does not converge' error.
 
-On feature creep: yes, the xdp_frame grows towards a mini-SKB. But it
-only gets the fields that the skb needs from the HW offloads: hash,
-VLAN and csum, and later maybe RX timestamp and RX queue index. These
-are core skb fields, and they rarely change. So the list is short, and
-it stays short.
+Nit: it's probably implied but the negative result is actually a very
+big uint64_t number. Not sure it needs any clarification.
 
---Jesper
+> + *
+> + * Work around this by ensuring that SPAN_NR_ENTRIES() returns '1' in such
+> + * transient cases. The final pass will observe the correct result.
+> + */
+>  #define SPAN_NR_ENTRIES(vstart, vend, shift) \
+> -	((((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
+> +	((vend) <= (vstart) ? 1 : (((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
 
-[3] 
-https://lore.kernel.org/all/amEojEGsIGkUjIWn@devvm7509.cco0.facebook.com/
-[6] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
-[7] 
-https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
+This looks correct.
+
+> diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
+> index 19d602e45523..7fc1417aab14 100644
+> --- a/arch/arm64/kernel/image-vars.h
+> +++ b/arch/arm64/kernel/image-vars.h
+> @@ -154,17 +154,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
+>  _kernel_codesize = ABSOLUTE(__inittext_end - _text);
+>  #endif
+>  
+> -/*
+> - * LLD will occasionally error out with a '__init_end does not converge' error
+> - * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in a
+> - * circular dependency. Counter this by dimensioning the initial IDMAP page
+> - * tables based on kimage_limit, which is defined such that its value should
+> - * not change as a result of the initdata segment being pushed over a 64k
+> - * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that its
+> - * value doesn't change by more than 2M between linker passes.
+> - */
+> -kimage_limit = ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
+
+dc0a08394804 ("arm64: Work around convergence issue with LLD linker")
+was about the circular dependency (_end -> INIT_IDMAP_DIR_SIZE -> _end).
+Does that earlier problem go away with your patch here?
+
+-- 
+Catalin
