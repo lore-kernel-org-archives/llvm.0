@@ -1,107 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132644;
-	b=KcXh5fk3C8ayZXfFD0+bH+iLSIJg8srhGK5UJQKSw+WNJ0VdWfUz8ROw5JXq6Z/iJgIP
-	 ZGoo2y1gc8uG7QfMfixDYwigzOHXIjXfJuyTvZUXFp4m6kUH49O/7PPXXAWYmgDusi7Gz
-	 /ulonfAGeZHxTbNu4zTAxwsO4AM/vOJN+Hz958kLseJ6xbt5KbRLZQLngzeMaEC6J/bo8
-	 IN2dYWzifAOL6kvoGBM3PpSu0CaB9NOBgxgZO+PFNnZzE1uDGkOWw8McR7xh/awIUtPIU
-	 wjU9z0xTlv38HCxKsQgJ5i6yRwww2nCfZwhAk8PiIiwUdZqUyYLzfp3wVgF+sZJ0ExA==
+	t=1796133040;
+	b=NbxZhLImCUmZLa1dzI4JAoQV6cEe76t+e9cfirrrfOJa/ylvGUpRCp+8QvPyG4zlpTE0
+	 ofEpPlDPIt6dwJjKqQUDVqryT1Lcd4W4iVn37W3J8d1D0B2qTm8pSKiD8/8WQgKDxn1XM
+	 XLjqLX8UyqOzLRryRXJxAdtXBIXVh1rz9cvDfDZT3HOCJfc2Qe3V7/Ju8NE1AmIURMEwp
+	 OSwueWO9ErXVBhQ/on7OjBlAqo8STxqDG/b/bNM1waA01TCHfX8tRclKc17F9XjNkjUsu
+	 RjxTx68Mmhc9WOys1W5luM6ZdriepKnLYEPNmQ5OcMn/bATP6zdd/q7lr0Hd3gaNUIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132644;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6GsR+ki/GBSAjlnsFnJGCFw4Xuua+c9pwggeyRgaXBM=;
-	b=ZR2XAyl6ewl774PrmgWWwlyrUq33m3gJb+9bdRXPa2DqyFhfrSLBspdAuNj3Jx71CWOW
-	 /Fooab9Wzmxxs30SJOAWitQzNkp1XCM0assG0irQU8FLPkeWLnVEy5p//+oL8g5mhplgy
-	 ZDyd45vMOsM5o+H23+fEc2wvwAn4L8WXOfYgbX6WhxSLnLiS7Q6WKIFhBkknx0YMCOEuv
-	 Q1xRkc+ZAEeUUowlLJFW5rCP7STfrZKGzXMlLEvXnO/4k0Nm0FZreucx+idrKHksZaE08
-	 ALoKdZLfA2XjTZonDnU5+MygALK8XGzTNS4VKSQTtVsb84z9NPvCcivGpN9hhwx66lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133040;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=KRIo37vU5LDa3GaDdop35Ye5VQ7+xkVF0xJV4EQUyJc=;
+	b=vGG0NGTiUaM3uxiQwxPES0OrotL/oNLfKBCZxVXcRBYTUWlwt7S93y2cIS9LI4JPHcBf
+	 34gPVto9KC9aAmNChu96B6TQ5dog2qBHBbcWtJXZP/2mZpf+QpetTHCaNfn8RLqy2jiVU
+	 eAEgLXIkkrGEcqeVYUTW2EyVT/y8emTObA5rPgRLLzMHTWIBaTKJnGiOxR1NwDORUjxat
+	 5I9Z10Md0XyW6IQXL1eO6v8Fho4TqaWSpsiPxBg91MOP4Uh1xJt0YDdanQD5Oukdcs+2b
+	 nhp9sHU8ZQz9vYHmvN3OIBej9bGdRpxZ+ES/APzYd5dvTzEJuJt1SEu3a9v6JrgItPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KzhCRYGR;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTF2iTcV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445AE606A33B
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 13:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 445AE606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECCA606A31A
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 13:50:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KzhCRYGR
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4eHd1876088;
-	Tue, 1 Dec 2026 13:43:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=6GsR+k
-	i/GBSAjlnsFnJGCFw4Xuua+c9pwggeyRgaXBM=; b=KzhCRYGRNS/KqFLf0VvUOr
-	hOXJlz44rAXpZW2m+w+qwqf243bGyNjdXJtilLoBA1S/M73fP7GtvbKZuS4LULpA
-	xgpsbnsiJo2uv+BtQMaxzqfqCKjvuKk3m0Zp9v6plEOHJC7fZ2DTUhm/IaCN2Kx9
-	bKxu9tAVlkjd+Y0tsazu6+HRwWJlWzKqpIyjoBQW4NZsRrNsShp1NkG7wIyWfBHJ
-	56iDP2/lOco5jfRljxZYRA7E8O6zz6wqLOQSCPke68DXFUa2N/0cNLhecCqNL881
-	JJpQ9oq1CN3omhXiqJahYuImuOAyMQhp0ZW4M6rug9VqL6/1LxqKGSFtQjmFO3QA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku497v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:43:41 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4JRL879884;
-	Tue, 1 Dec 2026 13:43:40 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvhetj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:43:40 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1DhYIk47841652
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 13:43:35 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A791120095;
-	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4280220086;
-	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
-Received: from localhost (unknown [9.43.118.134])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
-Date: Tue, 1 Dec 2026 18:55:33 +0530
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        linuxppc-dev@lists.ozlabs.org
-Cc: David Laight <david.laight.linux@gmail.com>,
-        Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Yeoreum Yun <yeoreum.yun@arm.com>, SJ Park <sj@kernel.org>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-Subject: Re: [PATCH 2/3] powerpc: Implement 128-bit cmpxchg fallback
-Message-ID: <aw7Gz8tLvyDbUK2j@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
- <20261125174035.1412724-3-nysal@linux.ibm.com>
- <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTF2iTcV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82CD71F00897;
+	Tue,  1 Dec 2026 13:50:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796133040;
+	bh=KRIo37vU5LDa3GaDdop35Ye5VQ7+xkVF0xJV4EQUyJc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=KTF2iTcVmFdJqFqiMQzmhcaEoqEz81OLFoQvViN+LKGADh1oYtW9r5xpx/gw1vv+W
+	 +C91MLDgTD1HItgkMY3ea8DJALrgUZv/haF3ig2hV7wA2/0F6VMqnnHbaPvCSX5Pbr
+	 7xs/M+TkTEr2ns3NDhjQKhG7QyefpoxkplM/BAq9ld++dDvaBFT7s/MZuVP58dTZKJ
+	 f/VsLs0NJmDOUcZEM3nEpbszzcT06juoNLfau8Q0oCW5d0KKTTzfWQ91u9ceKJzZwq
+	 B3JD1tsiuhplKM4oaZdJkDulh8RzP1bFSvGvgjwTLxotn6tTp6L4q2iOA1SePO0zl5
+	 fBQsh7ENVoPkg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id D463F198003A;
+	Tue,  1 Dec 2026 08:50:37 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 08:50:37 -0500
+X-ME-Sender: <xms:q9AOawy2PKVWeCBCIxBcaEj38_DEFPJAHXPKLbVGv2RbU-bbWW5TsQ>
+    <xme:q9AOa_EeB_2YnLn0JOq2z3pfwx7NnkI81J9E1bqFZwxJujc0rW6bn8QHoQZZk25Xb
+    nmZivuA-4VV97-XNc17jGmJz0CeDM2arePZlKQe_ASWq2nZ8mFCnkw>
+X-ME-Proxy-Cause: dmFkZTFV5PTmfcAf5ixvgI6Oqp0XYPg0LNHwVtAEMyewWOTTzb7Ik2hAyO6laAPUGwyu5x
+    fZOw0jcFmiBcXHXIvVl4qi7KbqjmVjiHivVLNcFr3che0feiE4SDmDE/upNCo//9zstCZF
+    v2FtlDDEwlX8lQ08NK1+KDOWX64gpCSEthKwEWj6rHxUyH5fvo4Rb2WnM8aFcFpPm45OV8
+    mEoU+CI4xn8lZuEMPa8f86UnvsZuGRoQurIHkIGVZ5tvjwssiqscfeA/7id/bRNLxeLqvn
+    FBU6lqBXrNQm+IIP9MR89yvOT++caYJFkBm1EuYkj8S4nN53r4K+EB/m5kJeGcJ6Zq+8qW
+    SNTz0AAJWE5HeZS6PIMQebWkPDJJXP45Qlzc5ngmyetaSFBYIgFrRBcokP5ayi8wbE1zOd
+    GxUP+v2G5ZxfLVnfENu8EF9Dlwmv9uoHfpAT3HJVBMUObOffpm6Tlgb/XQWhvg5NHaDM2z
+    XUGoj7QG0vg88pjcVLxy8y4OB+cHxfd/HWGGxve55trtxxFNdXjq3tjZs4aqvKhBc/uz5H
+    e2gTAcLnFDZ8JGHqdJkOnq1WOyupsRCbMLWFqZI/XJomIIn054TRQIzKtu+0udR13IE6zj
+    tCV0+hZthA/LRfS13T+SNRPOrPgXoCrTIQ514wnp9TjVm5csUttQ7Llmi7LA
+X-ME-Proxy: <xmx:rdAOa2aJY7rRA3JkPkDR08gjfbfFA3CLaRrqjMuxcGBJPxZAIRdToA>
+    <xmx:rdAOazeEKDr4aS_j_PNUobeAohfODGvb7aLWPaDEthNmPBF8iz3vtw>
+    <xmx:rdAOaw0RmDLh_spzMIRGbzDCTITmgmwssRoqaSXLjUpo14iYHuLfyQ>
+    <xmx:rdAOa6LrdbZYJ6ie1mzqt8SjHoo0eD2qIyOj9S-GgzM8DeF1_iJvBg>
+    <xmx:rdAOa_GdzeoUSqViWOcsS425yifpAB-LAgjPLmdyJMlRE8di1NYGx1Bn>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 4AA72F80093; Tue,  1 Dec 2026 08:50:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -111,96 +77,74 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0ecf0d cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=PByWAWtelPJXN9hsVrQA:9
- a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX1U+NDxSfaE9F
- DaMiFtnJUvvT9gKnl/gBhJbFnjsD+WrJcF4TLynA/xOqoN+aJtQDdHKJXpNnYXw46qykHJvb699
- f6tqJsRULSSvfgroB3cjmRLmnyJiLdYs8Uy+JoOviz2WQOnA7F/aYkL+EPYCDS+Kp4NeSDQqUw4
- EuIwt3wkLhpe9YdjJRtOTV74FJ0ibZ2Zu7XSul0mGpPfrxqqKcH0GA9OrD89zhlHAyHW8rsZVcA
- t7hmkLxgidHrzIdnbpvw/YaYXNDBhnAsvFMH+Ab9Va2gL5/S5TIXOmsXRRY6bneTA9aqMDh7ygS
- ucwV7/XnJiPVRHezYpqBBN/cxysA/IM99MlzIljLOkUwMLgsz3WKjNvJB1ZZsaRSFTdIC03bnfo
- F9Ej2gi9aR7N/0iINecwam1TSLzMcfW4opJx5XdWqLiy2Md1tVAQc9fWOOlXOYjJWMMQ6ydmN0i
- YdZZ4ogaBrTiXAI0Jtw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX5M2FMSEW/0zX
- MCsxxFUsvNHqpbIBSkI55P7Vt9BjqNbMN5Ga0SxTIrLXNA39UGCp7wNTddyHcrLZP+ye7b62St7
- K1Ys8BUvxbp5Y0z6ZY8FrVYzI/shqHA=
-X-Proofpoint-ORIG-GUID: cdQqh_rotwCkmOJosdYRwtE-LzYjaczN
-X-Proofpoint-GUID: zJO-1iH5J2dE5BaM2J0Gry_iOOkI4vYB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010054
+Date: Tue, 01 Dec 2026 14:50:15 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Ard Biesheuvel" <ardb+git@google.com>
+Cc: linux-arm-kernel@lists.infradead.org, "Will Deacon" <will@kernel.org>,
+ llvm@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
+ "kernel test robot" <lkp@intel.com>
+Message-Id: <638a6732-47e1-4efd-868d-53e13eaec4ec@app.fastmail.com>
+In-Reply-To: <7ef4ec68-6fee-477c-a270-a3a0eae7bf50@app.fastmail.com>
+References: <20261130175121.1358891-2-ardb+git@google.com>
+ <aw7IrcvlNbqt9Lem@arm.com>
+ <7ef4ec68-6fee-477c-a270-a3a0eae7bf50@app.fastmail.com>
+Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the linker
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 07:55:06PM +0100, Christophe Leroy (CS GROUP) wrote:
-> 
-> 
-> Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
-> > +	union __u128_halves tmp, r, o = { .full = (old) },	\
-> > +				    n = { .full = (new) };	\
-> > +								\
-> > +	__asm__ __volatile__ (					\
-> > +	entry_mb						\
-> > +"1:     lqarx   14,0,%[ptr]\n"					\
-> > +"       xor     %[tl],15,%[ol]\n"				\
-> > +"       xor     %[th],14,%[oh]\n"				\
-> > +"       or.     %[th],%[th],%[tl]\n"				\
-> > +"       bne-    2f\n"						\
-> > +"       mr      17,%[nl]\n"					\
-> > +"       mr      16,%[nh]\n"					\
-> > +"       stqcx.  16,0,%[ptr]\n"					\
-> > +"       bne-    1b\n"						\
-> > +	exit_mb							\
-> > +"2:     mr      %[rh],14\n"					\
-> > +"       mr      %[rl],15\n"					\
-> > +	: [rl] "=&r" (r.low), [rh] "=&r" (r.high),		\
-> > +	  [tl] "=&r" (tmp.low), [th] "=&r" (tmp.high),		\
-> > +	  "+m" (*p)						\
-> > +	: [ptr] "r" (p),					\
-> > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
-> > +	  [nl] "r" (n.low), [nh] "r" (n.high)			\
-> > +	: "r14", "r15", "r16", "r17", "cc", "memory");		\
-> 
-> Would probably be better to declare some local variable as asm("r14") and
-> asm("r15") instead of using clobber, something like:
-> 
->   register u64 pair_hi asm("r14");
->   register u64 pair_lo asm("r15");
-> 
 
-Makes sense, can add them in the output operands instead of clobber.
 
-> Also, why using non-volatile registers, forcing GCC to save them and restore
-> them ? Why not use r10/r11 instead which are volatile ?
-> 
+On Tue, 1 Dec 2026, at 14:29, Ard Biesheuvel wrote:
+> On Tue, 1 Dec 2026, at 14:17, Catalin Marinas wrote:
+>> Hi Ard,
+>>
+>> On Mon, Nov 30, 2026 at 06:51:22PM +0100, Ard Biesheuvel wrote:
+>>> From: Ard Biesheuvel <ardb@kernel.org>
+>>> 
+>>> LLD occasionally errors out with a mysterious 'assignment to symbol foo
+>>> does not converge', usually with a 16k page size kernel config.
+>>> 
+>>> This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
+>>> macro using a preliminary value for _end that is below KIMAGE_VADDR,
+>>> resulting in the difference to become negative. Subsequent passes
+>>> usually recover from this, but not always, hence the config-dependent
+>>> error.
+>>> 
+>>> So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
+>>> address is smaller than or equal to the start address. This never
+>>> occurs on the linker passes that matter, but prevents the iterative
+>>> algorithm that LLD implements from diverging.
+>>> 
+>>> This reverts commit dc0a08394804 ("arm64: Work around convergence
+>>> issue with LLD linker"), which is superseded by this change.
+>>> 
+>>> Reported-by: kernel test robot <lkp@intel.com>
+>>> Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
+>>
+>> Is this happening with your efi-zboot-elf branch only or mainline as
+>> well? If the latter, we'd need a Fixes tag and cc stable. I'm not sure
+>> what Arnd tested on.
+>>
+>> Your branch moves the INIT_IDMAP_DIR_SIZE and INIT_DIR_SIZE reservations
+>> inside the sections and they depend on _end. IIUC, they become part of
+>> the section size and moving '.' backwards is an error. I found another
+>> report on your branch, not sure it's related but it looks like it's
+>> caused by wrapped values:
+>>
+>> https://lore.kernel.org/all/20261120005637.8iy6yHZU-lkp@intel.com/
+>>
+>
+> That just happens to be the branch where it was found this time, but
+> it is not related to any of those changes.
+>
+> Arnd's testing should be entirely unrelated to any of this.
+>
 
-I'll make the switch.
+I double checked: the randconfig from the linked report fails in a
+similar way with v7.4-rc1 (but on a different symbol)
 
-> And do we really need r16/r17 at all ? Can't we reuse the same pair as lqarx
-> ?
-> 
+ld.lld-22: error: address (0xfffffff882fb4000) of section '.init.data' does not converge
+ld.lld-22: error: assignment to symbol __init_end does not converge
 
-Did you mean reuse tl/th or r14/r15 for stqcx.? tl/th might not be consecutive
-even/odd pairs and r14/r15 contains the value from lqarx that we have to return.
 
---Nysal
-> > +								\
-> > +	return r.full;						\
-> > +}
-> > +#endif
-> >   __CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
-> >   __CMPXCHG128(_local, ,)
-> 
