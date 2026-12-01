@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136011;
-	b=Pg6aIGtBWf6J4rT2pGGyYD8+orpxUOtYqDfGR1BsvnWS685EwaRlq2eEZYPXG2/3wVCW
-	 P4vobpsZ+X05TrzvAOiij81NOiNn4h2WaQvCLxYIbWHlKY94Ay4mG7SPTGQts73yM+pVL
-	 x+Gl1C0UFvxxBjubT1HyZLJc+KWRgFL9z3jhk1J8eqMZxyPgq+QtdUkK+spl4WyVEWGVf
-	 oiDZzw9C7S4lCwI8WA6cDlJOjQ4HB7bApiRA/vzZiO8PsAauj1W2nTiU6o1ZkrMkYsC3b
-	 U5cUvTCzpG6AXoq1TrgPSTUxBZn43hwDWHyxgrtoReVRDWImFC1mlUVSYv/XoKV0UtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136011;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796136488;
+	b=VhpmuF+LWzskPDpfVxnqBacwtiXt6C5Cx3zBKazO2o9RMUMEPjObXhrfjRdsgj8JVohX
+	 xIhEV6ARg3Hb6TwY0IxzYunlAylwOLb/UX21dw2twfA3vAZrN7mswP0uqf8jpkR7xkMn0
+	 kbowWBnM3eV8yiPYtqP/vVzsYcPPc9zAnmAqYv2M9++77rt3LxMkovdWa82sfXUM6fE+c
+	 KnzvZOZj1+Gff2dquQuZnvs/+trOdmSnyOzIXmpX2CFOnfCbkQmus7DD9JzuEI+RPCatt
+	 si0gq7y2JhcrMiPR2zwboidLMbtESL5I00TzCc2E90Ls6CFJR/0kOXy67nMdEDwx+pA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
-	b=fP4/EGSoTPsVJwDvEIELjwCQB1osJmUBgiO9pRUfpPq8mQtDrttUxTMpEaWZl9rTxBue
-	 qrwu5V5Dl4qHM+RgWudCYqiJfHtNl3Fzs62qpZRP8hqWdD68p31a6qeZvnGR+92J7tbOS
-	 m0TuqNB/LYarZKYNoc6M2Op0rHlDbdL+iradRYLiDpkDqxz2ZjYRBVPLD5sm8FKyhUaMO
-	 JojhelRHVsa4VNE26wqWyge15700O0S/6ZCY8WFU8fJGXcwiK6vTaE+NKDW3wWrAVCi3o
-	 ZTfqegGGFCwc3hAwimdjsJHCO6vj45FRSjA+l0gs6lJx6VCB+sXSC7t2FCGM5nq29Qw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ub48uf6fUfr3uRLhcRvfxWY7hnjXOWOcWESuQDVS/0s=;
+	b=XTyzPCD6aHr1VNzJfzc0+F9HjrkpA9Wz6/yxVWANDMWyqk0HgkENbP2N5Cm5+UcZh04t
+	 xHwUBwpAaGPke5eue8vxfaSn6WUDE0+5n4Y9jq5y8ClCaZggJcWSiWZgLNswlv/AZZA/r
+	 8xmU5elMG9AQaTTNGVCGnlpZO6m4y/WKC6QEiimCKMSHDSvnD/rDV96Nl61ieMd/sfKxh
+	 PhUL5bFws7Mzb0nB78xd8DxYBLe0IehGQEfUd+n7jSNztILf6BbC9jY+0nA3edzJkgJUM
+	 q4jhqPKbRirvYePxkVGyOCk39ILC8T7hHg0hjYGu/U+KSGiwEfASk8Z4fLHWvc8TgRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm6wTiIq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CtRt0zlC;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A67606A329
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:40:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A67606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00C6606A31A
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:48:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F00C6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm6wTiIq
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ae8568d90so734177eaf.2
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 06:40:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796136010; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bk+UuO+O+Y+AyDAV6Fq6g0Ycwp269N7vGzhX/QXeIfi1eFvp1c+CiQ7XXAO+KJNpCK
-         LtlBA0aNd8HJkqdIbQcJBBzOGl9xFyrSdOD5nGzlbSIEKwxnSUjt+wGvvVdnIRGSIlkw
-         QC/q89nxiIX+M8/VSu96ETrkXPrFk375hbQNmEExshMZbNYf3BveRxizltuke0tsfH7o
-         gXZjMDg40XJ55AqNU3LNQm3FXEAp0SEL8/Q2Ie6++v9Atz7NKQpi99O61NhPcd0AAsW6
-         UqSXYhul3NPfm9BlTCBFSkXaX65L8J8E6z9t3JDL10rAoJ2rOy6c18X6KLsjymerSU8o
-         7Iag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
-        fh=zjjGDjRghdkrBnZeX7V/jIe4GNwVa/tC88p8SnoLgUE=;
-        b=Iq00Z1C8v5+BLoh6lbvKw9VXv29+1FQn2IG0glhV5ctoTrc+ZkJgpL0a0eqfOPuP5A
-         0m+Kn2ZPA9FELcMDyl+/mY/HzcpUODE9K3JaiRHPy/jIzO+Lbo7Wrmouh+vtlanSGot6
-         yW4Y15PT1Haqh0PIq5QWlND/U0udqbb9zRCBO62eNa59zcN4arrKKsCSynSjMKs0jGg9
-         /qxJjF98fCmeB47DrotYiVLEISejpsCCwkr/8GcCgsahBkFDI7z0Iz0vh+Ajk8vb7seD
-         gjjwiHQnDIkydlOHUIk9nFWIZ1wbsSOK6jnehVvBqSCPch0XdXAo97wgNalbR7b7q9M5
-         Bt2A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CtRt0zlC
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so9164084f8f.0
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 06:48:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796136010; x=1796740810; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796136486; x=1796741286; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
-        b=Hm6wTiIqb2uhSka1bB+IF9ZyBx80tU93qalp+FciBKx/Jts1oJVbdm523TaZ8yLLI/
-         ZFy3B/p9uBuiBfu0nt60wiRRGHEUYmezQDXQw4xQQVvbf2m6BWMPSYAWVnCIjWB1dwyV
-         8SW1S6cc/uH34FFVn6orKNQE1XcpWdvcTPYOpyvjv/xhWaPs0WuW8Dw2QD1ztUYw6VBx
-         fKNxohw5Qy6ExQiAYVfW0woM10ZUmw+8beMbv+Uz9MD/DFU5yu26ALaI8RM/e5vOuAmS
-         epP0GFQX0nw1tAdLWYcEc35KUfwqn4FQxSY07OxQKpeLIw5y/hxbNn4ZYkuJHJSS+n/i
-         FzUA==
+        bh=Ub48uf6fUfr3uRLhcRvfxWY7hnjXOWOcWESuQDVS/0s=;
+        b=CtRt0zlC9UQmwUPwxDLRdcrDuG45yiE2tn45ekV3pJujQqcXBd+4CyAQ5o1w3ZLxvY
+         Ty5AgCRWj8HriFdtFvr3Fd/+2wSUxjWyvtTycBl1WMu45YokgDC7rI4PNGmJrZtXTthM
+         C/UywYlwK7jm8Vs+qETgQaDILluQ0jx/PmQwyIQaNf0BJRk8Cohy3/dxnaN93VYLZ9Nb
+         pJrCZe6X8df0Idyjn9l4nLAYvNc8ss+a8kUX1UMkIl1JWd9ZbEZeXLnlJ7oQZ0qVpQDs
+         7LVvQdgPOccfycHgS9agBfZILJI+87sjpUK4dPlqAtD5/aPDeTb7fKQG2u6/ohtJmHE/
+         MS2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136010; x=1796740810;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796136486; x=1796741286;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
-        b=MyT0ynqmKiecXkIhNMH8gYRpWJsfPx4y8fvjS2b0uGsvgBk4Rpu/xUYiP22fjJFt72
-         thYa3Akx9iMsgJkPCRNOIObOAvXOTSMaeOh8ICCSGT6kf5KbRiZ1CRhihcmksGA1R6Uq
-         18+o36ElGiqy8HbxKycJVI4nG2jHxfeZyooVNb2F+ihG+qCQYuDmyf0njS0i7p8Dwc7W
-         QvKLRNE9s/tdFwoODIIB+IAq1EKck5TXvHKk7RqADKwfRQ/0kcj7J34iRnYCoPuJN2jx
-         BZBadCsBYzIEwzXkQ+2u4cJe3ZvAZkStOgILRNfE5GzWA8jF0yWKovCAa7sPRHy4NU51
-         zlRQ==
-X-Forwarded-Encrypted: i=1; AL+hErEsEmnnseOjITMBzXF6b2btWtYkd+iJvnapTza9Yz+td/o63R/wzbCwq9U7UGGjj2fU4lMU@lists.linux.dev
-X-Gm-Message-State: APuU4Z93Kn+DBo4YzMzc19IUq5yOmoYMFFAkQ11TeN0vJPF9EST45WJp
-	wyMpQpMsx3ObjPNWoUCjwujDviXarLsjHjkCFgyYuZ6CocoNvgvj5Ps05sboevIAwg8F/Kl4Jwx
-	hIHvP+721ZNDepSqA4Vqqg8oodpsivWA=
-X-Gm-Gg: AZFdTZesism4h08b/UJ/RBhcNExs8hSwDVfg5hk3X9raiKASlVRjwSsc0dONyzlrVsC
-	lN20072hcOrPq+qD/OH1vPVUejSYfvv/4f3/1Ts/B8I1Z2rXiMeJ7FSfHn+ZdjlXAwN/QUVTKFu
-	Pu50aOFgI+104q43dPNgNBReG1/c3ZNZr5BxGRqxOnj4+CxPD0Tj8CwYp8s1pzPiTmDZm2IY5am
-	xzFRDiIKQPfJyFAxCG2XchHOoHzH6QboP1Vhca06B4OBkyWzVNCoHtwL0u5lgbGBTgN/acNxYdS
-	0WyQgSp+K2nY+Wqf54xMcAt1/4m7VeG4j/lok+ZQX34Lay5xm1VBJBfYy/GGiL1mgo6Bs1BNcx/
-	cc8asm+4phBJzBr4Xe4fHZhre4UNEKquuCm9fD0udVnDL8SDz1dFePr3B5CiRU4ZNMb5ghlyeal
-	JtjrcMc/S3ppm+cbqXutSOaTJ1m2RBQSnM/1GYQMBtRX+7dLxCAyD50YbkS/EYT96+nUFaW0uZb
-	zXZxfjY
-X-Received: by 2002:a05:6820:7089:10b0:71a:e6d2:1e80 with SMTP id
- 006d021491bc7-71b394307dcmr37198617eaf.2.1796136010021; Tue, 01 Dec 2026
- 06:40:10 -0800 (PST)
+        bh=Ub48uf6fUfr3uRLhcRvfxWY7hnjXOWOcWESuQDVS/0s=;
+        b=mUBMomqxWB+XsS6AqXCVdsiQ5hkAKBgLBOe9lGmznP6aYo/KT59hodVI5Ld+RF15le
+         3rYPYlUFmBEWu5HpPAUZMOS8AkM8N2SaxqQIBZTmQkMfEL2JWuNWmSSyJxUg5ev0kU/x
+         yqZvYJeyWY70S1Sk+olj2gsh9l5Sz4hO3m7ozpvUxXwwIWfvhPHxdkDPcJG41FCEMyTb
+         ydDkSJ1lf6P82C+MBj9YOXCkJuuUMSPRVU4DqFR/5mVGEWMpLNLU+1sl49LeXuRiUtWE
+         8ftu4Pyoo4hnZ3SpVm23geIgN9STRh4C9w3Ltt5qGguq0CMiBoC0FCviR3aW4+cg9KQF
+         HfxQ==
+X-Forwarded-Encrypted: i=1; AL+hErECZzvycmxQjWeb6tYAqJMdbbNa0mt83fufzgHvFKGYyykqAzJSKhpmbJwtaQ8GeB0OuJ9T@lists.linux.dev
+X-Gm-Message-State: APuU4Z9q9ZIfMUirwpa6v54FV9mmZF68JYEoqV3e5U4VXG4Tr7QfQHG6
+	Za/69+l1zDrevqYZejoQzkpEUrf+5QsqWMw6f3eptsFJApvq+rW5/0ko
+X-Gm-Gg: AZFdTZdHH64nSkUuJz4J8DpUaly1hReMaqJY3hxEcFTyH5/cXddg0o0L9orTHCBr1TY
+	ZvmGhZZdNHsP/0giYaUWhSqmc5+oeEbYQwmZDsuvJ5llcEHdJagg/xpwIEKx0CFnE2Cox30dWqI
+	qroVjjEEnPkFabqWUMFMtTWc3V30IwjUQgeHt6piSvrTk+eSjeKR1cqPjRYD4kdpHrg3gbp0iyp
+	Yve8/pdzfYHiJvO36bjnBfGRdan+XJdF3UA5QdyU+EH+9tJeARnBZoqXxzoFin51mAnhNz+l1zt
+	VMqVNGizfPckEN04sZf0XgptQ8uArRlxToLftlY1l++jnqLYb4BVZOGvbJ0WGyIZubIoD5NSap/
+	mOJWBdczTPmHA6z5ycx/1kj9kEgdFLxIy0pwBqfkHQoX1wwRr8ZMNxGxWc13BcOS/FMoebKrf47
+	dG5fXFndj2u7ugIgBFR8mrGVmaqbnSWfuLq954f4Ka4/EL1zTH9YB/7WZMle/cCiWDajptDXYUf
+	1iFc8fCBorhAwn/6BRfrRhCFMkHSSWCLmjqWtoMDwKfWBH3Eb7HeA7qfPVTa+Vj8gHn0LH8dDR0
+	11Vcu328/dQPz0G0TdO+AqumIkutqqKS6nrcQOdKJy0ZG+w5H8H8nF3YGDLqvdZ2
+X-Received: by 2002:a05:6000:4304:b0:4b7:6d41:f12d with SMTP id ffacd0b85a97d-4b76d608a13mr49315445f8f.27.1796136486278;
+        Tue, 01 Dec 2026 06:48:06 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm72272046f8f.2.2026.12.01.06.48.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:48:06 -0800 (PST)
+Date: Tue, 1 Dec 2026 14:48:04 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
+ Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261201144804.6a0270d5@pumpkin>
+In-Reply-To: <aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<20261126112714.021a3e66@pumpkin>
+	<aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,84 +111,53 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201091609.898205-1-arnd@kernel.org>
-In-Reply-To: <20261201091609.898205-1-arnd@kernel.org>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Tue, 1 Dec 2026 09:39:57 -0500
-X-Gm-Features: Aa3M54r252m8ydF2JSGqhS9WMzDxRfjPTaFoZcWITdMl2Y-vuN8e4xnT1uQ2kFE
-Message-ID: <CADnq5_OR0EgTxhs=XjeeDhKbZ2FBHrzVv8sDRRPi4h=w=DOr=A@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: avoid uninitialized pointer use
-To: Arnd Bergmann <arnd@kernel.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Nathan Chancellor <nathan@kernel.org>, Hawking Zhang <Hawking.Zhang@amd.com>, Likun Gao <Likun.Gao@amd.com>, 
-	Frank Min <Frank.Min@amd.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, amd-gfx@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 1, 2026 at 4:26=E2=80=AFAM Arnd Bergmann <arnd@kernel.org> wrot=
-e:
->
-> From: Arnd Bergmann <arnd@arndb.de>
->
-> clang warns about passing an uninitialized pointer into another
-> function, even when that function does not access the pointer:
->
-> drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is =
-uninitialized when used here [-Werror,-Wuninitialized]
->   264 |                         program_imu_rlc_ram(adev, data, (const u3=
-2)size);
->       |                                                   ^~~~
->
-> Presumably there are plans to add an actual register array later that wou=
-ld
-> make this similar to other versions of the imu code.  In the meantime,
-> remove the unused/uninitialized pointer and just pass a hardcoded NULL/0
-> argument to program_imu_rlc_ram.
->
-> Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+On Tue, 1 Dec 2026 19:22:06 +0530
+"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
 
-Already fixed and squashed into the original patch.
+> On Thu, Nov 26, 2026 at 11:27:14AM +0000, David Laight wrote:
+> > On Wed, 25 Nov 2026 23:10:22 +0530
+> > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+> >   
+> > >  
+> > > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> > > +union __u128_halves {
+> > > +	u128 full __mode(PTI);
+> > > +	struct {
+> > > +		u64 low, high;  
+> > 
+> > There seems to be a mismatch between the register order that PTI
+> > assigns and the one that C uses.
+> > It might be less confusing to swap low and high in the above
+> > and only use 'full' (probably renamed) in the asm statement.
+> >   
+> 
+> I can swap high and low here to indicate that it maps to the big-endian
+> register layout if that makes it less confusing.
 
-Thanks,
+But AFICT it doesn't (if I believe the AI from google for "ppc64le lq word order".
+The high bits (from EA + 8) end up in the even register and the low bits
+(from EA) in the odd register.
 
-Alex
+I suspect (as in the other email I just sent) that when you do:
+	u128 x;
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 5 ++---
->  1 file changed, 2 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd=
-/amdgpu/imu_v13_0.c
-> index aea418be444a..660bd587c7d7 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> @@ -252,8 +252,7 @@ static void program_imu_rlc_ram(struct amdgpu_device =
-*adev,
->
->  static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
->  {
-> -       u32 reg_data, size =3D 0;
-> -       const u32 *data;
-> +       u32 reg_data;
->         int r =3D -EINVAL;
->
->         WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
-> @@ -261,7 +260,7 @@ static void imu_v13_0_program_rlc_ram(struct amdgpu_d=
-evice *adev)
->         switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
->         case IP_VERSION(13, 0, 1):
->                 if (!r)
-> -                       program_imu_rlc_ram(adev, data, (const u32)size);
-> +                       program_imu_rlc_ram(adev, NULL, 0);
->                 break;
->         default:
->                 BUG();
-> --
-> 2.53.0
->
+	asm(... : "=r" (x))
+you are getting the register that holds the low bits of 'x'.
+But you want the one containing the high bits so that you can use L[]
+to reference the low bits.
+The code might appear to work because on a function call the lower
+register contains the low bits; so, if the register isn't reused,
+L[x] will be the high bits.
+
+You might be able to tell which registers gcc thinks are 'live'
+by adding one to the clobber list.
+You can't add one that is in use; so it should force an alternative
+register allocation.
+
+David
+
+
+ 
