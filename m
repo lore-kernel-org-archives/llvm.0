@@ -1,73 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135218;
-	b=f10sUDulfYT8jtSlQ+sq0BVJyPuQAXZ3VHsywWvMzH6Hg8XSgKw/P+BWhiaMTnTBDeyR
-	 4TkzzdfXrJR6X5j+DKqyFABq0/5Pw/+WcpbPlXEs2igl2FuRSuEGwzusNqu/os6UxHV9O
-	 zJbJ2nQZcDDAeI224tWY2auVkEZLbssOtxUBE7Jn6e4aYqCnqVz+rTSP1tmeMfrHfFsso
-	 8KrnJMb+KnHX5g4MOL5kE1ZS26CFYUeo4vsTu3Wu6Gtw2PuJGr+jORRWNd4/E7zn0APf2
-	 rHyAkwA/1mNYHy0NxvW5YC2e08DmhR/9c47zsDxp2FlrayCohd4mcH2qJnx/3CV2fqQ==
+	t=1796135655;
+	b=dM64U7QqXfQFuu04BATYXcgzIFRMObGIaeyDo0x2uZQYC8724ynM5eV7ldkzuwipODVs
+	 9xD+23kRoXhxJ5WqTpnB0uResAIu+3W1e60gkqGzL5gI6A+ncIoG/Q1q9Q2poqSj1QWpP
+	 qGk5fnaH7VOAdIKM5GbQqASTglEV83JYyHGSsRzsNOMq5RmuEJWLFmxMqYJbMayVLHDW8
+	 ajzxgEq7jUpdLPCZFDaaO36OwuYLEsBQyvI2j19g8slimyRhahoUxPrEDTNdFArIIwAhm
+	 M0KFdcHx8xCnY9R8Wy9+ewuRMCKyxS7DZVp4XWm1AKctCAqEQyC1wsAVtS/Pgpq+Gww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135218;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ZBBKUTu1C3iJG2nOLPJRkabS5u7Ug8wM/FnmbD2eFS4=;
-	b=ji86OnP8MoVH7PGeyD5Lf0SwRV7WtrXxlCGe9xkn+1coZwpDyPEq7nBAWVGnmSi2qKQg
-	 ift0w+PZDC7e0TVU+ml/QDlFCXIf7ZcvKLzGatpXWGzJxPA1IkKcmHD9WfQWwZ/3Yt9HL
-	 FE/B8TGxKzd8Nns8/iNp+5kRXXifyK02Yw7HIPP/6geYbKePik6eSWGoRqPyKGozGqwle
-	 kmDU7901tdN78FLa7RhaxAnlhfXrabJLNbpDQYbf9EVdTnh6nSeDkKulJ08knKitbK1MT
-	 gEtaabnxfN6T5UQAZNEusLxMFQgRVHVZFYfQkCsbWsfjsEt3dXTRYIlk55r37GTJn4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135655;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
+	b=or+65ln33mraMz1CLSRe1QWbQm9ztvkLtw9gQD/QevYXGAwwVU0I/5XgPhpNx4JPPg7Z
+	 uild108Cgn6A5jHtq5iUiRKBJin6vxkNmnK+dEIBxfVmfnLBCFe+Y1AyO81why/cSVhAw
+	 BQIJA9FNOfXsXojZbD70Doeyhj8EhkQ8Oq3a+soDtwjItNBPcgyCIzaUp6PQoY6EP1OOn
+	 QKpWqHu77MxDdX0o5z9Go11EjAQETKt2of8Oc1MwflCTFElUgYRec0fDydWYCGpiZqS/3
+	 wF+TcEGVBfXq8l1QWX+L1JXL9G5AMkpDuAGAgDVV9MRqreXgjfB5IfSOYQjbZuES68A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+1UmoS2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DaOgGSL8;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94236606A31A
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927F2606A320
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927F2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+1UmoS2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21FD61F00927;
-	Tue,  1 Dec 2026 14:26:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135217;
-	bh=ZBBKUTu1C3iJG2nOLPJRkabS5u7Ug8wM/FnmbD2eFS4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=U+1UmoS26xdd7cfTJmrHV11rwN86uV3BTUeqBNsI6lxI3cX6VRLohmFLsgvQH9A4c
-	 EGvEG4SReF7K2oclVD/NG6JvVDBPKfO3btv6qkRxXJbIm5hIcho/rDr45m5+L+SKFw
-	 42wki1oyDVK/c+icOb/1zeJWiELZvifdw8ZhpCUlg+AfBfZJ3b3gqEafmYTchUXDk1
-	 f51SM2vvkSnbEpijWGpKriOy3092EVg4vFV1GdtOVGxgw2TQnX2+mfM/ZC/9BIb1fJ
-	 WkSpjmgWqVGfpUbVX2crDJNndGi9X3oYRFzWBwOBBkFdstb1VXvKjnOLhRl2+ihgte
-	 096do04HL4kZw==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 656CE198003A;
-	Tue,  1 Dec 2026 09:26:55 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 09:26:55 -0500
-X-ME-Sender: <xms:LdkOa-_eUAG3m-39vNY-D5V9tR3HVX_EkMBwFqA1OI80B3Wj95tLaw>
-    <xme:LdkOa5h5nNma6NloPo3Eml6_w5NSWhuQYuhkBUrVfQ-gwH13m90RDjq1Ev5I9-zsB
-    7_Cjy8TsbGrPStkdCtw5oh82eHjD3MK-zF-0h3s2PgcI9PfCwqdWayc>
-X-ME-Proxy-Cause: dmFkZTE1+siiXAiGTwhD0s3st9CmZWEPEr0L+yaBEVUJrZZ+4s40viPbuU0c4pdaxtv73/
-    p0RbGDKqKnE+gmaLN58PwF5C3DTgpXKZXVoqnfad+rFNSriH7Ky9jmLXyVyfCeNC5x7p4H
-    UPv2+0wKrez/YgXHU6jJk3gNxQ/e57ijJfh69AwEXQsDG99CRp3eaOUWGOQPfuP7O0Nwr1
-    pi6CIJDGjDke1hNF6d/gm4Uc7t94G3wzk9kGLdSE4Z7GiGfKfGiodmhuyUgrBlGgkMB6wr
-    c1Yn6qFjbElajoaVDg/AkAtmvBv657DS2WP+CtqljI4zAQqpMMZu5gTohaIXNPSltslNY4
-    rEvDxCAPHeqd0W7YfM1hWcDpIYHp1Oh13Xs+kwT45mEIoeIuji9AUSkYY/7gb9fzxRq8FT
-    q8Liy8MlHYEeLj65cJLwPnKIOQAHwGy6evnvlubYgGvhOIV0dutaWLGj6Ex+om/L4h39Xd
-    vCtLPg/0+6+GTUkKO2nYVliXk6tRfrN7NJ+r+ohh61h84mqK9yT7FxCI5FujthKGkVYOBJ
-    cvEw3dZ92cIM3OZZvfa+yQRphG9bOiudpv4LRSWH1qKlkGGKRGoubeyh0J83rm+aJG9uVd
-    kfVYm7g/Ga02VST0ZSI219BibiEUr3nOPVIIY1mHQvLKUu+rvNjKS9Kk5KSg
-X-ME-Proxy: <xmx:L9kOa4k-w1O_4l0K_ldgmU_jsnlZPpBTaovKkfLg8g1_M5NktJL1Pg>
-    <xmx:L9kOax4W6tq5sGiBp8RHnEX-Os9a-QqNCcX12G1b9DUMwzqYXajr2w>
-    <xmx:L9kOa2i6DGEK5umjXe-rAinHKMIl5ZlMuW_J2Vdyl5jyN3wBUX3gww>
-    <xmx:L9kOa2HJLVimaFOkUdEdjHW00L-ezJAIz9gz9ft5GpgNs0y5B_JCiQ>
-    <xmx:L9kOa0SiZAW-Cefdwrzd-JS-hVkDvGZ2QB6kB9Ia0_l0hCad_NIFD97g>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 22B86F80096; Tue,  1 Dec 2026 09:26:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DaOgGSL8
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so98313035e9.1
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 06:34:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796135654; x=1796740454; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
+        b=DaOgGSL8wFG7jTbcb9UaUcwhLNFbfc9VaDlvhWUsgR4kObxmhCvqrmL7PlWHQyT98r
+         3eDDW9eQ6bT/hpv/X3NomPcgwMm8OInidbI5xTyV41ZsauFGvp3iMI45QDAC2R1+eCh1
+         5/7ypNfWI2PiO1zPeERAo6XhvBs7YjkBA5QaEgXmJYHGSFEKlarSeLTp7plmNhNrQe4L
+         MJCEI8bJ52Ofd7O7fdkZ+5EkT4aL0ps546d/yFqVNf4qbOLQEQgjjaeOPJSlW3Gxfma0
+         X6coryxWoBEGL6JjceXHKJW5K3qD9YV5Rv9XN3GQrD5saZjoE3SO9zESLuBkLzpAlE8E
+         HafA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135654; x=1796740454;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
+        b=Fl+psooRATX8GMQeIVIGFd+MK3JcJRXV/oZhT0p70gQlfi2qsV1MgF63+K6NI1R0KY
+         mX0sI4xuxsGQmMlgCW08Hj8WYs+QZRzprNjfi4C3xGokpPUenJS2xFpf63HgyHWNJfl2
+         GyQKd7dqXgg5yqQad5NUqKy4mMZLh42+bluBPJZVTHxMa0R8w1RSz0wLvodrJ7ov3ReW
+         DIQmJDgiNTeJhGttp8j3cbDiyxGMsc2WwjKlR4lgz9MJbkIlmLKLaISzYaT2/TSzlEWh
+         ET6PVaTrpBRObVyp8lkwjEh09KhU1F8g3q5wdyWJG8e6TekuHZo8xapLfjEfXbNoarO2
+         18cg==
+X-Forwarded-Encrypted: i=1; AL+hErHZhyPAih6Cc9szekcQvi3QVSJtNNcjqYUNPwdzRHyoRcv8/S7RpOsnwEQWOggyPk3HVcbc@lists.linux.dev
+X-Gm-Message-State: APuU4Z9yYXzSvg41btNulkAg2FhwDB0mb+rL5FW3JGXCBqvITuyuAjjv
+	wBD/rEMVL4/k8Jhzr3D5Ge8bkyWBoRXkKxxJDgekhf//4ROkb74cpual
+X-Gm-Gg: AZFdTZfUnoYanCuF49QEGStqY34UofU9fsh13oDrBaryp61t7by5mhygZN/YbS2eqa/
+	uItXfbPKqJrMmLlq7v7wbYS8dgfMK8/fEZrXN8O0k/47xn+/qUrowwQQ0mQR3TsjCoPkPbbq+67
+	STmmWQcv3uEI6ptp4Bp3qWa/BqcihIA9iU5X1K1iiyywJ5xsitU/SRpDMh+C+Do5Q7bmOgOWzjO
+	00eTvpHhkTDZN0Ao5n1Ar+4UnSKJU/TANnMyVRj1NamXVJIgqcLBN4lGmWFr9tubRrejdCmQS5C
+	YwWOOEDhKsTC8Mg3McuO6fcHOAwFbwC0VxbgHaFIb94CbbBIa/nJPshWqkn29pkivk58bNndZCP
+	1Xj/frh1rUKQMIuUeGgkgWUvnkk8Zs0KVw4RZ1Qhd+5vWA7gJmGv/AbG5e+Kf2UGIVIhTHGNO94
+	xGDXW33vQqkKsqzcR8k3uVLkxTZGSEvL3cRVSKVFeH0rKVOzIiksVBUD9QSBCzrDM3D4mt/aFCQ
+	OpWqqLi+BlpeSFbKNwvxASQ/VzQwKYGBclIZggQBdjSEmKInmt4kyIzvUKsoVrZvJejH/DZJonD
+	XiNcvRkYbBxUReXYG2vQE/c4/WcZZCXmqXStpqvuJC3MSMNBeY5iFmKSZms8o427qAddtxleL2s
+	onMbgZHRLuw==
+X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr731408625e9.25.1796135653734;
+        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm164232855e9.1.2026.12.01.06.34.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
+Date: Tue, 1 Dec 2026 14:34:11 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde
+ <sshegde@linux.ibm.com>, Nathan Chancellor <nathan@kernel.org>, Nick
+ Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>, Andrew Morton
+ <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
+ Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261201143411.18a66710@pumpkin>
+In-Reply-To: <aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+	<aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,73 +113,125 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ANiK-aqZcWyV
-Date: Tue, 01 Dec 2026 15:26:31 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Catalin Marinas" <catalin.marinas@arm.com>
-Cc: "Ard Biesheuvel" <ardb+git@google.com>,
- linux-arm-kernel@lists.infradead.org, "Will Deacon" <will@kernel.org>,
- llvm@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
- "kernel test robot" <lkp@intel.com>
-Message-Id: <852b0c1d-957c-4b93-b9e2-d07959d34dd6@app.fastmail.com>
-In-Reply-To: <aw7WXAhAp7cbUTJu@arm.com>
-References: <20261130175121.1358891-2-ardb+git@google.com>
- <aw7IrcvlNbqt9Lem@arm.com>
- <7ef4ec68-6fee-477c-a270-a3a0eae7bf50@app.fastmail.com>
- <638a6732-47e1-4efd-868d-53e13eaec4ec@app.fastmail.com>
- <aw7WXAhAp7cbUTJu@arm.com>
-Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the linker
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On Tue, 1 Dec 2026 18:22:33 +0530
+"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
 
+> On Mon, Nov 30, 2026 at 06:58:11PM +0100, Christophe Leroy (CS GROUP) wro=
+te:
+> >=20
+> >=20
+> > Le 25/11/2026 =C3=A0 18:40, Nysal Jan K.A. a =C3=A9crit=C2=A0: =20
+> > > +	exit_mb							\
+> > > +"2:     mr      %[t],%[r]\n"					\
+> > > +"       mr      %[r],%L[r]\n"					\
+> > > +"       mr      %L[r],%[t]\n"					\
+> > > +	: [r] "=3D&r" (r.full),					\
+> > > +	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
+> > > +	: [ptr] "r" (p),					\
+> > > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> > > +	  [n] "r" (new)						\
+> > > +	: "cc", "memory");					\ =20
+> >=20
+> > Why a memory clobber ? Is it to get a barrier ? Otherwise I see no dire=
+ct
+> > hidden memory modification in the sequence.
+> >  =20
+>=20
+> Yes, to act like a compiler barrier. I see a similar clobber for other
+> cmpxchg implementations in this header file, so took the conservative pat=
+h.
 
-On Tue, 1 Dec 2026, at 15:14, Catalin Marinas wrote:
-> On Tue, Dec 01, 2026 at 02:50:15PM +0100, Ard Biesheuvel wrote:
->> On Tue, 1 Dec 2026, at 14:29, Ard Biesheuvel wrote:
->> > On Tue, 1 Dec 2026, at 14:17, Catalin Marinas wrote:
->> >> On Mon, Nov 30, 2026 at 06:51:22PM +0100, Ard Biesheuvel wrote:
->> >>> This reverts commit dc0a08394804 ("arm64: Work around convergence
->> >>> issue with LLD linker"), which is superseded by this change.
->> >>> 
->> >>> Reported-by: kernel test robot <lkp@intel.com>
->> >>> Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
->> >>
->> >> Is this happening with your efi-zboot-elf branch only or mainline as
->> >> well? If the latter, we'd need a Fixes tag and cc stable. I'm not sure
->> >> what Arnd tested on.
->> >>
->> >> Your branch moves the INIT_IDMAP_DIR_SIZE and INIT_DIR_SIZE reservations
->> >> inside the sections and they depend on _end. IIUC, they become part of
->> >> the section size and moving '.' backwards is an error. I found another
->> >> report on your branch, not sure it's related but it looks like it's
->> >> caused by wrapped values:
->> >>
->> >> https://lore.kernel.org/all/20261120005637.8iy6yHZU-lkp@intel.com/
->> >
->> > That just happens to be the branch where it was found this time, but
->> > it is not related to any of those changes.
->> >
->> > Arnd's testing should be entirely unrelated to any of this.
->> 
->> I double checked: the randconfig from the linked report fails in a
->> similar way with v7.4-rc1 (but on a different symbol)
->> 
->> ld.lld-22: error: address (0xfffffff882fb4000) of section '.init.data' does not converge
->> ld.lld-22: error: assignment to symbol __init_end does not converge
->
-> Thanks for confirming. Happy to pick it up as a fix but do we need a cc
-> stable and Fixes? There's the early 0370b31e4845 ("arm64: Extend early
-> page table code to allow for larger kernels") which added this linker
-> script dependency on _end. I guess we could also add dc0a08394804
-> ("arm64: Work around convergence issue with LLD linker") as we are
-> practically reverting it (or just mention it in the commit log, as you
-> did).
->
+I think you need to use "=3DZ" for the memory operand (allows reg+reg but n=
+ot
+reg+constant).
+All the register swaps shouldn't be needed.
+(I suspect the compiler is only passing the low 64bits? and you are
+picking up the high bits from r+1 because that is how they get passed
+on a function call.)=20
+AFAICT lq and stq put the high bits into the even register and the low bits
+into the odd register (thus matching %L[xx]).
+But you may need to ensure both halves of a 128bit value are explicitly
+passed in (probably except for the __mode(PTI) ones).
 
-Maybe Fixes:dc0a08394804 so it gets taken back into v6.18, where it should
-apply unmodified? We can always backport it further if there is a need,
-but that seems unlikely to me.
+Since with:
+	register long r4 asm("r4"), r5 asm("r5");
+and
+	[r4] "=3D&r" (r4), "=3D&r" (r5)
+you can use %L[r4] to reference r5; the asm instructions can be the
+same with and without PTI.
+You just need to tweak the variable definitions and constraints (you
+need the extra one for the odd register containing the low data.
 
+I'm also not sure it is worth the two scratch registers to avoid
+a conditional branch.
+You expect the compares to succeed, if not you are already on a slow
+path and a mispredect won't do any extra harm.
+The asm code might then be (I was going to try testing compiling it...):
+1:	lqarx	%[rslt],%[mem]
+	cmp	%L[rslt],%[old_lo]
+	bne-	2f:
+	cmp	%[rslt],%[old_hi]
+	bne-	2f
+	stqcx.	%[new],%[mem]
+	bne-	1b
+2:
+For non-PTI would need something like:
+	register u64 rslt_hi asm("r6"), rslt_lo("r7");
+with the matching:
+	[rslt] "=3D&r" (rslt_hi), "=3D&r" (rslt_lo)
+(instead of [rslt] "=3D&r" (rslt.full))
 
+David
+
+>=20
+> >=20
+> > You get much better code if you leave the last three 'mr' to the compil=
+er,
+> > something like the following IIUC:
+> >=20
+> > diff --git a/arch/powerpc/include/asm/cmpxchg.h
+> > b/arch/powerpc/include/asm/cmpxchg.h
+> > index efd7261a4a53..1770d48a11b9 100644
+> > --- a/arch/powerpc/include/asm/cmpxchg.h
+> > +++ b/arch/powerpc/include/asm/cmpxchg.h
+> > @@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u1=
+28
+> > new)	\
+> >  "       stqcx.  %[t],0,%[ptr]\n"				\
+> >  "       bne-    1b\n"						\
+> >  	exit_mb							\
+> > -"2:     mr      %[t],%[r]\n"					\
+> > -"       mr      %[r],%L[r]\n"					\
+> > -"       mr      %L[r],%[t]\n"					\
+> > +"2:\n"								\
+> >  	: [r] "=3D&r" (r.full),					\
+> >  	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
+> >  	: [ptr] "r" (p),					\
+> > @@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u=
+128
+> > new)	\
+> >  	  [n] "r" (new)						\
+> >  	: "cc", "memory");					\
+> >  								\
+> > +	tmp.low =3D r.low;					\
+> > +	r.low =3D r.high;						\
+> > +	r.high =3D tmp.low;					\
+> > +								\
+> >  	return r.full;						\
+> >  }
+> >  #else
+> >=20
+> >  =20
+>=20
+> I have something close to this in v2 that I'm working on. David suggested
+> something similar as well (to use arithmetic, I assume a shift left + or
+> operation to merge the low and high 64-bits). I'll test both and see what
+> works better. The swap in C does indeed produce better code when I did a =
+quick
+> check on godbolt. I'll do something similar for the fallback path as well.
+>=20
+> --Nysal
 
