@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148541;
-	b=pjKejvO/ssTeOL+4XfNaqoA5xUeiZfqDJQLINwCemgH6DiMz/tHXo/5emQwbW7Vc6uZy
-	 PtDqou8aDfCv7NK0YZwIR5kCB5SrcdSpdCan/yKiRqlu+TOcUoZKKF78mxYrZvq4f7RgK
-	 4gsEPL/17ZFm4p7HSsiMp2nWpTn6tqLRvDEM+4zPCGYe4IDMUw/gfViU3qBPdTD0Hbot5
-	 HPFyPMu1++Sgqga4lGMaM29M5cgyLyZJNJbhwDP7XW5PsIvSBSScXIHbpPY1U+EJ6FCaD
-	 teS1fqm/HLo4xXQCqnBfrczjQXnxbGWQPzMdFVGIDEQyFs8f8g2H/5kGFAFXIgjZMRQ==
+	t=1796148543;
+	b=VWTTmsRiaSiCGnxy9hfjU4ppdvPk+m02oRpVL68L7VvLHDdytA8uBLTEQgEBnKm3isJ2
+	 RPOi1F1JKHs5BjcOkGrxD2uid+JZuuGgCHwRxWeYBJDj2YSuERX9uzPPU0e0FtlbdQ7o0
+	 I/shceybh9VhoRFRUBTEl3qr+FXX1SaVgC7q3vazY24gjE8Nm8eAqeOc44OkeUw5eBHIF
+	 /JLlbJwnIBkzyjjpx3BSa8exDj4wMn1noCBPgrjfMnoOtStyMT9k0UItQMfyet5cXoKY+
+	 oUkgOg5gaz3QVAbEfxoZaiBCaN3lRIOJWO093wcsej/nHdbQcS0GLOSs1i4HdVV523Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GGIMk+21la5czzcWYdwY9tKXSxPm2C+Ye19938o0MLA=;
-	b=EfNpCdayaiuW37t/ip+Ehdy2XCuDoqbX2JRhRJNhx3R7p8LpQPJk95Gya+HASUWNc2+m
-	 mf0vLT4LNfuRla41sS0Tc0fTqMpTFSRifkp/RwVwd4rEf2wIH/s40dJADJASmaYKIJQsz
-	 RN6HVLwsUB4KqFSro9wSsLFwKRuMmrQOZXKSCWiD2XrT7QV+0JCsbrYMuPMGczqKho7NU
-	 r1MKTy0IxXLE2l9FRKoFFKgvYzbl+FQnRqpKqPlRUaZhtfH3l8py9wi+xUTOiZcdEk3V+
-	 s6jmhqsuKSzri6vzVfm+m4y18pCzqGzVnIpCmmUegWkHY2hG26FQkYja5ySDfPDUQqQ==
+	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
+	b=QPx0PYwcMiWV/2EqLulOxjiv41wnrlWjjhJDCzN0oHq7751dEJz9xwGNhgVYrzYXJz27
+	 sw7IbqMVXrqx3oLfr4Mf67uLrlBC39VP4120PnEMbk2/jAFS2zvvWCSEZ1mjf6wq4K5gZ
+	 juvBC8PHr1xdB2DhfE7TJyWjFLU7vxoTlWES5A+fdBrCIHPWJwW1Nra5sgox/l2JPMne0
+	 aKw+My0N/WbHg4KUKrqeYqjndzWw8wimMJ2iCxjJQcMOkWwD9DksShs/qguw3Abo+BekZ
+	 QOCCyawBoCxdpYiDVPuyYpQQrr5sNDB90QvWDUd0QdNw8KDrxRybSG06B+O74h1qIDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec6mll1W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3329B606A332;
-	Tue,  1 Dec 2026 18:09:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B890F606A686;
+	Tue,  1 Dec 2026 18:09:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec6mll1W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0DB21F0089C;
-	Tue,  1 Dec 2026 18:08:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3CC1F00929;
+	Tue,  1 Dec 2026 18:09:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148540;
-	bh=GGIMk+21la5czzcWYdwY9tKXSxPm2C+Ye19938o0MLA=;
+	s=k20260515; t=1796148543;
+	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
 	h=From:To:Cc:Subject:Date;
-	b=Ec6mll1WmqfcvBjGh/bvwUCId6D0AH6zRFKqliKntlOmh7ORaP4Jf0OZqgauv0zhz
-	 tw8FUd5By8rDgocW/H3NJI6P/5U5jBLSLSvXMNGGu1c1eQjzgQB1SXQLVzlMaxceNq
-	 LX6sSON7exITWtdQvYZDojPBwz43xNjLJVu2g3Wgz5dqTrgazLGgdKMYrSAaT4IWFt
-	 pbtFZN+BAKVHiqF2U+aXGGsEprh/JOBefZea/hdHmlL7d6vf3M33diDUdVZb+f0Ymy
-	 OHfGXA5aap4wYpmLJdIdM/gJ5EZtUsi4uRV9mZ4tXBGkE5+YneAOVVMSEu1tQWObpJ
-	 HLKUr19bVAPnA==
+	b=cBbJ199SLWwZynI5M2xXoJBTLAAhYzDGwQK/zWr88/T3ZE8F05cO0vfv6HlfkKtIF
+	 Y/2alnaEOoH24AblUcUQcp1paQTmreYjnTj6snKxKtxFkmjl6o1zUiwVWFwcq1duq7
+	 omjjW0YUIvrqIVtSMi/kEQ049AoZvFxPZtv0t4szzGSbmzFFVLnz/Ek9L+5oglLxir
+	 ArN2YiLRDax/1ZKWty7CEXxWUAjQM7qAFETJOZMyXDdbjRECIBfaDXlh+1dRrEbA6y
+	 cR4mtF9lJRLyKKnSoxr8oalSW1TnGs5UR/sc3tfvO/yQfXrOqNNRr8DThFsB/KN9H+
+	 GN8pj43GKuqKQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
+To: Christian Brauner <brauner@kernel.org>,
 	Shuah Khan <shuah@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Yiyang Chen <cyyzero16@gmail.com>,
-	Balbir Singh <balbirs@nvidia.com>,
+	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nathan Chancellor <nathan@kernel.org>,
 	llvm@lists.linux.dev
-Subject: [PATCH] selftests/acct: Make the busy loop sink volatile
-Date: Tue,  1 Dec 2026 13:08:50 -0500
-Message-ID: <20261201180855.740952-2-sashal@kernel.org>
+Subject: [PATCH] selftests/proc: avoid an ordered comparison of function pointers
+Date: Tue,  1 Dec 2026 13:08:52 -0500
+Message-ID: <20261201180855.740952-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -64,32 +63,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-burn_cpu_for_ns() stores the result of its busy loop in busy_sink, which
-nothing reads. clang 23 warns about that:
+ASSERT_NE() finds out whether its arguments are signed with a relational
+comparison on their type, which clang flags for function pointers:
 
-  taskstats_fill_stats_tgid.c:31:22: warning: variable 'busy_sink' set but not used [-Wunused-but-set-global]
+  proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
 
-Make busy_sink volatile, so that the store has to happen.
+Check the result of signal() with ASSERT_TRUE() instead.
 
-Fixes: 20e4b31f8e83 ("selftests/acct: add taskstats TGID retention test")
+Fixes: a50a01d799cd ("selftests/proc: check that a mapped entry can be removed")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/acct/taskstats_fill_stats_tgid.c | 2 +-
+ tools/testing/selftests/proc/proc-remove-mapped.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-index 9a4c1554dee36..cd43b18c9a948 100644
---- a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-+++ b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-@@ -28,7 +28,7 @@ struct worker_ctx {
- 	bool release;
- };
+diff --git a/tools/testing/selftests/proc/proc-remove-mapped.c b/tools/testing/selftests/proc/proc-remove-mapped.c
+index ea36fad6087c4..5fecf43ab0288 100644
+--- a/tools/testing/selftests/proc/proc-remove-mapped.c
++++ b/tools/testing/selftests/proc/proc-remove-mapped.c
+@@ -129,7 +129,7 @@ TEST_F(pci, remove_while_mapped)
+ 		SKIP(return, "mmap: %s", strerror(errno));
  
--static unsigned long busy_sink;
-+static volatile unsigned long busy_sink;
- 
- static uint64_t timespec_diff_ns(const struct timespec *start,
- 				 const struct timespec *end)
+ 	/* The BAR can be read while the device is there. */
+-	ASSERT_NE(signal(SIGBUS, on_sigbus), SIG_ERR);
++	ASSERT_TRUE(signal(SIGBUS, on_sigbus) != SIG_ERR);
+ 	if (sigsetjmp(fault, 1) == 0) {
+ 		v = *p;
+ 	} else {
 -- 
 2.53.0
 
