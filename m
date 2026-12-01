@@ -1,72 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141971;
-	b=JSXSoxiHMb5tHJ30CLkvjbr0tuTbcZGOeQIW06/dNqzqK0Rq4aXFaporphFNou3J1KLY
-	 e3zPzZuK7NED9MdsiBz3u3zH266NYbgcRzpQiBNtWTMIKqR8DQ65Ytb/2xomzoZ3lOv0J
-	 g2hTWO0vRdHBam2MMdoW3J8Xphj3TLK5q0HuTDH9lsYFV9wbkiPWT70wVKtg8m9nPuTsy
-	 r1PdwzPdRYPygxNI2UjJl7aOVvTNjWCA0E+KytGn4SGzfVktrkqQ64EpR2GQw4ioqO3jx
-	 K9hQ/tnzcV8ygzJ+jh4p3gBv2GB7gj2QFn24cnNyWs0I3yLy2YQ+J3x75xZPuswGufg==
+	t=1796142495;
+	b=vkUL7ZtyyOz0xjaTf4ppUVgJI9hewWIG7ws0zOb7fWvI3pTI9jcaVbziHQLFAFoSe9zf
+	 TKyzpdvJDavAXod26WeEovV5aNSEUgqmMa1AusBB+bIEjPqIaF5Uuzm5AdLGyMBxntBMw
+	 EG5kyMXSctJU/yL4guxXkG/yuEigupEeiNkLGEpYKlVv+mEwGDZubuS94ewi+OPcwVH1T
+	 4k1V7zVGDVtV1DBu3RuSKWmLj/6LvV+LtoCoyug25ZXph/2+xwWtFkndtv1SL8DgkPUiJ
+	 bYiGzybzX0nEQIMEmAHvnDRDctmXhAJnWapzJZphbIortLPelnr0x1xV7amQlTQU2eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141971;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=2/4w5RFXj6s1/3nB7dDx7K2ML7ZIKmxHG1W+iy+5YqM=;
-	b=AfRBQ/y21ztJUiZnbWPc9T6mEX+Txpbe30HMo1Jl9vWY6vsfhOwIN8ZyqIo+SrWaW9sr
-	 5B8DeNynRf/tgM+ZfMRwI7GjTPPnOTR62Goz1NT2YgI1TBQjV0takS05ZmHSAV5Yt0nvJ
-	 Cg7tyzG7bFjIEiHBWc3ncmToTVnRJduMmpfmYbTQFykexuutAMJ5tlySf4QCbXQA2dURk
-	 U85ZVVodvZsOh4jKRN570FiY163mEJ9MDGhzI0ZNxC2hlj6Uzs0krJrCNEieiZA1TlsEh
-	 56m6vrahwUBuYicgcd7MouKJnp7ofLFNP9H074oeTP4nfzsBmawb9QIABYKF4egaovQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142495;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lUmHqykV2j/gKIpqzJgLrwgOwMpsi5cEF8oWXfrXrG4=;
+	b=TKb7jbarVXORJh2pkTeCO3WCNOr+cpWvZuvwH3jFm+xwEnWOqCuqtyQeFjGWw+/cNcJi
+	 +/MTiwOEW2ZMxbvNz55gf7jif9WTWPjRCMPWVc5YUlilxfWMsQAz6n+hINUE0STqM0Mg/
+	 7uR897q30yt01S7P7mRwucHQeY4a++FbVU1/20Tm+UDYS/APlQv57r64YCctBQh8lsSQL
+	 uuaYLjruA2QoldyCbCDaYyBqcOU1aJj4nrMdod0PWtBKOd/WCCrC2A24/HTBecOBpucIJ
+	 1xVsyS2Y6TyQUg4sGK2Zszjkco1mnIMSv2PzlSbdcWiEHQUtNhxLrsekMR7+3Dag4Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QYOTPPnk;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="F/fe8y2Q";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22402606A6B5
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 16:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22402606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10660606A686
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 16:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10660606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QYOTPPnk
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id YF2Bx2itbAR1iYQZmxg9qd; Tue, 01 Dec 2026 16:19:30 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YQZixZPanuJrPYQZix9ezo; Tue, 01 Dec 2026 16:19:26 +0000
-X-Authority-Analysis: v=2.4 cv=WLZ/XmsR c=1 sm=1 tr=0 ts=6b0ef392
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=1XWaLZrsAAAA:8
- a=pGLkceISAAAA:8 a=q-C86G4ibEM_X9Gb6o8A:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=2/4w5RFXj6s1/3nB7dDx7K2ML7ZIKmxHG1W+iy+5YqM=; b=QYOTPPnklny0
-	9LydO7nRaXbf1ljcXrdJoO+sboT0fgDNJyIMul+U6/JSC8r9CN9U4f/ihN07tAxiZHUhbHVjOpLvj
-	NKPnu2Idy3fpAEkN09jPrncqpO0rKSknWU+UHl/yuIfEi/9mweQP8Bj/YyicLgRsvFnwVkqWnT3JU
-	Oq9tPfXGowuFWHHWtsN8TIfBdE5oQ7p3jC83W11wK4rp3xWnmB9Z8ivQwihwPDkpk0GC5qWMVMmEz
-	CjrhA8PURN0GcKCUoHooEDwc7v4otkR6aKLv0t0T3i+k7WEGC9Ca/EMteV7NulCY93YMeDnCXiAPy
-	dJJydV68V+N/XAS+4liYyw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47156)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYQZi-000000000iN-0HK5;
-	Tue, 01 Dec 2026 21:49:26 +0530
-Message-ID: <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
-Date: Tue, 1 Dec 2026 08:19:24 -0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F/fe8y2Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796142489;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lUmHqykV2j/gKIpqzJgLrwgOwMpsi5cEF8oWXfrXrG4=;
+	b=F/fe8y2Q2YYFvLbsuDfzJmem9fTTDuP8y08r5z7fhGGvo7l0NzloKr8z8W6xE89As13M6x
+	e8zwqcnNNd5AUqRYvZmsWQIB2j22KwAsbATxQ3TUzANTnbvOxtCF2KQvOvZoG8KtqyUcg7
+	SQ1YLsl783feubWWWD/b6Kv7TWFItp4=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-433-nkgLwPkxOyGjQHeNymumjg-1; Tue,
+ 1 Dec 2026 16:28:04 +0000
+X-MC-Unique: nkgLwPkxOyGjQHeNymumjg-1
+X-Mimecast-MFC-AGG-ID: nkgLwPkxOyGjQHeNymumjg_1796142482
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E791196DFD8;
+	Tue,  1 Dec 2026 16:28:02 +0000 (UTC)
+Received: from [100.91.18.181] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 45B0030002F8;
+	Tue,  1 Dec 2026 16:28:00 +0000 (UTC)
+Message-ID: <bfc87291-52d0-47ae-8cf8-9a28b636a2ad@redhat.com>
+Date: Tue, 1 Dec 2026 11:27:59 -0500
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,114 +74,217 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
- watchdog_ops
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Ian Rogers <irogers@google.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
- llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
- Lee Jones <lee@kernel.org>
-References: <20261130225410.98349-1-irogers@google.com>
- <20261130225410.98349-3-irogers@google.com>
- <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
+ a queued writer
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: linux-kernel@vger.kernel.org, "David Hildenbrand (Arm)"
+ <david@kernel.org>, llvm@lists.linux.dev
+References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+From: Waiman Long <longman@redhat.com>
+In-Reply-To: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: sDEhyuvIA1xGGZ7mho7d7C-QSkqGXNnrmN2NvhYzYwc_1796142482
+X-Mimecast-Originator: redhat.com
 Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYQZi-000000000iN-0HK5
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47156
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPBEnKR4q+gxz3cNI08T+f4knj6ZVd8/MWDXnCx/4QfcG8xJVkoje/CoQLyV61yraIFLlk/3RfKzbKcNDQz3beWOY0yEb0C6DT/AFboz4szqL9V/1Hcu
- EO2+78DOlxVYoUcQt8q0QnW8YDGfLp/ck/2bfH3ZtgMwDLyOn32d6h3Xc+LZK8ZQBKgf6PxSnLvAK0Yf8KbuKdbRyDF5UTxbehI=
 
-On 12/1/26 00:03, Matti Vaittinen wrote:
-> On 01/12/2026 00:54, Ian Rogers wrote:
->> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
->> watchdog driver module from being unloaded while /dev/watchdog is open,
->> and watchdog_release() calls module_put(wdd->ops->owner). Because
->> try_module_get(NULL) succeeds without incrementing any module reference
->> count, omitting .owner = THIS_MODULE allows the module to be unloaded
->> while the watchdog character device is open.
->>
->> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
->> require_explicit_initialization attribute.
->>
->> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
->> Signed-off-by: Ian Rogers <irogers@google.com>
-> 
-> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> 
-> Thanks a lot!
-> 
-> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
-> 
+On 11/26/26 5:14 PM, Lorenzo Stoakes (ARM) wrote:
+> Since commit 1a728dff855a ("locking/rwsem: Enable reader optimistic lock
+> stealing"), a racing read lock can steal an rwsem from under a queued
+> writer whose handoff timeout hasn't expired yet.
+>
+> This is most problematic when an rwsem read lock is released then
+> reacquired in order to relieve lock contention, as instead it will simply
+> have the lock handed right back to it ahead of the intended beneficiary.
+>
+> Naturally, this behaviour rather defeats the object of doing this kind of
+> thing, so this is less than ideal.
+>
+> Fix this by updating the optimistic read lock stealing code in
+> rwsem_down_read_slowpath() to explicitly check whether the first queued
+> lock is a waiting writer and the rwsem was last held by a reader, and to
+> not allow the theft if so.
+>
+> This still permits reader stealing if a writer last held the lock, as
+> failing to do so can starve readers in favour of writers. This maintains
+> fairness.
+Yes, I like this idea of maintaining some fairness.
+>
+> When a steal is disallowed, keep the existing sem->wait_lock held when
+> jumping to the queue code to avoid useless lock acquisition/release.
+>
+> Also update the comment describing optimistic read lock acquisition
+> conditions to include this newly introduced behaviour.
+>
+> Care is taken to ensure correct ordering of lock acquisition, lock waking
+> and marking the lock reader-owned.
+>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+> Testing:
+>
+> All on an AMD threadripper 9980X with 64 cores, one thread per core (SMT off),
+> bare metal testing.
+>
+> Correctness
+> -----------
+> locktorture: RWSEM01-08 all pass, 30 minutes each, 0 read/write failures,
+> no splats.
+> Bare metal: no dmesg splats on any boot.
+>
+> Writer latency (microbenchmark, bare metal, p99)
+> ------------------------------------------------
+> readers          base      patched
+> 2             3813 us        17 us
+> 4             3868 us        29 us
+> 16            5369 us      4008 us  (within expected stddev)
+> 62            4612 us      3835 us  (ditto)
+> 2, one CCD    3865 us        17 us
+> 7, one CCD    3951 us        35 us
+>
+> Writer throughput +35-54% at 2 and 4 readers and in both one-CCD cases.
+> Reader steals in this test: 4.8M -> 8.
+Just to confirm if the reader steals had dropped from 4.8M to just 8. 
+That is really low. What is the test duration?
+>
+> stress-ng (bare metal, 64 instances, 2 boots each, alternating)
+> ---------------------------------------------------------------
+> vma        59.9k -> 67.1k bogo-ops/s   +12.0%
+> msg                                     +9.5%
+> madvise                                 +5.0%
+>
+> vma in guests: 64.2k-66.7k vs 58.8k-61.0k base.
+>
+> will-it-scale (t=8 and t=64)
+> ----------------------------
+> mmap1, mmap2, brk1, open1, page_fault1/2/3, unlink1: within noise.
+>
+> Real workloads
+> --------------
+>                                base     patched
+> kernel build, LLVM (guest)    28.33 s  28.51 s   +0.6%
+> kernel build (bare metal)     26.86 s  27.03 s   +0.6%
+> relink with lld               6.136 s  6.154 s   +0.3%
+> zstd                          0.617 s  0.610 s   -1.1%
+> ripgrep                       0.154 s  0.153 s   flat
+> Go std build                  3.718 s  3.707 s   flat
+>
+> I.e. all within noise levels.
+>
+> v2:
+> * Update to allow reader stealing if a writer last held the lock to avoid a
+>    spinning writer from starving readers.
+> * Simplified the code.
+> * Ran a full suite of tests and benchmarks on bare metal to ensure
+>    correctness and avoid performance regressions.
+>
+> v1:
+> https://lore.kernel.org/r/20261105-rwsem-dont-steal-from-queued-writer-v1-1-275e070f426f@kernel.org
+> ---
+>   kernel/locking/rwsem.c | 44 +++++++++++++++++++++++++++-----------------
+>   1 file changed, 27 insertions(+), 17 deletions(-)
+>
+> diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
+> index b9c180ac1eee..c49e518f1b2c 100644
+> --- a/kernel/locking/rwsem.c
+> +++ b/kernel/locking/rwsem.c
+> @@ -59,7 +59,9 @@
+>    * A fast path reader optimistic lock stealing is supported when the rwsem
+>    * is previously owned by a writer and the following conditions are met:
+>    *  - rwsem is not currently writer owned
+> - *  - the handoff isn't set.
+> + *  - the handoff isn't set
+> + *  - a writer isn't at the head of the wait queue while the rwsem was last
+> + *    held by a reader.
+>    */
+>   #define RWSEM_READER_OWNED	(1UL << 0)
+>   #define RWSEM_NONSPINNABLE	(1UL << 1)
+> @@ -1018,47 +1020,55 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+>   {
+>   	long adjustment = -RWSEM_READER_BIAS;
+>   	long rcnt = (count >> RWSEM_READER_SHIFT);
+> +	bool reader_owned = atomic_long_read(&sem->owner) & RWSEM_READER_OWNED;
+>   	struct rwsem_waiter waiter, *first;
+>   	DEFINE_WAKE_Q(wake_q);
+>   
+> -	/*
+> -	 * To prevent a constant stream of readers from starving a sleeping
+> -	 * writer, don't attempt optimistic lock stealing if the lock is
+> -	 * very likely owned by readers.
+> -	 */
+> -	if ((atomic_long_read(&sem->owner) & RWSEM_READER_OWNED) &&
+> -	    (rcnt > 1) && !(count & RWSEM_WRITER_LOCKED))
+> -		goto queue;
+> -
+>   	/*
+>   	 * Reader optimistic lock stealing.
+>   	 */
+>   	if (!(count & (RWSEM_WRITER_LOCKED | RWSEM_FLAG_HANDOFF))) {
+> -		rwsem_set_reader_owned(sem);
+> -		lockevent_inc(rwsem_rlock_steal);
+> -
+>   		/*
+> -		 * Wake up other readers in the wait queue if it is
+> -		 * the first reader.
+> +		 * To prevent a constant stream of readers from starving a
+> +		 * sleeping writer, don't attempt optimistic lock stealing if
+> +		 * the lock is very likely owned by readers.
+>   		 */
+> +		if (reader_owned && rcnt > 1)
+> +			goto queue;
+> +
+>   		if ((rcnt == 1) && (count & RWSEM_FLAG_WAITERS)) {
+>   			raw_spin_lock_irq(&sem->wait_lock);
+> -			if (sem->first_waiter)
+> +			first = sem->first_waiter;
+> +			/*
+> +			 * If a reader last held this lock, let a queued writer
+> +			 * take precedence to avoid writer starvation.
+> +			 */
+> +			if (reader_owned && first &&
+> +			    first->type == RWSEM_WAITING_FOR_WRITE)
+> +				goto queue_locked;
+> +			rwsem_set_reader_owned(sem);
+> +			/* If first reader, wake other readers in queue. */
+> +			if (first)
+>   				rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED,
+>   						&wake_q);
+>   			raw_spin_unlock_irq(&sem->wait_lock);
+>   			wake_up_q(&wake_q);
+> +		} else {
+> +			rwsem_set_reader_owned(sem);
+>   		}
+> +
+> +		lockevent_inc(rwsem_rlock_steal);
+>   		return sem;
+>   	}
+>   
+>   queue:
+> +	raw_spin_lock_irq(&sem->wait_lock);
+> +queue_locked:
+>   	waiter.task = current;
+>   	waiter.type = RWSEM_WAITING_FOR_READ;
+>   	waiter.timeout = jiffies + RWSEM_WAIT_TIMEOUT;
+>   	waiter.handoff_set = false;
+>   
+> -	raw_spin_lock_irq(&sem->wait_lock);
+>   	first = sem->first_waiter;
+>   	if (!first) {
+>   		/*
+>
+> ---
+> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+> change-id: 20261105-rwsem-dont-steal-from-queued-writer-04b11d9d406b
 
-Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
-or by moving ownership out of watchdog_ops (no idea though if/how
-that might work, and it sounds complicated).
+Other than a question about the drop in reader stealing count, the patch 
+looks reasonable to me and the benchmark results look good too.
 
-It might be simpler to just add a check into the watchdog core
-and ensure that the owner is set when a watchdog is registered.
-
-Thanks,
-Guenter
+Reviewed-by: Waiman Long <longman@redhat.com>
 
