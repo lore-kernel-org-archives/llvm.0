@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148548;
-	b=4rgP0SuD9UrnfJ5aJXdEhbwZVSt418vKRY3biRqcOlQHXq8gKuH9NIvwrg9LKRUFutUu
-	 ZzL/WEc0Z4LginSEkNSSqqOaquUz1g+lLgQWdYzLiJxw+lMo0v4MFlqDOdG3a82rw+4l5
-	 I5rJi5Hwri4jWVsTGypC+g35PZuDhNKkJENXNpaKZ1JmWNqCDocqFDnlNdDRtJ1nGSFT/
-	 SxCOYuPTkJDF5dE0WrjbGFvbnW31GkK9mXcCe7nMJnUpdNh1ka/9OK5xWZmpRb78bXD93
-	 hdIgWqbXbOFAIIF9nqPFouJOKgHbQLUo2d7EQ5tPbZtl1qFVn1voC/WE3EzyRsjW4JA==
+	t=1796148549;
+	b=JOCdoCfLrdVCMY0TyKh+lhGvByb22cLaAswM4VJu/05GD0kL7SvbIVRaViTyz4/q8G2X
+	 RewvOPsNXeM8imuQ1xJuvpu7tjZADg49z9vHAYFfwVwHRwI1E0nTRQQJ2qCB9OWigUMsz
+	 2S0WNUFhmDyXXBLyJgapg0PMioU6v1cv+yE3HfGI9n1a3VYEsPg9hoya4v22Q12Ryqr3C
+	 li77QJzSdiM/8/TST3cfEL5reWpFjIXvKSvTYfAhnkZMQG4DOwKpPon9ajtWcId5xAW4A
+	 Ciqs4yu39q4z3Bo5BY69qdgz7Ca6v+WHE5WAULfQHmOvVvcvgIETb1L2YPWsh1gzfUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r8HHbA3/2yzYO7xtp+EoNnBRbN94Oak37W3Z8+V9m9o=;
-	b=iSewe3z/sQtBrEe9HAVJs9yaE0ou2EEec43DsV1p9hVKDBpNsfLrwLzMnVFdbP6Mj9KV
-	 Qr2O//B5OtpUJlB/tkg0QApo2Y3rgOqnD16Kheo8JHIPL3S8ax1XuOdht1OgaGqToapv7
-	 OdwY5hSf1lSTV2wV06SmPtVVJ8fgIaXh0GAn72H1bYYfcAOCNVbjjQE8ZSX6ChmcaYuIr
-	 jjbHDWRbrZxNlX/MzMLQyrH12Tf8austm0uCGQvP6dTL9B0NclaTqgw/wSTyn20ad1kQL
-	 qpUwcKFaB6wNjQbWQRnBG50UtO3DWXr3LsVLbqFzGFQLCpdI3b5weuJJMiXJaQ7ei3Q==
+	bh=gGmboYYPz7+pRTthv7PnKKgMcpMWKt0QPt415Cm85aw=;
+	b=eMP5NQdp/f/LCAvj9HSma8HDTxvC2EusqnYDYa28itKn8E9UCsQiVbnuAyd3u0ZJg4Ph
+	 NPuNKH+Na87yfbRyHyOC/MxWxVdB55dwnDtnpx0tBklwi86XQK2zyK1NLBgUXzz4GQwUk
+	 bqSmqHEWIG7jBvC4+F2NKdpMAazYYwcYeh3VOWuTJJM28uMzit8bd2wKIPhgFxVHP226+
+	 dwhC4/clqvkUSUOmly/8XF5Mi0lXAUUhrGR1O7eOYBJsyRAyZCCbfV9Iwi9/1Uw5Y2RpX
+	 3C8OWatSZog5HfwfB9Uy1hdKH/8F79MWVhzjzH8Efg4L+Ikl/R/nER37vca1QKeM95w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHSnsyLa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VugJS4V/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49928606A335;
-	Tue,  1 Dec 2026 18:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F80D606A68D;
+	Tue,  1 Dec 2026 18:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHSnsyLa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F62E1F00A1F;
-	Tue,  1 Dec 2026 18:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VugJS4V/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620921F0089A;
+	Tue,  1 Dec 2026 18:09:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148547;
-	bh=r8HHbA3/2yzYO7xtp+EoNnBRbN94Oak37W3Z8+V9m9o=;
+	s=k20260515; t=1796148549;
+	bh=gGmboYYPz7+pRTthv7PnKKgMcpMWKt0QPt415Cm85aw=;
 	h=From:To:Cc:Subject:Date;
-	b=gHSnsyLaytMVMbhCRHhOPTGxTMAad2fhHJzncF5bmxMn430ON1rBfEBCAvO4Bsa1F
-	 UonZv/t5at5rsRZqvPoPqyC9kiqTlEb/VWMyUQJLzde+jvEteHZZ8O3UTo2HRdqC2G
-	 03f4caLv+enDk7Qo6W/dfLVN73Q8jztHozMeQ5ex5T7pDmmbrKEshCfd1KzPFeGsvR
-	 gn+Msk1OhK3bs8NUs5bhmF/3hmNXHwBZ1XtTh7sR0OZ78YcplHr6F/Q/A+y53gxByu
-	 B0G3E/y4Zfn4ApG7bgjhUVFeuRHiyUfZeUGvMy7oYciTZRX6bC3Xuu/aahs2TH3d2h
-	 fwhAQ8QDPZhzA==
+	b=VugJS4V/1f2Nkj1D9Dv/ckToxHlV53xG9x/AQRjzQpHdiyslBdr4f2qngvheAVzeb
+	 oP9XEYLzkCRpB2LCRdk0MYLLGBbmd8Sws5TBNYzz7xq/GTipGjGvvZTC2OHMgco+Sj
+	 aS1Vqa71q4lNdX5yhlOXpKz+A+Y01BlL9QoySfzN2CfQmGZ/n9e915/79d+Ktk2Gif
+	 UrH/fCT0wH9OS1FwGvfAc7zVDFga3RgeI8HAEJVjYX5U/rPxa+kJNcobyOEowEyR9M
+	 lnO7wML86B0ELsnIS3rrRZYmeDDD6R7yhLFgyTfGwqInpSmZkegR5LFfusW1HoD9Y1
+	 jjZ+SJCpmmkMQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org
+To: Mark Brown <broonie@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
+	linux-spi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nathan Chancellor <nathan@kernel.org>,
 	llvm@lists.linux.dev
-Subject: [PATCH] selftests/x86/ioperm: Fail the test when the child fails
-Date: Tue,  1 Dec 2026 13:08:54 -0500
-Message-ID: <20261201180855.740952-6-sashal@kernel.org>
+Subject: [PATCH] spi: spidev_fdx: Remove the unused verbose counter
+Date: Tue,  1 Dec 2026 13:08:55 -0500
+Message-ID: <20261201180855.740952-7-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -68,40 +61,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-main() counts a child that died or exited with an error in nerrs, but
-nothing reads nerrs, so a failed child does not fail the test. clang 23
-points that out:
+-v only increments verbose, and nothing reads it. clang 23 warns about
+that:
 
-  ioperm.c:25:12: warning: variable 'nerrs' set but not used [-Wunused-but-set-global]
+  spidev_fdx.c:16:12: warning: variable 'verbose' set but not used [-Wunused-but-set-global]
 
-Return 1 when nerrs is set, like the other x86 selftests do.
+Remove the variable. -v is still accepted.
 
-Fixes: 0eb1d0fa6a68 ("selftests/x86: Add a basic selftest for ioperm")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/x86/ioperm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/spi/spidev_fdx.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/tools/testing/selftests/x86/ioperm.c b/tools/testing/selftests/x86/ioperm.c
-index 69d5fb7050c25..6c36e316de956 100644
---- a/tools/testing/selftests/x86/ioperm.c
-+++ b/tools/testing/selftests/x86/ioperm.c
-@@ -144,7 +144,7 @@ int main(void)
- 	printf("\tDrop privileges\n");
- 	if (setresuid(1, 1, 1) != 0) {
- 		printf("[WARN]\tDropping privileges failed\n");
--		return 0;
-+		return nerrs ? 1 : 0;
- 	}
+diff --git a/tools/spi/spidev_fdx.c b/tools/spi/spidev_fdx.c
+index 45f0fd2444dda..b8c76873c44b9 100644
+--- a/tools/spi/spidev_fdx.c
++++ b/tools/spi/spidev_fdx.c
+@@ -13,8 +13,6 @@
+ #include <linux/spi/spidev.h>
  
- 	printf("[RUN]\tdisable 0x80\n");
-@@ -160,5 +160,5 @@ int main(void)
- 		return 1;
- 	}
- 	printf("[OK]\tit failed\n");
--	return 0;
-+	return nerrs ? 1 : 0;
- }
+ 
+-static int verbose;
+-
+ static int do_read(int fd, int len)
+ {
+ 	unsigned char	buf[32], *bp;
+@@ -127,7 +125,6 @@ int main(int argc, char **argv)
+ 				goto usage;
+ 			continue;
+ 		case 'v':
+-			verbose++;
+ 			continue;
+ 		case 'h':
+ 		case '?':
 -- 
 2.53.0
 
