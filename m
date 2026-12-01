@@ -1,100 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145583;
-	b=mfl1nFD4XEMH2+/N9AGSuR0BnPi3MF/RPhB+einrwLguMJubYf7UtWjkZvZAP2TZspZ3
-	 PgmExeMbfjwBTPzWTeWByDJ2r6095g3PeR4KpRWvsAURy03345WHg9ByGCWZiqjGTkeFG
-	 tCfEkfBOK/bA2B/5ZIVXhwMgjnLzV7DbW1Nkq9wYk4jSLFy43ELX7l61Re/TQAVkH0ihP
-	 MHS+g33/4umrY8tuAE8/6tYu0VwEQ5rK2CucqpEMTvNj9g6J0gBnnKdmIVbU4nbFSDHRF
-	 j8SmTA8i8y2aMbkavdJkH13+Zme/PB4DM23DOPQ1Hvx8mmQaWg88IyrescpvMHXXprQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145583;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796145828;
+	b=M96omXkZXNEc9GWP/eN/yykIcJ5vFyYcyjfVugNihYViaFxNBrwJtk3jpBVUqg87wpZc
+	 W6k0OqzagDN1KZ30TCdOx65mmR+aX4ej4tIHdbHBjUkmtJ59t8Y1AdfAWkcFuVTKROCkY
+	 3sasyDY3I+9x3W4RD8f11tNsIsi0sim4S8BngeRs7tXObIQ6LIK15mQ7r0DWhOEuI5NsQ
+	 RUHA+5B2KQkw/hS18W4BrnksdHYV7edkjqH6QFCKm7BQU0kiNWAbodWWlIKemWCYo720j
+	 99TE51dBix8y7Z+KXkMHf1gyV3/golhPwTJNqMr4qqU6fIYmHvghvKXqLjgXxbjZKPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145828;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-	b=tvOAQsuyhjHrB7HUjGlaB7supEd5ZLh64NVc8W667Tyw3nFHYOLoht2NvqxE5YPvcV4U
-	 /b/3gzY5zCo2Soq+aZaVVB6CinCPVV9rmucFlaozwCX1ZpbprNKuGUwpwr89FDuNX3uPy
-	 sheFNh+Y18LBZseT9O+UN8A+qmkE4G+2KeAE0ZxZKThMd94hJ8u08MNB5bRCcWUEkiHge
-	 Z0FtP7vIPsKGS9rLCWsSdc3DNkpXh46GgkidqDcYxnYNWx9+MGH4qcURpy2R8nzbM3UBV
-	 B9qapgvV9u71NH8I3fVbghLZgBtfKGv8kfBDjDXEcEI25wXiZZ8LAKOUEo3welgOrUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VF3t+B90;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=5ob6MqaiijXECCS7ckQZVTDfXkoEoyknelg1l+pL/WY=;
+	b=4s+G4OpvZUxx0QRxo+xXayDsWdRnXZGT4raMYaZZUnmEb+37NWYFythizTy/FHaYlLyV
+	 X8TwzzW1uhZ1gSkFCTsZrodxqeo/YPKJ55RRBtiunwUWaMrOQvx+McwLnAszBd3VN764w
+	 ey6GZgWhXcTYOWd3MJi8jel/R7LVV953JljdnlcHHAu0pwOAKVLt89auZn/o7kNnjl8ls
+	 kUqkRnptGgCJBBbaXz9hjK6tGU5/8bCVXQdlnLN0VXYNhD1SMAETdPcr+sYfC041Zj4Fu
+	 0JO4ORjQ5d6ib6fPldVHOOOE9mivQorv0tvsx/9lZGakuldLiIviKBYN2fISzSuaGaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZdGH0hs;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9C2606A339
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 17:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9C2606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DCD606A320
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 17:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25DCD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VF3t+B90
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-54492d8a988so3025241cf.0
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 09:19:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145580; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JT/Sv/dfk9KzBZWueX4xuCx2cPsjg3OCCk8fIzUhWuKbeRY470pdHhmXAe17XtCeLJ
-         JD+srQR078RX0ZFRyxse7kFhrHFBLI65+H0OmRMpVrjtCa7QDsHowhg/aMcQ9RDCLF3G
-         0KPovgBs4uXbAFjmJBF1K8RHmzyXu9EDG4bUhrWm2BdfjLd4SyurKuFml3EyN7neL2Z+
-         44VFGC0qT5hZFTNmmcDjpZ33dG3WT0wd4kock5iDLGA1uAyw/GEGEC+IjfTgosCalJoq
-         g8mXTG9P4fYMJTflrjlKJXUOlFPjrvaZxydS9ceJbWZ/CWIajHCFJsYn4fNUNOrp/Kp7
-         zhuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-        fh=YJNHjazG2rBliR0l54wJSrHLDnsSn+ElO+rzLXSG/J4=;
-        b=dvIxa+mvOO9Hj+eu2eXTKLfZAALTkMd3IdQTPZ3G5pkxy2q4BXKSbqKpSXmXHTCuu3
-         G+zrPcGDCrABd0PjuifdOlQu6T+QGUqmc0IX5HoQwcD2PWZqAkFhzDuk8uJCmdUWqfzl
-         g6qrK3eyFNtEVbz/9ukunSrZ7i/vvrOETFyBCAnW/O6MvUtNC2dZbF4qY01AlRd1daV1
-         Dgne8ajmyu8AyAyO+w6vHIDbfw16gMlkBpWnMsxa173R7mrZ1nahlRqfrCccme3hXFns
-         igAoUIHkKa+y6t1jfeyUUhx0CBRMqZ2xVSyb47a/FELkq5Dfx5+t6mByk03ABfvEBbQe
-         xXEQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZdGH0hs
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so8150991f8f.3
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 09:23:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145580; x=1796750380; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-        b=VF3t+B90dnI4mOz2ILtFXoO5i267dM0scHAKH3yFUrdNdCoUSiDSGPGgU+gPiXdA5c
-         Z02X+z0NCEsJagZy6gmF+wcWKUSOOEE3TeifTohFIPcy0LUKpCJlQe2GKFsD+RkSNrJP
-         Hf6sBaD2Sp5D4iWvgQyOkyyN9us2E93+93EJKwVv8zDzeIYqlsOwx6d+yl9+JKr10xfW
-         D/kV94gPcYU2f+WeYxQMdzouFLjRVd0rkxVkl5LdMNanKohuyC2nNpgZhdF+/2J8n2ml
-         OWLnCbE5h6Fv/8MFwW0XZBN4a3DSouKKYnIFlMcji/Q7tbrAhzY8ABGk7AGFTyrweXrS
-         KV5A==
+        d=gmail.com; s=20260707; t=1796145826; x=1796750626; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ob6MqaiijXECCS7ckQZVTDfXkoEoyknelg1l+pL/WY=;
+        b=KZdGH0hsDggr6f26+5Wbm3ap1BBPYv+/jIx2sv2U+6ijDxtAPU30gwGDDRv2cN5gYq
+         ZrIen1JUYrxz4s+53FhIrboNLUWaiQi3XrofNm6FmTk5pZ81cAqjDGkcqkTveM6JEq2B
+         fSa1QPrP03iwMavH068g2ZET2kMesgDc9B0NTUfZ+3ozlv0USKJtk+pxDJwyXPs/kSU+
+         e1ZV1tCNK3qYMtQMuqbNIyQHlA/1cQAvLRhfH4oGv8xx3X0sesq5TMoNn9SXRDoO5QA6
+         qtgwCcxEqdbNuFsoqh7TCxZu6io71I46mR7qDkgO/NaaMdU0PMDo5BbVlHA3Kt2ppjfu
+         A9fw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145580; x=1796750380;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aYEEZWKWWsI7b/6Uxc3sdJVqARJ4vsE/vuqIJ16bOeQ=;
-        b=q63dvW9QGMhDp2ZCeVCd4unb8UieV+YbAyPnIl0la5OU5WQFFNjCtCtNeH/VRvdRmj
-         PoMCbpbnZFVVeugRQ9vB2iKtScucoNws1x+aXvVCyyFZ5Gb73rJdx2vqwQ1jp2y98eGd
-         AxLl53bJHrablNW9VysOGec+XD2EtF4w8MnS3NvHbY4H7WFm1x3rwUYk/wfc/S97mCUg
-         M9RZP2CnMslVtSJAtiNEGd7FlyhLdv1z6Zbnj49jxWxADnUWIft1QB8gFhwfpAhVgNDP
-         rQUL46BoIwMNgHa6FKYTJ3FFbGx3dDDlwp8s9g1hXM5Qf/a83Rm0aX/G6ukTkejE44NE
-         G6uw==
-X-Forwarded-Encrypted: i=1; AL+hErFz0vaFcXH4h1VEkpbHYmreW3RoCBhNVTgSyNooT65y9FKNqFP8xxYEG2s80TYvwk3tMCrS@lists.linux.dev
-X-Gm-Message-State: APuU4Z9hfaD1g7keDnBcV1bsPfpTd1DcK0OZXbaOsF7FtwoKXX9WKBuX
-	eYz5AIfb0gnTAZvgSZvB48xrLMM088zoSR+cEy/wn3Gnxh5qbdEC+5AR7XMnju20k3YIqK4vFZx
-	5DCpUB82zAafqM8pg+73A+rne0QmPBMJq5GFuOctk
-X-Gm-Gg: AZFdTZfg6GbfvEs1lITBuGTEXZ6ob+kKAChmRQNUdgmXRZj10T2sPqkKz5BCJ04LKE/
-	KcC+Ir4FuVsVZahef5lA7R1Rge0XZp+flLPYUWqlICab9cvkfmucmss5etzHGvJuxehWbw2CA6O
-	z4yq9qEgvb5ieBa8GCa5nxbtAf9Rsg+cC1MrL2TWwgHYn/UTC0w2Mv2PgKFot321fl0ziJD01ZQ
-	eDVDEIU9F5Hf1Qd4b0O3XhOUW9AA7TEG3Bp6gIhRyihPb00hr5uSxYPQnLaNrRZ3b90mvAHNq9e
-	972Iap5FnAzfPd3M/uPSogC6BMKF4pivmiTm12vIS0RVEYcIJJwCOv+84sLyP00kIP2/61lyGAo
-	Ork4pmFqFE/ES8VAuAOCYEoeanU1Afnvxkd74Hk3q/i9PEOhmnlcKKtoMyqVleC+zE/8=
-X-Received: by 2002:a05:622a:4010:b0:532:9220:a9ae with SMTP id
- d75a77b69052e-55d8818abdbmr175650201cf.6.1796145579573; Tue, 01 Dec 2026
- 09:19:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796145826; x=1796750626;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5ob6MqaiijXECCS7ckQZVTDfXkoEoyknelg1l+pL/WY=;
+        b=JMnpzxU3eiTXCuaIiZsn2wK2Vrm7yzRlEib9Cf19NoBX12S8FJO1anGKrpJ1/En3y9
+         Cn29xPOi/ReCDWAaHV386dQu2TXn3DhFPIR+6v1igWY2/zk6bWYLO1FFirOTwJWMzpVj
+         ruxnHroANAzeZPK7InSnM4oSmJJYCkkQe2W6kRsd3fxL7+UFSen+eYW/UE+DLFyeZB3I
+         rti+OkvOk83fTXb0fx8ttSlaho1ybqUV9gbC4Fs0HKMBLIODnDx5DBF0wPtyKNDdLun3
+         KC/OHWKph2kgNW/DaWod6dl+SiJAfAoQDoIDt4yZUs2r4QVHk9jjZzFlwZ69eyxNshvO
+         VXcw==
+X-Forwarded-Encrypted: i=1; AL+hErHWXleFo+8UW4edEiXpoiTB7Y+47UVHZGZMw+9pvCDJJ/OMeqrvrU+nFfunt2UuUVrsHJ13@lists.linux.dev
+X-Gm-Message-State: APuU4Z+bekZPSw3nr0m4XzHcJnOYJIouSMiXQ74x3vPY8BfUrgebrHUQ
+	CCnyQtfa6rmQsiVhgkipQyzHbNkLbJG7YnQqq4qoQkvEx3hzChML/oNy
+X-Gm-Gg: AZFdTZdWTJJEhlLCGoYgxy020wS+rLScjMKIGGsaN6M6rFW4ndYcWpcvVjKk0l7Rkmc
+	9DtGZJ4RGQjItWu0+bnDmuIrLZ+fBjt/VubocWAzy1bOLya/OpC8uKLwXSZTYNry2NcxD6u/sdm
+	2TvKTvxCDxAsjjUAkzrFxXk1LMdXizO4o3VHu/2H9dEzoTSZFPVCko+kwM5ueOjSKnJX5ngIwXA
+	LkwnzHcuHDaeXxqBJ0Omflq2c3yNQ2hygywN7vAbWoyoFYUR0zcWW+cNYNbcNxfQBawO071+UOU
+	w7omym42sXRSrIVc+N/BzxH9BAYO/du9TKkSoYA47l62NsffmkXW7xv4qeX2gr3QyE/uqDlkeAA
+	N2SaQohQCX496c6wSLvbXYiNI5tg92ZXskWYlldeHcNrIBoPP0zk6MFF5mJLbWoHTzlvHmKVgxb
+	nKL4n5lLxlpbWlRJkV8sMK43/Nu/BkzqzT6YMPgJ1pb+m9jMBofDBvPUn1kAONYSn36vbI716p0
+	H2UL/QKcLbg3LV8Js9lQ60zODwQPmEYoKSlVnhrBOKteTv8FM4dOCpQfopBi3ZRGm2vA7P5609Y
+	IkCOTuEmSIlWPx4ZFoIhit8OtdZ5QvU=
+X-Received: by 2002:a05:6000:26ca:b0:48d:f14a:9188 with SMTP id ffacd0b85a97d-4abb0f3c225mr69860417f8f.17.1796145826444;
+        Tue, 01 Dec 2026 09:23:46 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm82592970f8f.14.2026.12.01.09.23.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:23:45 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	jose.exposito89@gmail.com,
+	Jonathan Corbet <corbet@lwn.net>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Lucas De Marchi <demarchi@kernel.org>,
+	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	sebastian.wick@redhat.com,
+	victoria@system76.com,
+	thomas.petazzoni@bootlin.com,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH v7 27/43] drm/vkms: Properly render plane using their zpos
+Date: Tue,  1 Dec 2026 18:23:31 +0100
+Message-ID: <aw8CiCRgYd-KVyL9@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126-vkms-all-config-v7-27-21194cda2468@bootlin.com>
+References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-27-21194cda2468@bootlin.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -104,78 +126,121 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225410.98349-1-irogers@google.com> <20261130225410.98349-3-irogers@google.com>
- <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com> <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
-In-Reply-To: <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 1 Dec 2026 09:19:27 -0800
-X-Gm-Features: Aa3M54qQuW7fPW-XSLnyrQfpjO10sirIHFlO-PEK6CGIINy1zzqcAtZYE7uG7mA
-Message-ID: <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
-Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 8:19=E2=80=AFAM Guenter Roeck <linux@roeck-us.net> w=
-rote:
->
-> On 12/1/26 00:03, Matti Vaittinen wrote:
-> > On 01/12/2026 00:54, Ian Rogers wrote:
-> >> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
-> >> watchdog driver module from being unloaded while /dev/watchdog is open=
-,
-> >> and watchdog_release() calls module_put(wdd->ops->owner). Because
-> >> try_module_get(NULL) succeeds without incrementing any module referenc=
-e
-> >> count, omitting .owner =3D THIS_MODULE allows the module to be unloade=
-d
-> >> while the watchdog character device is open.
-> >>
-> >> Set .owner =3D THIS_MODULE in bd96801_wdt_ops, found with Clang's
-> >> require_explicit_initialization attribute.
-> >>
-> >> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
-> >> Signed-off-by: Ian Rogers <irogers@google.com>
-> >
-> > Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> >
-> > Thanks a lot!
-> >
-> > This made me wonder, would it be possible to do some macro-magic so the=
- .owner was automatically set upon driver registration to wdg-core, when dr=
-iver is built as a module?
-> >
->
-> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
-> or by moving ownership out of watchdog_ops (no idea though if/how
-> that might work, and it sounds complicated).
->
-> It might be simpler to just add a check into the watchdog core
-> and ensure that the owner is set when a watchdog is registered.
+On Thu, Nov 26, 2026 at 12:29:10PM +0100, Louis Chauvet wrote:
+> Currently planes are rendered in creation order. This is not an issue, but
+> with the introduction of new zpos configuration, it is required to
+> properly render planes.
+> 
+> Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+> ---
+>  drivers/gpu/drm/vkms/vkms_composer.c | 15 ++++++++++++---
+>  drivers/gpu/drm/vkms/vkms_crtc.c     | 16 ++++++++--------
+>  drivers/gpu/drm/vkms/vkms_drv.c      |  2 ++
+>  3 files changed, 22 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
+> index 7a6a7875520c..4ccca8bd0c5c 100644
+> --- a/drivers/gpu/drm/vkms/vkms_composer.c
+> +++ b/drivers/gpu/drm/vkms/vkms_composer.c
+> @@ -592,7 +592,8 @@ static void blend(struct vkms_writeback_job *wb,
+>  
+>  		/* The active planes are composed associatively in z-order. */
+>  		for (size_t i = 0; i < n_active_planes; i++) {
+> -			blend_line(plane[i], y, crtc_x_limit, stage_buffer, output_buffer);
+> +			if (plane[i])
+> +				blend_line(plane[i], y, crtc_x_limit, stage_buffer, output_buffer);
+>  		}
+>  
+>  		apply_lut(crtc_state, output_buffer);
+> @@ -610,9 +611,13 @@ static int check_format_funcs(struct vkms_crtc_state *crtc_state,
+>  	struct vkms_plane_state **planes = crtc_state->active_planes;
+>  	u32 n_active_planes = crtc_state->num_active_planes;
+>  
+> -	for (size_t i = 0; i < n_active_planes; i++)
+> +	for (size_t i = 0; i < n_active_planes; i++) {
+> +		/* Invisible planes are stored as NULL entries */
+> +		if (!planes[i])
+> +			continue;
+>  		if (!planes[i]->pixel_read_line)
+>  			return -1;
+> +	}
+>  
+>  	if (active_wb && !active_wb->pixel_write)
+>  		return -1;
+> @@ -625,9 +630,13 @@ static int check_iosys_map(struct vkms_crtc_state *crtc_state)
+>  	struct vkms_plane_state **plane_state = crtc_state->active_planes;
+>  	u32 n_active_planes = crtc_state->num_active_planes;
+>  
+> -	for (size_t i = 0; i < n_active_planes; i++)
+> +	for (size_t i = 0; i < n_active_planes; i++) {
+> +		/* Invisible planes are stored as NULL entries */
+> +		if (!plane_state[i])
+> +			continue;
+>  		if (iosys_map_is_null(&plane_state[i]->frame_info.map[0]))
+>  			return -1;
+> +	}
+>  
+>  	return 0;
+>  }
+> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+> index 019d7bc90cdc..eaddd8b70494 100644
+> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
+> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+> @@ -133,9 +133,6 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+>  		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
+>  		WARN_ON(!plane_state);
+>  
+> -		if (!plane_state->visible)
+> -			continue;
+> -
+>  		i++;
+>  	}
+>  
+> @@ -144,15 +141,18 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+>  		return -ENOMEM;
+>  	vkms_state->num_active_planes = i;
+>  
+> -	i = 0;
+>  	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
+>  		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
+>  
+> +		/*
+> +		 * normalized_zpos is computed by the DRM core and is unique
+> +		 * in the range 0..n_planes-1: use it to index the array.
+> +		 */
+>  		if (!plane_state->visible)
+> -			continue;
+> -
+> -		vkms_state->active_planes[i++] =
+> -			to_vkms_plane_state(plane_state);
+> +			vkms_state->active_planes[plane_state->normalized_zpos] = NULL;
+> +		else
+> +			vkms_state->active_planes[plane_state->normalized_zpos] =
+> +				to_vkms_plane_state(plane_state);
+>  	}
+>  
+>  	return 0;
+> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+> index f73f136e5588..6c88e2a6a890 100644
+> --- a/drivers/gpu/drm/vkms/vkms_drv.c
+> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
+> @@ -155,6 +155,8 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
+>  	dev->mode_config.preferred_depth = 0;
+>  	dev->mode_config.helper_private = &vkms_mode_config_helpers;
+>  
+> +	dev->mode_config.normalize_zpos = true;
+> +
+>  	return vkms_output_init(vkmsdev);
+>  }
+>  
+> 
+> -- 
+> 2.56.0
+> 
 
-Hi Matti, Guenter,
-
-Thanks for the review and for applying the series (and fixing up the
-extra Fixes tag on patch 1)!
-
-For preventing missing .owner in struct watchdog_ops going forward:
-__must_init (wrapping Clang's require_explicit_initialization attribute)
-just landed in driver-core-next / linux-next for v7.5:
-https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
-
-Once that reaches v7.5-rc1, adding __must_init to
-struct watchdog_ops::owner will catch any driver that omits .owner at
-compile time on Clang 20+, including built-in or unprobed drivers where
-a runtime check on registration wouldn't catch a NULL owner. I can send
-that one-line follow-up patch once the macro is in mainline.
-
-Thanks,
-Ian
-
-
-> Thanks,
-> Guenter
->
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
