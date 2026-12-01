@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148543;
-	b=VWTTmsRiaSiCGnxy9hfjU4ppdvPk+m02oRpVL68L7VvLHDdytA8uBLTEQgEBnKm3isJ2
-	 RPOi1F1JKHs5BjcOkGrxD2uid+JZuuGgCHwRxWeYBJDj2YSuERX9uzPPU0e0FtlbdQ7o0
-	 I/shceybh9VhoRFRUBTEl3qr+FXX1SaVgC7q3vazY24gjE8Nm8eAqeOc44OkeUw5eBHIF
-	 /JLlbJwnIBkzyjjpx3BSa8exDj4wMn1noCBPgrjfMnoOtStyMT9k0UItQMfyet5cXoKY+
-	 oUkgOg5gaz3QVAbEfxoZaiBCaN3lRIOJWO093wcsej/nHdbQcS0GLOSs1i4HdVV523Q==
+	t=1796148545;
+	b=ENw3w0KdmqoFeR2OWMFGcjX/YCbIWJIN9yG+EubmDzzAIfvBLsMP/joAy5Y3Y3SQ8JnT
+	 XNmmeJpAIG+adCP9iSGL1GUlVdVp3kIhW3bMzopzTn4CahooK6BKPVNriDJbu8p1APPdS
+	 4iT2sslFzKi+0jPu6I+CDXc8botKB+imCdCEnTN039yZ9jGecM44dOuTZUvSAThY+lEYs
+	 4IqzTT5RO7fZW5hY+mO0xxQy6QrHS4T81ybVFNVHOfAupuDVQsblDNebvOP41VuTisJd+
+	 9Ze7zpHmtXkhrYaSoE/dv1TuPgB7WOHkQebCAcozCVgKhvk1vtviu/UKZ2hXSbBhJHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148545;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
-	b=QPx0PYwcMiWV/2EqLulOxjiv41wnrlWjjhJDCzN0oHq7751dEJz9xwGNhgVYrzYXJz27
-	 sw7IbqMVXrqx3oLfr4Mf67uLrlBC39VP4120PnEMbk2/jAFS2zvvWCSEZ1mjf6wq4K5gZ
-	 juvBC8PHr1xdB2DhfE7TJyWjFLU7vxoTlWES5A+fdBrCIHPWJwW1Nra5sgox/l2JPMne0
-	 aKw+My0N/WbHg4KUKrqeYqjndzWw8wimMJ2iCxjJQcMOkWwD9DksShs/qguw3Abo+BekZ
-	 QOCCyawBoCxdpYiDVPuyYpQQrr5sNDB90QvWDUd0QdNw8KDrxRybSG06B+O74h1qIDw==
+	bh=x1L6ulyYnqfKb91SSK+XYH/31bMPBDJsY3RPLd52JS4=;
+	b=x9iNzVbILE9yhERgXEvmModtOVWunspMHJXWu9OHXUBjuxNoOw5JJyYvu2e8ewzQFb4x
+	 HG1Xv1e2IAYMYShWsH4QmGusCLk9FKjGVtxBSiWyeGeWbRJ1N3Ya4cW2EnNx684x2S0TS
+	 FIhrJbgJ6SwAjmZrg6xpeEq45OnAkOn5uZY4EMTUUP3LSgR88NFf31qWAlSZg8LQ8snYQ
+	 20lwMv3iqfghRpk6Fe2LnvF50k4BHob1qCWcrDhY4sgL+edSsjAc/htGNRk+TGCP+WQzz
+	 xXakFMCHEDM743hhxDakPdVuLy7orOKIZJsemBf12O8WTSsRm4TAFN++lNVflPzIN2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoEa1Tbt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B890F606A686;
-	Tue,  1 Dec 2026 18:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DD5606A329;
+	Tue,  1 Dec 2026 18:09:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3CC1F00929;
-	Tue,  1 Dec 2026 18:09:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoEa1Tbt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2ABC1F00893;
+	Tue,  1 Dec 2026 18:09:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148543;
-	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
+	s=k20260515; t=1796148545;
+	bh=x1L6ulyYnqfKb91SSK+XYH/31bMPBDJsY3RPLd52JS4=;
 	h=From:To:Cc:Subject:Date;
-	b=cBbJ199SLWwZynI5M2xXoJBTLAAhYzDGwQK/zWr88/T3ZE8F05cO0vfv6HlfkKtIF
-	 Y/2alnaEOoH24AblUcUQcp1paQTmreYjnTj6snKxKtxFkmjl6o1zUiwVWFwcq1duq7
-	 omjjW0YUIvrqIVtSMi/kEQ049AoZvFxPZtv0t4szzGSbmzFFVLnz/Ek9L+5oglLxir
-	 ArN2YiLRDax/1ZKWty7CEXxWUAjQM7qAFETJOZMyXDdbjRECIBfaDXlh+1dRrEbA6y
-	 cR4mtF9lJRLyKKnSoxr8oalSW1TnGs5UR/sc3tfvO/yQfXrOqNNRr8DThFsB/KN9H+
-	 GN8pj43GKuqKQ==
+	b=WoEa1TbtT7Qi573PdCDUAQqcm4m1b2NmH0nis+/EoEjyt8fSi2ctU6SX8sVC+WIFY
+	 tedfSFCL/ql5uB5dBZwB0uv5yJPWPYzcw3fpLnA/TpO66kvCQVEVhxeoJBiG+/O8Fn
+	 AFvesXwTYzrlb8xmAvFFQ/17yWx/4QhUppScN8OXGU0ZqZWq/gz8BqPZqWzgg+1lSZ
+	 VYrY2AD/1o+/m4cJz0giVT0TwjKW3tC+KZac4bYOg9mIE0SKyVfKb0VlO5RU3Ba+hg
+	 KINT5pa3nqo1AckBZsqga76Jnyvv5gug/iyJwIWa/La9zjxzdPJoPSteaIfZ4ZkZ1z
+	 67o8x5Md9UMpw==
 From: Sasha Levin <sashal@kernel.org>
-To: Christian Brauner <brauner@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nathan Chancellor <nathan@kernel.org>,
 	llvm@lists.linux.dev
-Subject: [PATCH] selftests/proc: avoid an ordered comparison of function pointers
-Date: Tue,  1 Dec 2026 13:08:52 -0500
-Message-ID: <20261201180855.740952-4-sashal@kernel.org>
+Subject: [PATCH] selftests/rseq: Mark variables only some builds read as unused
+Date: Tue,  1 Dec 2026 13:08:53 -0500
+Message-ID: <20261201180855.740952-5-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -63,32 +66,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ASSERT_NE() finds out whether its arguments are signed with a relational
-comparison on their type, which clang flags for function pointers:
+loop_cnt_1 to loop_cnt_6 are only read by the x86 delay injection
+assembly, and verbose, opt_signal and signals_delivered only when
+BENCHMARK is not defined. clang 23 warns about them in the other builds:
 
-  proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
+  param_test.c:29:12: warning: variable 'loop_cnt_1' set but not used [-Wunused-but-set-global]
+  param_test.c:36:24: warning: variable 'verbose' set but not used [-Wunused-but-set-global]
 
-Check the result of signal() with ASSERT_TRUE() instead.
+It warns about loop_cnt_1 to loop_cnt_6 on x86 too, as it does not see
+the assembly reading them.
 
-Fixes: a50a01d799cd ("selftests/proc: check that a mapped entry can be removed")
+Mark them unused, like yield_mod_cnt and nr_abort.
+
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/proc/proc-remove-mapped.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/rseq/param_test.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/proc/proc-remove-mapped.c b/tools/testing/selftests/proc/proc-remove-mapped.c
-index ea36fad6087c4..5fecf43ab0288 100644
---- a/tools/testing/selftests/proc/proc-remove-mapped.c
-+++ b/tools/testing/selftests/proc/proc-remove-mapped.c
-@@ -129,7 +129,7 @@ TEST_F(pci, remove_while_mapped)
- 		SKIP(return, "mmap: %s", strerror(errno));
+diff --git a/tools/testing/selftests/rseq/param_test.c b/tools/testing/selftests/rseq/param_test.c
+index e1e98dbabe4bc..d40f60f62c9e9 100644
+--- a/tools/testing/selftests/rseq/param_test.c
++++ b/tools/testing/selftests/rseq/param_test.c
+@@ -26,22 +26,22 @@ static inline pid_t rseq_gettid(void)
+ #define NR_INJECT	9
+ static int loop_cnt[NR_INJECT + 1];
  
- 	/* The BAR can be read while the device is there. */
--	ASSERT_NE(signal(SIGBUS, on_sigbus), SIG_ERR);
-+	ASSERT_TRUE(signal(SIGBUS, on_sigbus) != SIG_ERR);
- 	if (sigsetjmp(fault, 1) == 0) {
- 		v = *p;
- 	} else {
+-static int loop_cnt_1 asm("asm_loop_cnt_1") __attribute__((used));
+-static int loop_cnt_2 asm("asm_loop_cnt_2") __attribute__((used));
+-static int loop_cnt_3 asm("asm_loop_cnt_3") __attribute__((used));
+-static int loop_cnt_4 asm("asm_loop_cnt_4") __attribute__((used));
+-static int loop_cnt_5 asm("asm_loop_cnt_5") __attribute__((used));
+-static int loop_cnt_6 asm("asm_loop_cnt_6") __attribute__((used));
++static int loop_cnt_1 asm("asm_loop_cnt_1") __attribute__((used, unused));
++static int loop_cnt_2 asm("asm_loop_cnt_2") __attribute__((used, unused));
++static int loop_cnt_3 asm("asm_loop_cnt_3") __attribute__((used, unused));
++static int loop_cnt_4 asm("asm_loop_cnt_4") __attribute__((used, unused));
++static int loop_cnt_5 asm("asm_loop_cnt_5") __attribute__((used, unused));
++static int loop_cnt_6 asm("asm_loop_cnt_6") __attribute__((used, unused));
+ 
+-static int opt_modulo, verbose;
++static int opt_modulo, verbose __attribute__((unused));
+ 
+-static int opt_yield, opt_signal, opt_sleep,
++static int opt_yield, opt_signal __attribute__((unused)), opt_sleep,
+ 		opt_disable_rseq, opt_threads = 200,
+ 		opt_disable_mod = 0, opt_test = 's';
+ static bool opt_rseq_legacy;
+ static long long opt_reps = 5000;
+ 
+-static __thread __attribute__((tls_model("initial-exec")))
++static __thread __attribute__((tls_model("initial-exec"), unused))
+ unsigned int signals_delivered;
+ 
+ #ifndef BENCHMARK
 -- 
 2.53.0
 
