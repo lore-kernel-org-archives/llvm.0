@@ -1,65 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114155;
-	b=GL+T9vfppb3tNEXp/6egqgyLpDVCdsdoxfV0KDv1tSsouwfpIjaRsmbY3FXqApb75543
-	 PGzM9sS5b6/CoiiQWwZKAdm0cog/gVDzffw7yTSusyv703PJ4/yi9T3aMTBIe6tnCD16F
-	 jPaaV8eCPCs82BJZhxsJeLeYxCtqiFHDbQk0pwsAmMpGM2sXFMw63sj7I94VBmgVIh6lV
-	 /QhRwI3eQWLQof8QejmrBrW6DO9OmgYUkRqScSwyMjcUGOaxqTkKFjlAs7VrolkY+BNiw
-	 j/9BKIsfGrDUZbsLs87+7XXjcKwm769hZI7+LoM+/7NCJUj5sEDA1AjtnAmRuJ0Q7gg==
+	t=1796115176;
+	b=a19ypOWksxbHlMw++QNNo6M1kCjSg7lwVWLzUhJy+C4cAhiz5UD21pm9TSLHmRsA8/+I
+	 nz5pcJToPayKZPVaOpVstxSqFfPEbZaBBYCQUW+qsfWAssxp5jxBLUPJRT9hlRhI8SvFB
+	 uPTON9mV61dfvQGCflOp2whqh08Y8zdtE0ttPP67E0wQS4TjJDSjgoonmh7USdn4EDhhU
+	 QisMYwmdE9proqSXaLR2xVKTLGtnXM281nLxsQ8mF9KkGcoTna1Wp8h+8TbalM7jfeYuO
+	 VLXvQker1S7AmzOGpcwZrbossRqganP/cst/H1qtnlKFEHBkzptywxi4Cwijy4HXMGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114155;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2Iq/kc9nyGcArBtrGRBFnoJyRnCjWdC8i9t+Cc+TTds=;
-	b=GbkSGSYOwsZRlbWmNRzX8gqjTqSIeONRTkntaLco3M55ysMjM14gYyrUIg9WoWfsmTNR
-	 ACX5RuvhTRM2sBEcxL+lPmqKlL3Wv2IQjHzzx0tnl1CSUxEzG51b9jH8sDWSDbVf501Us
-	 mOfm1lIt3ELJahq78fQ4ILcMdP7WqrT8Tc2i1XVRAnipC6PkQHatiWZigsNRCLJsOZ/da
-	 Qzd+DIM+g/0VnN1dugwjfIehtts+5jpCGmgM6RREfjdoEaibsmJc5YbA/pD2CDaq4XFOT
-	 q9cKsEmEFjMvfpYw5kBRH/+QwERFND/Bq/KfGEkt6HGwCRh3B3UcBoNmanXKe/18oRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115176;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=4WANlCjEnKTCHcsWqX/kEOwAAWHpe6jCtZ9RrhX8V+Y=;
+	b=1e3ey1/OUV13ENOJeQafbgzmNwKFsPm1D3s5gr5ZGR95C1sGd1N5XyPneWl9XRS62Xgu
+	 4gB1mH23IqgOpfb4Ntt1tSeAp4yLtjU5JPsIf5yxals6v4dNWtuGUpF811RmThkpBw93v
+	 /gR4HMiakjLkRiaQqJutZwjWV9R+SZWZKrKh2vfxRWE0Uu2uGdYO46GZ4HWRHRXY5xmrr
+	 IR3ZKGTx7PKRSKuYvh07e7uoLbKZPoaKrjmD7olzbCyqcplLY5wf8x/QqBsbXJjniN+qo
+	 cU8yvfTWTOuwELQZuMw93gwaK6lNtf4xFl45qRyY40bm2rSO0oA3JghfZfC9O1iI65A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdtp4K+M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ebqWk3sK;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v6Lr5Pfq;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0781606A325;
-	Tue,  1 Dec 2026 08:35:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392CC606A320
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 08:52:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392CC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdtp4K+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E500D1F00899;
-	Tue,  1 Dec 2026 08:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114155;
-	bh=2Iq/kc9nyGcArBtrGRBFnoJyRnCjWdC8i9t+Cc+TTds=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gdtp4K+Meaj7Ai94GRPa2SfrjjAoxMP1SS053FNPPdcldRQEmcJQ5i8Dsnpwpg/5z
-	 uTtfdDWRzriioFaLwHklu9FUnx6Ccuxnk7iqNvvrFluidDVZ4CeWluMv0CwyzaEbIu
-	 CtRDIPeCVmQwa9wiYWJU5BE/20uA7fk9eDsjQGWgkHo6GuAnt0P9IswDQBfBOBwqLn
-	 nayew3TlW6BjkS3DsNcAcnP865VBMhEThuYUu8w3rleS0svwfmtgkZxnY4SzMnB2rW
-	 3kz90pWHPYkAwSoF1nlrNupfO7U3tWRvT9qWJR2rfNq4oJoKfpSeIEUEt3kiJqItyX
-	 EfGdswooiRVPQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xYJL6-00000003blL-1NNf;
-	Tue, 01 Dec 2026 09:35:52 +0100
-Date: Tue, 1 Dec 2026 09:35:52 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] firmware_loader: Annotate mandatory fw_upload_ops
- with __must_init
-Message-ID: <aw6G6CQgLel_5j07@hovoldconsulting.com>
-References: <20261130225340.96859-1-irogers@google.com>
- <20261130225340.96859-4-irogers@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ebqWk3sK;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v6Lr5Pfq
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfout.stl.internal (Postfix) with ESMTP id 2CE8B1D005BC
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 03:52:54 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-01.internal (MEProxy); Tue, 01 Dec 2026 03:52:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796115169;
+	 x=1796201569; bh=4WANlCjEnKTCHcsWqX/kEOwAAWHpe6jCtZ9RrhX8V+Y=; b=
+	ebqWk3sKSkRaabINri/SujkkQarNqpzCoCzbctlmZLx3r/fPP5hmnn2yVmL+aOfV
+	bI+ZLbIW5MI0pJdBh/jBTyIFKNTWLbKJCeWeOiok8JMhzyaFGrnLxfLEunPXFyJz
+	/Twl9NIqeZISmSASm8iowQaX0+unZHfnzEHxF0N/0l0Vnn6Rv+gMl9JcURb1ew0U
+	rBzc+RM+DxbwLMNKiaKBwcN7UF0wNvWN5c6L4BVYfy6FWp49gY0JTgdOuI34pRnR
+	dWMt8VX4jwYm8gJHSxNODC6ibN2npFaxxasaCLN8+CxFVLxSp5RVmUyeHELeuhXF
+	Q/CTFWN/3ANZert2Z6AeaQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796115169; x=
+	1796201569; bh=4WANlCjEnKTCHcsWqX/kEOwAAWHpe6jCtZ9RrhX8V+Y=; b=v
+	6Lr5Pfq2oU+u90MTxVMTlcU28HF4L56upWa0iEHQaJvblpyIvwbArDbY+9wg3tY/
+	aBz8ejgGUagR506gtHu25moZdWJ/pSE3vpLNw01tKn5lVXyp8aKOQr6O7ErW9I2E
+	B3fxskBIuDt1ss7ZDfXae+Ug6Eo2Gls5Bv/PgQ2roCXermM0nIPYjZOad2My+luL
+	RONqu867IpuJ2mznLhRRqwX5CqknWnNZHaja/SPUcNI12goJ6PCeq1JIIa8yEkqY
+	4RHZ2EZD1SHJx1aHaoWh8SZPBKLILfU2AhU8zKAjc7C1Q/NIpkqlZmcb39i5pP4k
+	im5hY+kiGT52N/4VIodxA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796115169; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PGxsdm1AbGlzdHMubGludXguZGV2Pg==;
+	s=fm3:rsa-sha256:eujTWh8bNlcUmTaMsf9dPbUaIPDNnw8f1r0G7JGzRFnUnEl
+	o9Z0OxchY4tKf6BxHAK7/ZSFdY5va7tomicWek6+NjP0NvcTechpc8kAnArFNy/L
+	HVCCRh600Mi6g49VwCVmiKG+EluGWbzQ8J3Zwhky7xubWUxGN+FNxqukJBieW4RJ
+	VGnmaGM9kRixBcszAk+V7e4GNZbpa8yKupG//K7sDT1+LQA0vxdI9K95MoDZw4aD
+	R5+uC12LRxyd23Mq8riI0DBu4RjyzInFb64SZiv2LcI2pVsK+g/iONWu+3j3UCi2
+	PJwu3hrtAeJELI36x3gpeIS3/LdYFdnio0v24EA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Ic43uz/mP0Oy9pyrNGk2VcijKkUIhE3nse7Af5/Tv+8=:WN/XLdbHCZ5MUx6hHEQopFSLBS5I1oWrKXzpXyvgbpU=;
+X-ME-Sender: <xms:3YoOa-3kvO0uTnq3YDEL64fBKd5edwFGS8fPG5zKrdJOrQXtAqCK6A>
+    <xme:3YoOa9yyQI1YfAbiZ-aCiff5Nz_g3-Q2OKdznypWwt2mVrKAvTIq8FU8AoyaXHIQJ
+    ef95KVz1vKt79SSusHMBUqZkrLc-piVkP3fUSOVTzE_mz7c5ZWn5zqA>
+X-ME-Proxy-Cause: dmFkZTGTxyyHdRqRYL8pOfc0tvA67Cl0rXIWIXYIMutcBqolwj45d09FP+w5/6JcoxanMz
+    fgDt/7i7Esh4UX/2v0xTnZbt7oCdJ4m5Hc0OB65y+ZfQ4SV2pNPm/fZhlLJwBvqpWRfqXL
+    Hol0gaAIk4LHlv+25cJSufFqUd+3F57fSDsUmfUIzX7l3MT9cI2JxcOY6c/t244GQRqWXn
+    cXE0IWRDijDWdkAWYCqLkKPCkouD5OdsReruskO3EY36P4VS9X3vh/DNjR/Pxfi4auCs4C
+    6xr1Nxrv247xKNEBqzGhaMitTz7fukL3XQ04UzeVTYmBDWOWAmT5t4R0d4Z/GIG4eRn6Qi
+    Se8jkMXe9drn0xJwI5Mwr8hYazGIX0qBsJ3ME+N63rIqP6iTCYHWeuPrXbNaQNQKqI20Gd
+    M6de6/NtvqEWFLf5P72nE15lFhl39eMfokPT0UIVINqKoRG0tpI0YxeII35bVAXJ9UZgmR
+    cgEHo3bV8A+kvQXU7fsqKPZbueYS3WI0u8eYPaTj72KOy7yN4TgS95RWWIHwR9hgxVbFX1
+    bW4tNaw0iH+SwxIc5EERPxElC1rUgdVbuJcmk3L/hzIBEDqB2IL3gLxWGT/zO+4b6b/w1a
+    R93nbvYIGGXsoQiGwqr0uBcVuy+Z9jZwyYPE5BYpZ5YsAT1SexItA63e4s0Q
+X-ME-Proxy: <xmx:34oOa0rzqFobgLkys6PuehcLZCvMZzJlMdVpZ2iVbj-9wcW1Ne6ecA>
+    <xmx:34oOaxupF5mC1xjj0EndEfyEChNw6Z1b6N18PNrRuTue9H9i3uJN1A>
+    <xmx:34oOaw5kr8lbKWGy3Hh1xX1rNxEAA9707dHF0ZiRmpVSCXiHDziLmA>
+    <xmx:34oOayTiiJ6BkRH1_k00wQJ4tch_C-Be6ikJlN4mu6NLWyFozz0Oww>
+    <xmx:4YoOa-Y2d2LEbvtHpRwdrYAy9kTdFuCfuxXV7LJtsG4iPRFURuK7Nlqo>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 597F532A009C; Tue,  1 Dec 2026 03:52:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -69,17 +114,51 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130225340.96859-4-irogers@google.com>
+X-ThreadId: A_PQNvsJLwyB
+Date: Tue, 01 Dec 2026 09:52:24 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Ard Biesheuvel" <ardb+git@google.com>,
+ linux-arm-kernel@lists.infradead.org
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Will Deacon" <will@kernel.org>, llvm@lists.linux.dev,
+ "Ard Biesheuvel" <ardb@kernel.org>, "kernel test robot" <lkp@intel.com>
+Message-Id: <53bf5606-d884-4148-a80a-a71e49c75578@app.fastmail.com>
+In-Reply-To: <20261130175121.1358891-2-ardb+git@google.com>
+References: <20261130175121.1358891-2-ardb+git@google.com>
+Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the linker
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 02:53:40PM -0800, Ian Rogers wrote:
-> firmware_upload_register() requires prepare, write, poll_complete, and
-> cancel in struct fw_upload_ops and returns ERR_PTR(-EINVAL) if any are
-> omitted.
+On Mon, Nov 30, 2026, at 18:51, Ard Biesheuvel wrote:
+> From: Ard Biesheuvel <ardb@kernel.org>
+>
+> LLD occasionally errors out with a mysterious 'assignment to symbol foo
+> does not converge', usually with a 16k page size kernel config.
+>
+> This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
+> macro using a preliminary value for _end that is below KIMAGE_VADDR,
+> resulting in the difference to become negative. Subsequent passes
+> usually recover from this, but not always, hence the config-dependent
+> error.
+>
+> So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
+> address is smaller than or equal to the start address. This never
+> occurs on the linker passes that matter, but prevents the iterative
+> algorithm that LLD implements from diverging.
+>
+> This reverts commit dc0a08394804 ("arm64: Work around convergence
+> issue with LLD linker"), which is superseded by this change.
+>
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: 
+> https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
+> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 
-And same here, as you cannot drop the sanity checks during registration
-yet, even if I guess this may aid a developer while writing a driver a
-tiny bit (i.e. before the first test run).
+Hi Ard,
 
-Johan
+I've successfully tested one known instance of the bug being fixed by
+this. I'll keep my randconfig tests running to ensure there are no
+remaining corner cases that still run into the same symptom. If you
+don't hear back from my by tomorrow:
+
+Tested-by: Arnd Bergmann <arnd@arndb.de>
