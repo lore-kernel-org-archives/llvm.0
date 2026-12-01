@@ -1,93 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116350;
-	b=lo4tC0j1ub5Pr8Kd+cdHeoXt4lRjZKOonVhZzqKpkdMjz5tv9oA3/gsmV2gUtRfiq1jl
-	 GEwdGVBXbdFFqX5EqcqaFrgAEbIkdFcbOgquRem6lmFdYjSAmkSteO4rab4TgMTUIIFv1
-	 NSMJSckkQPpfT4W09HAdED0BEpD4nS2e7e4jKQNe5Xgv+LxT2IwMupsLyskvlDm45nJjM
-	 xh+heySBNAhQMbHfW59V1G7sUSVfBl/vikK7rWz2mDRTrTPr029L8eQx7ghN1bBNv11RY
-	 3uLF3AovD59Wd+rWTokPDIHLp8aNMzitvK3YNu2Gev3CQT/1hVWIJ/KajoZ8uN+JGvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116350;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GxrKkX23IxTIVZbH55Drn+oS67jaKr39zP7MGtJ4vsY=;
-	b=C45Khlv36ceG08Ck3mB57yGFzBBsI7oqev3kc1wWkFsgQYR+b5dPg9EcOsEapH2JQQEA
-	 z/sYJenckzd52JIqFeZDatHHg1oo/LkTk3jzebrCvnMxe2tOfvJuCWyTWuTOw+3G3VG3k
-	 fujzew6DzydkP2TAzHyUICe2MIdh6mmXTlpRhqLc7TXiLGzOqmi6LZLbRNYCUObLjpwO6
-	 fWzkNZlgbnhvKH/4Kb0ejG2gBcXMGyh+4mH2we1WULCytz9HS7dBJGTlg8saLM56bVvW8
-	 /qzfDxQKVBaQhu5Q3z3k8ojRxb3SxVgYjd/lKo7EG8pAmoH3pyBQWVdHTQl0dBmCG/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=isnM4brF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.32
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011032.outbound.protection.outlook.com [52.101.65.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796116575;
+	b=GTtz2ciATQJOeonLRQGliFRgrVsyBVMECBS/QKgo8Cn7KZ4bkIFePujRZbqnwy/4ZPwo
+	 xSgZ85rv7MqjZlZsLy4X00H4U7N8/xibb1Dwmnv74XSNToFN4EvwcPd8IMDfahv0woh3z
+	 dAxNu5O8BljtSQl7m3JiCnGOtOWL3CXgUMNAVwasC/z9vn+dSne7Po7K7MkST3yti6Oww
+	 +nOjv+xmGOQLIEioHwt/qqICqarsrfw7cZwc7Ym+EJyz1i2X7lsEuc5aLIIEbZksOshJh
+	 3sI5bDX7kfbgMpL5tA5roPm2/Fux5RTIc7dxnf2e3nrqaynlsEIWNUdAG6s7TG9OH/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116575;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v2g0olCrijlkTynG8hdmyTFoGOY+Dv/LDpKTc0Matoo=;
+	b=r38JOf7Fs7PfbbAR5XPtUXLD5RTkghMlLotE4kNiSTmAUxA0E5Z4Dzml3ce2hpif27Cd
+	 jbIhUOqrnkwd5UnOCcY8QdLjNn99WEEfxlM97b+Mkv2U2vbBnHf/k3mLMH+woeGAB33XM
+	 ktWk/64U4w0rEgj30WztAZkMEs15Co1ry01aSpwdW0ShYL7eCl+z89ZZWrN3FUoS86LE2
+	 WTfF1IT5KjHIiX5b6kRNwOCYUkHY9phUJHVuQgn/gotHhaVnRN/aBzk+UpWXilkhFTXnr
+	 uJvpCCi02MuX2qw09Oxjzf7lisoYjq2BITPcKOGY++ILoK8q3pjft+4iAvMhMXb0W8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V38U1DDT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BBC606A31A
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 09:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08BBC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF5E606A333
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 09:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=isnM4brF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QwpJ22+znGbe5juIrepDf4pSqtngKOlHE094EJkW+KUnGDmIl5ZKVsQoeuXyjbjQZBXkfs9rWDqpWekYArNvFbuvqbmiLETD7pv3ceU2TCLAQMG8CEh/5TOC2REIQzdDhb7+lNwPg/uAHCJTArAeC8RalhgL6ZDsGVSZV+NG8kuPk7IE7jV88aiJF4WajldiSnmE6Eym1PBv3crMFS1zo1Qa2Cw6dNmJaheBM7883Fgi0E95o2jihdl33cRB3rZhNDaq9MnhZWw7txombnpPT9RN/2KSal+fIWD/OdKj4TU+GTkAGE7/Rg36VjHnT/W6RnTxlmfg0w1Ikw6YgCW8Ng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GxrKkX23IxTIVZbH55Drn+oS67jaKr39zP7MGtJ4vsY=;
- b=sgyLsN2eNqQnviY+v3p1WImPTCDRhPBuFmpkRy38cyezph8ElxnQUZ/GY6LV8+sUjic914/O1nayZvA+oWhnLvp2PjVkXDQRJqzN5I+y9XkjWeirzlNfJtVyIBb7EyDqoEdKQarQsMUAcLRXaLDiSIvwX01mXeIJ5Z2mn6qwIpPGZrN3HeHdacTE04VJg68jSu5xXYYJ7RyABNII4EXhBSKB2keaugJUFtl+UkGs/wUtIP1YPvivtjfJINhGTpHRJjmdog9rAFTetbS8bFPP0Pds82ZPD55zvAZBdyj9LTAJlGPQTmRE3L610xUho3r+jZHxdBLhzMLW1MoNKH6OOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GxrKkX23IxTIVZbH55Drn+oS67jaKr39zP7MGtJ4vsY=;
- b=isnM4brFkKR4zttxUl8lZN86oTWS6QWrWJHb/gLUEC8ebJ4mu7dlbZFPCdOBzhmG7GAq/JPF6SYmzSgW+cc18ejLZr5tJ1pnkzc7rsm0pkQ42zUnaJBqCf1dQZpa1cl18aARkzbPew3QF7JbR7vK8C/AsjB+5rHAz1lJdKOd0eLPLWC03vfF85OCJz1rD4p+tcO0JpwAD8C7oouSyavAeSOYLSDRQvkK17NhndyrB4hxqkIZ2W92KD3i6mpQRLHiRufNcubiEtTRSNfxj2q25gq5OCemLN8ZKC5WvpEu4hlEzXa7ftHqjlx4Cz0vNPnEuQGuH5jgvMvMgl9Lk1ErGQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by VI1PR04MB7198.eurprd04.prod.outlook.com (2603:10a6:800:126::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 09:12:23 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 09:12:23 +0000
-Date: Tue, 1 Dec 2026 17:09:11 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: Peter Chen <peter.chen@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, Xu Yang <xu.yang_2@nxp.com>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH] usb: chipidea: udc: clean up bounce buffer and DMA
- mapping on enqueue error
-Message-ID: <gua4bw65m2lxgh4rwdxgr3fuetwlfgomnpbhwfxfm3jgv7ncjy@qcv75hmtefyu>
-References: <20261125222212.1434148-1-elkin@google.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125222212.1434148-1-elkin@google.com>
-X-ClientProxiedBy: SI2PR04CA0013.apcprd04.prod.outlook.com
- (2603:1096:4:197::6) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V38U1DDT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D62F1F0089B;
+	Tue,  1 Dec 2026 09:16:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116575;
+	bh=v2g0olCrijlkTynG8hdmyTFoGOY+Dv/LDpKTc0Matoo=;
+	h=From:To:Cc:Subject:Date;
+	b=V38U1DDTg2KirKN033ve8IzuSM9q7w1h3GQaatoDkMBxqLq3tPNNpVIxCVd9rj/Qr
+	 eLs72gaUvWTXTSyA5kbWiAPRNybPkydRuUkj57TpWWDTCc5gwFeiCMpsK1ZY7WibPD
+	 ejydpoLZlE9QEYJx0WmyiYhXfLbZbfSWvxvDT8oAjJW8DXznjHR1+zS1yE/4wgPzBi
+	 FIz15TKPCFt6iFGyC9AJ1DROtIeieTi5yeFIcJC62qTRTayFQ1N/dllsr1ojBcAXr4
+	 s2OUdwqpfQ3kG6WZHxpEtT8VEz+kQ2PMErxpCitf0RxMIV7hQkxqYEbRwh1WH+tIcr
+	 C8njezEb53BWA==
+From: Arnd Bergmann <arnd@kernel.org>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Likun Gao <Likun.Gao@amd.com>,
+	Frank Min <Frank.Min@amd.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	llvm@lists.linux.dev
+Subject: [PATCH] drm/amdgpu: avoid uninitialized pointer use
+Date: Tue,  1 Dec 2026 10:15:31 +0100
+Message-ID: <20261201091609.898205-1-arnd@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -97,176 +68,51 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|VI1PR04MB7198:EE_
-X-MS-Office365-Filtering-Correlation-Id: a14356d1-4781-4517-329a-08df4f8b35d3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|19092799006|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261026121527099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|18002099003|22082099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	elvLK52Emdby0LGw8fjJOjIBmDfa7MQWlwe1lnDAwR2pE5emM5Ay0sSdtgUyUVlCIYkCUt6unBVPu+nLEa5veg7j8wiOyjOiAHSVr/rrTRoBmj3FZJXYq1tNapiBT1xRvBZEoCphISblWKqbVKgCDcviKT7fW+9DU4u0//RJ1veEPjbnR74P+cg+kdoujhhbrvehLvy/sLz5of4fXN64UdLezypLrMxxVPBEuouxziqDRN9u327WFJZ8GGv79W9OXgqRk99GIwNTiKe0SopmJdOVsl3PjwA/ZktCnBTFzdUYVMuCRWtgCzt2nZBvKTbrc+adVhNqyZP4ISrjdCTGl7MQGjvy3OXu+hL/5lfqHNpkDBdzYm9NkHvr37ceBcPQMigDkxG/lLzPL0ahAkbnZC3Pg3sh1xHPQ+U57gl8CL2avsDEr1ZPifVPH24pzC+J7jYysAVomC0jYrqwOVW0k2vC37p29n75J3s6GNWFeZNT/7ijbanDn5EG0W0yaV8IVFY25FYBMHZYt1iVRLtqikTf2UbsRnK1fTc0uZ9aXAUEaJGCr3I67I/nYdPcZpunv/lBT8sCEnpC1nIgraG/VW7r0k1An+iCauBczNxwdE0B6muRrvLwOTpFQwvxXxVGHoS3jGuCs3o1NiiVExKNBZgX/USv8PETWzsLqWeLv5E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PAXPR04MB9422.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(19092799006)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261026121527099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(18002099003)(22082099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?D9tt3frZvKXbEQeabyFPYnMELfBeyjJ6hPwgw39TDPFfQWXPaAWl50PWtBOt?=
- =?us-ascii?Q?wHaoId75KIOywaxNxlMkEYJ0wu0KwGq4vTK1M8g2vZ5cKfQmVhpg5qTRL0kB?=
- =?us-ascii?Q?RL5OfkXlq72+F/7ll3iC8vJohZvSPx/MnsaVytejVf/Mt3qcumK4fZLbW/S2?=
- =?us-ascii?Q?J8k4HRR34N+MMQ3TNxKsVRzGzjgkkjAZih7NnW1kzdwyx/z9bZiyhYczeCYo?=
- =?us-ascii?Q?1oZSe/25hhFMf6Dk7G0nXzkrsiseM76P0U+8jEs26J5iWSzEdEQmjZDXByUT?=
- =?us-ascii?Q?1Yqp7ijVku/1F7yNMEkkifBYd7AVEtrVkPED9T2y3hCZyi9QwOTSWyabvtxI?=
- =?us-ascii?Q?cz1QkeiHMi6+EsqnYDTyhwnjYAWinZ9JIXFUUhgAm7jwolwf3/4ooy4Tgvzk?=
- =?us-ascii?Q?aBwjMSe0VOKYGXySSFYPsSxXIqSNRnVO5xVNm5CS7KBr2hm25W93IMoO+hqd?=
- =?us-ascii?Q?W6DLkz9Kt4DrHVM3VXeLvf8uXjUSidO1DJIMJuP2RX2YVeY1kNKz4oOcMPAB?=
- =?us-ascii?Q?5XTAnqCjSY0lcFLrvEekjZZe3COEHOv2xj2ZIDScMA+AhTH9cvRLxLet6i7B?=
- =?us-ascii?Q?NQBzequG/7Fla9GRBXobvmn3Vw1PBnq1rMGDPSA46tSOGuDoC3wLEcEwlaur?=
- =?us-ascii?Q?QXHCdYg4U/VayZInKxdXh/eKOU806l/YA8k8lCpwyphVClX0wvj1hq0OzlJ1?=
- =?us-ascii?Q?/Jx2xhtQT8Ovp7tQeCWlSkO12qJYEJ4aASrBMAZe+xWTrp29lPrBVeXRcmM4?=
- =?us-ascii?Q?KIIIJrEpsg43kSGrCVkMKQ+rVDKw4J/vf7erwlDsTGNVqP+ZUmstCjsxgVP/?=
- =?us-ascii?Q?x96r9RzgVFzcYHn9YRcSe+UiEvBcnD/TgOiZmBUpNCYhWYOcMPwASe0JGDJb?=
- =?us-ascii?Q?fQKbagr2G0NyK0PFcYh+Rqh1AhQleWzLo7GFe5OJFq62dPNs4YK6HVB/cS8J?=
- =?us-ascii?Q?DUjYAbPK0BVQ9E7X1KeWSN8lyFt3FhR70tF+dHzBzNGWdLkvOiBczJwPMQjN?=
- =?us-ascii?Q?an+2tTD8EjCLieDTNelCZoMN+jRk6Jm08JCk+iTDAGyu/6FAUHzw7hMroC3f?=
- =?us-ascii?Q?BwPzysahISBtudtc2EbXr7yr5tOd9O4YPMD5xjS0VEsOKI+KkplZ3UHZr9VZ?=
- =?us-ascii?Q?g3yJA39EBPlaWBs5U8b0JM2/ilNx/oMG6b9tKdY6yT37su6OBB2xRMl/Hcfu?=
- =?us-ascii?Q?+CAKiSmxN2mg0A6vuxhqhD9qIJZtqvKvy4s42SlOTaCobWEtrlzvp5QxQ3DH?=
- =?us-ascii?Q?mBA0+D7y13QDxj6DlcipatzYyVpreRaxHqdZ0B1f6gOgU8BE/UWSeTo22PrW?=
- =?us-ascii?Q?v+NQcB/MoN60yQnWkctDUeNmA0NgOSs5sX8kgmu9m33yZL2+3pDACG380FrG?=
- =?us-ascii?Q?LgLrOi4TW1o5i4CaKhvxsFS/S1F9R+RqGkjgPqlDTxxoxw15VW3t15Ud1XbJ?=
- =?us-ascii?Q?PnIbO9jsEqCS8wtk306c6wmrjz1KWL2WI/ZnWBJeQBwR8AHFA01GdksFsx5b?=
- =?us-ascii?Q?j1w62Xcrh0uhPJfUz3wN4PO2X8XF8jhx50zQ7oJT+8TB8WwVyFvPmucF0im4?=
- =?us-ascii?Q?/2e52+L7EBeLjBcTHuwIxydtAZv7ppHmwiwSyc+dsFooX/l8vCHYuroxkPo2?=
- =?us-ascii?Q?kFlcR/gead6ylf8dX4D6vIByEWQn34eotk9E99sWyPnqoz6V0SjbsEPrIoaV?=
- =?us-ascii?Q?ko1ym7cAOhNVhYf3PWd3FoRcXP1G7ahe2wR3XkaYijRNvAkm4RVgUt9L1wrd?=
- =?us-ascii?Q?k84UMyFSRpwOA7jWbtLxVbUzRjL1djtXadwQKtZQkMKdV1apXAQ+?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a14356d1-4781-4517-329a-08df4f8b35d3
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:12:23.4350
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mbPH7KBaLIxxTpgKN92O2jhnpaaXaMsT/zlkZ1aKuCK9lqnGE6BL4QKnN+640qwlCjb7QTnOqMf5aryhwmOjCuGQnK4WS/Oy5QG3IvKYTyNHqZ79y9UvAfVAfwGY8LJ3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7198
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 10:22:12PM +0000, Elkin Cruz wrote:
-> In _hardware_enqueue(), sglist_do_bounce() allocates a bounce buffer and
-> scatterlist table in hwreq->sgt and swaps hwreq->req.sg and
-> hwreq->req.num_sgs to point at the bounce table. If
-> usb_gadget_map_request_by_dev(), prepare_td_for_sg() /
-> prepare_td_for_non_sg(), or hw_ep_prime() subsequently fails,
-> _hardware_enqueue() returned without unwinding the bounce table, DMA
-> mapping, or allocated TD nodes. Because failed requests are never added
-> to hwep->qh.queue, _hardware_dequeue() and _ep_nuke() never clean them
-> up, leaking the bounce buffer and leaving hwreq->req.sg corrupted.
-> 
-> When hw_ep_prime() fails, flush the endpoint and restore TD_TERMINATE in
-> the queue head and any linked predecessor TD before freeing allocated TD
-> nodes, unmapping the request, and calling sglist_do_debounce(hwreq,
-> false).
-> 
-> Fixes: edfcc455c85c ("usb: chipidea: udc: create bounce buffer for problem sglist entries if possible")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
-> 
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
-> 
-> Thanks,
-> Elkin
-> 
->  drivers/usb/chipidea/udc.c | 29 ++++++++++++++++++++++++++---
->  1 file changed, 26 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-> index 98658b65b936..dad7087fc0cf 100644
-> --- a/drivers/usb/chipidea/udc.c
-> +++ b/drivers/usb/chipidea/udc.c
-> @@ -681,6 +681,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
->  	struct ci_hdrc *ci = hwep->ci;
->  	int ret = 0;
->  	struct td_node *firstnode, *lastnode;
-> +	struct td_node *prevlastnode = NULL;
->  	unsigned int bounced_size;
->  	struct scatterlist *sg;
->  
-> @@ -705,7 +706,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
->  	ret = usb_gadget_map_request_by_dev(ci->dev->parent,
->  					    &hwreq->req, hwep->dir);
->  	if (ret)
-> -		return ret;
-> +		goto err_debounce;
->  
->  	if (hwreq->sgt.sgl) {
->  		/* We've mapped a bigger buffer, now recover the actual size */
-> @@ -719,7 +720,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
->  		ret = prepare_td_for_non_sg(hwep, hwreq);
->  
->  	if (ret)
-> -		return ret;
-> +		goto err_unmap;
->  
->  	lastnode = list_entry(hwreq->tds.prev,
->  		struct td_node, td);
-> @@ -740,7 +741,6 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
->  		struct ci_hw_req *hwreqprev;
->  		int n = hw_ep_bit(hwep->num, hwep->dir);
->  		int tmp_stat;
-> -		struct td_node *prevlastnode;
->  		u32 next = firstnode->dma & TD_ADDR_MASK;
->  
->  		hwreqprev = list_entry(hwep->qh.queue.prev,
-> @@ -790,8 +790,31 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
->  
->  	ret = hw_ep_prime(ci, hwep->num, hwep->dir,
->  			   hwep->type == USB_ENDPOINT_XFER_CONTROL);
-> +	if (ret) {
-> +		hw_ep_flush(ci, hwep->num, hwep->dir);
-> +		hwep->qh.ptr->td.next = cpu_to_le32(TD_TERMINATE);
-> +		if (prevlastnode)
-> +			prevlastnode->ptr->next = cpu_to_le32(TD_TERMINATE);
-> +		/* Ensure dQH/dTD link termination is visible before freeing TDs */
-> +		wmb();
+From: Arnd Bergmann <arnd@arndb.de>
 
-I think above are not needed, because EP is already in halt state before prime it.
+clang warns about passing an uninitialized pointer into another
+function, even when that function does not access the pointer:
 
-> +		goto err_unmap;
-> +	}
->  done:
->  	return ret;
+drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is uninitialized when used here [-Werror,-Wuninitialized]
+  264 |                         program_imu_rlc_ram(adev, data, (const u32)size);
+      |                                                   ^~~~
 
-In this case, should 0 be returned directly? Otherwise, it will duplicate another
-return line.
+Presumably there are plans to add an actual register array later that would
+make this similar to other versions of the imu code.  In the meantime,
+remove the unused/uninitialized pointer and just pass a hardcoded NULL/0
+argument to program_imu_rlc_ram.
 
-> +
-> +err_unmap:
-> +	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
-> +		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
-> +		list_del_init(&firstnode->td);
-> +		firstnode->ptr = NULL;
-> +		kfree(firstnode);
-> +	}
+Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+---
+ drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Above pattern occures in many place, could a function be created to simplify it?
+diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+index aea418be444a..660bd587c7d7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+@@ -252,8 +252,7 @@ static void program_imu_rlc_ram(struct amdgpu_device *adev,
+ 
+ static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
+ {
+-	u32 reg_data, size = 0;
+-	const u32 *data;
++	u32 reg_data;
+ 	int r = -EINVAL;
+ 
+ 	WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
+@@ -261,7 +260,7 @@ static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
+ 	switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
+ 	case IP_VERSION(13, 0, 1):
+ 		if (!r)
+-			program_imu_rlc_ram(adev, data, (const u32)size);
++			program_imu_rlc_ram(adev, NULL, 0);
+ 		break;
+ 	default:
+ 		BUG();
+-- 
+2.53.0
 
-Thanks,
-Xu Yang
-
-> +	usb_gadget_unmap_request_by_dev(ci->dev->parent,
-> +					&hwreq->req, hwep->dir);
-> +err_debounce:
-> +	if (hwreq->sgt.sgl)
-> +		sglist_do_debounce(hwreq, false);
-> +	return ret;
->  }
->  
->  /**
-> -- 
-> 2.56.1.839.g22a8290db9-goog
-> 
