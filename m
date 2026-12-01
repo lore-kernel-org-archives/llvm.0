@@ -1,122 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137309;
-	b=5WN4+gjbfvhxg7uDFlrQOXsiFNq1rcfQatIhnC6tpE6yN8/sc1hAIXAnxPIB7g5q+Bv0
-	 NjK9Fl+KlZaeMYeZ6bne/xp5d2t9mmgqC4PlEFov1yKbXf1q9hDD485XYGJR4a2vNBtgu
-	 doOpFFPY3u+D1wrniYQlglM709SdYwzdeAEqVY5KfAdk/CWbncf/VxWSTMfH7nZJ7Fw6m
-	 RW5bYEqLnwYJsTK0n1gqerwLJw/IryuOcjChPvvTBk/Qb2oHL7Kj8RPM8HYO38agPwhso
-	 7MCgiLEJ9cY/sznVIUIXlOTwoSyj9S1RRmE7ZMGirzGtSKi+H6VctGwKZTk9BYs1yMQ==
+	t=1796138001;
+	b=cRyYn01lz7AI5/HejgpNFNdgcK7BeByxGfgbCiNT8yyK3v+6+gGdBKQemVIsMzdoGwNJ
+	 n/ODLwhkXnW76X4qqG1dnEVotbgwOsxWMN1uKnGhhaHRUMF3LHSu9KORRSVz5koC4UaeI
+	 dHSkU+tUHSo5v1k2hpNZiIfd+X1PAED0OUszw4fBTXDqQh+rhiT9lbVb7JphKXy7MJ2lM
+	 Y34nrld30ZSYQunqlqmrFb6rc+WRYFsF+CpkJQurnQlvok30QfJnKSM4fHQrI99HlSXTh
+	 cEybGklvYTJanq/9oSAtZ1ZfkCKcSGePONnI4Qb1quezusH9mNlDfCQ7Q4Yuq1A5v4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=OLtgDamrUOkr8cX0SItt5prjLtRrPFhgZsjw5zvkHDY=;
-	b=UhqzenzGFMpszRrUI2U81Y6tzPcTpMIsgypYI7VEk3OoOE8yh9LE5e80bU2qQK3frE1e
-	 yCwJ2INKrnCKDSSYqnsU4fVa/ttKlyZirgUcc5a0m3NVQ8L2pCH7ZGhf7UGyVJv8jphpW
-	 PNIv+izzq7sMXmef3ohDTbehny5z6tTml+zdVM6uAh3C9U+X34+kboJPXZ5zdGK6+kZPR
-	 LdS39k9pWqw61qenhkxVNyUZzhX/xQplbwV9rFBpo6+T+clKrDgUrcXZe3XTwZG1x4IIv
-	 1DPEy3BjsZg1RPDPWP4Zfqzh3ZsLkEGr9GXO4l6nJrkwAZ4Gp74Q4ovgN/baSxKuA6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138001;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=z2SCCsxhA6bek8eIVMiBEZZWhOh8VTLza8AMaPAYALE=;
+	b=qr1tk4ygYD8XpErVJgeO49hWR0cowlogcOMxahH55eitTYFRXvEjP/fH49A7OHFs+9K3
+	 YE8jJf+1KuAqRokiJcp5MCPIjkDBOru77yS/s3E3ycMbCxEg7qq7AF4JWJe1xs8cdVN8r
+	 dL/IuWyEijYqdUgPo1uuos0gCi8uwkUGHMru44qa4p5OZmmi7h053NddVQJrTfDsOJP//
+	 ILEHDCrDPPKpycbn4QfzPei4hEuW/AqoVNhcmC9UisvYJdaMP+IkNzOG8EBSSczTW9mYX
+	 2opaXp0fB6A4zaQw9ZO/I5bgz5T0EXlVEn/kA/UhGQKNrZ/NpZcTK9QPnlbBEMg5ShQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwE05f1S;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fTcJH6NM;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591F6606A320
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 15:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 591F6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FD6606A32F
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 15:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FD6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OwE05f1S
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso105962275e9.3
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 07:01:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796137308; x=1796742108; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OLtgDamrUOkr8cX0SItt5prjLtRrPFhgZsjw5zvkHDY=;
-        b=OwE05f1S+RlXDphdgYXM2FJR0UQ2uZQN2FRRcv6G3jivY4r5rsel56ZykStNPrbbk0
-         TT9XokvqGz/2wtzE7wbPQ2Jyq4lOClmAzBM2HLhxSkN13pLX8lc3ovVYR1Cmf+YcKzbi
-         2jcVbwnnPqFQ0En1MDu0umLs7bLCKMV70bcRF9u+5dF4B6BYhm51K0oNBtethBcWltmB
-         kKvxYHd4yOOrWf71dwMOAozo+pU/Yes9C86ZvW2dF48dpl7KUbTfkywGaGbWVgBoXP9h
-         2xOW+Rh4PKEXvdDF2ep+sj6Mxy6FKhrDMGTM8NMR+aCVi7amWcvEG6BycSNEU7Y+eLfK
-         XN4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137308; x=1796742108;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OLtgDamrUOkr8cX0SItt5prjLtRrPFhgZsjw5zvkHDY=;
-        b=LAGmsXvkfUABviDfdlNWkbDDhdyDAdPNYvKBIftswLmVAT74iu0ORMQ8Lb1yjEAjKe
-         fxKQNxmquHnhKF9ISLRHMSFdeVbjJSo/ZFAAg5tiAZS1Uz/W2ahuCjqyDLCLZ4lemUnU
-         stopdhvFo3yS4oXLtHJjE57dTPA/c4NP5BRIhKjvO6iNiLTM5q4UaSR0qz+NGFC1MN4q
-         eoB0vF6k5/HjKGcBlHAh6iAJrb7qvwG+awiqFCjbYNXO3P20VkC+t3BxXbOGmHfjYwPT
-         aMbofXwBhNX6nT/HYu/JNtaOMjrmd9zjsf/7xn/9nUe72xN65wS/a9LL4vvGKArxl85I
-         hdqA==
-X-Forwarded-Encrypted: i=1; AL+hErH3nGDr5YTxL1i9D6pWfI8Husldtdd9+pVPyKFGT8MSL3WHATJ1NCJ4ldkCUbx2zx2fCOim@lists.linux.dev
-X-Gm-Message-State: APuU4Z8fMrnH+ma8uca1kSgb85guDZFsenITGm6g3wN4QlIog1iAySwa
-	TAf9cAN3F9It90B0ZTuedQJgpWJH9Y/8+oevrium513i2g2vnQAkVvVd
-X-Gm-Gg: AZFdTZdWwOH59JCuF0XuOdyRQBKudKnsnqdG3WvNtYp66m3deU/+O7RABeSOXOMqRYC
-	9ePL6DkW2uQbxY/G1D5sc6Q7Zsy2YAcOZcLP93lB6zvR/XzLTxBt6AeZOQTaCacQHzjddNbDR3d
-	heDKXGVWmbxYrcMxa1GAF1VEzKBlZcUDdFO07VR/6y8d1FVtCKTo/pIHf73QkKG7O300RXEQ77M
-	c683QMnRs4QFV5j/Zk3sb6DixBv6WCsEsJkYG0Y3MtZXn/kutSo3TDsfSWsIiqgvpFFMG2r2vIf
-	0gGNFSJLq+wFjY+Lm1M0VG6uMGyAvpxPUW2cEtIH9C+UPGEZh9r9p3RpU1vg+kN+TmRaC6qXtJ9
-	2mFcox5itLlqKlke7F6OiobjRy9zKUI/yUqNeEQRnmggzUvF3RD/NgE0dFevXVbq/Wbq+KYqIOk
-	yMnakJmgBHbaS5nmxPjeqHZuz7nAq0YrzySKayeU0zVJMNCW5zjmE5mAnWR8z1/XqLkxK+M0jWt
-	7jp6y4aj0+ZkKlJ6SDSFEpCkoXrGekpZkUD0UgFxBURI+o3XpAvRHuuxBKNMnHUwIKAxuQw5ISe
-	SNoOmD/r7d9r4VaAyq+mGSobJO1z/s4=
-X-Received: by 2002:a05:600c:8884:b0:4bb:c9f8:adc with SMTP id 5b1f17b1804b1-4bbc9f80be9mr84968175e9.1.1796137306000;
-        Tue, 01 Dec 2026 07:01:46 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88f148aasm412670985e9.0.2026.12.01.07.01.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:01:45 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	jose.exposito89@gmail.com,
-	Jonathan Corbet <corbet@lwn.net>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Lucas De Marchi <demarchi@kernel.org>,
-	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	sebastian.wick@redhat.com,
-	victoria@system76.com,
-	thomas.petazzoni@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v7 09/43] Documentation: ABI: vkms: Add current VKMS ABI documentation
-Date: Tue,  1 Dec 2026 16:01:32 +0100
-Message-ID: <aw7hQYfQpZDqv2RR@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126-vkms-all-config-v7-9-21194cda2468@bootlin.com>
-References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-9-21194cda2468@bootlin.com>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fTcJH6NM
+Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 45E98C0F42;
+	Tue,  1 Dec 2026 15:13:18 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id AB54917;
+	Tue,  1 Dec 2026 15:13:15 +0000 (UTC)
+Date: Tue, 1 Dec 2026 10:13:14 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Arnd Bergmann <arnd@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andy
+ Shevchenko <andriy.shevchenko@linux.intel.com>, Randy Dunlap
+ <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH] seq_buf: avoid clang section mismatch from
+ seq_buf_terminate optimization
+Message-ID: <20261201101314.233335f6@gandalf.local.home>
+In-Reply-To: <20261201090627.699022-1-arnd@kernel.org>
+References: <20261201090627.699022-1-arnd@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -126,151 +64,101 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: AB54917
+X-Stat-Signature: mu9x611nueteqas3483g4g78fjbt58e5
+X-Rspamd-Server: rspamout02
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18djR0T2teYFOwWga68Sdc9uoTgrEUljws=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=z2SCCsxhA6bek8eIVMiBEZZWhOh8VTLza8AMaPAYALE=; b=fTcJH6NMU4c+ZimlXRA4GmHcnQv/w4omqnFLbdHsPlwEItEC7XU/KCTA6PGZ3o+mwQpP264Yk/thcXJpg+O5xxolqKO+kI5imH/A0eRC4jq6egBUUIVpPgrE8vFmIZLnsYg4WXrar48QritO64qR3rmmplS/yeUCx/5cRW5qG7M=
+X-HE-Tag: 1796137995-798320
+X-HE-Meta: U2FsdGVkX1/tv7FU+STeR8arp4CyB+syW+9YWi30K/80NNBYQ2hfio/zU+whBA8byQAVvJvlZCBawBuiz4WVlMqcaYrAVzdU9B2ioHUYKtXyA3F8FnM7z98TcKlO3K9zmDqAvUrVCDaqZXXYq/nWakne6c70V+y3gp7t+YEhWQl2ESl2W44wkt71WCyPgFkS52qeEGnvNRJNMu5bLKilM0cfokViXS4zs4yeV4UvAnqGCyJn7g05qf1ua2HiLkZMtgZF72i9ZA6Q0602uFRHv0VUCiB2ToJVqRJGNi3lJ8eHDiCTE1Wd0E37SnLyudPDCY9TWGBC/fPNY76Y7QlRgiAlK+sSo5UdybmYqyZLx2/yGbanrCNf3Q==
 
-On Thu, Nov 26, 2026 at 12:28:52PM +0100, Louis Chauvet wrote:
-> VKMS recently introduced a ConfigFS API to configure new devices.
-> Add proper ABI documentation.
+On Tue,  1 Dec 2026 10:06:16 +0100
+Arnd Bergmann <arnd@kernel.org> wrote:
+
+> From: Arnd Bergmann <arnd@arndb.de>
 > 
-> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+> I observed clang-21 create a specialized version of seq_buf_terminate()
+
+The above line denotes what kind of bug this is. Clang is creating a
+"specialized version"!
+
+> that hardcodes the 'bootup_event_seq' argument since all callers pass
+> the same one. Since seq_buf_terminate is not marked __init, it does
+> not get inlined into the caller if that is __init, but the __initdata
+> argument does get referenced from the specialized version, causing a
+> section mismatch warning:
+> 
+> WARNING: modpost: vmlinux: section mismatch in reference: __seq_buf_terminate+0x13 (section: .text) -> bootup_event_seq (section: .init.data)
+> WARNING: modpost: vmlinux: section mismatch in reference: seq_buf_terminate+0xda (section: .text) -> bootup_event_seq (section: .init.data)
+> ERROR: modpost: Section mismatches detected.
+> Set CONFIG_SECTION_MISMATCH_WARN_ONLY=y to allow them.
+> 
+> I'm unsure whether this should be considered a bug in clang or the
+> kernel, or what the best workaround is. The two options I considered
+> are:
+
+It's definitely a bug in clang. If it created a specialized version of a
+function and that version is now causing section mismatches, that's a bug
+in the compiler. The kernel did nothing wrong.
+
+> 
+>  - mark bootup_event_seq as non-__initdata to avoid this one instance,
+>    slightly pessimizing this the runtime memory usage and possibly having
+>    the same situation elsewhere
+> 
+>  - mark all three functions in the call chain as __always_inline, forcing
+>    an inlining decision that the compiler would perhaps not make, but
+>    preventing other instances of this issue as well.
+> 
+> This is the second option.
+> 
+> Fixes: 7b8cd26b6aab ("seq_buf: Mark a seq_buf overflowed when terminating it loses a byte")
+
+This doesn't fix that commit. It is a workaround to a clang bug.
+
+I really don't think this should be fixed in the kernel.
+
+-- Steve
+
+
+> Link: https://lore.kernel.org/all/20261118171346.FH6VoALE-lkp@intel.com/
+> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 > ---
->  Documentation/ABI/testing/configfs-vkms | 123 ++++++++++++++++++++++++++++++++
->  1 file changed, 123 insertions(+)
+>  include/linux/seq_buf.h | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-> new file mode 100644
-> index 000000000000..26e7f81b5b7d
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/configfs-vkms
-> @@ -0,0 +1,123 @@
-> +What:		/sys/kernel/config/vkms/
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +        This group contains sub-groups corresponding to created
-> +	VKMS devices. Creating a device named "vkms" fails with
-> +	-EINVAL: that name is reserved for the default device
-> +	created by the create_default_dev module parameter.
-> +
-> +What:		/sys/kernel/config/vkms/<device>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the VKMS
-> +	device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	connectors of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors/<connector>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	connector <connector> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/status
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Connection status of the connector. Possible values:
-> +	1 - connected, 2 - disconnected, 3 - unknown. Changing
-> +	the status triggers a connector hotplug if the device is
-> +	enabled.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/possible_encoders
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains symbolic links to possible encoders
-> +	for this connector.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/crtcs
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	CRTCs of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/crtcs/<crtc>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	CRTC <crtc> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/crtcs/<crtc>/writeback
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Enable or disable writeback connector support for this
-> +	CRTC. Value: 1 - enabled, 0 - disabled.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/encoders
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	encoders of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/encoders/<encoder>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	encoder <encoder> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/encoders/<encoder>/possible_crtcs
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains symbolic links to possible CRTCs
-> +	for this encoder.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	planes of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	plane <plane> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/type
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Plane type. Possible values: 0 - overlay, 1 - primary,
-> +	2 - cursor.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/possible_crtcs
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains symbolic links to possible CRTCs
-> +	for this plane.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/enabled
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Enable or disable the VKMS device. Value: 1 - enabled,
-> +	0 - disabled. Enabling validates the device configuration
-> +	and fails with -EINVAL if it is invalid.
-> 
-> -- 
-> 2.56.0
-> 
+> diff --git a/include/linux/seq_buf.h b/include/linux/seq_buf.h
+> index 6b915c67d235..43bc067c82cf 100644
+> --- a/include/linux/seq_buf.h
+> +++ b/include/linux/seq_buf.h
+> @@ -74,7 +74,7 @@ seq_buf_has_overflowed(struct seq_buf *s)
+>   * seq_buf_str() terminates it, so clear whatever was not written: a writer
+>   * sets len to how much it filled, and anything past that was never adopted.
+>   */
+> -static inline void
+> +static __always_inline void
+>  seq_buf_set_overflow(struct seq_buf *s)
+>  {
+>  	if (s->len < s->size)
+> @@ -134,7 +134,7 @@ static inline unsigned int seq_buf_used(struct seq_buf *s)
+>   *
+>   * Returns: the offset of the NUL.
+>   */
+> -static inline size_t __seq_buf_terminate(struct seq_buf *s)
+> +static __always_inline size_t __seq_buf_terminate(struct seq_buf *s)
+>  {
+>  	size_t end;
+>  
+> @@ -240,7 +240,7 @@ static inline size_t seq_buf_strlen(struct seq_buf *s)
+>   * After this function is called, s->buffer is safe to use
+>   * in string operations.
+>   */
+> -static inline void seq_buf_terminate(struct seq_buf *s)
+> +static __always_inline void seq_buf_terminate(struct seq_buf *s)
+>  {
+>  	if (s->size == 0)
+>  		return;
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
