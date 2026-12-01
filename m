@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117699;
-	b=vYE1U8cDeA+73yHvJLLxhrwr9dauIu2qd2xIkiNcfTiQIBAHlICMvObXJ0ytQWY0jqnr
-	 s/Iu71TrAlnBlMkaRBbRge/ehuQB12EKFpjcKbzS/ozfey+DxlVCnjCnfzFGseAr7mHir
-	 oZKXXW0Q0MhjcfjpJqK8UxkYup7IC56Ag0FEZv+yaPIzcFx3aK620Owo6tDYKYDme5TTt
-	 hXyx1ljqpk0zKgCUytySaicjjRdXThMe3a+BcRMote1j2a+B/6eOGdI2OXJOP6LsiE1py
-	 rZZHwQn1GMjF2RdIrrszrkJgYqWjIERuREds4XJBmiCgRW0a2dDtVbH5dJfuo5p0t5w==
+	t=1796117940;
+	b=OXdalVwJn4/ZDPAy4qAzoHaFIbS04H4Mp1dY+v1mSoEkfhtX9hlVciCqRz43M9g7GJ5t
+	 KnTYBn4lwSbffK5Bd0z5Iq+8wZa1djcymOyAF2Oov3+K9iX+MEf9rZA6mWLgb9mu1YzRc
+	 KD1QOxpVaZ3M4iVRpPCN2etA1xTaZ6ZR8MUBlhud+cVWxI8qiFOGhRer5N0O9eDashQu+
+	 yhjCWW6RrlDT8yprj1uDKwFLu1BbkzFg2B5/o19fZtbFMhUvXOn0hvphpjIDIEzaWp5an
+	 6vdxji+Wu/6HmTKLTgTms4iDruqhLYbj0tGt1P5Ny3fKCyvsQXEo2aWyehmxa+jZHrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117699;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tinjVqJDLg7H5R7QgPnbxCvV9vfEJTlgz9r1sECiBZo=;
-	b=SJnE8oUFgU3MBOSuaqG3S/EEpwqeknKfBnm3iMw7/N8qN/ePFAAvkX7mPEHVNCzjSwtS
-	 01xvEhrY+M+q8kg6YvqEKuSXEJktqGCvh/BXQYk6znVNbRl3OBJ9DG2MOk4PeIjfcEQdW
-	 HtOePTwWvzqwsQ4c5IeoJDe8oXP7Hs+1yMPjbI2rvIsegUKwBvrBBviaI2XQadn0atbPq
-	 0ZaoTJc2mqbW0pF4c5ApffgsuS2T+WSl4FtPaPNKr9pEh1mX7scdx6eUocnynJGbXCWFr
-	 FWtYMCrDc2Gmx/b5Fp3Uy1AR/+nu6VyZ8OhJ+riJmJgVB8rQXACU7UomhCePLjLfNXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117940;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=L9qiBmnVnlPW06DAUtaEs6AwWIsN0gCEFBBi4FvjRa8=;
+	b=QgYurRBCA54CrbeyZ+mhthZpTxNq87X/QU03UcNJyR3rdv28g+0qkRQEd6aVLJv14RaK
+	 kLUfwlv9p0IruX/47+lMcSH96nunYcSX4Wxfo9JK1P8rknKsboKP2jMl+99oKwYFPh1fG
+	 RnrxfcJ5/Ef9XiUV/jLCJ8ewnyonpQOckmv22S9u2dP/Crn39fCiqTD0whd6YF7MH/pxE
+	 q6kH5LQkRVTMCbX/sXmELPKeI681X+dju2aemkbmZKLIuFd/D79v/2XpsFPGJMQxXkn1p
+	 e2g1y+LMWaFgQyaIdwn3jEUkvRQSfmZmpKMMbDpdRhm2aHf7Xj1/NJWjHyd/kAXq25w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpaeVZfg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IFCNNNtG;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g0GhiD51;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6FA606A31A;
-	Tue,  1 Dec 2026 09:34:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F76606A325
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 09:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F76606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpaeVZfg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 867EC1F0089A;
-	Tue,  1 Dec 2026 09:34:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117698;
-	bh=tinjVqJDLg7H5R7QgPnbxCvV9vfEJTlgz9r1sECiBZo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FpaeVZfgy5dc0QkzOMWk67Kne47IPSp9bin5e2NAih/eRx7Rbpfod/Kxc3Qwli9bn
-	 MOpjMvgHqBWYiyg173Yyn60tSJA1kqNb3X+k5v0UHcx3pPPubL8GEyML84vcfkd4bj
-	 K3W5BcorACcI5krYB3vc4Av45lA73IplC8ayOQDT5bq6Yxrymz3qxjl6FEl0NHtl+j
-	 9/oFP5yP0JRz+klwatromWbmGwz+N0d1B7yGn5pGFo8thqXwb6U7lvn9InKQbR9Oqz
-	 nKRoDGLAu4jTQaLP6jEu4KM6HyrW+aK2ZE/GkMZshMlHYCQ12ul4JQskIIUew+UT57
-	 DVXVWMo4n0KfQ==
-Message-ID: <ef888a1d-4efc-4424-b940-ede3254309f5@kernel.org>
-Date: Tue, 1 Dec 2026 10:34:55 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IFCNNNtG;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g0GhiD51
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B157KC93936041
+	for <llvm@lists.linux.dev>; Tue, 1 Dec 2026 09:38:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	L9qiBmnVnlPW06DAUtaEs6AwWIsN0gCEFBBi4FvjRa8=; b=IFCNNNtG3jbm462Y
+	94lLX9ttJ6T2Qh6hP1ZZAEomJKDq02DNUdks1a02YFZ1YfDINnyC91343zdro3I/
+	ZHJAnskkT2WaSQS0fLEmcDC2d+CfhC0D4gEawNSgnu8IzEXQG6zSpmiwad9cT4vl
+	9lVkxAOsIwRLAuw/PN3mL1Q9BZ4SG32bK8/6IvKAH2AW9L3x2JWy+DpMncBbD0C6
+	4SQ2IW+U6g5nh5XjXEhFHtbynlNJVSbmIqkLafp+TdC+mK19A2fjzpzCC2brRQH1
+	5DBs6mQF0awqoYcdAFLIxE2fdKb8TXQ/QPn/P4ghT1Gp9ubkfTd83qoJiyvZ5JMq
+	Io1GjA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qth13f0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 09:38:58 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5476f5bd009so37244251cf.3
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 01:38:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796117938; x=1796722738; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L9qiBmnVnlPW06DAUtaEs6AwWIsN0gCEFBBi4FvjRa8=;
+        b=g0GhiD51aOYJILCthq8VtSKU2fA3bNTTYT5Rb2Xak9bXsa1O/UFP0vMRTuGh+1EaCh
+         imSqmCd5MnZWC0A73dD165/INxCUhXmJVwHBUgn3SCHOtF11ngkCZXTctVUFDxmY0guP
+         hBjsBgHo+vzNbeI5GXemU5GeAs4hVQJR4pg0M/A3TsohvLEK5lrpRpwhsAjfDVr7c9CV
+         Z4ShX0zIocI+miZo5loGftjCnyrqaVk8jNaj5ZWIPJKkRalxxDAS5I1jVaiHsmbCJeJH
+         7HrUFcZ16M9QuF3AZNKo83vmFUMkIkLjaPK9P3AcFUBZ6zS6waFGaq/ceTTgsxD6ksku
+         iPPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796117938; x=1796722738;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L9qiBmnVnlPW06DAUtaEs6AwWIsN0gCEFBBi4FvjRa8=;
+        b=wJu9hta/HXq9gKWgte/I/dLrmrkYM59FvFKvXKrcI4BHfxrcQktdV7JjulQkA49CpE
+         L4NRZ+lStU8jss+adTSujIh+LdxNzjS+PKXlRlDJKSr/r/EjnpQDQF4932Sz2/d39ZwC
+         bMKaqC7JakyJ27hblRqdt/xb8hU5pGGHDQHQ5SspwPc+jsjJ9i1cjqe64oq1PR8Q5zkf
+         ATVsm0o4bobdqxOu1gfHfmknGKSUZdyT0yuhbuhr7ibw+1mZff3CrrYe2tsR2ruiUhGu
+         Pla6jHj8mHFITc+2DahfGlqT99frECiWDCOfCDtBPfYdUovoFSXnfVz6d8jBpkBp69NI
+         MXPw==
+X-Forwarded-Encrypted: i=1; AL+hErEI3p42ZHljmf+lQD8da+KnfC6hiCeBiQA8JuutHOSlDLv25WnFrVYWHI2c8V/FxMALxvxV@lists.linux.dev
+X-Gm-Message-State: APuU4Z+XMiycxutWK1+2GGLd0HLDrgGdHxj19y23dMbIMnWadrCYSF0B
+	GyZZM8c1UHZsmLnoW4V1wqk/RiJW86dzv5FNi9/uYoXEoeWdOFJoAsxK3MVaR54YfOxqfzH3XYq
+	01c+AqZu+Afs5Xp3KrgH+HqW606KLCBjW9QszX9EiJtTYBGjSS6j7CMv2
+X-Gm-Gg: AZFdTZdopiztUi1X+6yTi2zJQMg2VXk2CkDxfNxoLamTOXPEARF9LeQOCV1HVeFl6GH
+	dqUI95QpvE6UcvTUaLZQCyvFZwR4ppZUod5w7rfOqsVVorThnxa23n9zFag5mKorsiln4v4Uvo3
+	3+sG77Iib/FTC1G++XmeUlAMaYyxUED1QXWR7cWCyjAnMIHvFvWa1ohdaFn28/l239V2KbluCEG
+	VlP1uHgbutgWR5oobm5wvz/krRi5xWcupWfUU+91dbA8yrb7hhZvuvRndEykdpZDm2K5r3QKNCu
+	Pn+M+OFmblKpOcbjLV/xIMOIUmx6tIiE8SgFoohaw/RJgRqGwHXGe6VZYDCkjhrwfPbYF1iud+M
+	ighGhm0FitbsPuKCc0itAHZoqiczCe7Kd6eGwEYLuLHaqS+o+ZP2R6iZBWokjf7vKIU74Og==
+X-Received: by 2002:a05:6214:4343:b0:921:7a0b:8c4c with SMTP id 6a1803df08f44-9217b19b4afmr530157246d6.1.1796117937869;
+        Tue, 01 Dec 2026 01:38:57 -0800 (PST)
+X-Received: by 2002:a05:6214:4343:b0:921:7a0b:8c4c with SMTP id 6a1803df08f44-9217b19b4afmr530156756d6.1.1796117937340;
+        Tue, 01 Dec 2026 01:38:57 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae6663esm1248381966b.21.2026.12.01.01.38.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 01:38:56 -0800 (PST)
+Message-ID: <f25c1024-8076-4254-ab52-52bc44fc5572@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 10:38:54 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -52,172 +116,68 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] media: s2255: validate transfer size, payload, and
- offset in save_frame
-To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-References: <20261125222102.1430675-1-elkin@google.com>
- <20261125222102.1430675-2-elkin@google.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261125222102.1430675-2-elkin@google.com>
+Subject: Re: [PATCH 06/10] phy: qcom: ipq4019-usb: Set .owner = THIS_MODULE
+To: Ian Rogers <irogers@google.com>, Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org,
+        llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+        Robert Marko <robert.marko@sartura.hr>,
+        Luka Perkov
+ <luka.perkov@sartura.hr>, John Crispin <john@phrozen.org>,
+        linux-arm-msm@vger.kernel.org
+References: <20261130225428.99361-1-irogers@google.com>
+ <20261130225428.99361-7-irogers@google.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130225428.99361-7-irogers@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: uGTA1iuPKPKlrD4wgY5u_oXsvCp0qQDv
+X-Proofpoint-GUID: uGTA1iuPKPKlrD4wgY5u_oXsvCp0qQDv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX9CNEUolWK88q
+ xLMWUbUQLy4RORkegbGlYGSsePPQ1QC4FOs5OjZU46Haw3tv0BuzlhwuWWoymSVGVzGxcG5lk35
+ ewcfckvjYjtfKYgS1NrKHklwmapoKdc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX4qPWmxtY+LUm
+ 2L0Jtr8ymrS9xQUspGuWySUjMBHXndAKKNym0iYHM2K+G37on37yAIG1Q39jFO+JSxWRvTk+u76
+ iLDLRh7NqomiKoLaan/9aucROblM3ITaS02DI+mCK9E9hJEtVlQT/is8DenRTbiLi9qZuInHtTH
+ 3KngINWv7AFthr77DJbnmu37sGP07VGjAGTiJZeY8lZYghY7q3zKZFSxIO2AJjKgIoWNqc7pfxm
+ mE9rUZCDEsSJRoGIlIsQkzfFwlJunnj5YPZ4qOBTnkAkg6/7+n2N922lc+1n4wexzhjYHDi2vjn
+ y1Con1CO2S1AB+F2Q9MnmeqxUr3QDkUSWIrrOtCZFHV1QmH/l+LNrFq7Wr4gRQvea66xpWrYaMF
+ xKN4E09ryOFs5z533s5G+MQsK2Pzd30rx/j9p1gBBNUxmqSUY/9xw5qIoJmtiiBx1i5AOSFKtUF
+ YeynuxYLio5e/uD6+3w==
+X-Authority-Analysis: v=2.4 cv=MLn1C8Zl c=1 sm=1 tr=0 ts=6b0e95b2 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=1XWaLZrsAAAA:8 a=EUspDBNiAAAA:8 a=DnhyaORGNxVxiDeDvUIA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010038
 
-On 25/11/2026 23:21, Elkin Cruz wrote:
-> In read_pipe_completion(), pipe_info->cur_transfer_size is never
-> updated from purb->actual_length, so short USB bulk transfers leave
-> save_frame() scanning and copying up to 16384 bytes of stale data.
-> In save_frame(), marker scanning in S2255_READ_IDLE reads 20 bytes
-> (up to pdword[4]), but the loop bound only subtracts 12 from
-> cur_transfer_size without first checking cur_transfer_size >= 20.
-> In addition, skipping by DEF_USB_BLOCK can advance past the buffer,
-> payloads smaller than PREFIX_SIZE underflow vc->pkt_size - PREFIX_SIZE,
-> and frame offsets past cur_transfer_size underflow copy_size.
+On 11/30/26 11:54 PM, Ian Rogers wrote:
+> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+> the PHY provider module while the PHY is in use, and of_phy_put() calls
+> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
+> phy_create() cannot populate ops->owner at runtime, and
+> try_module_get(NULL) returns true without incrementing the module
+> reference count.
 > 
-> Record purb->actual_length (bounded by max_transfer_size) in
-> pipe_info->cur_transfer_size on completion while submitting URBs with
-> max_transfer_size, require cur_transfer_size >= 20, bound the loop by
-> cur_transfer_size - 20, cap DEF_USB_BLOCK skips against remaining
-> bytes, reject payloads smaller than PREFIX_SIZE, and validate offset
-> and frm->lpvbits before transitioning frm->state to S2255_READ_FRAME.
+> Set .owner = THIS_MODULE in ipq4019_usb_ss_phy_ops and
+> ipq4019_usb_hs_phy_ops, found with Clang's
+> require_explicit_initialization attribute.
 > 
-> Fixes: 38f993ad8b1f ("V4L/DVB (8125): This driver adds support for the Sensoray 2255 devices.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
+> Fixes: 3c9d8f6c03a2 ("phy: add driver for Qualcomm IPQ40xx USB PHY")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 > ---
->  drivers/media/usb/s2255/s2255drv.c | 51 ++++++++++++++++++++----------
->  1 file changed, 35 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/media/usb/s2255/s2255drv.c b/drivers/media/usb/s2255/s2255drv.c
-> index ba717cdf31ad..9ddc13c99a81 100644
-> --- a/drivers/media/usb/s2255/s2255drv.c
-> +++ b/drivers/media/usb/s2255/s2255drv.c
-> @@ -1714,17 +1714,21 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
->  	idx = vc->cur_frame;
->  	frm = &vc->buffer.frame[idx];
->  	if (frm->state == S2255_READ_IDLE) {
-> -		int jj;
-> +		u32 jj;
->  		unsigned int cc;
->  		__le32 *pdword; /*data from dsp is little endian */
->  		int payload;
-> +
-> +		if (pipe_info->cur_transfer_size < 20)
-> +			return -EINVAL;
-> +
->  		/* search for marker codes */
-> -		pdata = (unsigned char *)pipe_info->transfer_buffer;
-> +		pdata = pipe_info->transfer_buffer;
->  		pdword = (__le32 *)pdata;
-> -		for (jj = 0; jj < (pipe_info->cur_transfer_size - 12); jj++) {
-> +		for (jj = 0; jj <= (pipe_info->cur_transfer_size - 20); jj++) {
 
-Make a define for this magic value '20'. And explain in the comment what that value
-20 is derived from.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-This patch series also makes a lot of changes, so I want to test it first on my s2255.
-
-Regards,
-
-	Hans
-
->  			switch (*pdword) {
->  			case S2255_MARKER_FRAME:
-> -				dprintk(dev, 4, "marker @ offset: %d [%x %x]\n",
-> +				dprintk(dev, 4, "marker @ offset: %u [%x %x]\n",
->  					jj, pdata[0], pdata[1]);
->  				offset = jj + PREFIX_SIZE;
->  				bframe = 1;
-> @@ -1737,8 +1741,9 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
->  				/* reverse it */
->  				dev->cc = G_chnmap[cc];
->  				vc = &dev->vc[dev->cc];
-> -				payload =  le32_to_cpu(pdword[3]);
-> -				if (payload > vc->req_image_size) {
-> +				payload = le32_to_cpu(pdword[3]);
-> +				if (payload < PREFIX_SIZE ||
-> +				    payload > vc->req_image_size) {
->  					vc->bad_payload++;
->  					/* discard the bad frame */
->  					return -EINVAL;
-> @@ -1747,9 +1752,12 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
->  				vc->jpg_size = le32_to_cpu(pdword[4]);
->  				break;
->  			case S2255_MARKER_RESPONSE:
-> -
-> -				pdata += DEF_USB_BLOCK;
-> -				jj += DEF_USB_BLOCK;
-> +				if (pipe_info->cur_transfer_size - jj - 20 <
-> +				    DEF_USB_BLOCK)
-> +					jj = pipe_info->cur_transfer_size - 20;
-> +				else
-> +					jj += DEF_USB_BLOCK;
-> +				pdata = pipe_info->transfer_buffer + jj;
->  				if (le32_to_cpu(pdword[1]) >= MAX_CHANNELS)
->  					break;
->  				cc = G_chnmap[le32_to_cpu(pdword[1])];
-> @@ -1806,20 +1814,28 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
->  		return -EINVAL;
->  	}
->  
-> -	if (frm->state == S2255_READ_IDLE) {
-> -		frm->state = S2255_READ_FRAME;
-> +	if (offset > pipe_info->cur_transfer_size) {
-> +		frm->state = S2255_READ_IDLE;
->  		frm->cur_size = 0;
-> +		return -EINVAL;
->  	}
->  
-> -	/* skip the marker 512 bytes (and offset if out of sync) */
-> -	psrc = (u8 *)pipe_info->transfer_buffer + offset;
-> -
->  	if (!frm->lpvbits) {
->  		dprintk(dev, 1, "s2255 frame buffer == NULL.%p %p %d %d",
->  			frm, dev, dev->cc, idx);
-> +		frm->state = S2255_READ_IDLE;
-> +		frm->cur_size = 0;
->  		return -ENOMEM;
->  	}
->  
-> +	if (frm->state == S2255_READ_IDLE) {
-> +		frm->state = S2255_READ_FRAME;
-> +		frm->cur_size = 0;
-> +	}
-> +
-> +	/* skip the marker 512 bytes (and offset if out of sync) */
-> +	psrc = pipe_info->transfer_buffer + offset;
-> +
->  	pdest = frm->lpvbits + frm->cur_size;
->  
->  	copy_size = (pipe_info->cur_transfer_size - offset);
-> @@ -2072,6 +2088,9 @@ static void read_pipe_completion(struct urb *purb)
->  	}
->  
->  	if (status == 0) {
-> +		pipe_info->cur_transfer_size =
-> +			min_t(u32, purb->actual_length,
-> +			      pipe_info->max_transfer_size);
->  		s2255_read_video_callback(dev, pipe_info);
->  	} else {
->  		pipe_info->err_count++;
-> @@ -2083,7 +2102,7 @@ static void read_pipe_completion(struct urb *purb)
->  	usb_fill_bulk_urb(pipe_info->stream_urb, dev->udev,
->  			  pipe,
->  			  pipe_info->transfer_buffer,
-> -			  pipe_info->cur_transfer_size,
-> +			  pipe_info->max_transfer_size,
->  			  read_pipe_completion, pipe_info);
->  
->  	if (pipe_info->state != 0) {
-> @@ -2111,7 +2130,7 @@ static int s2255_start_readpipe(struct s2255_dev *dev)
->  	usb_fill_bulk_urb(pipe_info->stream_urb, dev->udev,
->  			  pipe,
->  			  pipe_info->transfer_buffer,
-> -			  pipe_info->cur_transfer_size,
-> +			  pipe_info->max_transfer_size,
->  			  read_pipe_completion, pipe_info);
->  	retval = usb_submit_urb(pipe_info->stream_urb, GFP_KERNEL);
->  	if (retval) {
-
+Konrad
