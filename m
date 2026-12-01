@@ -1,109 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135655;
-	b=dM64U7QqXfQFuu04BATYXcgzIFRMObGIaeyDo0x2uZQYC8724ynM5eV7ldkzuwipODVs
-	 9xD+23kRoXhxJ5WqTpnB0uResAIu+3W1e60gkqGzL5gI6A+ncIoG/Q1q9Q2poqSj1QWpP
-	 qGk5fnaH7VOAdIKM5GbQqASTglEV83JYyHGSsRzsNOMq5RmuEJWLFmxMqYJbMayVLHDW8
-	 ajzxgEq7jUpdLPCZFDaaO36OwuYLEsBQyvI2j19g8slimyRhahoUxPrEDTNdFArIIwAhm
-	 M0KFdcHx8xCnY9R8Wy9+ewuRMCKyxS7DZVp4XWm1AKctCAqEQyC1wsAVtS/Pgpq+Gww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135655;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796136011;
+	b=Pg6aIGtBWf6J4rT2pGGyYD8+orpxUOtYqDfGR1BsvnWS685EwaRlq2eEZYPXG2/3wVCW
+	 P4vobpsZ+X05TrzvAOiij81NOiNn4h2WaQvCLxYIbWHlKY94Ay4mG7SPTGQts73yM+pVL
+	 x+Gl1C0UFvxxBjubT1HyZLJc+KWRgFL9z3jhk1J8eqMZxyPgq+QtdUkK+spl4WyVEWGVf
+	 oiDZzw9C7S4lCwI8WA6cDlJOjQ4HB7bApiRA/vzZiO8PsAauj1W2nTiU6o1ZkrMkYsC3b
+	 U5cUvTCzpG6AXoq1TrgPSTUxBZn43hwDWHyxgrtoReVRDWImFC1mlUVSYv/XoKV0UtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136011;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
-	b=or+65ln33mraMz1CLSRe1QWbQm9ztvkLtw9gQD/QevYXGAwwVU0I/5XgPhpNx4JPPg7Z
-	 uild108Cgn6A5jHtq5iUiRKBJin6vxkNmnK+dEIBxfVmfnLBCFe+Y1AyO81why/cSVhAw
-	 BQIJA9FNOfXsXojZbD70Doeyhj8EhkQ8Oq3a+soDtwjItNBPcgyCIzaUp6PQoY6EP1OOn
-	 QKpWqHu77MxDdX0o5z9Go11EjAQETKt2of8Oc1MwflCTFElUgYRec0fDydWYCGpiZqS/3
-	 wF+TcEGVBfXq8l1QWX+L1JXL9G5AMkpDuAGAgDVV9MRqreXgjfB5IfSOYQjbZuES68A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
+	b=fP4/EGSoTPsVJwDvEIELjwCQB1osJmUBgiO9pRUfpPq8mQtDrttUxTMpEaWZl9rTxBue
+	 qrwu5V5Dl4qHM+RgWudCYqiJfHtNl3Fzs62qpZRP8hqWdD68p31a6qeZvnGR+92J7tbOS
+	 m0TuqNB/LYarZKYNoc6M2Op0rHlDbdL+iradRYLiDpkDqxz2ZjYRBVPLD5sm8FKyhUaMO
+	 JojhelRHVsa4VNE26wqWyge15700O0S/6ZCY8WFU8fJGXcwiK6vTaE+NKDW3wWrAVCi3o
+	 ZTfqegGGFCwc3hAwimdjsJHCO6vj45FRSjA+l0gs6lJx6VCB+sXSC7t2FCGM5nq29Qw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DaOgGSL8;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm6wTiIq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927F2606A320
-	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927F2606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A67606A329
+	for <llvm@lists.linux.dev>; Tue,  1 Dec 2026 14:40:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A67606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DaOgGSL8
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so98313035e9.1
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 06:34:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hm6wTiIq
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ae8568d90so734177eaf.2
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 06:40:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796136010; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bk+UuO+O+Y+AyDAV6Fq6g0Ycwp269N7vGzhX/QXeIfi1eFvp1c+CiQ7XXAO+KJNpCK
+         LtlBA0aNd8HJkqdIbQcJBBzOGl9xFyrSdOD5nGzlbSIEKwxnSUjt+wGvvVdnIRGSIlkw
+         QC/q89nxiIX+M8/VSu96ETrkXPrFk375hbQNmEExshMZbNYf3BveRxizltuke0tsfH7o
+         gXZjMDg40XJ55AqNU3LNQm3FXEAp0SEL8/Q2Ie6++v9Atz7NKQpi99O61NhPcd0AAsW6
+         UqSXYhul3NPfm9BlTCBFSkXaX65L8J8E6z9t3JDL10rAoJ2rOy6c18X6KLsjymerSU8o
+         7Iag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
+        fh=zjjGDjRghdkrBnZeX7V/jIe4GNwVa/tC88p8SnoLgUE=;
+        b=Iq00Z1C8v5+BLoh6lbvKw9VXv29+1FQn2IG0glhV5ctoTrc+ZkJgpL0a0eqfOPuP5A
+         0m+Kn2ZPA9FELcMDyl+/mY/HzcpUODE9K3JaiRHPy/jIzO+Lbo7Wrmouh+vtlanSGot6
+         yW4Y15PT1Haqh0PIq5QWlND/U0udqbb9zRCBO62eNa59zcN4arrKKsCSynSjMKs0jGg9
+         /qxJjF98fCmeB47DrotYiVLEISejpsCCwkr/8GcCgsahBkFDI7z0Iz0vh+Ajk8vb7seD
+         gjjwiHQnDIkydlOHUIk9nFWIZ1wbsSOK6jnehVvBqSCPch0XdXAo97wgNalbR7b7q9M5
+         Bt2A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796135654; x=1796740454; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796136010; x=1796740810; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
-        b=DaOgGSL8wFG7jTbcb9UaUcwhLNFbfc9VaDlvhWUsgR4kObxmhCvqrmL7PlWHQyT98r
-         3eDDW9eQ6bT/hpv/X3NomPcgwMm8OInidbI5xTyV41ZsauFGvp3iMI45QDAC2R1+eCh1
-         5/7ypNfWI2PiO1zPeERAo6XhvBs7YjkBA5QaEgXmJYHGSFEKlarSeLTp7plmNhNrQe4L
-         MJCEI8bJ52Ofd7O7fdkZ+5EkT4aL0ps546d/yFqVNf4qbOLQEQgjjaeOPJSlW3Gxfma0
-         X6coryxWoBEGL6JjceXHKJW5K3qD9YV5Rv9XN3GQrD5saZjoE3SO9zESLuBkLzpAlE8E
-         HafA==
+        bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
+        b=Hm6wTiIqb2uhSka1bB+IF9ZyBx80tU93qalp+FciBKx/Jts1oJVbdm523TaZ8yLLI/
+         ZFy3B/p9uBuiBfu0nt60wiRRGHEUYmezQDXQw4xQQVvbf2m6BWMPSYAWVnCIjWB1dwyV
+         8SW1S6cc/uH34FFVn6orKNQE1XcpWdvcTPYOpyvjv/xhWaPs0WuW8Dw2QD1ztUYw6VBx
+         fKNxohw5Qy6ExQiAYVfW0woM10ZUmw+8beMbv+Uz9MD/DFU5yu26ALaI8RM/e5vOuAmS
+         epP0GFQX0nw1tAdLWYcEc35KUfwqn4FQxSY07OxQKpeLIw5y/hxbNn4ZYkuJHJSS+n/i
+         FzUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135654; x=1796740454;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796136010; x=1796740810;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
-        b=Fl+psooRATX8GMQeIVIGFd+MK3JcJRXV/oZhT0p70gQlfi2qsV1MgF63+K6NI1R0KY
-         mX0sI4xuxsGQmMlgCW08Hj8WYs+QZRzprNjfi4C3xGokpPUenJS2xFpf63HgyHWNJfl2
-         GyQKd7dqXgg5yqQad5NUqKy4mMZLh42+bluBPJZVTHxMa0R8w1RSz0wLvodrJ7ov3ReW
-         DIQmJDgiNTeJhGttp8j3cbDiyxGMsc2WwjKlR4lgz9MJbkIlmLKLaISzYaT2/TSzlEWh
-         ET6PVaTrpBRObVyp8lkwjEh09KhU1F8g3q5wdyWJG8e6TekuHZo8xapLfjEfXbNoarO2
-         18cg==
-X-Forwarded-Encrypted: i=1; AL+hErHZhyPAih6Cc9szekcQvi3QVSJtNNcjqYUNPwdzRHyoRcv8/S7RpOsnwEQWOggyPk3HVcbc@lists.linux.dev
-X-Gm-Message-State: APuU4Z9yYXzSvg41btNulkAg2FhwDB0mb+rL5FW3JGXCBqvITuyuAjjv
-	wBD/rEMVL4/k8Jhzr3D5Ge8bkyWBoRXkKxxJDgekhf//4ROkb74cpual
-X-Gm-Gg: AZFdTZfUnoYanCuF49QEGStqY34UofU9fsh13oDrBaryp61t7by5mhygZN/YbS2eqa/
-	uItXfbPKqJrMmLlq7v7wbYS8dgfMK8/fEZrXN8O0k/47xn+/qUrowwQQ0mQR3TsjCoPkPbbq+67
-	STmmWQcv3uEI6ptp4Bp3qWa/BqcihIA9iU5X1K1iiyywJ5xsitU/SRpDMh+C+Do5Q7bmOgOWzjO
-	00eTvpHhkTDZN0Ao5n1Ar+4UnSKJU/TANnMyVRj1NamXVJIgqcLBN4lGmWFr9tubRrejdCmQS5C
-	YwWOOEDhKsTC8Mg3McuO6fcHOAwFbwC0VxbgHaFIb94CbbBIa/nJPshWqkn29pkivk58bNndZCP
-	1Xj/frh1rUKQMIuUeGgkgWUvnkk8Zs0KVw4RZ1Qhd+5vWA7gJmGv/AbG5e+Kf2UGIVIhTHGNO94
-	xGDXW33vQqkKsqzcR8k3uVLkxTZGSEvL3cRVSKVFeH0rKVOzIiksVBUD9QSBCzrDM3D4mt/aFCQ
-	OpWqqLi+BlpeSFbKNwvxASQ/VzQwKYGBclIZggQBdjSEmKInmt4kyIzvUKsoVrZvJejH/DZJonD
-	XiNcvRkYbBxUReXYG2vQE/c4/WcZZCXmqXStpqvuJC3MSMNBeY5iFmKSZms8o427qAddtxleL2s
-	onMbgZHRLuw==
-X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr731408625e9.25.1796135653734;
-        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm164232855e9.1.2026.12.01.06.34.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
-Date: Tue, 1 Dec 2026 14:34:11 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Nysal Jan K.A." <nysal@linux.ibm.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
- <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde
- <sshegde@linux.ibm.com>, Nathan Chancellor <nathan@kernel.org>, Nick
- Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
- Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
- Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <20261201143411.18a66710@pumpkin>
-In-Reply-To: <aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
-	<20261125174035.1412724-2-nysal@linux.ibm.com>
-	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-	<aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=BBLfA2II10XEx1yb4dGVTfMwFrHbJuXTHneis7SvJM0=;
+        b=MyT0ynqmKiecXkIhNMH8gYRpWJsfPx4y8fvjS2b0uGsvgBk4Rpu/xUYiP22fjJFt72
+         thYa3Akx9iMsgJkPCRNOIObOAvXOTSMaeOh8ICCSGT6kf5KbRiZ1CRhihcmksGA1R6Uq
+         18+o36ElGiqy8HbxKycJVI4nG2jHxfeZyooVNb2F+ihG+qCQYuDmyf0njS0i7p8Dwc7W
+         QvKLRNE9s/tdFwoODIIB+IAq1EKck5TXvHKk7RqADKwfRQ/0kcj7J34iRnYCoPuJN2jx
+         BZBadCsBYzIEwzXkQ+2u4cJe3ZvAZkStOgILRNfE5GzWA8jF0yWKovCAa7sPRHy4NU51
+         zlRQ==
+X-Forwarded-Encrypted: i=1; AL+hErEsEmnnseOjITMBzXF6b2btWtYkd+iJvnapTza9Yz+td/o63R/wzbCwq9U7UGGjj2fU4lMU@lists.linux.dev
+X-Gm-Message-State: APuU4Z93Kn+DBo4YzMzc19IUq5yOmoYMFFAkQ11TeN0vJPF9EST45WJp
+	wyMpQpMsx3ObjPNWoUCjwujDviXarLsjHjkCFgyYuZ6CocoNvgvj5Ps05sboevIAwg8F/Kl4Jwx
+	hIHvP+721ZNDepSqA4Vqqg8oodpsivWA=
+X-Gm-Gg: AZFdTZesism4h08b/UJ/RBhcNExs8hSwDVfg5hk3X9raiKASlVRjwSsc0dONyzlrVsC
+	lN20072hcOrPq+qD/OH1vPVUejSYfvv/4f3/1Ts/B8I1Z2rXiMeJ7FSfHn+ZdjlXAwN/QUVTKFu
+	Pu50aOFgI+104q43dPNgNBReG1/c3ZNZr5BxGRqxOnj4+CxPD0Tj8CwYp8s1pzPiTmDZm2IY5am
+	xzFRDiIKQPfJyFAxCG2XchHOoHzH6QboP1Vhca06B4OBkyWzVNCoHtwL0u5lgbGBTgN/acNxYdS
+	0WyQgSp+K2nY+Wqf54xMcAt1/4m7VeG4j/lok+ZQX34Lay5xm1VBJBfYy/GGiL1mgo6Bs1BNcx/
+	cc8asm+4phBJzBr4Xe4fHZhre4UNEKquuCm9fD0udVnDL8SDz1dFePr3B5CiRU4ZNMb5ghlyeal
+	JtjrcMc/S3ppm+cbqXutSOaTJ1m2RBQSnM/1GYQMBtRX+7dLxCAyD50YbkS/EYT96+nUFaW0uZb
+	zXZxfjY
+X-Received: by 2002:a05:6820:7089:10b0:71a:e6d2:1e80 with SMTP id
+ 006d021491bc7-71b394307dcmr37198617eaf.2.1796136010021; Tue, 01 Dec 2026
+ 06:40:10 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -113,125 +106,84 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <20261201091609.898205-1-arnd@kernel.org>
+In-Reply-To: <20261201091609.898205-1-arnd@kernel.org>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Tue, 1 Dec 2026 09:39:57 -0500
+X-Gm-Features: Aa3M54r252m8ydF2JSGqhS9WMzDxRfjPTaFoZcWITdMl2Y-vuN8e4xnT1uQ2kFE
+Message-ID: <CADnq5_OR0EgTxhs=XjeeDhKbZ2FBHrzVv8sDRRPi4h=w=DOr=A@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: avoid uninitialized pointer use
+To: Arnd Bergmann <arnd@kernel.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Nathan Chancellor <nathan@kernel.org>, Hawking Zhang <Hawking.Zhang@amd.com>, Likun Gao <Likun.Gao@amd.com>, 
+	Frank Min <Frank.Min@amd.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 1 Dec 2026 18:22:33 +0530
-"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+On Tue, Dec 1, 2026 at 4:26=E2=80=AFAM Arnd Bergmann <arnd@kernel.org> wrot=
+e:
+>
+> From: Arnd Bergmann <arnd@arndb.de>
+>
+> clang warns about passing an uninitialized pointer into another
+> function, even when that function does not access the pointer:
+>
+> drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' is =
+uninitialized when used here [-Werror,-Wuninitialized]
+>   264 |                         program_imu_rlc_ram(adev, data, (const u3=
+2)size);
+>       |                                                   ^~~~
+>
+> Presumably there are plans to add an actual register array later that wou=
+ld
+> make this similar to other versions of the imu code.  In the meantime,
+> remove the unused/uninitialized pointer and just pass a hardcoded NULL/0
+> argument to program_imu_rlc_ram.
+>
+> Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
+> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 
-> On Mon, Nov 30, 2026 at 06:58:11PM +0100, Christophe Leroy (CS GROUP) wro=
-te:
-> >=20
-> >=20
-> > Le 25/11/2026 =C3=A0 18:40, Nysal Jan K.A. a =C3=A9crit=C2=A0: =20
-> > > +	exit_mb							\
-> > > +"2:     mr      %[t],%[r]\n"					\
-> > > +"       mr      %[r],%L[r]\n"					\
-> > > +"       mr      %L[r],%[t]\n"					\
-> > > +	: [r] "=3D&r" (r.full),					\
-> > > +	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
-> > > +	: [ptr] "r" (p),					\
-> > > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
-> > > +	  [n] "r" (new)						\
-> > > +	: "cc", "memory");					\ =20
-> >=20
-> > Why a memory clobber ? Is it to get a barrier ? Otherwise I see no dire=
-ct
-> > hidden memory modification in the sequence.
-> >  =20
->=20
-> Yes, to act like a compiler barrier. I see a similar clobber for other
-> cmpxchg implementations in this header file, so took the conservative pat=
-h.
+Already fixed and squashed into the original patch.
 
-I think you need to use "=3DZ" for the memory operand (allows reg+reg but n=
-ot
-reg+constant).
-All the register swaps shouldn't be needed.
-(I suspect the compiler is only passing the low 64bits? and you are
-picking up the high bits from r+1 because that is how they get passed
-on a function call.)=20
-AFAICT lq and stq put the high bits into the even register and the low bits
-into the odd register (thus matching %L[xx]).
-But you may need to ensure both halves of a 128bit value are explicitly
-passed in (probably except for the __mode(PTI) ones).
+Thanks,
 
-Since with:
-	register long r4 asm("r4"), r5 asm("r5");
-and
-	[r4] "=3D&r" (r4), "=3D&r" (r5)
-you can use %L[r4] to reference r5; the asm instructions can be the
-same with and without PTI.
-You just need to tweak the variable definitions and constraints (you
-need the extra one for the odd register containing the low data.
+Alex
 
-I'm also not sure it is worth the two scratch registers to avoid
-a conditional branch.
-You expect the compares to succeed, if not you are already on a slow
-path and a mispredect won't do any extra harm.
-The asm code might then be (I was going to try testing compiling it...):
-1:	lqarx	%[rslt],%[mem]
-	cmp	%L[rslt],%[old_lo]
-	bne-	2f:
-	cmp	%[rslt],%[old_hi]
-	bne-	2f
-	stqcx.	%[new],%[mem]
-	bne-	1b
-2:
-For non-PTI would need something like:
-	register u64 rslt_hi asm("r6"), rslt_lo("r7");
-with the matching:
-	[rslt] "=3D&r" (rslt_hi), "=3D&r" (rslt_lo)
-(instead of [rslt] "=3D&r" (rslt.full))
-
-David
-
->=20
-> >=20
-> > You get much better code if you leave the last three 'mr' to the compil=
-er,
-> > something like the following IIUC:
-> >=20
-> > diff --git a/arch/powerpc/include/asm/cmpxchg.h
-> > b/arch/powerpc/include/asm/cmpxchg.h
-> > index efd7261a4a53..1770d48a11b9 100644
-> > --- a/arch/powerpc/include/asm/cmpxchg.h
-> > +++ b/arch/powerpc/include/asm/cmpxchg.h
-> > @@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u1=
-28
-> > new)	\
-> >  "       stqcx.  %[t],0,%[ptr]\n"				\
-> >  "       bne-    1b\n"						\
-> >  	exit_mb							\
-> > -"2:     mr      %[t],%[r]\n"					\
-> > -"       mr      %[r],%L[r]\n"					\
-> > -"       mr      %L[r],%[t]\n"					\
-> > +"2:\n"								\
-> >  	: [r] "=3D&r" (r.full),					\
-> >  	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
-> >  	: [ptr] "r" (p),					\
-> > @@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u=
-128
-> > new)	\
-> >  	  [n] "r" (new)						\
-> >  	: "cc", "memory");					\
-> >  								\
-> > +	tmp.low =3D r.low;					\
-> > +	r.low =3D r.high;						\
-> > +	r.high =3D tmp.low;					\
-> > +								\
-> >  	return r.full;						\
-> >  }
-> >  #else
-> >=20
-> >  =20
->=20
-> I have something close to this in v2 that I'm working on. David suggested
-> something similar as well (to use arithmetic, I assume a shift left + or
-> operation to merge the low and high 64-bits). I'll test both and see what
-> works better. The swap in C does indeed produce better code when I did a =
-quick
-> check on godbolt. I'll do something similar for the fallback path as well.
->=20
-> --Nysal
-
+> ---
+>  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd=
+/amdgpu/imu_v13_0.c
+> index aea418be444a..660bd587c7d7 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
+> @@ -252,8 +252,7 @@ static void program_imu_rlc_ram(struct amdgpu_device =
+*adev,
+>
+>  static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
+>  {
+> -       u32 reg_data, size =3D 0;
+> -       const u32 *data;
+> +       u32 reg_data;
+>         int r =3D -EINVAL;
+>
+>         WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
+> @@ -261,7 +260,7 @@ static void imu_v13_0_program_rlc_ram(struct amdgpu_d=
+evice *adev)
+>         switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
+>         case IP_VERSION(13, 0, 1):
+>                 if (!r)
+> -                       program_imu_rlc_ram(adev, data, (const u32)size);
+> +                       program_imu_rlc_ram(adev, NULL, 0);
+>                 break;
+>         default:
+>                 BUG();
+> --
+> 2.53.0
+>
