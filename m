@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221242;
-	b=5fgSRqczFfTnw0smnnvA2Y1E23kwMxqBQABRr3sTztMrDlDY25xSwzOzP+M1iN9o3gkg
-	 ObdoRvoWfvgbAa2LfqozWwsWIWyZ+hm+mNd391Ot2DhIsInybiOJruvZA7LYiKCIUR9Ui
-	 PBvWgYq/WIx6F9xHradwfqENaJhQYSvga/DVqevMuRL7lBi8DojhjmTgn86TiqG9epmfM
-	 3uA1QT8j0ZSzFC/aRFBF6+o+PgEeiU8frRBfioB1iU5g6C89Hm5gm+AcV2u1OSNYqM+hZ
-	 VHP09aobp5nmmQeHX49zavIJGDytj5hnS0hAcmkuib2uh8JYsuazJJSCxDHQNoacSVg==
+	t=1796227566;
+	b=wjqz7t8c3JuTBSM6BJCbhf3KRK2YzbC+rY2AyRvOq9j1eqNY1XI/05hmMGZfqo1ryaJ5
+	 3sUA23fVYS7Uai/HhcxPKKLcS0kJQe+tBK5b7uvKR2rhAffAywCBSvleMI69wcQXBkwXZ
+	 ISz+y2aJpAd/Cfwn0J24K6x/sH4lpMnpmiPLGVqYPPEnhKUIoNHJTLRDRK1m1iW05uAYc
+	 /+2yc1LyGyxsSHm2RvGDFg32w498gxM0CivXJqZmtdC0fJOX1tnpYk/GAK68xxXRbKGF8
+	 E0K/rCDwwOag1shOfSfu3HtoqA7t9MWcsVlZ0RJGK8EFXx4aqZyOQh6b9ss12TpgL7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221242;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K8gWjOHAJgKmos0r3nUQYaw7/zsEMthr5GdvdDiGaEg=;
-	b=FGeKdXPvjZrdFPrNiPsLAZuN8zSfvQNg7bAq419M3Fda9DuWDUmOvBAAMAgv2piAqEnA
-	 LIErJG/ftq9DmFJ2X0f26d4R6iiMEN1OdR0txyXlWb9X4/M5KIGYdL9XkX+4Ya6ADZeF4
-	 hQO/HwFAPDLK/QksZFma0B7v5jQ0RN3aJ8RsqDG4nCep7TPNuVb1uFvnqQTXeWmJn1DoS
-	 dNl9StfX/wyAvC3EcelCDN/clYiFjZwbC4o+PLwBKCK2mRf/GJpF1fnPpxBjZKB/TIp5a
-	 o2EohsYh5a8Vfl22pM9LkgOGOF2qkDRjAzo7vcff86a2A98uNnBVvBhvPuzg2Fdf5qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227566;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4P9qmuVTGjfiPe3Ms3piIEPvEgI6BE/IeIQ19idUhqw=;
+	b=Oa4iFMtVnAz5/rE3p1U6DDN7ItAJxNmKAZo31zFY9XfHnpvxlz5mP63cuRO6i/IFcImo
+	 9FSnK5rrndPx1G4QClNRKatj/XGVFMPQ8JsKlUcbMR5bdY5s2jmNk+LvNKWTyl/AHbRTd
+	 ej4AgnDW2GQhokUlWuI9699B5l86y//03YHZDYVk9XPwbN2a1dksPwqzT/LfmVMLxkY79
+	 C0il7OW0jYQub42/O1E82VeNQ1MBsiGV1I7cpnL3O8T602ZtII0n6MCNPEyTZzNkfd/WA
+	 CkMWviI/IBhNP2UcAcl30Eq10+Sdb5Ay1EHhItISzHIU6/sx3ell4WOH1EHHqOW3Igw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L749KHoS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QQ52Pnvx;
+	arc=none smtp.remote-ip=95.215.58.189
+Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E852606A31A;
-	Wed,  2 Dec 2026 14:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17798606A322
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 16:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17798606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L749KHoS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EA821F0089F;
-	Wed,  2 Dec 2026 14:20:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221242;
-	bh=K8gWjOHAJgKmos0r3nUQYaw7/zsEMthr5GdvdDiGaEg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L749KHoSNefoHp3zNzAIRUxUkKQIHDYMfWz+BQREqNkyUuAIvLM+VAJX0zzpXAaOF
-	 pK8YoP+jHBmwcQeaXPAeI0sFSHefEYjgToS8BrHHPMJEoSwpX38CgPCBmsTaEJ4J0k
-	 qfW7XOrI7jV4mB5hlLnGNJ/K+P9A7txFD+HD6hX+34hSRi4FDRpgKXKSp+aTcOUHwA
-	 j6GT6T/7o5plAZ/6Vp0htBLKbHPsygrsn9wNwvdZw2/roMM6+oEABk+eRALlo/seFH
-	 sK0jCYDR3onXcAUEFl84g9FKCDhTki3KR0M2q0XpPQSWpIO/2CZTh770ppngji2wmM
-	 s4JuVcyM9TUnw==
-Date: Wed, 2 Dec 2026 14:20:20 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Eric Curtin <eric.curtin@docker.com>
-Cc: Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org, 
-	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
-	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
-	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
-	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
-	Fugang Duan <fugang.duan@cixtech.com>, 
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <axAo7QTXweUmrJry@gremlin>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QQ52Pnvx
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Wx4JrHXjqcjv8TvrPsyKDIbQn87U8Pibcd6vsqAgtgY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796227563; v=1; x=1796832363;
+ b=QQ52Pnvxb7jtwEPKCJqBFTfmXC3KyTSFeArS6NV/Xq3TxaKnRZlHAhygjgvuaPKVKkmWpjFa
+ H1sDatpCpnEQ8K+WyprP7Ryvzr+56XQV5cYtjw7YK4y8/LI1prTszU83/W2+KrCI0cmR5oqonpI
+ 27TVI659bEles0whWkkC1BIM=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id c45a13d5595f6f48;
+	Wed, 02 Dec 2026 16:06:02 +0000
+X-Mizu-Trace-ID: c45a13d5595f6f48
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ced4c2ac-3deb-451c-82a4-0b2f96d734f2@linux.dev>
+Date: Wed, 2 Dec 2026 16:05:57 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -98,11 +58,82 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
+ request fails in xmit
+To: Ian Rogers <irogers@google.com>,
+ Horatiu Vultur <horatiu.vultur@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
+References: <20261201174325.1434854-1-irogers@google.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
+On 01/12/2026 17:43, Ian Rogers wrote:
+> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
+> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
+> skb, and lan966x_port_xmit() returns that negative errno directly from
+> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
+> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
+> is never freed or requeued, leaking the sk_buff and its socket
+> sk_wmem_alloc accounting (which can eventually stall the sending PTP
+> socket once its send buffer fills).
+> 
+> Free skb with dev_kfree_skb_any(), account the drop with
+> dev_core_stats_tx_dropped_inc(dev), and return NETDEV_TX_OK on failure.
+> Using dev_core_stats_tx_dropped_inc() ensures the software drop is
+> included by dev_get_stats() alongside lan966x_stats_get(), which reads
+> hardware counters only and ignores dev->stats.
+> 
+> Discovered by compiling an x86_64 allyesconfig kernel with Clang's
+> -Wimplicit-int-enum-cast and verified by code inspection of
+> lan966x_ptp_txtstamp_request(), lan966x_port_xmit(), and
+> dev_xmit_complete(); Gemini assisted with auditing the warning and
+> drafting the patch and commit message. The issue was not triggered at
+> runtime and the fix is compile-tested only (LLVM=1 W=1 -Werror) because
+> Microchip LAN966x hardware is not available.
+> 
+> Fixes: 77eecf25bd9d ("net: lan966x: Update extraction/injection for timestamping")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+> 
+> Notes:
+>      v2:
+>        - Use dev_core_stats_tx_dropped_inc(dev) instead of
+>          dev->stats.tx_dropped++ so software drops are visible alongside
+>          lan966x_stats_get() (Sashiko AI review, Daniel Machon).
+>        - Drop the netdev_tx_t ret cleanup for fdma_xmit/lan966x_port_ifh_xmit
+>          so Daniel can carry it in his upcoming PTP TX series (Daniel Machon).
+>      
+>      v1: https://lore.kernel.org/r/20261119170729.1524516-1-irogers@google.com
+> 
+>   drivers/net/ethernet/microchip/lan966x/lan966x_main.c | 7 +++++--
+>   1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+> index b8696fc7e9b9..d0cc10cc0507 100644
+> --- a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+> +++ b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+> @@ -404,8 +404,11 @@ static netdev_tx_t lan966x_port_xmit(struct sk_buff *skb,
+>   
+>   	if (port->lan966x->ptp && skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) {
+>   		err = lan966x_ptp_txtstamp_request(port, skb);
+> -		if (err)
+> -			return err;
+> +		if (err) {
+> +			dev_kfree_skb_any(skb);
+> +			dev_core_stats_tx_dropped_inc(dev);
+> +			return NETDEV_TX_OK;
+> +		}
+>   
+>   		lan966x_ifh_set_rew_op(ifh, LAN966X_SKB_CB(skb)->rew_op);
+>   		lan966x_ifh_set_oam_type(ifh, LAN966X_SKB_CB(skb)->pdu_type);
 
---
-Cheers, Lorenzo
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
