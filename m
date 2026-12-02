@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238805;
-	b=thmd3R1YKc5+cPmwLetz7G/9iz4ZnTXWkM8c2Le1JflQjKsUueAamCwgFHZUnFTR1Rbm
-	 bMkg9F9We3A9x/6Jn8w9SxKtacbxiZcN+frHxzoW6DpzrdKPUGBIysZs/kNBavlEXxv0e
-	 gnisz9eYF0t7M50cn+ZdgxkJDJvcc5uiOA+PrbVMKDQ1hBdOo7C+DorH8uFbYsyYoXB+h
-	 Ejl1Q7M4Yb1snuGDdfdrWRnafPceatYKL+KD3pjp+oMzHfz0/iOhL9PnHEhIX3l6Aukfh
-	 UIiGqYLHIDz/7NGuRIMDU2nAIRu/O8QenFb6z/dInWAesOZSBrkiz7GQNTyh4kJDkdQ==
+	t=1796239881;
+	b=JQoA8WiislTYd5L5uBxgqnRCeM6GY34BRU79R/uRUMh+ZYRIaFWG6CkbipHd3wAXhfgs
+	 OWn6MkEzOTqTMhhNwnDwx658QXXB8F9OBt9N5N8yIwrU5SGEcpav/MxKjdy3MhS7DtN27
+	 uKNNGfijXayo4kY6tPJoQCz8YhM9K+Xvc9PAprcLIzoZoxj+Y8CSnSNr20FCqG45B4i9F
+	 RtJp7c+oxLgO0PuV7XJJESVaGfz0RBafiVkVvtjlHER778LqEl7NAUzwZA75J7f/c5UKO
+	 D5ldnaUpmPq+h74iuYlwtI7wng+o/BIZp67Y8Ub2ONATxTejNXQfqrC5GuOVtWWqhrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238805;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=XkCrjrTfusPiDVKL4/a9N+tvtigSqoHnnOJKedApvgU=;
-	b=4lArsD1bI3Nnukk0zsDhMG/IGtmYtJMOF/Y0Fh7TnGVDy3bhh4ujGZ/DXGxzC5G0CK47
-	 RMEdlxWPKJWydRnQ6wX6atnH9WePxQA3/yDjI1+okYVJBDPyWzqfhlEAws16tyM4ceIsa
-	 0rcSViaqUn0l0O00on05mFxQZgVZjE7ZLLw/H9GOxg1P8dT5+nuP3SIhLEW/F/pDSYwN8
-	 yyUbfWmJryY0BnuKwZpAOTd5O1Yq2dR0YdeolVvhSs0cZQWZ72n285xqvpjChG95S298h
-	 JB6tKUWq6J1QAWEOZSegqEUoBYZ00boxdhZkaeMJkseCdy2HJuFXHN3FmCOy8JnFM8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=tR2CAhuBSOobvVSZedH6LDtOptsCFj9icKt8MuvxTd4=;
+	b=TbttEkkT5hw8HwgeS8ySXW7epANEVyW2YhyX5t4y5IkbS6caKKqlJp4ZLhdIToDDwVyW
+	 1fU4shyCJx3F9rxkIlWanaPFQ2plKTJYol30I10TPZWnwOdZtdtGXHJ16dQ1D9GboM4JJ
+	 f8YU+I1QHHBQWEKrUfr9+s6nZtNjhBkPgAtodgY7QaUDDQ0Ur9wKh8jH5TKC5+SiqKpEe
+	 /kNdvchvYBWACtuuTvL0IMqt27ZMjTfYbv5/5qssgx/beMaDYZrYykkV11oE5lefUA562
+	 Up7PIoItkPSoNf1icJSkqc42oYy3mN7YuoWH7X7AszpzcDgsDAN1CZGxZmi+25DyaAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gryvaVUd;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d4I50UyJ;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38553606A322;
-	Wed,  2 Dec 2026 19:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38553606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06426606A32C
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 19:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06426606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gryvaVUd
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d4I50UyJ
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-154e9d2d94fso4952470c88.0
+        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 11:31:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796238806; x=1827774806;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=XkCrjrTfusPiDVKL4/a9N+tvtigSqoHnnOJKedApvgU=;
-  b=gryvaVUdCrpfm3KoBlI8UPiXqhyIifz9tFAuTcTDxMLn/mUum8Wz6dON
-   Wgin5Ua/jygoy6EDv4U4GElQVUC9ttwyvqf5ocxqZev7JX0PhNhoz4hSI
-   GLtViNdt5iHK6ItOWZ3nYhnvYLhvaV3qIc4i147MhOnEtB4ZhvvTbQqzT
-   19Mw1ijip0TZ8GgWUDx1+OVltRpQJXK699bmtuK4suNqnMC+UrCnKRaqR
-   Rg09Hxc6N8kjjbAuT5uhu3v+60shkLejviNttUe30DVhoMa94NJUJzgAW
-   FJHECxAX/iFjB8M6RNIRPOx7PBNBJL/KnSeZud1nK3adr8kj9vZPsSE50
-   Q==;
-X-CSE-ConnectionGUID: 3Shv8TmzQXm7zQH6oBFlNw==
-X-CSE-MsgGUID: ABaJwyp9Rz+FP7fV0sXXLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5193326"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5193326"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:13:25 -0800
-X-CSE-ConnectionGUID: xeecFiX8RG+hiIYBBx3TJQ==
-X-CSE-MsgGUID: pC8peIE5QgaaBih7RHIWkg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13469188"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 11:13:23 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYplY-0000000039u-2OMu;
-	Wed, 02 Dec 2026 19:13:20 +0000
-Date: Wed, 02 Dec 2026 20:12:52 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Thomas =?utf-8?Q?Wei=C3=9Fschuh"?= <linux@weissschuh.net>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [thomas-weissschuh:b4/vdso-no-fallback 12/14]
- arch/s390/kernel/vdso/vdso_generic.c:18:9: error: call to undeclared function
- '__cvdso_clock_getres'; ISO C99 and later do not support implicit function
- declarations
-Message-ID: <20261202200647.qnS74FuF-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=google.com; s=20260707; t=1796239880; x=1796844680; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tR2CAhuBSOobvVSZedH6LDtOptsCFj9icKt8MuvxTd4=;
+        b=d4I50UyJD1SBLn7K5zuIQZTjxTWz6ym3g878qnKzd7VChqua8CJX85IWAmVbLKpqFz
+         D1SW8bFmFEed7xbOvsOE5SNgoMsSS/sw/HDUqV1+m56lPex8B8uO4EVF31LV6ycHyoGE
+         9qWVfQ04qKEhpvJ6suhEOIQVITK5CbE+wG2q5TbZnUyh0jeC+WA+kQSqPDRTepnCTiFK
+         SVDWjOguIF1zgDrE4l8WbijAitMAXZ1NuwuYJZaUkryXkFpmkTaAexK3EYzSu6X6xk2b
+         wKxVk1NRnOPOoB6NNh1dglEBkGxhr+PrSdj0BCG/4DnrdFeyrG9LO5FHrZdBinvKbJHX
+         +srQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796239880; x=1796844680;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tR2CAhuBSOobvVSZedH6LDtOptsCFj9icKt8MuvxTd4=;
+        b=bLo5xY0rUG9G6PZ6XePO6aVEyqpT8QCtsPiiGx2sN0pKzAnSVmwAkm0VqnSHS5xlDf
+         IWz71bI6J4VACfejgmzYPSbFoPA1Vj1UVUxxWq01zjRfObXclNatRSc5wvbVH0m15H6S
+         rT2Wzizc5WXGoDEJH1wwkZjLHPvL6qlclDEaKTNkvmj9gFiGJu+nM7/4Uo9Tx/6eo46I
+         4hdJtStGYAIxgzyKsOmrzCcj6N2QADluRjz2pNyLqvG3QgKdAh9OFfDWwvpW5UmPy0SQ
+         1VET/X5yf6uS+FgRZVDxcrZ5HL0mq7Hmf4evxy/vA92ViU4yUuvwdLPp6ou56ykZFAT+
+         dNzA==
+X-Forwarded-Encrypted: i=1; AL+hErH9EeYeEtLPoQwV66/AtydnNaxQGMG4NqptHhHsc6wFgEWIrEPZc/QxBVPamPDPo1ijmXBP@lists.linux.dev
+X-Gm-Message-State: APuU4Z8lrXVt3UUDPcn+W+mUX9Xotvr4nChpo8dK4yls1+kSEGC73Xs0
+	kqQPYv2i2Lmcj6N9cmnHHMAUofq1c9hPd2e1p2NDhPrG5R/qNgEssKXRUpmPUcsP/3kJn3/VHgM
+	t1D0ptQ==
+X-Received: from dlae21.prod.google.com ([2002:a05:701b:2315:b0:1b5:aa96:54c7])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:42d1:20b0:1af:d88f:fc51
+ with SMTP id a92af1059eb24-1b5568edb1dmr44717549c88.30.1796239879761; Wed, 02
+ Dec 2026 11:31:19 -0800 (PST)
+Date: Wed,  2 Dec 2026 19:31:15 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -81,55 +75,92 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261202193116.982004-1-weihsu@google.com>
+Subject: [PATCH v2] ARM: stacktrace: Fix Clang frame pointer upper bound and
+ alignment check
+From: Wei-chung Hsu <weihsu@google.com>
+To: Russell King <linux@armlinux.org.uk>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Ard Biesheuvel <ardb@kernel.org>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Wei-chung Hsu <weihsu@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/linux.git b4/vdso-no-fallback
-head:   e7585172d6d3d2531251aa75b9e9d84b1634d58d
-commit: 7934ed68df752c047bee0ace215821ec2c2c535c [12/14] s390
-config: s390-randconfig-2001-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202200647.qnS74FuF-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202200647.qnS74FuF-lkp@intel.com/reproduce)
+When built with Clang (CONFIG_CC_IS_CLANG) and frame pointers
+(CONFIG_FRAME_POINTER), unwind_frame() reads two 32-bit words starting
+at fp: *(unsigned long *)(fp) and *(unsigned long *)(fp + 4), i.e. 8
+bytes [fp, fp + 7].
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202200647.qnS74FuF-lkp@intel.com/
+However, frame_pointer_check() copied the GCC upper-bound check
+(fp > high - 4), which assumes accesses stay below fp (fp - 12 .. fp - 4).
+It also does not verify 4-byte alignment of fp.
 
-All errors (new ones prefixed by >>):
+With CONFIG_VMAP_STACK=y, if an interrupt or lockdep trace_hardirqs_on()
+unwinds through hand-written assembly that uses r11 (fp) as a scratch
+pointer (such as __aes_arm_encrypt / __aes_arm_decrypt), an unaligned or
+top-of-stack fp value in (high - 8, high - 4] (e.g. 0xf554bffb or
+0xf6733ff9, 5-7 bytes below high) passes frame_pointer_check(), and the
+subsequent read of *(unsigned long *)(fp + 4) faults into the unmapped
+VMAP_STACK guard page:
 
->> arch/s390/kernel/vdso/vdso_generic.c:18:9: error: call to undeclared function '__cvdso_clock_getres'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      18 |         return __cvdso_clock_getres(clock, ts);
-         |                ^
-   arch/s390/kernel/vdso/vdso_generic.c:18:9: note: did you mean '__cvdso_clock_gettime'?
-   arch/s390/kernel/vdso/../../../../lib/vdso/gettimeofday.c:337:1: note: '__cvdso_clock_gettime' declared here
-     337 | __cvdso_clock_gettime(clockid_t clock, struct __kernel_timespec *ts)
-         | ^
-   1 error generated.
-   make[3]: *** [arch/s390/kernel/vdso/Makefile:64: arch/s390/kernel/vdso/vdso_generic.o] Error 1 shuffle=50773325
-   make[3]: Target 'include/generated/vdso-offsets.h' not remade because of errors.
-   make[2]: *** [arch/s390/Makefile:159: vdso_prepare] Error 2 shuffle=50773325
-   make[2]: Target 'prepare' not remade because of errors.
-   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=50773325
-   make[1]: Target 'prepare' not remade because of errors.
-   make: *** [Makefile:248: __sub-make] Error 2 shuffle=50773325
-   make: Target 'prepare' not remade because of errors.
+  Unable to handle kernel paging request at virtual address f554c000
+  Internal error: Oops: 207 [#1] SMP ARM
+  PC is at walk_stackframe+0x11c/0x17c
+   walk_stackframe from return_address+0x6c/0xa8
+   return_address from trace_hardirqs_on+0x158/0x1e8
+   trace_hardirqs_on from __aes_arm_encrypt+0x4b8/0x500
 
+Reject unaligned frame pointers via !IS_ALIGNED(fp, 4) before the
+call_with_stack() pc check (call_with_stack() always keeps fp 4-byte
+aligned on both Clang and GCC), and tighten the Clang upper bound to
+fp > high - 8 so both *(fp) and *(fp + 4) stay strictly within
+[low, high).
 
-vim +/__cvdso_clock_getres +18 arch/s390/kernel/vdso/vdso_generic.c
+Fixes: b4d5ec9b39f8 ("ARM: 8992/1: Fix unwind_frame for clang-built kernels")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+---
+Changes in v2:
+- Move the !IS_ALIGNED(fp, 4) check before the call_with_stack() pc check
+  with its own comment (per Nick Desaulniers). Dropped Prasanna's v1
+  Reviewed-by due to the control-flow reorder.
+- Add Cc: stable@vger.kernel.org (per Nick Desaulniers).
+- Verified call_with_stack() in arch/arm/lib/call_with_stack.S maintains
+  4-byte fp alignment on both Clang and GCC.
+- Will submit to Russell King's ARM patch tracker after list review.
 
-4bff8cb5450287 arch/s390/kernel/vdso64/vdso64_generic.c Sven Schnelle 2020-04-28  15  
-4bff8cb5450287 arch/s390/kernel/vdso64/vdso64_generic.c Sven Schnelle 2020-04-28  16  int __s390_vdso_clock_getres(clockid_t clock, struct __kernel_timespec *ts)
-4bff8cb5450287 arch/s390/kernel/vdso64/vdso64_generic.c Sven Schnelle 2020-04-28  17  {
-4bff8cb5450287 arch/s390/kernel/vdso64/vdso64_generic.c Sven Schnelle 2020-04-28 @18  	return __cvdso_clock_getres(clock, ts);
+Link to v1: https://lore.kernel.org/all/20261130232454.176395-1-weihsu@google.com/
 
-:::::: The code at line 18 was first introduced by commit
-:::::: 4bff8cb5450287e246d365b719148b2d9364c292 s390: convert to GENERIC_VDSO
+ arch/arm/kernel/stacktrace.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-:::::: TO: Sven Schnelle <svens@linux.ibm.com>
-:::::: CC: Vasily Gorbik <gor@linux.ibm.com>
-
+diff --git a/arch/arm/kernel/stacktrace.c b/arch/arm/kernel/stacktrace.c
+index 620aa82e3..dae8ac614 100644
+--- a/arch/arm/kernel/stacktrace.c
++++ b/arch/arm/kernel/stacktrace.c
+@@ -50,6 +50,10 @@ static int frame_pointer_check(struct stackframe *frame)
+ 	unsigned long fp = frame->fp;
+ 	unsigned long pc = frame->pc;
+ 
++	/* check current frame pointer is 4-byte aligned */
++	if (!IS_ALIGNED(fp, 4))
++		return -EINVAL;
++
+ 	/*
+ 	 * call_with_stack() is the only place we allow SP to jump from one
+ 	 * stack to another, with FP and SP pointing to different stacks,
+@@ -65,7 +69,7 @@ static int frame_pointer_check(struct stackframe *frame)
+ 
+ 	/* check current frame pointer is within bounds */
+ #ifdef CONFIG_CC_IS_CLANG
+-	if (fp < low + 4 || fp > high - 4)
++	if (fp < low + 4 || fp > high - 8)
+ 		return -EINVAL;
+ #else
+ 	if (fp < low + 12 || fp > high - 4)
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1.915.g69d5ec7298-goog
+
