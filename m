@@ -1,77 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198584;
-	b=WO2yfWvBnncSkNv84hmgnAWJAswEBWqbAjY5Py77fcektQjz7FAJBIWqMoc+Wn3n6bQU
-	 llB0I7a2mudfEkPS/U19lTCvcNqEUvaq3gSwShhc8CBOF3r9FajZ6mHOpwUF+HuR58zHI
-	 XAsUwYszKD33f/hBE+R4fexHKy4ApX+pWCpNXxvYGKHy75eRpvz43goxv3vdQxSPLc7Me
-	 3JqDXxFbM/Cxg8LUBrz5T9duPj/nd59uELia0nQuRe1Rb1jPwioDrnTJHGegoR/VZ8ZX8
-	 kqyeLqnwlTjJcJ+VIiI7tWmr0JMUNbnU+4w74wM02Scs1mZuvDb4yOmjPrBmrn672tw==
+	t=1796204197;
+	b=IB2KA/q5QupD13LM4kx2ETclvGD07+DIUA6zThdkYQmf9ouSZYUCrijq3w2Al0wEsswt
+	 mQtqBZNTGW2fuZZjxowUXOr1G3oH1BdP+tDhDX9WBGYVPpq+ogNywxIYyi5QLx3r8TnBl
+	 ATfnliGPaWKSxD8q18etkZur80oq/Kt3xaY0FSsH+hAfMDM13OIY2xOMp2yJos/Zp2b0T
+	 4rX4I0DlhVsoi7F8gjFlhYQQg3SBxC0+d9Nd+qVv+XN1gQ6Xp0Pi5GCdkKkKfpfsu2j9r
+	 +B672uyj9CGoTfa2+3JbtSd+2NmehOm7K6f72onK1PZlcmGA8dN33ZppCd74m4+TlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198584;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Q86rg7PIxf+0Ppwb4CkYjx4MwKc5VMHSmxlSV0pUICA=;
-	b=lKWVXKytAAEDyVq1hMDRCCXDNtSXkwXu0I404kD0a8nFZfLI7dBCKPSAil9VP4m7BzuZ
-	 0VqDdTuZIzQNmZnkXGnrZA8CdOGkYh7v6UI6y4cboxXcfNGYGmHWPWrMCPNfprLqylWts
-	 2368UJU399YEg9Muoh5toRt+sG2wen8Sxcy/x9+hPO3JvM4X3zwhnI/lW/XFLG+uD0Vw4
-	 dz954D7jWlh7jxcun4zyTL5afEtGx52zkkxfBtAA+IdrYRiM/YfoAaP6jbupYuKplg0AK
-	 D7z38m+IjFLK2bkt04H+GzOiak4OnlKvL8Kti05XayR/X1Sy+c+d1oBO1JoZ2q8+Kww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	b=JFJIeY/E+p3KxkI7vs0mXlNoe2UOVl5t4+8mnGsw1cKHStpISTiOGe8A69XefJktgNBd
+	 8UU9OwaKkdBtQMsEKxb/pbJCZSD1ySZghVCNq31uzSRtUXihNefDx7IWzPTxHYAuS15j4
+	 b80QGQUxefFxtRaBMZInqOIviekOdO1nHpxGYo0HseVagXGDSNNBtbR0zm3p7teEpIEm5
+	 KQvyBwswdBgwbfxkPa23YxSCvM3CGg9UbuvU5zzOCbDHpSqW+HsNJlHXJ/yl8zNSNTW8/
+	 1kGW7GOWyUjDSRBumxIjWBqykFSG66s54bJt5Ex+PjjFyEARyyMElUYHXciHuLNpPjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CyKsG0NW;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5F8606A31A;
-	Wed,  2 Dec 2026 08:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5F8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6AD606A322;
+	Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CyKsG0NW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796198584; x=1827734584;
-  h=date:from:to:cc:subject:message-id;
-  bh=Q86rg7PIxf+0Ppwb4CkYjx4MwKc5VMHSmxlSV0pUICA=;
-  b=CyKsG0NWCyA0b2HEUFpS8N6O4XPFHQIpTdjtR8ypyohgTSNU/bGN0NAc
-   IdMD5ryKta74ufaDZYtOv2Jv6vSOtP5/54vO0Hi75jWm9TnQ47T3xMklU
-   kC8gn1bKp6MVurwmBoCLzUuthteMCQQcRzz5teuAkk21B4VzcGtjvmPiN
-   cfreF0a0RKHWi7p571jTmqqy32eb+thEHmk8Ol+K/SaMLn2H5ZEL2oTlG
-   gUAxkHslaFtXxuKJCTAinB61IRIwtJgwdDYTNNPp6hzCWx6iDzcd0GsC3
-   a2eRqwLWsGiqB1dN10zgk+WK4l1svt9GvURsaMViI0BXsVXNsY2SjmqmD
-   Q==;
-X-CSE-ConnectionGUID: sWeZCrn+Td2UG8fZDoyZEQ==
-X-CSE-MsgGUID: MhPaGNe+QIqWytvRzXgSJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5012294"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5012294"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:03:03 -0800
-X-CSE-ConnectionGUID: cB2P7YiiSDKWTLHyVDZBVw==
-X-CSE-MsgGUID: ugAl36HzSnaqGGElMovpvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13420787"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 02 Dec 2026 00:03:01 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYfIp-000000002sY-11jb;
-	Wed, 02 Dec 2026 08:02:59 +0000
-Date: Wed, 02 Dec 2026 09:02:36 +0100
-From: kernel test robot <lkp@intel.com>
-To: Brian Cain <brian.cain@oss.qualcomm.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [bcain:hexagon 41/102]
- arch/hexagon/kernel/hexagon_ksyms.c:22:15: error: use of undeclared
- identifier '__vmhwconfig'
-Message-ID: <20261202085708.bNMmAjrU-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
+	Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204196;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
+	 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
+	 RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
+	 pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
+	 kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
+	 6d/rJhburgGMw==
+Date: Wed, 2 Dec 2026 09:36:19 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
+	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
+	Fugang Duan <fugang.duan@cixtech.com>, 
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <aw_jWZ_swp33wzh7@gremlin>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -80,43 +95,51 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/bcain/linux.git hexagon
-head:   82b1d711952768ad0734c46b4ade218fa43ad0bd
-commit: e357ce34bb5a360e1bfd8e9479d2a7693df625ca [41/102] hexagon: add the hypervisor's hwconfig call to the VM interface
-config: hexagon-randconfig-2000-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202085708.bNMmAjrU-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202085708.bNMmAjrU-lkp@intel.com/reproduce)
+Obviously NAK to this, and everything you're doing. Stop.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202085708.bNMmAjrU-lkp@intel.com/
+On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
+> From: Eric Curtin <eric.curtin@docker.com>
+> The patches here convert RDMA drivers. They apply on top of the core series
+> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
 
-All errors (new ones prefixed by >>):
+The 'core series' is you taking somebody's previously submitted work, feeding it
+into an LLM and putting your name on it.
 
->> arch/hexagon/kernel/hexagon_ksyms.c:22:15: error: use of undeclared identifier '__vmhwconfig'
-      22 | EXPORT_SYMBOL(__vmhwconfig);
-         |               ^
-   1 error generated.
+> of each other. Patches authored by Ryan Roberts come from his v1 [2],
+> updated for v7.4-rc5. The full tree is at:
+>   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+>
+> Testing: allmodconfig with the option enabled builds cleanly on arm64
+> with all of these applied, and the defconfig kernel boots to userspace
+> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+> this series is not otherwise exercised on hardware.
+>
+> Tool use: these conversions were prepared with an LLM coding assistant
+> (opencode with Claude Sonnet), driven by build errors and followed by an
 
+Sonnet... *shakes head*.
 
-vim +/__vmhwconfig +22 arch/hexagon/kernel/hexagon_ksyms.c
+> automated review pass. I have not hand-audited every patch, so please
+> review with that in mind and tell me where you would prefer a different
+> approach for your subsystem.
 
-    13	
-    14	/* Additional functions */
-    15	EXPORT_SYMBOL(__clear_user_hexagon);
-    16	EXPORT_SYMBOL(raw_copy_from_user);
-    17	EXPORT_SYMBOL(raw_copy_to_user);
-    18	EXPORT_SYMBOL(__vmgetie);
-    19	EXPORT_SYMBOL(vmgetie_cached);
-    20	EXPORT_SYMBOL(vmsetie_cached);
-    21	EXPORT_SYMBOL(__vmyield);
-  > 22	EXPORT_SYMBOL(__vmhwconfig);
-    23	EXPORT_SYMBOL(memcpy);
-    24	EXPORT_SYMBOL(memset);
-    25	
+"Please donate your actual human time to stuff I got an LLM to do and do not
+understand."
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>
+>  .clang-format                                 |    807 +
+
+<... 12 MiB of text ...>
+
+Sigh.
+
+Please stop with this, you clearly haven't a clue what you're doing and we're
+not interested in your faulty AI slop, thanks.
+
+--
+Cheers, Lorenzo
