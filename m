@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186632;
-	b=h7Vq9abxQF/mOeuWi0e9W3vUzKaxg2Rw5VrrBtNZ4nJc0o0y7IMVJH5uvgpAjgEkqg+a
-	 J3lHbhSpNyXyyLGOKpGpJ5dAw3FyfT6oaunAQ3Qxku+iLQmpWFkUgZx2ghc5GwfiAwlyY
-	 3mTwDWVQ3UvjulM3sdvFMquhDt3VdsV2sQ/g6WoqKHQ6zUHbNi195+ZyGkJcwOU08Hql8
-	 0rYL5PBI2DxktJxaJouO0xY2RABaTi6jfiO45diTYJ5dTabPcY8nc5eNqjHqwan8wlpvl
-	 ZF741jVPqZYRr8Ip1rukFHFtDOmHoPS4snBu5YEFffZ2WxCij88dyf47aChVIdVfwvA==
+	t=1796186849;
+	b=PUiIaECL69M1YtyLFpXMScwil6+5stebc4XSK7k3hnGwEbCZfAAotDQ+j7wRL/zcYVmi
+	 gTBIUrft/qnnt3TYDyWlYdwkHh5DqxlqOmnnxXTS9Xf27jOO4VirxCK71YwY3WVZUF37Q
+	 wg3eCGpSO3OTM09c30zwiw8XAMPE8y978Em8HWlM46RY6bU93c4Qoqeph5wnLYtswmfrJ
+	 7+ZNQr3nFUU+I9bR2ANReGU00c4gfDqy7XaNs2k6o31lGZOvZmvSD984sk/0uh1ztoS76
+	 m6y7/lcIn0kFRY3s+5BPJ2zoVH9AK4Tz285r+lDv4L7HvJbV9Mju/Vt07RaOgupHXMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186632;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Rg8T65aaWKME1yj4rO7MmnN4zSEH3x2O8V4bY4Z+emw=;
-	b=lDYnentlJLOtLmiOgrrKqhxfQODidJY3xifTKOaJ10gs0PsMd/2noQTw3t1YdWseeyij
-	 mfsLY7CLiR0zeiIOuRVdgRiFnPAq9i8VUTnrZM4Eo9kbHswyPyc388gSAsa7LrR4mRV56
-	 HcaKb9ohfxCZEkMlwtUXtb99UUr87RI286JHBZLwQCIpDRHNh/5bhELVlZjXfIGpMpDY3
-	 NUrW3bkH9gz2W+w9c5R0hKnOLGNp8RO3cB/tHpEc8Zm29oKP0IQgG1su8VYH57LjdvLAp
-	 Cln0zYbVA2dcMjoUmqy7UvZyBXIDMW+saT/3GnryrUK/YE8Q0JlQjgXdqcKctcMp1QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
+	b=U1aDBbNuPWEoWg2StaeZAXCImRuUCwHUUtBjTXB3dmClPnktqr2w0Db/Hy4k2bo8KL2i
+	 +elFNZ4/ceNDanyuGnaPS5RUnjzAX2inzuWc743N26Feb2nVHsSx2euvP50mjT+YbG/4b
+	 7c6JbhqxrirfrcXg286m3aaWRyDgWMOgW9wAnxosXeFcHrtF6Yae0qYqSyCaxU99yY8A+
+	 qesAFaf5Btwj+q8RDET78caJ2SnIXbH1mi6XLRWiTfVzcmT5OFUruJgg2eMiSyszs1zC8
+	 gIXYt0KXmYjcdXXKtQbp7XbfLWJ0MTZdiOIdoZi9YUOKh8WcCdE3+0FXPWj5cYmppDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGVrUWL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jenhaochen.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mLaNJsRI;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3443C606A31A;
-	Wed,  2 Dec 2026 04:43:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72BE606A322
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 04:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A72BE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jenhaochen.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGVrUWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45101F00893;
-	Wed,  2 Dec 2026 04:43:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186631;
-	bh=Rg8T65aaWKME1yj4rO7MmnN4zSEH3x2O8V4bY4Z+emw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=faGVrUWLoyLImYSRLAfAvdD1GYxQVvm+qoS0M10pWAqcgIFgFSu+3JJ1r/D7HLUSP
-	 idjVjvGIQ184Us92iYsw6L+8pffRK/wFKrX4TTeIjpmOsU54C1E2kqw8cVjdvdl7Wv
-	 QoanlKDpxDGt32H67Vg7Tnsv6UH07WpMy+EPfThU9Yf94De6ckq08L7GqNTgtjzP01
-	 iJgbozYmDxhye2HNd606doVw/xiO/degchr4jnyVASip+HU5lzPx96/YGMvczTua0J
-	 P6CMEILupHN/Y1xX7HL2L3PBXe5WCnnsLPr3hKSOjz18ibuPxdfum2GcaAjvGxj7Pm
-	 /5FFZgc+XSwgA==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-In-Reply-To: <20261119170424.1512172-1-irogers@google.com>
-References: <20261119170424.1512172-1-irogers@google.com>
-Subject: Re: [PATCH] bus: mhi: host: Fix uninitialized status handling on
- BHI/BHIe read errors
-Message-Id: <179618662832.208030.12486153881998037604.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:13:48 +0530
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mLaNJsRI
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so2255086a12.0
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 20:47:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796186848; x=1796791648; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
+        b=mLaNJsRIJw4sz71jlG0IRoZQ+TByYLNFcwtnkw2fTAIWnyGG/Z1a3AvT/NgnXlBph1
+         NWpQsAU1jwDg6awqLHqUO6te744lyKKlvQvyHIXl2B/zFOsOhY6fWOCYB3fQYHYCW+sY
+         Pw+xkDaX2BmLnOh4y1Bog8XOwm/3doq1OArxO4O4s9BGjPcbDSath07Bmnzzar8sxlXy
+         EQ65Ri6R0rvEBQeS7vpzZZ9o9pcmiPkXO9CMpjQ5fDXSEtA1MxlOJXUuhVNt2Dx6lohj
+         GbKTVZ3fprQjpZpsU8k7p/zX3wnycnAuR4vVITBRfaMvcTGpzLJoD2pPVhijmxbPRLR1
+         vCkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796186848; x=1796791648;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
+        b=e2TGwVkRaYXPkwynjzE8F1gklQxgM5Q7dTha5nYMGFtZbZKkKvZ7AFd9yf5nfeaqQq
+         g+7OXnRqaAzqAsZJseFoEcHqkavuqZczkWLtAYMXkSGcuh0OanJCJPPmJOgYYBdp5evf
+         uvMfoNwDVJd2SK2kcB2hjoNTW2tmNms1VSGhlO4xdev3fRmidLgW53BQMWZQaU6f/8Se
+         uzdfqJszEPpasshpH64D+MVeJ4XSm3hWBXN1suAHeGzzPJ5SKxskDMooqFW7oKM8N26P
+         G/QXqK3nvgUOtadlsm14UW8AMm93IxFZCiFX2dUW/TokkXDgM7D8IB4GcohCjxozhAXr
+         a9VQ==
+X-Forwarded-Encrypted: i=1; AL+hErHaN0ham72jTaCrJZJxHEhYtpsofxbicRqyJRiKVwlLQWbDTvaU47d5XHt+Rg7W1MJq0mAR@lists.linux.dev
+X-Gm-Message-State: APuU4Z9bDsheN3b4BFbpCfqUlUmapjfxDsBGQxXcROoq1O3oiRa8dRrw
+	57SW5WszA2BTTX+W4K+NYFg0KgCt9L7KbHwQVtAQ7UXKpJGOPij5PtpwyZmrHHaa5t7vBnA+31L
+	+3dB7+yDAt9MynKekE2/eoA==
+X-Received: from pgdd5.prod.google.com ([2002:a63:1d05:0:b0:cdb:50d8:3e07])
+ (user=jenhaochen job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:3983:b0:3f8:9fb1:211d with SMTP id adf61e73a8af0-4014e6576d2mr40729389637.91.1796186847740;
+ Tue, 01 Dec 2026 20:47:27 -0800 (PST)
+Date: Wed,  2 Dec 2026 04:47:25 +0000
+In-Reply-To: <aw5YY-eCSn94l3QW@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -59,31 +78,29 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Mime-Version: 1.0
+References: <20261030121700.260975-1-jenhaochen@google.com>
+ <auwR7gnuLsF0lpmG@google.com> <20261105103947.7521-1-jenhaochen@google.com>
+ <auxjJapQ4j8518aH@google.com> <20261106011233.3270937-1-jenhaochen@google.com>
+ <aw5YY-eCSn94l3QW@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202044725.2609216-1-jenhaochen@google.com>
+Subject: Re: [PATCH] mm/zsmalloc: inline obj_malloc() and obj_free()
+From: Jenhao Chen <jenhaochen@google.com>
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, minchan@google.com, 
+	liumartin@google.com, benwei@google.com
+Content-Type: text/plain; charset="UTF-8"
 
+On (26/12/01 14:18), Sergey Senozhatsky wrote:
+> So I think we stabilized all the zsmalloc patches, should be in
+> linux-next by now.
 
-On Thu, 19 Nov 2026 09:04:24 -0800, Ian Rogers wrote:
-> mhi_download_rddm_image(), mhi_fw_load_bhie(), and mhi_fw_load_bhi()
-> poll BHI/BHIe status registers inside wait_event_timeout() using:
-> 
->   mhi_read_reg_field(..., &status) || status
-> 
-> When mhi_read_reg_field() returns a non-zero error code before ever
-> writing *out, the short-circuit OR wakes wait_event_timeout() with a
-> positive return value while leaving status uninitialized on the stack:
-> 
-> [...]
+Thanks for the ping! I rebased onto next-20261201 and posted v2 as a
+2-patch series here:
 
-Applied, thanks!
+  https://lore.kernel.org/r/20261202043911.2556266-1-jenhaochen@google.com/
 
-[1/1] bus: mhi: host: Fix uninitialized status handling on BHI/BHIe read errors
-      commit: ca50a63977d2f3441ed6d759e2730be5b9c30857
-
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+Best,
+Jenhao
