@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179212;
-	b=CiqjhT6e9tHC1OA8oHxDkmYH+va7csULzK+KJM3Df67xJEbNwhoPkrkjQSp0KKYBkMel
-	 sjm40von/2m0Ri8RQbN9ctvIFj8p11aTNhKYZrhSWZBtK6Q5RSFrGErCWZgVL7ChaM14b
-	 /EHow3x2AzSrrTHh7kDThTJVLn/OXljOG8mQFesuwlS2vSvH/qNlPyr90U+FBFAUGhSu0
-	 KIXL+OmnC+6uouDdmREylvvj6XkD6wISZEHklfRQE1VhA8oMPn7gyZKhSw5rthrdEeBo2
-	 pNHfV8Q2ZlsJeZl3GOyh7BF4Wg9ADf00GmTymZ/RSLLsPt09/IxvwbgoZvbZp4/16kQ==
+	t=1796181016;
+	b=bYMA+VrpuvhR9QVKUgBhV2KM4MA/r8wpYRDFyYt8qk6ROini/8U2Vca5f31XNS+qaJZ1
+	 EHg1VMMSRZ30wshTaNo/v3Q5rAYeO0YQqsOIGHrCtDY+6AK4h6/YDHdi00fes5RakLuEk
+	 +R3Gv8jGK4uYGy3r11GYYWWn0k/u1hLQEMQwCCCv80jUY29bUVRaunLY3Cmwpnp8ALCvA
+	 dP3UqQ32RU2GqJ+EbX+l57KDT9OPjFf8tGHIvo3ewMaARPUiGnuSiNmqScwEl64Sa/P7d
+	 KJA2etK7nipu0mLEWqVrjEEd5AIygtMfvwLJFmg5jkQDWL7qKnfBPizXNAlLStigOJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181016;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=yByiAfP+S3sICHafgvbvP1COD1qFBxR4OSSN70AVSXI=;
-	b=AX+2diEebpsm5TjR2ttAMXAvazOpRoIiU1HOcHXmvduoqqdr9NoiZaICmPNYRZrljhHw
-	 +mlletVsKBiP0/X/Z9VacX1JnuWvS6i1xf71fRkbHXWoMH8F5cwEyytMJp1wTqTUYaXGA
-	 nka8XBQTKBH1wDVITciO6HREf+pDfML8wHPNz357Tgn9FBd5ouWzp6fx2BZe+5nHBxUqi
-	 oph3yLpfmHvV7Cw5yDTSAJ8RLVMogX//k+Zx7k6o9R6EAVt2MpLOCyq58TsrUnYjAWPS+
-	 qPuH2GDw6e++rI3tc9MFslk2NCTVBp68LMWkOdSg8SrksJjhaYF9tIs3z2D4iicibFQ==
+	bh=0Z32y1kkKE07cm+b1BJ/u5CAfg/xzgGs+odb0uGJhEw=;
+	b=jMjjBwOnSBAEiFPiuZb3xi09eXVx5fXXMON2FAedPSwZmIsmVVTMggyzt91YP5zMWrpS
+	 Z0rozDcxjfxp2hZGdqTze9Mbq4CuCvOdvh+RnwW2QBr3s+Q62buLHk/2+WiXij7jPiI1r
+	 FgHQkcJKSUNEHkTsUnC9p1izJMekdaapFKhF5TQZPSJ0NE+QK3PRK0R5yHjRqNctSLDHb
+	 GNAVfBfXnHn1gbunZi24OlFATDWUJdLLsU+VNNrmNfQkM5dueEHN/TTPLKOGhyauplrmq
+	 9jYx8prveNFShq2XEUj4vf2ClqPphVRGc2Nbi2nD6jBz37Af1iZgYmN58q8HB1N5wrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmUKAB8i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDFytq+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465E6606A6AE;
-	Wed,  2 Dec 2026 02:40:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05792606A332;
+	Wed,  2 Dec 2026 03:10:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmUKAB8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7EB11F00A21;
-	Wed,  2 Dec 2026 02:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDFytq+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8821F00929;
+	Wed,  2 Dec 2026 03:10:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179211;
-	bh=yByiAfP+S3sICHafgvbvP1COD1qFBxR4OSSN70AVSXI=;
+	s=k20260515; t=1796181015;
+	bh=0Z32y1kkKE07cm+b1BJ/u5CAfg/xzgGs+odb0uGJhEw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mmUKAB8isjlQTXRnGxSOSD3mi+ZBWHhPIh9G9+6a9l8+UjpOBvhodF1FCDvaZWrHA
-	 epoztUVtuN8ZbjFTf++bgXgF6zAoNGzqFmyH1ZHfkyQWeyPDP/s2iyJnvF0uMb8/uM
-	 7Mm3VAxHpJYYGbphcCau89THa8ydtyYSka9VVsTtMb+uM2QM1seP+nadASWNmfSr2m
-	 cdGpNixs2tx8cp6WT1r5DUATcNGHwvVUghFjSWYUacqgUNH2yduelB4BX+rIDm2m1Q
-	 0icm+pv/gg7WVPladGoCLzcAXKLAqarPopHWmgj8HUjIhdhVHaTadiSeaPGOlHmAp/
-	 BsjLRv7EcOfQA==
+	b=SDFytq+Lv0c//crdbs2xTQi8MC+pPeLA6yxxfGup5AZldzlcGlsE0i+xhXiODiqYo
+	 wG8MEobf+ovs71vOthSDjs3eZ6aUzttcKTg4cWSrACD9fCgVNwsnwOTzTqBuWACEq9
+	 ZI5k6UbHGL2um/OBG2l5BtZJyZ5cLDwjlEyXVuT+GAd3bGYKzquikERCWMJZT0PliU
+	 J8N4Vi7gayKji2XMoK5N97kwoZQwLh9g5yVeGceVZzdi0B6S2N+KjO8VFdLJMD+vn9
+	 JLTr7VWvAoQhTy+S4Au1+cpRFTJxDT/EmehakbpuMiTW4rbBHz9GW68hppDOyxUpli
+	 LlWU2XEHzNvQQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE846380821E;
-	Wed,  2 Dec 2026 02:40:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71729380821E;
+	Wed,  2 Dec 2026 03:10:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -54,40 +54,44 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] phonet: fix use-after-free in can_respond()
+Subject: Re: [PATCH net v2] octeontx2-af: Fix uninitialized variables in MCS
+ alloc
+ handlers
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179617921040.1132066.5103985713035383743.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 02:40:10 +0000
-References: <20261125221627.1419412-1-elkin@google.com>
-In-Reply-To: <20261125221627.1419412-1-elkin@google.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: courmisch@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, nathan@kernel.org,
- horms@kernel.org, ndesaulniers@google.com, morbo@google.com,
- justinstitt@google.com, netdev@vger.kernel.org, llvm@lists.linux.dev,
- remi@remlab.net, linux-kernel@vger.kernel.org, irogers@google.com,
- stable@vger.kernel.org
+ <179618101399.1147029.15480626499963940809.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 03:10:13 +0000
+References: <20261125004227.1007723-1-irogers@google.com>
+In-Reply-To: <20261125004227.1007723-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
+ sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 22:16:27 +0000 you wrote:
-> In can_respond(), ph is cached before pskb_may_pull(skb, 5). When
-> ph->pn_res == PN_PREFIX and pskb_may_pull() reallocates skb->head,
-> the check `if (ph->pn_res == PN_COMMGR)` dereferences the dangling ph
-> pointer before the code re-acquires ph = pn_hdr(skb).
+On Tue, 24 Nov 2026 16:42:27 -0800 you wrote:
+> In rvu_mbox_handler_mcs_alloc_ctrl_pkt_rule(), switch (req->rule_type)
+> has no default case; an unrecognized rule_type in a PF/VF mailbox
+> request leaves 'offset' uninitialized when passed to
+> mcs_alloc_ctrlpktrule(), allocating rules from the wrong hardware
+> partition or failing spuriously.
 > 
-> Check for PN_COMMGR before calling pskb_may_pull() to avoid accessing
-> the potentially invalidated header pointer.
+> In rvu_mbox_handler_mcs_alloc_resources(), 'rsrc_id' is left
+> uninitialized when !req->all and either req->rsrc_cnt == 0 or
+> req->rsrc_type is not one of the four handled types, evaluating
+> uninitialized stack memory at 'exit:'.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] phonet: fix use-after-free in can_respond()
-    https://git.kernel.org/netdev/net/c/250b42eb17b7
+  - [net,v2] octeontx2-af: Fix uninitialized variables in MCS alloc handlers
+    https://git.kernel.org/netdev/net-next/c/5bf78f7ba087
 
 You are awesome, thank you!
 -- 
