@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248281;
-	b=SRUf8IflQiuwQr56RCuDV6sbVFTuYl+0Jb6U3zsLobp3SC4przuWvyciXNK0FeErKFRx
-	 FP6SGQSeT3usvDeMQebewKIxgm4IEUdwSrcWbYvD1kDPnApmvMWHG4TVooCAnoZ2MwUEY
-	 6tyXprz7yfpqfKd/s7tpg1tWnz3d4tm/EshA5VFlJD80i/aTy6o2HkZzVphbHAY1Fo2YE
-	 pshjlp8jvHGY1P6ZTKg/T3hNEUlgi07CqvBalQPysyn6k4PY2fXGc3V//GYNjdDEmiLp4
-	 yLnrmOeAhKDmckzCiRd6rgBhqgna3ycXTjNY/CCZfdylCtRB1PjkwICSlk/NJ7QpU7A==
+	t=1796249903;
+	b=bNep4yzndiJHi66Ssx5gpX5E8tz2Ma0KC4PR6CzvxGTQV9bcYIfAxSfhdVCXq78jUZii
+	 N5RoT73EZYleFZvW1tbZjRFhEfJ738NyKulXV8kbD77+6arJ0WbTG852d+Wo+/K4KA5NB
+	 UPHZE2urJtwcU/qKrTzE6YQECiel8Sh8wcIEnrg0Wq6EWdzA1dXPMcxm/9/FSjk27Lu3I
+	 tvfdxiOgD30kvwNtCK9ocG4RRCmayeemuS/jfOdNfyFy/eb0N3lI8b8iY/69423On+adc
+	 sdxcFn6k3iTbYYx3WSCps5Vzv0oisTXJU6jC493ClGvpzg704Fj6n7sHulzCYB2IDZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249903;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RhQdCoDBM59W7ROL8T6LBZoC8oJ1frUNX2s7Ambjvmg=;
-	b=4RHDL+wdmCKM5WgRcKxn7dXPRjDn09nDXYdMDToTdzjUE3NB55JdcIOEJQ2e3XCpYPbP
-	 G30EHtVdm9nonJcXUPts+XLdk52BhyaYvvgfaBf6Mgl3mYKXC8tm8V6H/6rRRFnUNF/jO
-	 3LmV/X0JXr564z2yXWnqb6TXJ6m/NpZnv6b8mQGoeXnXuQ6qT4315W0hOW43lD3Ec1JjS
-	 wktDgOMJyOfEf89lpz167v2t2FGcFR1Ih8+UPGuGBC/FQeC90NUdcVEiiM/pHAfGj9z55
-	 oX5otsxuAsO81q6hEyV9h+Ut1eI/65Vq2XRriNKthfsgUW5334zoOmXNKBZ5i9dqzCg==
+	bh=plHii67ycQfwqbFrp3IJ7ODMvx8kmPF4ow/d4bGba/M=;
+	b=iB9nhVaHM01LwgHTPl80B70mUSS4+s0e6NiUOPa9ORZd6Uv/2HwSca1efsXgGtYkrOsz
+	 r21blNtvD7VuCvWT+2ko48vukINdtSgA9l7jYnzqiQEWw8cMIyMgLvC+KJ8BfgGSpK85t
+	 hqSx3fTvtsCJ4V5ICmBqQ7RIlz0rHs95gkm60bIAqfqvBwpT3b60jt9MStc0ede+0KF0a
+	 Os3h+2zLRF5s+K+3PZpZyBr7nmLuG0x3dKIAZArBbZOuzc3vlDQvbpBbDNOUXUCwtugMa
+	 p489l0OH4dTfbR7I3cMJa/u77BOahN2JRub+y9Tq7SWcHFKx2pbBw3ffcwcuMU05FTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsdA2Eiu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jySXU/19";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67027606A322;
-	Wed,  2 Dec 2026 21:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A80606A32D;
+	Wed,  2 Dec 2026 22:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsdA2Eiu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4E351F00897;
-	Wed,  2 Dec 2026 21:51:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jySXU/19
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FDB61F00893;
+	Wed,  2 Dec 2026 22:18:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248281;
-	bh=RhQdCoDBM59W7ROL8T6LBZoC8oJ1frUNX2s7Ambjvmg=;
+	s=k20260515; t=1796249902;
+	bh=plHii67ycQfwqbFrp3IJ7ODMvx8kmPF4ow/d4bGba/M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DsdA2Eiu+O96lTPJmT18EIPffBueGvLYiJ08NR65sZ76juCksRQwm7to/NCrE8/9v
-	 +ELMhqKqOTixp6GAKlrV1hFQVxnjJvQ1bb9haWFocVTnXFljOnDfkEkspn6OlsfEJL
-	 ZELqomMehUr7EKdOFBgaDOh8lFvOCN29DOXsNiRG27mEsd9vqEYEKsWENznSDC1F4b
-	 HKddVw2OhlMzSAhUA4uo42EUjrSaq167BhED3RynyvSN2WC2VuYJftNJzf7lpu3eYq
-	 Inp28iWwy5WZ2w4ygNaMEICzTNjlh5l4uTjwwKBn4mqVaqlLIKKwSwlSqIjS4xJ4vb
-	 i1HN7k+g/RpJA==
-Date: Wed, 2 Dec 2026 13:51:19 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Binoy Ravindran <binoy@vt.edu>
-Cc: Peter Zijlstra <peterz@infradead.org>, Song Liu <song@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH v2 0/2] objtool/klp: Copy constant pool entries for local
- labels
-Message-ID: <axCSzSnx2FDDbCKT@jpoimboe>
-References: <20261130-objtool-klp-cst-v2-0-2718c17fca37@vt.edu>
+	b=jySXU/19OgXZZNAKnrXZtmhC72y5IB7QyQwRBUngS1Hke1gFSM0ybQA9CueSpTsRq
+	 g8HMUWsWMXgPYZ5zb9PWf+eRt0gxXPHTvpFnkMdixW94NzjC2iRunIkXZHFyZqcgaG
+	 sjklrp4XIhRuuwPHBh4LDTO7G6m91J8FPWfefaZgqzoR6M+0ygcvV9Ur3OWTm0ZqBO
+	 fvJjXfKf7rWyuKyfyIIPfVaXnWXRIjp0r+acYAgEZu2m76Q4YcXf4zOq+1AHa4YCyS
+	 /5DyGYuMPkwCuseLlN/Po4iPLvGDw9kztmjJUHIF8LzWUSQbO/bawnr2pE2m8IWXBz
+	 eqfWyiLw21/Eg==
+Date: Wed, 2 Dec 2026 15:18:17 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>,
+	Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>,
+	Kees Cook <kees@kernel.org>, Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Alexei Starovoitov <ast@kernel.org>, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH] seq_buf: avoid clang section mismatch from
+ seq_buf_terminate optimization
+Message-ID: <20261202221817.GC2468262@ax162>
+References: <20261201090627.699022-1-arnd@kernel.org>
+ <20261201101314.233335f6@gandalf.local.home>
+ <23f85d0b-5d9e-4728-a969-5c083a1b33f2@app.fastmail.com>
+ <CAKwvOd=iZDq83GPddPLQSf6nxOaDORnAtrkxzn-BA_Nyv-3S-Q@mail.gmail.com>
+ <20261201171753.575cd2ee@gandalf.local.home>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -59,36 +67,63 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-objtool-klp-cst-v2-0-2718c17fca37@vt.edu>
+In-Reply-To: <20261201171753.575cd2ee@gandalf.local.home>
 
-On Mon, Nov 30, 2026 at 06:50:36PM -0500, Binoy Ravindran wrote:
-> A small problem in __clone_symbol(): a .LC label in a .rodata.cst*
-> pool has no size, so its constant is never copied into the livepatch
-> module, and the patched function reads whatever bytes follow. Patch 1
-> fixes it. Details and the three affected modules are in that patch.
-> 
-> Patch 2 adds a test to tools/objtool/tests, as Joe suggested. With
-> patch 1's change to klp-diff.c reverted it fails, and with the change
-> in place it passes, under gcc 12.2.0 and clang 14.0.6. The whole suite
-> passes under both compilers.
-> 
-> One thing I noticed while running the suite: with a gcc built with
-> --enable-default-pie, as Debian's is, -mnop-mcount is rejected,
-> preflight falls back to objtool's mcount, and every gcc test that
-> needs an ftrace call site fails with "no ftrace call site, can't
-> patch". CC="gcc -fno-PIE -fcf-protection=none" avoids it. The kernel
-> always builds with -fno-PIE, so FIXTURE_CFLAGS might want it as well.
-> I can send a patch for that if it is useful.
-> 
-> ---
-> Changes in v2:
-> - Add a test for the fix (Joe).
-> - Add Joe's Acked-by to patch 1.
-> - Link to v1: https://patch.msgid.link/20261127-objtool-klp-cst-v1-1-dc19b08c8676@vt.edu
+On Tue, Dec 01, 2026 at 05:17:53PM -0500, Steven Rostedt wrote:
+> My question is, if this wasn't an inline to begin with and was just a
+> static function in that file, would it still warn?
 
-Queued, thanks!
+Yes, I believe so, at least with the example that you provide.
+
+> What exactly did the kernel do wrong?
+
+I would not say the kernel did anything wrong here but I would not say
+the compiler did either. I think this is merely a case where the kernel
+has assigned some additional meaning to these sections (".init.* is only
+available once then discarded") that the compiler is unaware of (so it
+cannot alter its behavior because this transformation is normally safe)
+and the kernel's post processing does/can not do CFG analysis to see
+that bootup_event_seq is only referred to in an init function.
+
+> If we had:
+> 
+> static void seq_buf_set_overflow(struct seq_buf *s)
+
+I assume this should be seq_buf_terminate()?
+
+> {
+> 	if (s->len < s->size)
+> 		memset(s->buffer + s->len, 0, s->size - s->len);
+> 
+> 	s->len = s->size + 1;
+> }
+> 
+> static struct seq_buf bootup_event_seq __initdata = {
+> 	.buffer = bootup_event_buf,
+> 	.size = sizeof(bootup_event_buf),
+> };
+> 
+> static __init int event_trace_enable(void)
+> {
+> [..]
+> 	seq_buf_terminate(&bootup_event_seq);
+> [..]
+> }
+> 
+> Is that a legitimate section mismatch?
+
+No, definitely not.
+
+> I'm OK if we take this patch to convert to always_inline, but I do not see
+> it as a kernel fix but simply a workaround to the section matching issue,
+> as it appears to be as side effect of optimizations and nothing more.
+
+Sure, I don't see this any different from inlining certain functions for
+noinstr and such. Sometimes you need to be explicit for the compiler to
+behave as expected and it is not really anyone's fault.
 
 -- 
-Josh
+Cheers,
+Nathan
