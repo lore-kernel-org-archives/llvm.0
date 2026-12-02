@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186356;
-	b=BUztuzX3sniw6cTcW8CmbKg848OAPIfO4rJBlKaMZrPnWHzNYksRFf/16zeUL64f+KHA
-	 f3nPoKTGXJ8lcmrEO0uKboyyGUSaNISUtpWbQHDH8d0qO1XhLe65/O9DFT0x5FqwnMAFs
-	 4qZ08z9oyUz/CkBa6gneQ7HQoGSQGvsLr771WK1BdrYdsEKrduuGSUUYL93qHGJR1ZEVc
-	 aUxJ9C5hmafCoV5D4rBaIP7M1R6kg/59HKd0Z+PmCuXv/i+I81gdHKSAEn2aaKtVjDeqY
-	 2PfskxeVUPUcI5fA90+Ww258IM0wS26RI+6H3UZ2tQfH1yqfN6aSEAbGEv1Sb2k+5qQ==
+	t=1796186359;
+	b=ra6t8R/4yzYU1GfDERBK5S+h9NRbfGkEmKI626mbfzC1zVU4i0ak53J41fzWcfmfYnUr
+	 1e/jrgTxbMcXJ34/ge+qibqrWSTIXVRMyVP13cYZzBP18l41f7jvidPwpvJOZ/bQ2QAP3
+	 mSME7dyioWgruHwalZtthhGSqr7abEagM3U0nseiWsouFGW7YOObgCfaPXbAUw7xoiDGk
+	 2vIHwRk+gCf3Yrd00UcpAt6jw4+1hcnI0pYuVoQ6Nzn5McCtW1u1Ll14ARSU1Wz2T1+4S
+	 C0NMvZn1n96GyiG6VOt2NfmBb2eCWmja4HNShd0jTLU4Yo7fG9VcJCrcZh8hLoB1RWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=v+T0ef4fuXdeqemycZx5zjZd8lddu0p1gqFp3glWggY=;
-	b=bfRc5qRJm6UH5bwvnZak/6hpNY731/mvBLlETlb9IGe1iuhS8ENqiooewdDxbJwqAdR/
-	 xoWkP9Xl5sIzTkJ7IhUmCxY2tQBeB/DC9SrFX+GIXCrT8MUikExoUPBjnjX/SNuWhWb+n
-	 Urbwkhv1Csv54LMymtQ+ZmPMHumhnwYDs0VRZqdsSLD0c4esZdWxSEvELU6Io6FJ4Furs
-	 6jfRv883GgRPj13zpS72aH5o+aQMwwtBunhgCH+Yb37xtrFZA8Vt1hjmd++crtbyfcnAO
-	 +dgaTk1vru4VhGbYS2pOCPyBv4CzW3ft+oWTiFcOkKeIIXbzKET1h7YLyjBLs8Hsw4Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Gx3pQnj1cIBGMuG+EtubD1hW9/LxT5oMhtOAv4gB2RU=;
+	b=eQROLaSY2UWyJsSf4qPsZMTdaHniuy0utrmKVb8Qp4zBGPsqyAB8o57l3DL/307fScPQ
+	 x0Ob3G1P3vMYtDzkYShHMkjAdLW4zwRVMH5lXWFNjWrJ8zatQ8Iy6yaM4IaDwME1NBbj8
+	 YUALEkCv/37mrhpZQ9JqQE7G57mFifQo5oecsBqmkWTMYqOxcbXW+50dIIuiCOVbieB3T
+	 iXyf1g6SJjwmA7tdnbuxRXBLpFSIq5duIRXfarzoFAVUOu/7YMhAs67a+z8mnjQZkHe96
+	 dmg8+IZ0DsAZhMSKoEhJ0mfyS/UZ5v99XzQ/D94o82hR+gMoW8GMQevR+EhZ6e/cPwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jenhaochen.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UTKW9Se9;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OchgrmaF;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F976606A31A
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 04:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F976606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44491606A322
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 04:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44491606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jenhaochen.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UTKW9Se9
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a0522cdaf3so8684906b3a.0
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 20:39:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OchgrmaF
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4dc57e2a3f2so15500443b6e.0
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 20:39:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796186355; x=1796791155; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+T0ef4fuXdeqemycZx5zjZd8lddu0p1gqFp3glWggY=;
-        b=UTKW9Se9eQHpmjC3AEkRt2mSqNXFm4kG3zf33rowMTSVGpaU3WXgyY5HvPTX6umh4h
-         eqiwWjW5KdFEENkQnovA5QIyXz+3vmi5oolojA31Z4+kK4qcyftIfjSTE4vUJRe3Df1r
-         Z353mUrdfiRj+My/4WUwGjrg+GyaJ/NK+z/PGA+qvTzChY0h0e+ZkHbOWl1ymJx5Z9TT
-         bwJf7YXTlPFmckLwuisB5sFMtZdZgRpNTLAJQVMUoLcKpPtcAVCdVtUFkK9jm+qhDJWO
-         Enbov4ZDoRRQPyudi5dk/tc03bWLEHCuohnAsUxKG1xDdBirXet8uYwduYDZA09BNW1Y
-         un0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796186355; x=1796791155;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796186358; x=1796791158; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v+T0ef4fuXdeqemycZx5zjZd8lddu0p1gqFp3glWggY=;
-        b=uvvJJ7uyPJoy3XeyepaRBYJUoc2TaYs5lV1FbL9z/KDwpuMbo/Gto7MJy7obN+L/Ea
-         Xqsn+u4leLBaSrLxzoNLXT1jCbGz0XhJE4ScrrEEeu7+0GP7btF7GlPUfhC+mApDk77M
-         t1NsX8jrrCjEN1JxBwDlXxpksY2Uh91Pd6swCCvDZrZluZscmtatqN695fpM1rhk1JVY
-         bmNSOeEaPU2fLkFE9AEJhL69yxrPxu36pcXSCk/d7xJcJaRBN8zeT0kI6B9KHbo+YOHg
-         f0Bg/K6M7Yn8o1PIqhyH4XjTuL8SNGRe8CEvDb8yBB3Wj5pDd26h1DA430kQbDNETB6H
-         4hHw==
-X-Forwarded-Encrypted: i=1; AL+hErHdTmwFiORnqv0DresmOOe2oRCL66UVbz13Kv/tqI1R4el88OU7zDCYdPYGIvoHOH5bIEnG@lists.linux.dev
-X-Gm-Message-State: APuU4Z/VjFQPSrm55jHdeyyD9HynQhakK+YCZToBa6g+/Pqi20XBI7DJ
-	ZG3hWOzp9XymeBLKrtGeE0c6Pk9f8UFkhr71HJ9lR7/eBMAKE4cxaR0KDcKtpcWy8TiUHWhD93m
-	+lDBpjQjapqNVHzi7OREC0g==
-X-Received: from pgbq38.prod.google.com ([2002:a63:5c26:0:b0:cd6:23e7:ad7a])
+        bh=Gx3pQnj1cIBGMuG+EtubD1hW9/LxT5oMhtOAv4gB2RU=;
+        b=OchgrmaFGYMsIyFecl3v7RgvsX8SoLQQDnZuGCf8XYcT6Wah5AXG5XuPBGl7Q/eXQa
+         dBZ/jXVA1RMcLmVZ5uf3zfOyYiP57ckGU+fpISjA9dF8qVTWuxwT0fbHjsJfFcLyk5Kl
+         nb/LiqVozImD7YDQUpEf/mpzfqlx+CCHPvIGoOFkS4p8lAkX6jTQEOJq7gh0gGKanIgN
+         3y/MhUk3GaBnvp+3oQkw99r7h/nT4eKDgQpHUp0Njjpp/wFaK5jE+zmZDYtKkNL3CRKe
+         AI7+BKmoQgieK3fZpfyE2WrcxssKi8vmH6xLPHZHOLEsfKdNKVey2/cnzHbnIwgnEwKB
+         FIVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796186358; x=1796791158;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gx3pQnj1cIBGMuG+EtubD1hW9/LxT5oMhtOAv4gB2RU=;
+        b=dV4e04iKyEe46Qd1WVln105NwSfiYlxp11BZL6KoFM0voqA3qBa8+uclBx042faBTj
+         oChIeh6Xg3uI0YtY0/9eUv0Feg2UEUK+nUIf54YDrw391t72sAASMFpuTGUX9MbBqXQM
+         HkzcqwpqN0Lb78DwTt9r0z0Cuey9cQMTy43YJhoPbIVgZgvrOuCiT4pk+ufmQCpzGCZZ
+         h5xhYW1EFvbbvRJN6ErcfhQoGdzZycbuNYcg3m4Ql25OITZmijFz0ls62WwoaxhM4qqS
+         lf9gkjLG98Rd5CClgy+VUyZR6ZBFw4bR98q68tI27UoC5UyAZSWonr/x4Y13Qd8DAbwH
+         DHwA==
+X-Forwarded-Encrypted: i=1; AL+hErF02PYVZ7U0JlMcvaX97zHYqTDKmOLUhcWUiTpWaitdNNCYadG+MU7Y1BVNolyBraMN4CR2@lists.linux.dev
+X-Gm-Message-State: APuU4Z/FwvDTbQckai7NgTuVg1yKRI1gNstoQsxkX3dWbM98bVguiThI
+	2DZEtmmfoSFi9Yw9XYdaPE4ibamf/ErNDn79wON26PZU8HWUsTjSsNTKOFja8HLVx2Qe9KIYh5s
+	tqZJYTcSCVFn0BpttCfx48g==
+X-Received: from iok20-n1.prod.google.com ([2002:a05:6602:c614:10b0:9e8:9d0f:5a50])
  (user=jenhaochen job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6372:a708:b0:400:9acd:e3eb with SMTP id adf61e73a8af0-4014d45ee7emr34267193637.37.1796186354411;
- Tue, 01 Dec 2026 20:39:14 -0800 (PST)
-Date: Wed,  2 Dec 2026 04:39:09 +0000
+ 2002:a05:6808:1a1f:b0:567:dd01:fcb8 with SMTP id 5614622812f47-57a056ce332mr40925415b6e.9.1796186357821;
+ Tue, 01 Dec 2026 20:39:17 -0800 (PST)
+Date: Wed,  2 Dec 2026 04:39:10 +0000
+In-Reply-To: <20261202043911.2556266-1-jenhaochen@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <20261202043911.2556266-1-jenhaochen@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202043911.2556266-1-jenhaochen@google.com>
-Subject: [PATCH v2 0/2] mm/zsmalloc: optimize zs_store() fast path
+Message-ID: <20261202043911.2556266-2-jenhaochen@google.com>
+Subject: [PATCH v2 1/2] mm/zsmalloc: outline slow path in zs_store()
 From: Jenhao Chen <jenhaochen@google.com>
 To: Sergey Senozhatsky <senozhatsky@chromium.org>, Minchan Kim <minchan@kernel.org>, 
 	Andrew Morton <akpm@linux-foundation.org>
@@ -88,57 +92,134 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	liumartin@google.com, benwei@google.com
 Content-Type: text/plain; charset="UTF-8"
 
-This two-patch series optimizes the zs_store() fast path on top of the
-stabilized zsmalloc changes in mm-new / next-20261201 (mm tree commit
-5973b750e388):
+Because alloc_zspage() is static with a single caller, GCC 15 (-O2) and
+Clang 22 (with CONFIG_AUTOFDO_CLANG) inline it into zs_store().  That
+pulls alloc_zspage()'s zpdescs[ZS_MAX_PAGES_PER_ZSPAGE] array (64-128 B
+on 64-bit) and its zero-fill under CONFIG_INIT_STACK_ALL_ZERO into
+zs_store()'s stack frame and inflates the fast-path body up to 3 KB.
 
-1. Outline zs_store()'s new-zspage allocation path into a 6-arg noinline
-   zs_store_slow(), matching free_page_chain().  This keeps alloc_zspage()
-   and its zpdescs[] array off the fast path, enables sibling tail calls
-   on x86_64, and shrinks zs_store() by 19-73%.
+Move the new-zspage allocation path into a static noinline helper
+zs_store_slow(), following the same pattern as free_page_chain().  Keep
+zs_store()'s 6-argument signature (re-deriving size_class inside the slow
+path) so x86_64 emits a register-only sibling tail call (jmp) without
+spilling nid to the stack.
 
-2. Pass size_class and a payload struct obj_loc directly from obj_malloc()
-   to obj_write() and mark both __always_inline, eliminating the
-   location_to_obj() -> obj_to_location() / class->size * obj_idx /
-   ZsHugePage() round-trip and two out-of-line calls per store.
+mm/zsmalloc.o sizes (4K pages, chain size 8):
 
-Cumulative results (base -> patch 2; 4K pages, chain size 8):
-- arm64  Clang 22 -O2:  -5.2% insns/pair, net .text +858 B
-- arm64  Clang 22 AFDO: -6.4% insns/pair, zs_store -56%, net .text +930 B
-- x86_64 Clang 22 -O2:  -5.9% insns/pair, -6.0% pair / -7.3% zs_store()
-  cycles, -5.0% pool growth, net .text +430 B
-- x86_64 Clang 22 AFDO: -6.9% insns/pair, -4.7% pair / -6.9% zs_store()
-  cycles, -4.3% pool growth, zs_store -45%, net .text +446 B
-- x86_64 GCC 15   -O2:  -4.1% insns/pair, zs_store() cycles neutral,
-  -3.1% pool growth, zs_store -56%, net .text +372 B
+  Build                   zs_store()          net .text   bloat-o-meter
+  arm64  Clang 22 -O2     1,156 ->   940 B    +146 B      +0.71%
+  arm64  Clang 22 AFDO    3,060 ->   940 B    +202 B      +0.54%
+  x86_64 Clang 22 -O2       784 ->   622 B     +34 B      +0.24%
+  x86_64 Clang 22 AFDO    2,187 ->   850 B    +178 B      +1.21%
+  x86_64 GCC 15   -O2     1,993 ->   540 B     +91 B      +0.33%
 
-Verified byte-for-byte read-back via zs_obj_read_sg_begin()/end() across
-1,024 regular objects (384..3136 B, including page-spanning slots) plus
-4096 B huge objects, and clean builds across default, CONFIG_COMPACTION=n,
-and CONFIG_DEBUG_VM=y.
+Steady-state zs_store() + zs_free() benchmark (8 classes, 384..3136 B,
+1,024 live objects, 4K pages; arm64 insns via QEMU, x86_64 native on AMD
+EPYC 7B13, n=15 interleaved runs):
 
-Changes in v2:
-- Rebased onto next-20261201 (Sergey's object alloc API redesign and
-  Wenchao's ZS_OBJ_CLASS_BITS lockless zs_free()).
-- Split into 2 patches separating slow-path outlining from the payload
-  location handoff and inlining.
-- Outlined the full slow path into a 6-arg noinline zs_store_slow()
-  instead of only marking alloc_zspage() noinline.
-- Passed size_class and struct obj_loc directly to obj_write() instead of
-  relying on compiler CSE across lock calls.
-- Dropped __always_inline on obj_free(): on next-20261201, Clang 22
-  already inlines obj_free(), while forcing it inline on GCC 15 spills
-  handle across _raw_spin_lock and regresses zs_free() (~+5 cycles).
-- Added bloat-o-meter / net .text deltas and cold pool growth numbers.
-- Link to v1: https://lore.kernel.org/r/20261030121700.260975-1-jenhaochen@google.com
+  Build                   insns/pair    pair cycles   cold pool growth
+  arm64  Clang 22 -O2     +0.2%         -             -
+  arm64  Clang 22 AFDO    -1.1%         -             -
+  x86_64 Clang 22 -O2     -0.1%         -1.0%         -1.4%
+  x86_64 Clang 22 AFDO    -1.0%         -0.7%         +1.3% (noise)
+  x86_64 GCC 15   -O2     -0.7%         +0.3% (noise) -0.7%
 
-Jenhao Chen (2):
-  mm/zsmalloc: outline slow path in zs_store()
-  mm/zsmalloc: pass payload location to obj_write()
+Signed-off-by: Jenhao Chen <jenhaochen@google.com>
+---
+ mm/zsmalloc.c | 66 ++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 41 insertions(+), 25 deletions(-)
 
- mm/zsmalloc.c | 126 ++++++++++++++++++++++++++++++--------------------
- 1 file changed, 77 insertions(+), 49 deletions(-)
-
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index a1b6161..5f4e589 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
+@@ -1283,6 +1283,46 @@ static unsigned long obj_malloc(struct zs_pool *pool,
+ 	return obj;
+ }
+ 
++/*
++ * Allocate a new zspage and store into it.  Not inlined (see
++ * free_page_chain()), so alloc_zspage()'s zpdescs[] array and slow-path
++ * register pressure stay off the zs_store() fast path.  Matches
++ * zs_store()'s 6-argument signature to allow sibling tail calls on x86_64.
++ */
++static noinline int zs_store_slow(struct zs_pool *pool,
++				  struct zs_handle *handle, const void *src,
++				  size_t size, gfp_t gfp, const int nid)
++{
++	struct size_class *class = lookup_size_class(pool, size);
++	struct zspage *zspage;
++	unsigned long obj;
++	int newfg;
++
++	zspage = alloc_zspage(pool, class, gfp, nid);
++	if (!zspage)
++		return -ENOMEM;
++
++	/*
++	 * New zspage is not in class->fullness_list or movable yet, so we
++	 * can allocate the object and copy data before taking class->lock
++	 * and without zspage_read_lock().
++	 */
++	obj = obj_malloc(pool, zspage, handle);
++	obj_write(class, zspage, obj, src, size);
++
++	spin_lock(&class->lock);
++	newfg = get_fullness_group(class, zspage);
++	insert_zspage(class, zspage, newfg);
++	atomic_long_add(class->pages_per_zspage, &pool->pages_allocated);
++	class_stat_add(class, ZS_OBJS_ALLOCATED, class->objs_per_zspage);
++	class_stat_add(class, ZS_OBJS_INUSE, 1);
++
++	/* We completely set up zspage so mark them as movable */
++	SetZsPageMovable(pool, zspage);
++	spin_unlock(&class->lock);
++
++	return 0;
++}
+ 
+ /**
+  * zs_store() - Allocate block of given size from pool and copy data into it.
+@@ -1306,7 +1346,6 @@ int zs_store(struct zs_pool *pool, struct zs_handle *handle, const void *src,
+ {
+ 	struct size_class *class;
+ 	unsigned long obj;
+-	int newfg;
+ 	struct zspage *zspage;
+ 
+ 	if (WARN_ON_ONCE(!valid_unallocated_handle(handle)))
+@@ -1338,30 +1377,7 @@ int zs_store(struct zs_pool *pool, struct zs_handle *handle, const void *src,
+ 
+ 	spin_unlock(&class->lock);
+ 
+-	zspage = alloc_zspage(pool, class, gfp, nid);
+-	if (!zspage)
+-		return -ENOMEM;
+-
+-	/*
+-	 * New zspage is not in class->fullness_list or movable yet, so we
+-	 * can allocate the object and copy data before taking class->lock
+-	 * and without zspage_read_lock().
+-	 */
+-	obj = obj_malloc(pool, zspage, handle);
+-	obj_write(class, zspage, obj, src, size);
+-
+-	spin_lock(&class->lock);
+-	newfg = get_fullness_group(class, zspage);
+-	insert_zspage(class, zspage, newfg);
+-	atomic_long_add(class->pages_per_zspage, &pool->pages_allocated);
+-	class_stat_add(class, ZS_OBJS_ALLOCATED, class->objs_per_zspage);
+-	class_stat_add(class, ZS_OBJS_INUSE, 1);
+-
+-	/* We completely set up zspage so mark them as movable */
+-	SetZsPageMovable(pool, zspage);
+-	spin_unlock(&class->lock);
+-
+-	return 0;
++	return zs_store_slow(pool, handle, src, size, gfp, nid);
+ }
+ EXPORT_SYMBOL_GPL(zs_store);
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
