@@ -1,144 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241284;
-	b=D/a631SNbNLfMoPyQSubzDlPPY2MYFb7tnGbqx/ZKBkJfAPkbpEqVLfMq+1L0srxltFw
-	 /12r+5UxuUf11QKdNcMMe6tkDpem8g42QlJ/xU908zadJUkeaXiJ8sDWtEq/iHf7bZZTE
-	 JxOnzQkPb3+7CQHr3PeANno5TyK/YV2q8q63+JdHDV6MWQ+UnmR9E1S3VUbZ7nyu3Vinq
-	 gYuuR5Ap5doKEgsep9oTH/JRbJTpD2E+WagVTLeYHS3EBvDYK0ywzCv7634JM0gqLHH13
-	 Al920UArw7vMIYQBvuZECJFe1btk+HbhNl4/vXiKf1ybMbusq2jrKJJkTSIZ4xD0koQ==
+	t=1796241663;
+	b=5Mt7zYkQkZVMWpbjZQYo8F/9gRaz/9k6/H69ivwWXL52ppdaOZn/GMHKNCV0F9FB7XZz
+	 EFhw7JA2C31YjMzsfE/mylIV7xvo1Uz9udEeKXpFXc5Q4l5pb8WBAnJVm8o6rTVtPAu0X
+	 k7mqN9VrVPgrD7/ibfmIYyBN1qJU1x/T22uiOxej/OZj/KIGLYLdopv2A3ORkw+qNtIcg
+	 /yCvSlaSwsshxaY2/V+OhS+vuY+6O+1/56MqEAM7R6BO4t98CLaY1/5Oua9kh2pdkaHbL
+	 y8M/hHp43qzYvFMzshMCSE37T+MZZIgwpgm0Nj02bQD3DSTgZ9RkXH4ADSNr1dpIB3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241284;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=u9dDl6dDfHkl3iDhRC+5eIlJ/PY99wEEVgtETV8XrdE=;
-	b=vXfTl3DVzIZEBjdVDUwqyyzKQ+7F2H+42+tkJCgambbbECe40p6taSrdYRmwDMhfDwM4
-	 P8zfsuuIRvfnjp+JLRxeErd7Ss/uNS6xS4BEBjyibbLy5pmW/7Al2sShOgUO0Ia1gUURd
-	 7iYuMrzLjm1bq6H3NgfsDFl3FoSBz3nZsA/IF+ervdRzKhWgzTZnnWMAbDyndbrapCGkZ
-	 VSt2bmXSfzTeYQw1q6aNTsyLmzOQlRrDHNnkSTHa8r4PAolS9P11t7aiA4T9u30mAfban
-	 f7OeiGryWxlpcEliCP+ZbQmq+hKLsNYN1jC2N/HwFGXYIf/N/T0MrhE7JYzEI3PtvVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
+	b=zlM4PNNwx2ldwuNam15lvpmyYcirpx8sOrxDqllVEFBx/x1/uk8bmyfoqRJvS1AbN4mh
+	 mPT1ViQ2wW9igmEcG/WP4klrbA2DBo6kA+htey1BRO5eWAsraPvGeITrptdHd+RnH7yMW
+	 Dgc6ZD4p+aHqK8d2OCZVC5CFuygPPj9tM2SVq7idm0d8AlSzLO7ZKF+jwIrB5w6H8X9I4
+	 8hI7Mg/3Hs1QjsXcd3Ri+zbjP7ZczSz88Zd8vRYOSbv1VqP8pQNkX+/9wIYPn3mH0dZ9j
+	 WmkaF6tIefqlTzo8Hnlao9VOgRPKZo/QYNyJmrB5VUQ8iOn2dZEG088feFNPKNRuJOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KgTLQcBU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WMxAdxJm;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="IjLD/t0Q";
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8528E606A32C
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 19:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8528E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C946606A322
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 20:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C946606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KgTLQcBU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WMxAdxJm
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Iu6fU2317498
-	for <llvm@lists.linux.dev>; Wed, 2 Dec 2026 19:54:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	u9dDl6dDfHkl3iDhRC+5eIlJ/PY99wEEVgtETV8XrdE=; b=KgTLQcBU1MojGgQL
-	Hc1BZjV4Y7AqskLbcSDsV8NW+UtN1HxSp2rvMaGIgvavK1FRUjI8FDiw5+mP/oNI
-	kIKZYhUAavd0rwWrfOusSbg9vEV6YawUF5GtTaGj8d5MuMUd5Wq/f1XGTLWvjmwa
-	VoqupZoOzXMMlK8oIOdOlQ49uDJAh1XII055A3eaRwjmDGO5S8n1tXVV5eXGUzJj
-	Z5XJNB9mTdqAXvn/smJWRas/kGvq9iaoukf8MkUOGJqyxQXqJqDfVeaHAGQLGlV4
-	MBqdXrDcJi/W7Kk2Qjm3UJ0PbP+koJ2/+MAyvKX7LuXgC+GfuS0dqwwdLEL9NYOv
-	E/JAsg==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4janr7148c-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 19:54:42 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so20825796c88.0
-        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 11:54:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IjLD/t0Q
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b597143a81so3900822c88.1
+        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 12:01:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796241281; x=1796846081; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=u9dDl6dDfHkl3iDhRC+5eIlJ/PY99wEEVgtETV8XrdE=;
-        b=WMxAdxJmj+oeGh3HrO8+om4+TjDtHreZPqvJd2DuiQpPjaNTqm+eKuIS80ozliJbcg
-         OvWYEgMqFltw7/xHbzEfFA/aT+16ocDZvnFoCF0DDFfaGGbXIX5/1T7+X0UdUe7s4So0
-         /FF9ThRFjNG9DAR8sSNlrzQYcFXLmijGtBunXS2pNgkBuOFd8uz99pt209t+QlOxN7RB
-         nj1Ww3iQirUevVfXcO/tQmTq1RFxKGr18qz0jU6AgJo3Vu2k6y9/Uzb4QTmDxqYN/3Fx
-         kxJaSmdBccbc7bMzc0r67Q7on7XrwBGIX6J+WgBZKidS+dP6Tn7vqPPjI4e5quioCd1g
-         K/7g==
+        d=google.com; s=20260707; t=1796241662; x=1796846462; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
+        b=IjLD/t0QSCIv4FgeuQZ2Aoco67kusEE6DydF+eG9niglFhuCW+iucLFgv8lLfG8S25
+         xkLNoSH/3ACb5Wm5VBN3CN03fWtSIJfgAAoRYiiXrGvtHAmZ4d10vjtJaeX7708BtqBr
+         /3VPN6PptBbfLO/moTRj0i8MgyXuKejAntdTXc8mAnhBbpuMeolN/CnKU6eZbDUTpYUF
+         5nOiCOORUGdAP0JDEi2PP6GQeBPVk//6Y2my1tHuHgilPYPSnF1/TpjbRyoOL5YoqbIv
+         JILyUin1eZUVmunLvOEAvpT9Ao1N3dp6BdWS4seXeNwkas5Jm+uClgOgrkbNiMl9Ty0t
+         XqGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796241281; x=1796846081;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796241662; x=1796846462;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=u9dDl6dDfHkl3iDhRC+5eIlJ/PY99wEEVgtETV8XrdE=;
-        b=Q1slV41CCAeudU+63ivQKbi1mUzPk2S3sBktjKiv040bvlxmr8mbWBZ37/td92Vx46
-         QnnIlCaaW88deWoPdCybGC8fA9WvS2x1zOW334dXR25njSC5osfYjYOwDOq+CYn9p6aW
-         J6+duS85YZOSrx6yBuLsxaCU+TEyc7y5h5PjW7sOWS8PAUqTgUwu+MdZqdu4cj45tnLO
-         +QPa+Rfzz2EffpwCJ2tcgj2uLBdHaK/AL7DV6z6QBW2moQZobtEZx8D8zQB9gwSkX4LB
-         r/Li45kOJjczunBkBC8Waf9GgHSMp/tXBC7mhHZkE72faSHEI+FgcIWySDBdZQ+QQ540
-         jeoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGD83vvBs41X6GGgQMiyGUcICE8sAORYtCfzuTJcXoru5VEEsk+Iq+ph7+wiHutd/nSIvlx@lists.linux.dev
-X-Gm-Message-State: APuU4Z/yGvi3b6jfEZ+IHMigB9bxC4SII8nuVm7FY9gZrc6+6c4XRdQg
-	LqN+MCuLfVV3YqBuSRiQUQ/D7c9gntPebmI//a0IXp3hqDkxL4ELM+YRnwnFbt8Vhf1IjdkgCvw
-	Eu4SOAfPoR26JNSUcQqbwztwlLtREFymD82nttoL4tt4OU77jAAFzPcoR
-X-Gm-Gg: AZFdTZfXeDHYWfw+ok2VKlMVUCSdg9xyUMvdeLfT/WuEGVUuMjpQqSNP3bfjkw5RUfJ
-	xr2karnAWnlLQjvKOYBWcEsKErJjuPKoP/V1ncOdo17FH4+I88Pqlm+NHlJsgv6hwd7yxLSccPu
-	HjYj0S3SETD7mV20J5XFvq2QO2lG7JhsG8kbUTU94/N7eYukiCwR6qbKpI7ZFUg5gdWJ2WSvOiY
-	FuPFTRSwNkHM95q4qNmXfG+feTrVkYkLl3l8Xkmozzwo8W566UAzqpJaJQjv1SSM7wRrfPRMNDX
-	O2ZDnA6BE7Kdid1BK0B4FI02xGhE3f1SsjhP5bX0p73pMU9UdRoDDZPp1rqBVmfs59a0jY3XjB1
-	TxUFQ1OnVo6NgQRDTqbuNe7uoGNzYyL26T+oie6tUT/Pshb1zVl17SFQS09fDV9bi71OKIMfr4O
-	iR6xz5u+ySEsL7KP2GbnNv1pD9+CI=
-X-Received: by 2002:a05:701a:ccc8:20b0:196:e254:db24 with SMTP id a92af1059eb24-1b5568d32bdmr41046125c88.21.1796241280961;
-        Wed, 02 Dec 2026 11:54:40 -0800 (PST)
-X-Received: by 2002:a05:701a:ccc8:20b0:196:e254:db24 with SMTP id a92af1059eb24-1b5568d32bdmr41046067c88.21.1796241280113;
-        Wed, 02 Dec 2026 11:54:40 -0800 (PST)
-Received: from localhost (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm150370677c88.14.2026.12.02.11.54.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:54:39 -0800 (PST)
-Date: Wed, 2 Dec 2026 11:54:35 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-        Ard
- Biesheuvel <ardb@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Ilias Apalodimas
- <ilias.apalodimas@linaro.org>,
-        Justin Stitt <justinstitt@google.com>,
-        linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
-        linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
-        llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
-        Bill Wendling
- <morbo@google.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers
- <ndesaulniers@google.com>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Paul
- Walmsley <pjw@kernel.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan
- <skhan@linuxfoundation.org>, Will Deacon <will@kernel.org>,
-        linux-integrity@vger.kernel.org, patches@lists.linux.dev,
-        Piotr
- =?ISO-8859-1?Q?Kr=F3l?= <piotr.krol@3mdeb.com>,
-        Ross Philipson
- <ross.philipson@gmail.com>
-Subject: Re: [PATCH v3 09/11] arm64: drtm: Call UNPROTECT_MEMORY
-Message-ID: <20261202115435.0000430c@oss.qualcomm.com>
-In-Reply-To: <9-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-	<9-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
+        b=VqxbL1VBh2Ls4QskiZcwNu6sRcnheqZojQ3YF8iDpst3QvdxTEaci9hSIdM9wtHvMh
+         SNRFq2E1D2uLbyZnhruV2aUDt3R8GgLsmEbnVZNGOU4faak3Mhu9JLxys9+Z2iZMsfy+
+         xpI9mh9DYiFhshiSJxYPgm9tVr7U8fYyVbMhTYGmsRsu5LdfWfzU1X2YpV1LBoghw1m/
+         tMdyQKbppqX9DtndUf0Xi5knvUvpwiPGHuR7XzdQeohGgMFQe7dta/dmJI8xTA96JSfI
+         hTltgpUVkEcXpEFpDXKppCbxeVu1TVOqmRk4OPgQrWEAIFeujDfHSruEroGMM7xeWHQw
+         7pJg==
+X-Forwarded-Encrypted: i=1; AL+hErGoS5r135OzOb8aLRxb/a8pf7gu9pUGpJcHsy/mXPFV6c6Kb8MyYR245Vv7tD1S0V9S75z3@lists.linux.dev
+X-Gm-Message-State: APuU4Z95tBWZU95xqQ7UWraFWHyx0/edZVo8OBuBMwLvHi4tKaanDxcI
+	03J2gSoE+CslAiAqMNW/HRw7uo/VSAHwxRL+86AhU0jgIT2GZIlwSRzdxsByhDhCOxc5eo3i2Cf
+	k7g==
+X-Received: from dlbpt5.prod.google.com ([2002:a05:7022:e805:b0:1b5:9bda:4c97])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:f8c:b0:1b3:a89c:c456
+ with SMTP id a92af1059eb24-1b55689eab5mr51516173c88.6.1796241661968; Wed, 02
+ Dec 2026 12:01:01 -0800 (PST)
+Date: Wed,  2 Dec 2026 20:00:56 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -147,119 +75,70 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3OSBTYWx0ZWRfX6u0rcZPsC21s
- ydwwrxHjwSmMxGXLNAyyEuJg96fHyVvEIc93/VgkUromgJz+MIHfs7cRlN8LGbRfKtwTvGMIztj
- TLYC2kRoV8wYzUbHONRvvcu+LTgkX5M=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3OSBTYWx0ZWRfX5A0zKAElO/vC
- yLJJ+arcT6oPrlblCxeTOlnajdjiP0ZmEZaOIzK/KtEUSCGZYg2pSmhtiKXoGK6RWkH5SUe0y97
- 4FJJYazia7v1ipzBKJcotUZ943N87XWXwR9WzJJ3uDbYdgLEuURfL9WN1f8d3QT72A3O6vUVsij
- B7D48nEDOSyhxlWBF+U+izprhXix7SYLLu/LauOmDN/qa44jIsp2yyjlhNqf5GjPQDGZgNbyUCu
- +VyuaKo6DI/zHRQJkXLI8ZWj32oRBzdXjVWmC/AeV2Ef+AtvIkC97f7tDHWApk6z5Bsgpt19HP6
- 7HEgYH/2cHcueLig20yNvwirqBjh1fWp7tXcQvW4A1MEb6VyCM49UzsRTDonpxmAEnmGmVgHL4z
- X7EqjWBwBwa2ibQOeflsTwgA2SQbO+LI+erQqs5HZcPBDlf+4vqRRs5N0qoGB0o5n6m3IbOpoqc
- vq4WItMc2Nfspom+iqw==
-X-Proofpoint-ORIG-GUID: NY5K8b1uNCm8HOX_ZmmozrooSmwKxTI6
-X-Proofpoint-GUID: NY5K8b1uNCm8HOX_ZmmozrooSmwKxTI6
-X-Authority-Analysis: v=2.4 cv=fYY4WEQF c=1 sm=1 tr=0 ts=6b107782 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=Ikd4Dj_1AAAA:8 a=EUspDBNiAAAA:8 a=mMb7A8rjthaqvPkL_QoA:9 a=CjuIK1q_8ugA:10
- a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 suspectscore=0 spamscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020079
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202200056.3555477-1-elkin@google.com>
+Subject: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
+From: Elkin Cruz <elkin@google.com>
+To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 20 Nov 2026 13:52:02 -0400
-Jason Gunthorpe <jgg@nvidia.com> wrote:
+insert_pmd() and insert_pud() currently check only that addr lies within
+[vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+mapping fits below vma->vm_end.
 
-> The stub always requests ARM_DRTM_LAUNCH_DMA_COMPLETE. On a system
-> with an SMMU the COMPLETE option is sanely implemented using the SMMU
-> global abort register. DMA_COMPLETE should be mostly a no-op. It
-> seems to be designed for the region protection mode that Linux does
-> not use.
-> 
-> However, the FW can still do something interesting under it and we
-> should call it. Choose late_initcall as we know the SMMU drivers are
-> loaded by then. If some platform does actually block DMA beyond the
-> SMMU, then this would result in a noisy failure of built-in driver
-> DMA, not a silent security gap.
-> 
-> The platforms I'm aware of are OK with this placement, and it is a
-> reasonable place to start.
-> 
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+All current in-tree callers already validate VMA end alignment/bounds,
+so no existing user triggers this. Harden both helpers defensively by
+requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
+addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
 
-I didn't comment on 4-8. Whilst they look fine to me, they sit out of
-my normal playground so I don't feel tagging would be appropriate.
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
 
-Given the essay below on when this works and when it doesn't this seems
-as good as it can be for now.
+Changes in v2:
+- Simplify checks to addr + HPAGE_{PMD,PUD}_SIZE > vma->vm_end
+  (per David Hildenbrand).
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+v1: https://lore.kernel.org/r/20261125221911.1425213-1-elkin@google.com
 
-> ---
->  drivers/firmware/drtm/arm64.c | 39 +++++++++++++++++++++++++++++++++++
->  1 file changed, 39 insertions(+)
-> 
-> diff --git a/drivers/firmware/drtm/arm64.c b/drivers/firmware/drtm/arm64.c
-> index bf736ceb7f0368..07783d55275fd0 100644
-> --- a/drivers/firmware/drtm/arm64.c
-> +++ b/drivers/firmware/drtm/arm64.c
-> @@ -3,8 +3,47 @@
->   *
->   * Support functions for ARM DEN 0113 "DRTM Architecture for Arm"
->   */
-> +#include <linux/bug.h>
->  #include <linux/efi.h>
-> +#include <linux/init.h>
-> +#include <linux/printk.h>
->  
->  #include <asm/drtm.h>
->  
->  struct arm64_drtm_handoff drtm_handoff __efi_data_handoff;
-> +
-> +static int __init arm64_drtm_unprotect_memory(void)
-> +{
-> +	s64 status;
-> +
-> +	if (!drtm_handoff.drtm_enabled)
-> +		return 0;
-> +
-> +	/*
-> +	 * Currently Linux can only fully support a DRTM implementation that
-> +	 * relies only on the SMMU. This should be called directly after
-> +	 * attaching a driver to every SMMU but before binding any drivers that
-> +	 * want to use devices attached to the SMMU. Our boot flow does not have
-> +	 * a way to do that, so for now call it here.
-> +	 *
-> +	 * For SMMU based implementations their UNPROTECT_MEMORY is probably a
-> +	 * NOP since touching the SMMU here is forbidden by spec, but they may
-> +	 * still do something interesting so be sure to still call it.
-> +	 *
-> +	 * The stub excludes the most likely case of non-SMMU by only using
-> +	 * ARM_DRTM_DMA_PROTECTION_COMPLETE, which is defined as:
-> +	 *    Complete DMA protection is hardware-based enforcement at the SMMU
-> +	 *    that blocks all DMA from Non- secure devices."
-> +	 *
-> +	 * For now if people have such systems they cannot include built-in
-> +	 * drivers for any DMA devices, those have to be modules to be ordered
-> +	 * after this.
-> +	 */
-> +	status = arm_drtm_unprotect_memory();
-> +	WARN(status != ARM_DRTM_SUCCESS,
-> +	     "DRTM: failed to unprotect memory (x0=%lld)", status);
-> +	if (status == ARM_DRTM_SUCCESS)
-> +		pr_info("DRTM: launch completed\n");
-> +	return 0;
-> +}
-> +late_initcall_sync(arm64_drtm_unprotect_memory);
+This came up from a new Clang static analysis check for kernel bug
+classes. The fix is entirely a hardenning change :).
+
+Thanks,
+Elkin
+
+ mm/huge_memory.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index e167c9ea4609..bea537e9c7c3 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -1630,7 +1630,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+ 	spinlock_t *ptl;
+ 	pmd_t entry;
+ 
+-	if (addr < vma->vm_start || addr >= vma->vm_end)
++	if (addr < vma->vm_start || addr + HPAGE_PMD_SIZE > vma->vm_end)
+ 		return VM_FAULT_SIGBUS;
+ 
+ 	if (arch_needs_pgtable_deposit()) {
+@@ -1771,7 +1771,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
+ 	spinlock_t *ptl;
+ 	pud_t entry;
+ 
+-	if (addr < vma->vm_start || addr >= vma->vm_end)
++	if (addr < vma->vm_start || addr + HPAGE_PUD_SIZE > vma->vm_end)
+ 		return VM_FAULT_SIGBUS;
+ 
+ 	ptl = pud_lock(mm, pud);
+-- 
+2.56.1.911.g883d8bcb20-goog
 
