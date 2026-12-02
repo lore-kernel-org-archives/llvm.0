@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227566;
-	b=wjqz7t8c3JuTBSM6BJCbhf3KRK2YzbC+rY2AyRvOq9j1eqNY1XI/05hmMGZfqo1ryaJ5
-	 3sUA23fVYS7Uai/HhcxPKKLcS0kJQe+tBK5b7uvKR2rhAffAywCBSvleMI69wcQXBkwXZ
-	 ISz+y2aJpAd/Cfwn0J24K6x/sH4lpMnpmiPLGVqYPPEnhKUIoNHJTLRDRK1m1iW05uAYc
-	 /+2yc1LyGyxsSHm2RvGDFg32w498gxM0CivXJqZmtdC0fJOX1tnpYk/GAK68xxXRbKGF8
-	 E0K/rCDwwOag1shOfSfu3HtoqA7t9MWcsVlZ0RJGK8EFXx4aqZyOQh6b9ss12TpgL7w==
+	t=1796229347;
+	b=yj+hNw6ce/IDqLIku6SkGjLAIJszVPmta/mpSbGok4xTtsuN/LFUa1c3xRmvK07M0o/f
+	 itT8mxNdovwBj8rO6IeN3IDlse/hOI0UrNsMhq95S280kGsb06WTktw2AY4IkYEYmovGY
+	 kG+buFH/CarJ6AgwllixGflVWjgZiJXmhVLY6zRogIoObXBickNVulKadPyMRWle/e1gf
+	 nPPzh/0T2ljw892eXrcxWO3MQV79pSfGKMtZpA96nutOFEbkzxZIjE0LxV/ubSHYNzA1Q
+	 IDYzgcrG1kcr+DY8Ar27/qBBZy8iQQmzzdRUYqfxZaT8sLbOUYQK/f0QEHzhS0vNh3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229347;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=4P9qmuVTGjfiPe3Ms3piIEPvEgI6BE/IeIQ19idUhqw=;
-	b=Oa4iFMtVnAz5/rE3p1U6DDN7ItAJxNmKAZo31zFY9XfHnpvxlz5mP63cuRO6i/IFcImo
-	 9FSnK5rrndPx1G4QClNRKatj/XGVFMPQ8JsKlUcbMR5bdY5s2jmNk+LvNKWTyl/AHbRTd
-	 ej4AgnDW2GQhokUlWuI9699B5l86y//03YHZDYVk9XPwbN2a1dksPwqzT/LfmVMLxkY79
-	 C0il7OW0jYQub42/O1E82VeNQ1MBsiGV1I7cpnL3O8T602ZtII0n6MCNPEyTZzNkfd/WA
-	 CkMWviI/IBhNP2UcAcl30Eq10+Sdb5Ay1EHhItISzHIU6/sx3ell4WOH1EHHqOW3Igw==
+	bh=jUMTct8rYxsWeolLHqERjpNwpmM/qvkXhnWuFRtyxV0=;
+	b=dS+r3s6mmsK6neIAfhXCtt40N4yirurc8d0C/omIE+0FLhoxepANH9GjN6SBkVCj1wGL
+	 Y/fSIW9zIf3MnLnCgojubTNzUlCN2cE9+dM8h168BarZTsCK70g83DUQvcdqYB1et266/
+	 PyXOzyyqZndOSGwHdzjxhHeH2SyeUxgQ0U4erqCcq0Ql6puiLAuYN9H6nch97adJTJzW8
+	 KcM4uZqo3OXCwF5aICL5zNbswBa2B8LDYDw1yOd33Z6/ppZQfq4PEf0baFwI184EcNNIe
+	 HJGxrAFjkCDnTe5OOU55Z4fSzl13C52EnzWzZcwRRQIaLbozGoVrRDOEVUWM0i9dd/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QQ52Pnvx;
-	arc=none smtp.remote-ip=95.215.58.189
-Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQuq9cr2;
+	arc=none smtp.remote-ip=95.215.58.114
+Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17798606A322
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 16:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17798606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91145606A327
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 16:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91145606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QQ52Pnvx
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQuq9cr2
 X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Wx4JrHXjqcjv8TvrPsyKDIbQn87U8Pibcd6vsqAgtgY=;
+DKIM-Signature: a=rsa-sha256; bh=szGse/sNpqb8672sM/4dI+4W7/Ei0CMBgwyB43m90g4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796227563; v=1; x=1796832363;
- b=QQ52Pnvxb7jtwEPKCJqBFTfmXC3KyTSFeArS6NV/Xq3TxaKnRZlHAhygjgvuaPKVKkmWpjFa
- H1sDatpCpnEQ8K+WyprP7Ryvzr+56XQV5cYtjw7YK4y8/LI1prTszU83/W2+KrCI0cmR5oqonpI
- 27TVI659bEles0whWkkC1BIM=
+ t=1796229344; v=1; x=1796834144;
+ b=NQuq9cr2AAulsGkoqL7P1Rjz3/LYDls/PvFPsfkKb29GveW+yFCL8SwdOLF0ocjRdI7z9mji
+ Has7l34OTNZ1l/Q2+zV1mtMH0tA5pYrJ/i5p5F3P7YSdLSm/FaeD6EKE2M/z8JKEzhJDz7cXA6Y
+ WycD6vBUHNyN0UapNZG2e9/Y=
 X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id c45a13d5595f6f48;
-	Wed, 02 Dec 2026 16:06:02 +0000
-X-Mizu-Trace-ID: c45a13d5595f6f48
+Received: by smtp.migadu.com with ESMTPS id f7e198698e8716f9;
+	Wed, 02 Dec 2026 16:35:41 +0000
+X-Mizu-Trace-ID: f7e198698e8716f9
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <ced4c2ac-3deb-451c-82a4-0b2f96d734f2@linux.dev>
-Date: Wed, 2 Dec 2026 16:05:57 +0000
+Message-ID: <68496180-7b1e-482a-bcbb-3e926e6d2152@linux.dev>
+Date: Wed, 2 Dec 2026 09:35:35 -0700
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -59,81 +59,160 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
- request fails in xmit
-To: Ian Rogers <irogers@google.com>,
- Horatiu Vultur <horatiu.vultur@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-References: <20261201174325.1434854-1-irogers@google.com>
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+From: Vineet Gupta <vineet.gupta@linux.dev>
+To: dennis@kernel.org, tj@kernel.org, cl@gentwo.org
+Cc: chris@chrisdown.name, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, acme@kernel.org, yonghong.song@linux.dev,
+ eddyz87@gmail.com, martin.lau@linux.dev, nathan@kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+ llvm@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev>
+ <59a0bc6a-61d2-462c-92c5-445d29298d85@linux.dev>
 Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
+In-Reply-To: <59a0bc6a-61d2-462c-92c5-445d29298d85@linux.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 01/12/2026 17:43, Ian Rogers wrote:
-> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
-> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
-> skb, and lan966x_port_xmit() returns that negative errno directly from
-> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
-> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
-> is never freed or requeued, leaking the sk_buff and its socket
-> sk_wmem_alloc accounting (which can eventually stall the sending PTP
-> socket once its send buffer fills).
-> 
-> Free skb with dev_kfree_skb_any(), account the drop with
-> dev_core_stats_tx_dropped_inc(dev), and return NETDEV_TX_OK on failure.
-> Using dev_core_stats_tx_dropped_inc() ensures the software drop is
-> included by dev_get_stats() alongside lan966x_stats_get(), which reads
-> hardware counters only and ignores dev->stats.
-> 
-> Discovered by compiling an x86_64 allyesconfig kernel with Clang's
-> -Wimplicit-int-enum-cast and verified by code inspection of
-> lan966x_ptp_txtstamp_request(), lan966x_port_xmit(), and
-> dev_xmit_complete(); Gemini assisted with auditing the warning and
-> drafting the patch and commit message. The issue was not triggered at
-> runtime and the fix is compile-tested only (LLVM=1 W=1 -Werror) because
-> Microchip LAN966x hardware is not available.
-> 
-> Fixes: 77eecf25bd9d ("net: lan966x: Update extraction/injection for timestamping")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
-> 
-> Notes:
->      v2:
->        - Use dev_core_stats_tx_dropped_inc(dev) instead of
->          dev->stats.tx_dropped++ so software drops are visible alongside
->          lan966x_stats_get() (Sashiko AI review, Daniel Machon).
->        - Drop the netdev_tx_t ret cleanup for fdma_xmit/lan966x_port_ifh_xmit
->          so Daniel can carry it in his upcoming PTP TX series (Daniel Machon).
->      
->      v1: https://lore.kernel.org/r/20261119170729.1524516-1-irogers@google.com
-> 
->   drivers/net/ethernet/microchip/lan966x/lan966x_main.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
-> index b8696fc7e9b9..d0cc10cc0507 100644
-> --- a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
-> +++ b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
-> @@ -404,8 +404,11 @@ static netdev_tx_t lan966x_port_xmit(struct sk_buff *skb,
->   
->   	if (port->lan966x->ptp && skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) {
->   		err = lan966x_ptp_txtstamp_request(port, skb);
-> -		if (err)
-> -			return err;
-> +		if (err) {
-> +			dev_kfree_skb_any(skb);
-> +			dev_core_stats_tx_dropped_inc(dev);
-> +			return NETDEV_TX_OK;
-> +		}
->   
->   		lan966x_ifh_set_rew_op(ifh, LAN966X_SKB_CB(skb)->rew_op);
->   		lan966x_ifh_set_oam_type(ifh, LAN966X_SKB_CB(skb)->pdu_type);
++CC Andrew
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+On 11/24/26 10:35 AM, Vineet Gupta wrote:
+> On 11/17/26 2:08 PM, Vineet Gupta wrote:
+>> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+>> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+>> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+>> declaration specifier position on the variable's own type.
+>>
+>> arch/x86/include/asm/processor.h has
+>>
+>> 	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+>>
+>> which an x86 defconfig preprocesses to
+>>
+>> 	extern __seg_gs __attribute__((btf_type_tag("percpu")))
+>> 	__attribute__((section(".data..percpu" "..read_mostly")))
+>> 	__typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> and GCC warns:
+>>
+>> 	processor.h:232:36: warning: ignoring attributes applied to
+>> 	'struct cpuinfo_x86' after definition [-Wattributes]
+>>
+>> which -Werror turns into a build failure.
+>>
+>> The compiler is right to object to a type tag on the aggregate, and the
+>> issue is fundamental: every variant of an aggregate shares one DIE, so
+>> there is nowhere to put it. clang drops it silently and GCC warns.
+>>
+>> The tag is meant to record that a pointer points to per-cpu memory, and
+>> cpu_info is not a pointer.
+>>
+>> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+>> the tag to the pointee, so
+>>
+>> 	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+>>
+>> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+>> is the other way round: hrtimer_running lives in per-cpu memory and
+>> points at ordinary memory, while that record says it is an ordinary
+>> pointer to per-cpu memory. clang emits no tag there at all.
+>>
+>> Add __percpu_var, which skips the btf tag (__percpu under sparse) and
+>> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
+>>
+>> 	extern __seg_gs
+>> 	__attribute__((section(".data..percpu" "..read_mostly")))
+>> 	__typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
+>>
+>> Before this patch the tag also qualified the variable's type, so &var
+>> had type "T __percpu *", and a pointer does have a DIE of its own:
+>> pahole emitted PTR -> TYPE_TAG 'percpu' -> T for each one.
+>> this_cpu_ptr(&var) is that shape, and that is where the records came
+>> from.
+>>
+>> Those are the records an x86 defconfig built with clang loses: 280 BTF
+>> types, 140 TYPE_TAG and the 140 pointers carrying them, with .BTF
+>> shrinking by 3360 bytes. They are the derived pointers -- clang never
+>> recorded the declarations themselves. None of them were reachable: a
+>> record points at a type only if something is declared with it, and
+>> nothing is declared with these. The 803 places that do declare a
+>> "T __percpu *" keep theirs -- the 110 tagged pointers that something
+>> references are the same before and after. .text is byte-identical.
+>>
+>> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
+> If this patch is OK can someone pick this up please. I'm not sure what
+> subsys?
+
+Hi Andrew,
+
+Looking it the git log of the percpu header, can this be routed via mm tree.
+
+Thx,
+-Vineet
+
+>> ---
+>> Changes in v2:
+>>    - Dropped the "message is confusing" sentence: GCC's "after definition"
+>>      refers to the definition of struct cpuinfo_x86, not to the declaration
+>>      of cpu_info, so the message is accurate (Chris Down).
+>>    - Dropped 2/2, "local_lock: do not put btf_type_tag on the lock guard
+>>      type". Only the tag on the typedef generates a warning, and that
+>>      needs a GCC fix [1] anyway. The pointer usage "T __percpu *" is fine
+>>      (Chris Down).
+>>    - Rebased onto v7.4-rc2.
+>>
+>> RFC: https://lore.kernel.org/r/20261110012235.1024461-1-vineet.gupta@linux.dev/
+>>
+>> [1] https://inbox.sourceware.org/gcc-patches/20261112191815.884167-1-vineet.gupta@linux.dev/
+>>
+>>    include/linux/compiler_types.h | 8 ++++++++
+>>    include/linux/percpu-defs.h    | 2 +-
+>>    2 files changed, 9 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
+>> index c5921f139007..b250d6870324 100644
+>> --- a/include/linux/compiler_types.h
+>> +++ b/include/linux/compiler_types.h
+>> @@ -50,6 +50,7 @@
+>>    # define __user		__attribute__((noderef, address_space(__user)))
+>>    # define __iomem	__attribute__((noderef, address_space(__iomem)))
+>>    # define __percpu	__attribute__((noderef, address_space(__percpu)))
+>> +# define __percpu_var	__percpu
+>>    # define __rcu		__attribute__((noderef, address_space(__rcu)))
+>>    static inline void __chk_user_ptr(const volatile void __user *ptr) { }
+>>    static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
+>> @@ -68,7 +69,14 @@ static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
+>>    #  define __user	BTF_TYPE_TAG(user)
+>>    # endif
+>>    # define __iomem
+>> +/*
+>> + * btf_type_tag records "points to per-cpu memory", so it belongs on the
+>> + * pointer spelling only. Declaring the per-cpu variable itself puts the tag
+>> + * in declaration specifier position, where clang drops it and GCC attaches it
+>> + * to the wrong type, so __percpu_var leaves it out.
+>> + */
+>>    # define __percpu	__percpu_qual BTF_TYPE_TAG(percpu)
+>> +# define __percpu_var	__percpu_qual
+>>    # define __rcu		BTF_TYPE_TAG(rcu)
+>>    
+>>    # define __chk_user_ptr(x)	(void)0
+>> diff --git a/include/linux/percpu-defs.h b/include/linux/percpu-defs.h
+>> index dbe3267a0a13..f53fc430aaad 100644
+>> --- a/include/linux/percpu-defs.h
+>> +++ b/include/linux/percpu-defs.h
+>> @@ -45,7 +45,7 @@
+>>     * that section.
+>>     */
+>>    #define __PCPU_ATTRS(sec)						\
+>> -	__percpu __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
+>> +	__percpu_var __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
+>>    	PER_CPU_ATTRIBUTES
+>>    
+>>    #define __PCPU_DUMMY_ATTRS						\
+
