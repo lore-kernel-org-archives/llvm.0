@@ -1,110 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176408;
-	b=r9Mw43gH6HixY7Wiu8p/xO8uKrpprCu2hSZYUF6VZDM4netewmiux23Mtp9BjnGZJVd+
-	 6Pi8nyPlb5fMrN5dlXOUVz9RENBQ6JX5eBo9Hc5p2L+Z7nxdS9chwM+w2Yg3DA0vNUX4f
-	 TYhgcXoBphxEigr7o3jZbv3DT8bJtP7rzpYJ/nj68kDH+W4Q4XZKOM5zoaVjSP+l/Kctw
-	 hq/gPMgHexKCuIsdf8t5tEoCazTDTrgfsaOJKxbXTPGP+1rJho1f/uN/joYqLAwFsRZjQ
-	 T10SNTXUeqy6m2nya0mbZAaslSLP0Vl5JJJ5y84L6rMvvnpVb0TDQt99RQWQykcIF9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176408;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
-	b=A/N1Ejv3ebBOyEMxFvLNb0+DoSjrsh+x/nzpN0nzcOaOzBoEV9bPydhSv/wwd7Df9tsM
-	 H722MN+WUIMeg3DOotQVO25m9b+FTAeCiZYzqL69NhGzfzdmsHUveFMbBWuXzBOsjYEkJ
-	 I85tO+IVeH5rsHZiOlll+w2uAcwtIRggiQC014sLf1JVdVxh9WlAW1bc5Je5vsSgLdl6H
-	 /mytNCITLkeKF3rU8y063kh7trhB61LRBGl8t/EEjiLLnXQBdhH80tzPXaJ9pZv8iL4uW
-	 ts7E1p3H0QisP/9Yze+1FTf5ve4BEzpFc3Htk6DhogS4l4O7NEr3YvlpQZeokt/vIAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hT8dED6J;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xc5TC+GJ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.97
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796177884;
+	b=SbegRISNEZDSiX73OFcvBre3oc1Kvr6x9VajaBD33tH5fHRX5AcRhC4P7o5XVvSPDPCh
+	 6YGdhzvl3Rt6fDJ+xy494wnmA1fBx6Iwr1SbC/oiHtwAF57Q8Hn2J2YVVKesM43a3aml2
+	 4Jrd8fwz3sGsxYZs6uyHMrjWMEuY0E1+n++CjC2scRxggCYi5bCBEFZq2jFIW9TluP8HZ
+	 iCX6dOPZ2pcfNgrPnrZIsattkRb/locL46SrWVh6/JL5dy/xSS6rbpuRaz+5kqT6Y6KUg
+	 QAEtFIPtqoZJ06HF81UJCl34fOj6XNQepadveKbMF1LFYrlsJBJbOgaCUFOV5Z8EK/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177884;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=9UoIObrkxbowtsrleZ7bljucRzrehOmJv/wZDrFeSE8=;
+	b=4co8o0R5kMg63V9aITCOCfGEJgqFeZ/zvrW20wd9A9sAVLWQ1q1TwOniTaGiZHnBrGZg
+	 NOmUUZw0sOkVq8oojBA3LCvgU9U2UERXntkNYPp+s/w1Oj+WZqZv6ZV3huq8my9bmkFSc
+	 65jct/pdjSEprC3lllBeusjXRRxav3yLuubcHiPZUtVSA7fhzKjFzYs6PpFID3pZGVjQ2
+	 qmGaV4tH1dCNX1ns+guwFt7Aem4rJDeUk92H3VM/qCzeXmEYGEfsMsLEgvTVr8jpmxPxV
+	 Sk5x0c3XkxG6ohZc6+FUT29dnTcvDGlJE3hBS9WrpVW33JHyxOhO9giNpC7cS249IFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=OuA6uP8T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.97
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022097.outbound.protection.outlook.com [52.101.126.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BC4606A32A
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 01:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BC4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B603606A32A
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 02:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B603606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hT8dED6J;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xc5TC+GJ
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NV7u32856205
-	for <llvm@lists.linux.dev>; Wed, 2 Dec 2026 01:53:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=; b=hT8dED6JjSWp9gdP
-	N+VlX+5DrXYYqWSAZMDFaDNC7ms0tYW4Gxf5DuFUmnje14NCarLKUbAjgblRT0lt
-	lz9koYRNy5v0SmTLpekt6CqjRwHkUVVFWGba/LXu49C1zGVDerR1xSI6u6HyKOyS
-	WIixq36EEmTHfU71am8Ur0kQkECayIuj+H/p95xocHShVCL0fD3OVWpKgnQmqtuA
-	iovzil0epndMcxebhcKhIiGP3xazgUG9tv/EQq9IVlspeRvX/tTASdCiV065lKt0
-	Dn44S2tTc1vz9qI/dpapY3+i0HQlY7ReMYd0tRuq1rguxl3xCCgCqouDGFrcN0xO
-	i2Rx7g==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9h4v8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 01:53:26 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b69b8c6dd5so12321460b3a.3
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 17:53:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796176406; x=1796781206; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
-        b=Xc5TC+GJg3APZ3MWBMk1fF3fN3qseISM5kGk9nmrT1OZKcA0ngeupn40tt5dyTuhZ8
-         nnYnMDxYGKnzje9j+LeSSM42YVzF/JLJvwoYWMJbX69LspPcrXYC+9sD3W8zUxY2Q1AR
-         dgBJ3vSDP7iDk00tzKcYtz3pDEAqMp6mKbixDkByYveJWd7SQqliBl587d74mSqVMvaw
-         qibLaePHMsKdsJ4cmgiBobu/GO4TavMB+97u6j3Vv3IVwMRGYwKue0N++MpU0NREswAE
-         yVsVgTNYNQEDxj37NE6K+smTpKamtoHLNZccK8MmZFcvl92/D554En0khk/gQk+0u5iS
-         92WQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796176406; x=1796781206;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
-        b=AIlU4k5DEj/BBaKOdmimu1xTLgj85fUyz2WMOx7dTfE5OZbbTCTBjXGTT3YD79DYQO
-         DmSY+wcbG8VfRfNTdQndPdUxq2GdiFfjlsKVChuals0hlNIHCCh6Esh2zMN6xXSLBXCQ
-         a2hBgoRGQHc+o+sTp51RGVOwJuUoPEVg57fhI0qoN9OZmW2i7uo4s8ggvipYOvoIhyiQ
-         M/fTrpCRF09/sgK5Le1PaOYAdakoCIsUyLAUnwx1x72C9RhsNMes5EA8rtZLjbF9KHl2
-         Tq0vW7e6ucQBT6gNtsEvm9CW9IBqIVFv5bQ+A8fRuhmlsAYRKTOGg8+PQVMVXftAHaoE
-         bgmw==
-X-Forwarded-Encrypted: i=1; AL+hErFnNNmIaPjEzHXNdJkGu0nwhE49CklT9brQsw32E0EneCWlsf3wagBF6kfgkMJBu9S/zGgU@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vZMIEmj+AcPe/Di/jTFvCih9QlS3G0VxZTKJxzc5xD/yT6EJw
-	k8NG1JbMyRZ0obfAvB/ZbAKUn8NMPY8Saq0QHZZX3FYCFYjBQQbVu/UyAJXaFmxG0M9VTguEmVs
-	TPLTFEoerogSJ6w9ZIZVpkkf+Q5cMwW5Nyta1p3P3VLUz1KW957UTIsvF
-X-Gm-Gg: AZFdTZdW/yK3moNpZ8DexScgN09So7oRSdhYSFAxIiNvzCUk7Xu99FFI5RR7IyUn6Oi
-	y8vE8rIbQ4yYRfMvUwNxzcccQa1BqEIJ0mdVEPNNRdqJYdkgzGjaxvKnt7/dm+bKSnIY/37wLFf
-	6k0y8GvqlkeZhdyWGz0JUTODyBfvTH0knHK8cQajAwn4IXdhc67AJzyTQss8CozYy6Sy9nDM7Pq
-	2iGN50UGl3IRU96PL+U82itlD+iOBkM0q3OdPl3as9cqVX8CNIbYe+0XMgIfkc26jXWjeEOW1aI
-	vbovfr0uZ3hCwh6rRIhVX802Uj4kNt4hFPn27uJYq4rG5kRHVYFL6I6h54YfW0gqLF+XvedgBgP
-	fs47xY70MuCuCfUqbzwc1Sieui7lSCte14ukQ+MIf4PgYGDAk0iVakWC7fpGZ9IHu4oiLMVxErB
-	xB4toN8jcreY5qmbLK+kt78jE5PaFVSDeODhz6MpSMtAM=
-X-Received: by 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43466984637.22.1796176405650;
-        Tue, 01 Dec 2026 17:53:25 -0800 (PST)
-X-Received: by 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43466953637.22.1796176405006;
-        Tue, 01 Dec 2026 17:53:25 -0800 (PST)
-Received: from [10.133.33.61] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm21236618b3a.7.2026.12.01.17.53.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 17:53:24 -0800 (PST)
-Message-ID: <833718a6-b964-45a2-9e69-acf98bd24de6@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 09:53:19 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=OuA6uP8T
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yWUujRIxysvcNjvJE2YgoWHW1BCpTWFbCR7nMLrB1+omU+2ZhkbRglRpSVdkq1lt2VXm/gTXDvyyyDEs3e5drokHxHX8YimG850L+kyxmJLF1yoCtTu0OIUpYWjsG5Ms6VhbsbEqziG5R570vATEFvGBDt4u5bVJ8mVlnt0Mi74N4v0QIY23QRzI4vjn4uVfo+sN1x6JGn3R85Q8TMiotacgw0ffdI0j70OEfnHrgUoDT34Mgr48m7CIdxjr0y/11bG9lHdV/Al1YBlw1FkX98ybW5OuNls+U8ldkdCCZcSkNRT5ALV9D/Dr2Avi8RTv3cceBjFr6/04+T1Ldi7iYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9UoIObrkxbowtsrleZ7bljucRzrehOmJv/wZDrFeSE8=;
+ b=m5/koePCrXqZr0fI8tvFTrQq5W9FH84Ut0Dlf7Ijx4ZY8qd+DGwQsTqwZ+VURcaf0YghEoYJGOBy/ivx39BaRXyck8q4GykPTmTTTUiJT6JQhsBr11fokTL+OrnD3ZjWQxSXwiyhaFz1ElhKNxm3kzXcML991oOmuz4YhIJmxuxbGmxgR+o2jriCUYYO2t27z6BQxuYruZFsnTt6MeXrKNUHWvqPp3CIur0x5UTmNcZ71/0PbJJDixH1WC+DY3o/8gPltavTtKVDaqPl6NIzkcZo4SQTa8YfGfucPI2jAUwSWGC8vte+e1/lxpAJEeUbP1Jn53WtTcsIdva5JzrMxw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=9UoIObrkxbowtsrleZ7bljucRzrehOmJv/wZDrFeSE8=;
+ b=OuA6uP8TEZyuYhOGg+OgLvJ0/WKq2ubfQ9VNnd9UX8FYSIL8Fx1NEsg9D0tiUuUjy7bLrjOKcU9lhEIX2HRiPm9pAAEMtHYrclZD2hOaRjpf/vqE4wEA7MTAiLmvUE39BShMn0zAmJ+S4mYtpUnMM6CGnd3GDucAs2D438uugyATe03buc3idvJE8bJnmqzVHs0deLfVBc7RrrTmYP0y/Khx0TbIU8QCGlXcZahD8iT+FowHkmJZHhGxHvg6SfbZb9XRfSHogWHnD5pSiXd/0BPBPpu6uxYvs+HR21LlxEEZu6jx6iOtzyl8+VULiJIHST973zrct4FYP+KOZRcaoA==
+Received: from SI6PR03MB8611.apcprd03.prod.outlook.com (2603:1096:4:247::8) by
+ TYZPR03MB8616.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 2 Dec 2026
+ 02:17:58 +0000
+Received: from SI6PR03MB8611.apcprd03.prod.outlook.com
+ ([fe80::c168:6203:172e:2498]) by SI6PR03MB8611.apcprd03.prod.outlook.com
+ ([fe80::c168:6203:172e:2498%4]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 02:17:57 +0000
+Message-ID: <f1b7eed8-025d-4885-bcc3-9b166c2f1313@amlogic.com>
+Date: Wed, 2 Dec 2026 10:17:52 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: amlogic: c3-mipi-csi2: clear csi->src_pad on error
+ in enable_streams()
+To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, irogers@google.com
+References: <20261120192432.2873409-1-elkin@google.com>
+Content-Language: en-US
+From: Keke Li <keke.li@amlogic.com>
+In-Reply-To: <20261120192432.2873409-1-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TP0P295CA0060.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:3::15) To SI6PR03MB8611.apcprd03.prod.outlook.com
+ (2603:1096:4:247::8)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -114,199 +94,118 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next v4 00/14] wifi: ath12k: add initial Wi-Fi 8
- support for QCN9575
-To: Madhavan Ganesan <madhavan.ganesan@oss.qualcomm.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Jeff Johnson <jjohnson@kernel.org>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling
- <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>
-Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
-        ath12k@lists.infradead.org, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-References: <20261124-wifi8_qcn9575_bringup-v4-0-1f5b87ece6a3@oss.qualcomm.com>
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261124-wifi8_qcn9575_bringup-v4-0-1f5b87ece6a3@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: -BxaRAYhHvRDUEticX-z9hieLG4ER_CX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNyBTYWx0ZWRfX1STJ1Atigkaw
- dMe463pvvFJU0necEUHnjI2DaNKNyxU1For20XXYMjvCbOnij742XJPf7QjYDzteT2UKGYG7fnF
- 0daxzBizxAZOxDMvPMyFJFt5Iopn1Q8=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0f7a16 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=stkexhm8AAAA:8 a=VwQbUJbxAAAA:8
- a=1XWaLZrsAAAA:8 a=JfrnYn6hAAAA:8 a=BwtDmdOm_RcmM6cCN5sA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=FO4_E8m0qiDe52t0p3_H:22 a=pIW3pCRaVxJDc-hWtpF8:22
- a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-ORIG-GUID: -BxaRAYhHvRDUEticX-z9hieLG4ER_CX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNyBTYWx0ZWRfXy/ckzD9NZSk5
- iqAEJ3SiANMrjZJu91WkRq8CbNUkNU8hjbWDuTsUN7p4gQ21CTNadXQNB4rxqByTU61mp8zFZrS
- JcpBAiUAj5p+Ie1LNCB7akkhwAA6tzIADRQablVz4VWP9VXOckgjNkV9L0VCni3owZpHmy4EgZm
- TMAA1IxtHqayFlJaOiobSyM9aKM3cKllCJujkswJMumnXCtNp/pPz9tcqSJDVfvK1qmPcnwpYGM
- 7JujCXZ0A32wP0FB7UUgX5688GLPCNohG8zi2RIiYbglEzQPEawk3jLs+BynyfAHR3eONg6qNCA
- WI3V92knGBSR7FpJ5EAxAoYGmk/ZsiJRN6RvQQyUlUX+kkjCwzY7vT2MP41tOL0/BnAjULmf897
- BIl0bj7mmgmpM77rAOzNqRV/tHlMjTjPQ5ZA7XlA6AODsRvypuzmZVsOHJn0zrWbnAwqk2qcsjk
- 69V3LgPZ5pD+8RSdIow==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1011 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020007
+X-MS-TrafficTypeDiagnostic: SI6PR03MB8611:EE_|TYZPR03MB8616:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 061f66bd-53d5-435d-a8aa-e131c361023a
+request-id: 05173f81-bee6-4674-b680-08df501a7b25
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	d/wfPpPDdOUBOU6wMgqiC9o6P2gOtSkuPeFZzFyeQLrujh/ih2P1GM+04YytCiP8yuPg7bexw+vI6M5PkzvxwaZa/bqKIcRvczbj9jCLBOzxY5XNoqrlNC9i7JVfEG71Yd8VVl1S+h5K8iZuVW23xXG3heONBkqzXPS/RTrx8n1HGUXQTA7wMMl0xC+jBC2zss4tIyegwvErjLUsnoGgdrKcAKdxqsmUoMxaomGwKp9afayLRLw5fCz6Fc8f7Ptj52Ojfdk3PvD7CLJi6+IA7qTzMZgBI+6lId8AE++CCdHQALee9paUrPfTvJesEcuXi9LOh6WEKHCvLhdaDAhIFCWCnFbZzDwikiPc2CT+V1RVD3nDfsRLJX4Tytb9+gjEhRI5Igd6VGJn2rUWon34VCKLF57T4m14SckB+Nvu0j+2br2TLKippTXu2JJtRHcpY7mw/J0ZTfxII2aI1PGLn+DvrOmRRlNuQRKavGJV4bmcFQ+R9S68P+TeWilxrGgnbQPE+YZ0ofaIZJWNSRCZxicSpbAKzMMNPijFogZLHKEeLHKlfj1JPyW1pTkRw3LPyLPfSkQKLiQoRd5l98V/Kq9N4TYbwm7yQ4Mfer6/AKWb1zJHje8nJQXCW48QJbYxKkZFCNmUZMGaySenZNZ6Wh5U2tzt6Ya7jaNHEciXhCk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006)(5023799004);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WVlwMkxxTUhhbnpyVWhPVUVDRHc2Uks4QzIrTXJrOUNEeVlqMzZ6RkVKMjdn?=
+ =?utf-8?B?U1ZrZEhPQzV2R2Y4SUR6bVAvaXBkazAzQitEWUlGZEFZU0gyZi93QTJ4Zkky?=
+ =?utf-8?B?R0w1NllqRjZIeHI0K0hUQjVrMUdtRy9JTldvc0pOekF2U3I1SHlWakdRV29B?=
+ =?utf-8?B?UW1lQkcxTmhaaHRpS29SWGlZUjRtY0pIRHEwK24wVGxzc3VqbDROeEdVWC9E?=
+ =?utf-8?B?Sk9VRVkzWXREdFhjbE5UWXNEeWt3WEk0T3k5Qm9PT2NCYXFjeFBIS05uTkZJ?=
+ =?utf-8?B?ZitxV1JaOWRQdGVEVHJYNnB6VjlzZUs2YTJRRTJ2YXIyNDhXdGxSWE9vanJ4?=
+ =?utf-8?B?V0Nod04zVlN1QkV0OVNVajNzT3BlSFZJMTNNYTIvS0x5Z1A4OUhrUHh4ekdU?=
+ =?utf-8?B?SGtrbDloNVBWTldEMjladk9lVEh3WDVjUzRIUWFFSm55cExKdkZNUG1FcXBJ?=
+ =?utf-8?B?SFhSbm8vTkJmblFvTzdST1RwdU5CcFpraWU0aE4xZkt0Vngyc2Znczh1NG9S?=
+ =?utf-8?B?c1dTQnY0b2N2TkV0T2pBMG5PaHI5ZW4vK0l0Um9pa3hhRExIUHg3R0w0UTJO?=
+ =?utf-8?B?TFIzeXJFQUl6T29nTUhLRitIMGhENTdaZVNBalR3N1doNnpqTndrR2NobWt2?=
+ =?utf-8?B?cWw4UDhtZnhIUmUwV1RmM1hDNXBDa2Z1QlkwTVdzUTEyTjZKYVI0N2VHSDFt?=
+ =?utf-8?B?aml5amhoM3BvZjhQUnZqd3p3bEtsUVFTQUJmaWR4dVM5N1g0aDNQdUprM05K?=
+ =?utf-8?B?SFJaWHViVzBZSjZ3Y0VPK3NSS3lmUmw2OFVXTWpNaUl0OW9JNHh1Q0JSdVpX?=
+ =?utf-8?B?ZlQ1bndrTlRyTDF1NmlLeGtBSS9sS0lZQzc3OW41S3BRR2hlMDUwNmt5YnRw?=
+ =?utf-8?B?OWZlSWFlT3ZQdEFFTnpQRlBuL2RiMWlyM2xQK2dnYXRlWmMvQ1c3UllScURu?=
+ =?utf-8?B?bHdzWmJzUk8vdnlrenNycHJyWjJQSkszbHRTNWx2TVUxbHVyemtTVkREYlhK?=
+ =?utf-8?B?d25NbFNvVmF5VVBwQnFYcVJTNVo5WWdjTWZ6bXU3SGdoZEEvSXpVakxIQnBp?=
+ =?utf-8?B?OC8xU3hNd2s0TzYxcTQrZU8zaE9tcG02V1kvMVY0SlFxb2ErUnVpZTFwSitw?=
+ =?utf-8?B?T0lVdXJZV2tPTU9oYWJJYWZDSG5BbDdPUXgyMmdxOXcrUHBWRFJmNGQ2Ukxx?=
+ =?utf-8?B?RVdMNnVBS29XWThXa3NsekpVNnlZeG5abXB2MDNnRXZ3V3lrYkRyR2c1cGtX?=
+ =?utf-8?B?RlNVQlBvQkJWdmNlUHM4MDlXMUpSbjd2NFFRVk11dkE4alJ1T2hlTG5TN3JM?=
+ =?utf-8?B?MmpFUWNDTUZPd3FvaWw2VktTelJNQVF6dVJ5blR4N1NFeXBxMTZRU3dBSFo5?=
+ =?utf-8?B?czdCbGdkTDlzSEpCVVFtN0h6WG9QSmZ0TkM0MEk4UWlwVlVwRHFHVXVEZkpP?=
+ =?utf-8?B?OGc2NWE5TTNxN2hmMjI3MTVVZ0sza0FrNndmYndNR1dTSFd0amwrZGFwSWJw?=
+ =?utf-8?B?Q1V2QjB4WGF2dmtrTzU1OHNzZG5hdnQvYWZZbWVnVUNBTm1wT2d0RmdRU2ho?=
+ =?utf-8?B?WjRuSUF4MmVGWDhUYmZjeUkxV2ZxT2t6M2dsV1pRdURZWXIzaHMxTUl2ZG5k?=
+ =?utf-8?B?OHc4eS84UGVZSjArTTFVV1d0ZmFqSTl3NFRVcVJQVk1weEN6cjlJQkxzK3VM?=
+ =?utf-8?B?bGxBK1VHTG1FUllpT1QzSnZhQnMrSEw5bnBQQ2hiOFBtQXBZNS9VRHA3VFRD?=
+ =?utf-8?B?LzkzSk05ZHFQb1hnYTZNWjRRTjhzMXQ2T0RlVi9tMmk1K0dUOEJ4VXk1Z05R?=
+ =?utf-8?B?YThzL2pmR0NFcjZLd2x3aTVoY3owbHpFekNsMmZqRmVnZlBlZ240UHpvR1BF?=
+ =?utf-8?B?S3E4US93SVI4TFJKbVdjb25HWXkxMGxvTE1OUHVSY21lNFRla3laaHFVaUdY?=
+ =?utf-8?B?WDVGY2RlM2RXUlFNZjNwNUN3TDlHQ09Mc1ROS0ZDNmR5YWo5cnBOaXFPNzlt?=
+ =?utf-8?B?MTNnUmlTem1pM0tndC9LRExEMk5VSUdTL3pOdU1NS1J2WXpvYkd2RzVLZnBR?=
+ =?utf-8?B?NzJEWTFVeEJUcDN4dGozV0szbXdwY2tGbGxqNHZ5TXJWaTE1dnN1dmZvWFI4?=
+ =?utf-8?B?V2VhekVXSWNtcXl4alRoRlR3cjUxS0pMNHcrOUxaSmJHbGtYYzVZRW1MY1pU?=
+ =?utf-8?B?MXZLaW9CTVd2eTZyRmpNQkFWVy8rN3F0ZzYrWHZjUlIwQmlmejFjUi9kcXE0?=
+ =?utf-8?B?ZnZCcFdMTkFwbGUzTU1pVTA5cHQ2V2dYbzRJdjVvVzBpWFZrc0tDbGc0RCs0?=
+ =?utf-8?B?VWw3R0M0ZXJWZld0SGErMWg0UHJOc3B2OU5ySk9GY0RJVTRaQTVFZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05173f81-bee6-4674-b680-08df501a7b25
+X-MS-Exchange-CrossTenant-AuthSource: SI6PR03MB8611.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 02:17:57.7451
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BeLqHR7KVf88rdV9Uog5K0wmR7IXIfPAxq0njTqcjmkG4qTB9BGJ3QyyQ+1oz0sFpJuf8pW7tEIVaFOECf7TSw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB8616
 
+Hi Elkin,
 
+Thanks for your patch.
 
-On 11/25/2026 12:43 AM, Madhavan Ganesan wrote:
-> QCN9575 is a Wi-Fi 8 (802.11bn) PCIe target that represents a new
-> hardware family distinct from the existing Wi-Fi 7 devices (QCN9274,
-> IPQ5424). It supports 2.4 GHz, 5 GHz, and 6 GHz bands across upto two
-> radios.
-> 
-> This series adds the initial bring-up scaffolding needed to register
-> QCN9575 with the ath12k driver. No protocol-level 802.11bn features are
-> enabled yet; the goal is to establish a functional base with the new
-> ATH12K_DEVICE_FAMILY_WIFI8 family tag and a dedicated wifi8/ subdirectory
-> that follow-up series can build on.
-> 
-> Patch 1 moves the PCI window register constants from pci.c into
-> per-device structures, so Wi-Fi 7 and Wi-Fi 8 can each define
-> independent window layouts instead of sharing one fixed set of
-> constants.
-> 
-> Patches 2 and 3 extend the shared QMI layer: a larger WLAN config
-> message to describe the CE and service pipe count QCN9575 requires,
-> and support for downloading an extended firmware binary.
-> 
-> Patches 4 through 12 introduce the wifi8/ subdirectory with its own
-> Makefile, followed by the hardware scaffolding: hw_params, HAL
-> register table, HAL ops and descriptors, unified firmware image
-> support, MHI channel/event config, CE and service pipe map, WMI
-> resource config, and hw ops.
-> 
-> The final two patches integrate QCN9575 into the driver: a mac80211
-> ops skeleton is added and hooked in, and the series closes with the
-> Wi-Fi 8 PCI driver scaffolding. QCN9575's device ID is intentionally
-> left out of the PCI id table in this series, so the module builds and
-> links cleanly but no physical device can match and probe; the id
-> table entry lands in the follow-up CP/DP series once the device is
-> actually functional.
-> 
-> Each patch compiles and links cleanly on its own; where follow-up
-> patches fill in callbacks, stubs are used to keep the tree
-> bisect-safe.
-> 
-> This series has been boot-validated on internal firmware version
-> WLAN.WBO.1.0-01410-QCAHKSWPL_SILICONZ-1 together with the remaining
-> Wi-Fi 8 enablement patches (CP, DP setup, MAC datapath) that complete
-> device bring-up; those patches will be posted as a follow-up series.
-> 
-> In addition, each ath12k driver patch contains Tested-on: tags for
-> existing platforms where it was verified that there are no
-> regressions.
-> 
+On 11/21/26 03:24, Elkin Cruz wrote:
+> [You don't often get email from elkin@google.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> When media_pad_remote_pad_unique() fails in c3_mipi_csi_enable_streams(),
+> csi->src_pad is left holding an ERR_PTR() value. Subsequent calls such
+> as c3_mipi_csi_disable_streams() can then dereference the poisoned
+> struct member.
+>
+> Reset csi->src_pad to NULL before returning -EPIPE.
+>
+> Fixes: b63ef604a28d ("media: platform: Add C3 MIPI CSI-2 driver")
+> Signed-off-by: Elkin Cruz <elkin@google.com>
 > ---
-> Changes in v4:
-> - Dropped patch "dt-bindings: net: wireless: add ath12k wifi device
->   QCN9575" per Krzysztof's review comment.
-> - Link to v3: https://patch.msgid.link/20261118-wifi8_qcn9575_bringup-v3-0-9875d2a3953f@oss.qualcomm.com
-> 
-> Changes in v3:
-> - Replaced u32_replace_bits() with a plain AND/OR in "refactor PCI window selection to per-device layout" to fix a build failure.
-> - Link to v2: https://patch.msgid.link/20261118-wifi8_qcn9575_bringup-v2-0-d81a3046290e@oss.qualcomm.com
-> 
-> Changes in v2:
-> - Addressed sashiko's review comments in patch "refactor PCI window selection to per-device layout"
-> - Link to v1: https://patch.msgid.link/20261112-wifi8_qcn9575_bringup-v1-0-3f30fbc2bb69@oss.qualcomm.com
-> 
-> To: Johannes Berg <johannes@sipsolutions.net>
-> To: Rob Herring <robh@kernel.org>
-> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> To: Conor Dooley <conor+dt@kernel.org>
-> To: Jeff Johnson <jjohnson@kernel.org>
-> To: Nathan Chancellor <nathan@kernel.org>
-> To: Nick Desaulniers <ndesaulniers@google.com>
-> To: Bill Wendling <morbo@google.com>
-> To: Justin Stitt <justinstitt@google.com>
-> Cc: linux-wireless@vger.kernel.org
-> Cc: devicetree@vger.kernel.org
-> Cc: ath12k@lists.infradead.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: llvm@lists.linux.dev
->  
-> ---
-> Madhavan Ganesan (14):
->       wifi: ath12k: refactor PCI window selection to per-device layout
->       wifi: ath12k: add extended QMI WLAN cfg for CE and service pipes
->       wifi: ath12k: add QMI support for extended firmware binary download
->       wifi: ath12k: add Wi-Fi 8 directory and base module scaffolding
->       wifi: ath12k: add initial Wi-Fi 8 hw params and init helper for QCN9575
->       wifi: ath12k: add Wi-Fi 8 HAL register table and hal init hook for QCN9575
->       wifi: ath12k: add Wi-Fi 8 HAL ops and descriptor definitions for QCN9575
->       wifi: ath12k: add unified firmware image support for QCN9575
->       wifi: ath12k: add Wi-Fi 8 MHI config for QCN9575
->       wifi: ath12k: add Wi-Fi 8 CE config and service pipe map for QCN9575
->       wifi: ath12k: add Wi-Fi 8 WMI init for QCN9575
->       wifi: ath12k: add Wi-Fi 8 hw ops for QCN9575
->       wifi: ath12k: add and hook Wi-Fi 8 mac80211 ops skeleton for QCN9575
->       wifi: ath12k: add Wi-Fi 8 PCI driver scaffolding for QCN9575
->  
->  drivers/net/wireless/ath/ath12k/Makefile           |   1 +
->  drivers/net/wireless/ath/ath12k/ahb.h              |   6 +
->  drivers/net/wireless/ath/ath12k/core.h             |   4 +
->  drivers/net/wireless/ath/ath12k/fw.c               |   8 +
->  drivers/net/wireless/ath/ath12k/fw.h               |   1 +
->  drivers/net/wireless/ath/ath12k/hal.h              |  10 +
->  drivers/net/wireless/ath/ath12k/htc.c              |  18 +-
->  drivers/net/wireless/ath/ath12k/htc.h              |   8 +
->  drivers/net/wireless/ath/ath12k/hw.h               |   5 +
->  drivers/net/wireless/ath/ath12k/mhi.c              |   4 +-
->  drivers/net/wireless/ath/ath12k/pci.c              |  46 +-
->  drivers/net/wireless/ath/ath12k/pci.h              |  11 +-
->  drivers/net/wireless/ath/ath12k/pcic.c             |  27 +-
->  drivers/net/wireless/ath/ath12k/qmi.c              | 484 ++++++++++++++++++++-
->  drivers/net/wireless/ath/ath12k/qmi.h              |  73 +++-
->  drivers/net/wireless/ath/ath12k/wifi7/ahb.c        |   6 +
->  drivers/net/wireless/ath/ath12k/wifi7/hal.h        |   9 -
->  drivers/net/wireless/ath/ath12k/wifi7/hw.c         |  14 +
->  drivers/net/wireless/ath/ath12k/wifi7/pci.c        |   4 +
->  drivers/net/wireless/ath/ath12k/wifi7/pci.h        |   8 +
->  drivers/net/wireless/ath/ath12k/wifi8/Makefile     |  10 +
->  drivers/net/wireless/ath/ath12k/wifi8/ce.c         | 404 +++++++++++++++++
->  drivers/net/wireless/ath/ath12k/wifi8/ce.h         |  13 +
->  drivers/net/wireless/ath/ath12k/wifi8/core.c       |  31 ++
->  drivers/net/wireless/ath/ath12k/wifi8/hal.c        | 434 ++++++++++++++++++
->  drivers/net/wireless/ath/ath12k/wifi8/hal.h        | 171 ++++++++
->  drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h   |  88 ++++
->  .../net/wireless/ath/ath12k/wifi8/hal_qcn9575.c    | 124 ++++++
->  .../net/wireless/ath/ath12k/wifi8/hal_qcn9575.h    |  15 +
->  drivers/net/wireless/ath/ath12k/wifi8/hw.c         | 250 +++++++++++
->  drivers/net/wireless/ath/ath12k/wifi8/hw.h         |  14 +
->  drivers/net/wireless/ath/ath12k/wifi8/mhi.c        |  70 +++
->  drivers/net/wireless/ath/ath12k/wifi8/mhi.h        |  10 +
->  drivers/net/wireless/ath/ath12k/wifi8/pci.c        | 105 +++++
->  drivers/net/wireless/ath/ath12k/wifi8/pci.h        |  11 +
->  drivers/net/wireless/ath/ath12k/wifi8/wmi.c        |  57 +++
->  drivers/net/wireless/ath/ath12k/wifi8/wmi.h        |  13 +
->  37 files changed, 2510 insertions(+), 57 deletions(-)
-> ---
-> base-commit: 03b7c601b6e314115015a57061f5b377afe13190
-> change-id: 20261112-wifi8_qcn9575_bringup-a76e76a1361e
-> 
-> 
+> I am trying out a new Clang static analysis linter for ERR_PTR/NULL
+> handling, and it flagged this code as possibly buggy. The findings were triaged
+> and fixed with an AI coding assistant, then checked against linux-next (not
+> runtime-tested on hardware).
+>
+> Thanks,
+> Elkin
 
-Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+I think you are right.
 
+Can you help check other device nodes?
+
+Reviewed-by: Keke Li <keke.li@amlogic.com>
+
+>
+>   drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c | 1 +
+>   1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c b/drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c
+> index b5e59e810e13..c261daef15b3 100644
+> --- a/drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c
+> +++ b/drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c
+> @@ -426,6 +426,7 @@ static int c3_mipi_csi_enable_streams(struct v4l2_subdev *sd,
+>          csi->src_pad = media_pad_remote_pad_unique(sink_pad);
+>          if (IS_ERR(csi->src_pad)) {
+>                  dev_dbg(csi->dev, "Failed to get source pad for MIPI CSI-2\n");
+> +               csi->src_pad = NULL;
+>                  return -EPIPE;
+>          }
+>
+> --
+> 2.56.1.750.gf70dc682cf-goog
+>
