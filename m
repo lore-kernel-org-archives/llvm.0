@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211166;
-	b=q8yt/vt2qNwNE2qdYBJPDrH3ncdRMWTDCXWvm81+ldtws6Q5bEIzLJhWbH7wIsuV4zR9
-	 I9vzERe+A3lUfse3w6IV2syfz1ODY6OGYgn/B5zpx+t0sO4BqHqFsTSksU1vOlydTWEzL
-	 s8YqxE9yxYnKFewrXaq+dmQqbbMbok79lmIvk+GrJ0a8bS/7XWVg/CqNpPfIhehThoGt+
-	 alj7WE50eWTqCHHx/xr9tgoQQ0eJggoajNTcx/LCfPGhDbFWvNKE3PGE/i+AsF4vi751S
-	 690Ylk51RVYaeYojCa4gFipj8FOmte5/y7twXsOsAQT3RYZVjRI8panhTsDdbfrlcBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-	b=q6K1lmzyDRxbZcFa49htvb4iKZrCsMUetHj5XQfjWfyoxNA3qm+KGbYkJ0mi26A4Jkiw
-	 57ZiWiTRZ8d4mFSme0SaiC8RLnGo7jNRom+t3JFwj5ihRomNuPW9aCOUlFhpanH/EPuSG
-	 BNgvfYPezmInmSqhn2RP/+7eJW1MrALXHDSlZV6S++6JKVXdeSYr1QvVAHv7Fhb4apRSg
-	 Dr81p0aQ7qF+BJpFDEg+d3Vzt0thP+SH/JDVrnYcL69zYE1q/TmdPCScmyr91eTU5EACN
-	 Q0D4w3TPkxxjrxexvddYlWl1QHPAhsbMFXiz5BNxqwkgKzG9xYVe2Xic6Hif9Y5BRjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DcJw6+9Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217376;
+	b=SXOnUxl1piKQ0vqLFQKu6PIyPxG6Dn7XWZMxSEgukpMzsZJOeqK54eLY9B00CEplvANv
+	 zOG1FEpx27QKuKcdYoO1u3zNqZhfhL4eBG+2FEu1tA/9zqGOKMkJ1H6PL6f7755J2Qiyt
+	 TOrhF18qC0Pn9QMiDcJtBrULwHXKwi6b4clVjl1iCFhK4B5UEpKULMzBaRx4vwQ6gvHRr
+	 bss3nbPuDRlvpqrkZ0gWyT/n87oXjVwZVK7hZRSb/yuFVDWwglUtv9WNJKx/VsgPa8ntl
+	 KUDxYRiTUkfypf9SdReRd4EmlpJNCvfjUD/i3bRM1KOjBDNy1lG9imv9s0PjOdJMXNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217376;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	b=dUXkywdM0Xo9eh8OSxnxCzG8NZKnugxng2VQmOa49b0S6+ogpX+A30enq8mWHsOEm9S/
+	 94YnSzJ9uerP3p0ZPjKjVtwQ2lpj25PX5UymzI1BNUHOd9IYkbFzEdDqB2uVrVqkJ1d9t
+	 ek3Lou6fYCayuTvkIcwijj5PmlWs4TL/h/sk7r4FnnVMlJB93qg4C2kwUCoM3nvDO3aHm
+	 StB1PKA+qi+7scFIp7OpwvbGfLxRmr4mTeK6shlzwr2nkg7mKC6MeKMfG+OQgPRcaqbtP
+	 lHabKiLSHL5XPI3jKsnd56ws23Ev2E7tHX0B2ylfEk95Yfj+c5xOmIQqwi//CYqZ6fQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D32606A31A
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 11:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36D32606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF342606A31A;
+	Wed,  2 Dec 2026 13:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DcJw6+9Y
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so9930665a12.0
-        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 03:32:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796211165; cv=none;
-        d=google.com; s=arc-20260327;
-        b=meQpbWkjsoIHLJaIp3XVCeeognt7PpWoAAuUMxrUAQuy2AdqQYhshQNLg2BFPs3U/5
-         z2PxHSZSYJui2FuYOSFXSbzTKNiNKZpiWrV3tFmL68bRb1LAr1QLis3YEugAqqMaiQVa
-         3sZG2sBmbpNMVyIeFvaG1PJvrn3QmJ4RIMJYYqui2yLiUA07rMzRaAra1QSVukLcz9lU
-         rRyE4zeyWSAvqBOv9VlpVJR5ytov+yRl+7okJBK0FsZWFPdHYw2cXMd8U7o0RJ2fSpYR
-         EAstBeAnZm1JSfIk2DAaI+EjatfLH9tZB74dJRDYCZy30MYcH7K2iuTAE8baF81FRJLm
-         ftQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-        fh=F1YuJOnGzqQA9w1sAVZRofI0PRzot+TZk4bj76w7ADo=;
-        b=kMsslUXq4Tzc2Rgyk17exyRzIH/mPqye32LInbxcrR7Vy20oZs06Ochj5TWTfWJSSE
-         EAo/nBgYLgqgw5E6r95jZXwi8EsY+JSTBXVSR9cfA/YT2HU8OCCBXIP0RR3g/52+ozXs
-         IXE8PWLd/Qb7JWqvlXQ7/bhc8y4pUTCXSUTJXkaVtDGBLXsbhfXeDX6rMYLFlU7FI7kS
-         1YLtNcN2Lazvi/85T4ECYeOuP5Rit6UNdLj0qOtnwUIT0vGeahhkRNLWqcCkM1D1UTZH
-         5W31Dhud0zo78lPFRoUMEGB/CGEEUZlB5Y2ZnnACn5tVC6X2AjwvI/7D2Rf/PUM3RZB8
-         HAmQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796211165; x=1796815965; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-        b=DcJw6+9YOMWqhureDlftddtzl2g3UQ2Xnb4HQbmEVdz22y+MovwDmqEln3MWvYaw8f
-         28sH+lq8EoYWRSKrjwauPaN9TBOCWv7srvLT1M2MwvgefZrseXvQK0+iNIEBMjwRvo12
-         IMbT9ltbP40x3wFXqmB/tDPEpsoDXvmBK4l7J5f//ze1H0A6I3GwMoRNCXT49HfWstMy
-         zNYFTCRlFOHTEymEXptX8vKV/uhkJzBf0/e0kUBdNeYeDoFEgkumF7DQz1yU53i0i9tR
-         b3pfxFQ6XRiFauj2ACvUv71vpRLgd53zwM7cuwi/4bpBvyfD9cfCKaKnoeh41YdU4QgG
-         xxug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211165; x=1796815965;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=y5ggU/15zl78wqIwSwZWxjFIiuanNUciLtQaH0RvS+Q=;
-        b=DbCLSfGj/caBkWZtPb1q2xsHn2HzorFNyAKt8cqlEq3e8Sfw7w5QlBrs0ucFBkanXt
-         ROwKqZFSCghbvgNoV7Xk0KdYpBzAVCsyY1TPIE8n0cid7Btg/FC7zRhjDZMumuZaecCK
-         myPHVXJ7eu/UB9T/52xwFEBkghDjwhvzMawgsuOs+xsqGM7RT8hVxgZxUXw1mTpougse
-         fr9PEybuBBSdwzBpL40ONfaACHsGzPLGF9KLbCJzLuyFHTgY34QY3TJS+11Q6lfPxw0o
-         7Ag8NhaOAR2/uq6roKtDHgs+nvjgpgz0r2aCwsD4KjMTOq4AgdBVB3KJ2mSuq11QJsbf
-         iInw==
-X-Forwarded-Encrypted: i=1; AL+hErHmZCOQCFtkuv6PKlaJtHV8xFUVjWj4H+cAuD2/yEc9aRVPB3NQ7eivxe2+/IMpWD/xbwow@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vof3R+1ps8t2ftRQjwcU3Z6mqVxSGBJhFo+HcI6tkaKTJL4q6
-	j7bh4ba+atjHJxypw61sI7X2GeYiJixzQOW3Nj45mLt/1Q+PvXBbccTwJ/aEdzAUZIf5MndrNO4
-	BasZ8GcfVcnU5LNx7h+9PAk0/qc7/hKGpmRjrjLUlQQ==
-X-Gm-Gg: AZFdTZcuh8hAG0+K6AbU4UY2LUwW1WPY59z4Ojwsl6K8PyWKMKKdcE88lqLu7BpWBJn
-	BeADcvHqiiRKC6KFQtkCWJHyJDXxJSjv0wUT5qFSAn7wd/Dy7GtJD3zsnp8MKxAjCk/9O43NYSK
-	CUpLAXQfNByKplS4SvjGYggcSnh5EmL61NLbLgrhf28m1Nyo8OTUJohhGoptG/0uLeFE3w2C0GQ
-	0g4jUFzsAba76GWSwZdL87sEHS9p8+AMh4WZfYIpn3zSg3HyPb1LF1+fwzIsC2ZJj44NSN15fv1
-	B6J+Y2UeQ54i4Su+qyr0sivV4meuEJ6BzAqQNja9rAqjZqKaVY+04g7eN6XuT0wa8uoHNlEf+b4
-	P8ScAsRu4sB/fFAbfPlFTojFPSCeOGpCevhWNttqXu6+aik6/uPzsTixIcSBGtLelCunhfZ8=
-X-Received: by 2002:a05:6402:2422:b0:6bc:6c6b:350e with SMTP id
- 4fb4d7f45d1cf-6bc6c6b3638mr1007642a12.19.1796211164704; Wed, 02 Dec 2026
- 03:32:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E195C1F00893;
+	Wed,  2 Dec 2026 13:15:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217376;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cUYix0yXptxyM/8sw9L5dQDygPwqjEopw8EgPhCwdLGb8NQ42XwcbXugSVnw2K3sl
+	 IAARNvYBd39PLoTH2id3bAjHLzjMZOVAIBuG6icf1zgJWg+f3Aw2o7rUcA5EEoq0Ho
+	 lU59jxlnXikeR0rXcMxKHIAtdgbxWdaniFBIGOkW3PGB+cHUGnNUtrZ6In1lxBy3EY
+	 /3p3OOKjALu2GaXd5HnhcWjaAluhUpHgMwifcr21uWIjfM/t9Rro+3qOHwSkPTr0+G
+	 vpK84d5VAjzBrZZ9s1J+Xmrj+yYvflbohj4aTHYokfZNqzMDRW0zYbmOxbzuqdKTYs
+	 LP5K9lla5uCAg==
+Message-ID: <e9bd2bc9-19ef-4618-b23b-801e738b1f55@kernel.org>
+Date: Wed, 2 Dec 2026 14:15:44 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -103,66 +51,131 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225428.99361-1-irogers@google.com> <20261130225428.99361-6-irogers@google.com>
-In-Reply-To: <20261130225428.99361-6-irogers@google.com>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Wed, 2 Dec 2026 11:32:33 +0000
-X-Gm-Features: Aa3M54pSm28VwOm1mK0wBRDpbKsj1PSTRmhIP6OIaNEZZdTxpiW2WmIpnOz-m3A
-Message-ID: <CADrjBPrJu-yUZgV9M0Cv6Ppbedd=Wcb50Za11TJgxZFPCz8pTg@mail.gmail.com>
-Subject: Re: [PATCH 05/10] phy: google: usb: Set .owner = THIS_MODULE
-To: Ian Rogers <irogers@google.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Roy Luo <royluo@google.com>, 
-	Joy Chakraborty <joychakr@google.com>, Naveen Kumar <mnkumar@google.com>, 
-	RD Babiera <rdbabiera@google.com>, Neill Kapron <nkapron@google.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>,
+ Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Sabrina Dubroca <sd@queasysnail.net>, Christian Brauner
+ <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Russell King <linux@armlinux.org.uk>,
+ Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>,
+ Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>,
+ Fugang Duan <fugang.duan@cixtech.com>,
+ CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
+ David Sterba <dsterba@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
+ Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-mm@kvack.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ sophgo@lists.linux.dev, x86@kernel.org, linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, bpf@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+ llvm@lists.linux.dev, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 30 Nov 2026 at 22:54, Ian Rogers <irogers@google.com> wrote:
->
-> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
-> the PHY provider module while the PHY is in use, and of_phy_put() calls
-> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
-> phy_create() cannot populate ops->owner at runtime, and
-> try_module_get(NULL) returns true without incrementing the module
-> reference count.
->
-> Set .owner = THIS_MODULE in google_usb2_phy_ops and google_usb3_phy_ops,
-> found with Clang's require_explicit_initialization attribute.
->
-> Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
-> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
+> >>
+>>  .clang-format                                 |    807 +
+> 
+> <... 12 MiB of text ...>
+> 
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Lol, Thundbird froze trying to reply to the original message. Not sure what went
+wrong here.
 
->  drivers/phy/phy-google-usb.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-> index 2acdb2b0e534..b820b1e34ad9 100644
-> --- a/drivers/phy/phy-google-usb.c
-> +++ b/drivers/phy/phy-google-usb.c
-> @@ -348,6 +348,7 @@ static int google_usb2_phy_exit(struct phy *_phy)
->  static const struct phy_ops google_usb2_phy_ops = {
->         .init           = google_usb2_phy_init,
->         .exit           = google_usb2_phy_exit,
-> +       .owner          = THIS_MODULE,
->  };
->
->  static int google_usb3_phy_init(struct phy *_phy)
-> @@ -470,6 +471,7 @@ static const struct phy_ops google_usb3_phy_ops = {
->         .init           = google_usb3_phy_init,
->         .exit           = google_usb3_phy_exit,
->         .power_on       = google_usb3_phy_power_on,
-> +       .owner          = THIS_MODULE,
->  };
->
->  static struct phy *google_usb_phy_xlate(struct device *dev,
-> --
-> 2.56.1.839.g22a8290db9-goog
->
+Congrats Eric, you are the first person (agent?) to crash my mail client with AI
+schlop.
+
+-- 
+Cheers,
+
+David
