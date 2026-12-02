@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170579;
-	b=yMWA6d0Nf5T6oRAX/Um+nlyDRt9am3piQLcTESsqQmgTBx3MMol4VkxSbl6muZweHue9
-	 FoouNNAp+N/r5K5l4D4XMNqZo9Y29/n975ZBhFXqoX4svgl59njnf8+v8GpYO95ABMeqp
-	 HHvwDDKf0ZqBILj/QVTRrnXk6oW6FqleRcl+/A0LbWsaNBe6NzkHASQce07PWXPe0m1HH
-	 NLhbRlWn6Y7LINCg12/PEMvrm0+bIgzRm0ImChhNqxeyTQ92as2ea3bk8wYLB2dwSuZ40
-	 WQAFJ+lBXy9K4xdkdpikMaA0KmXCfmquLCQXAGnhXgd5iIAy6VMeqTP9TYhV2xeatPw==
+	t=1796171926;
+	b=Her9rw3R1BZqALIhth8jUtvfHQsKlTpKF0MWQOW/GeZdb6FIPxpHk33kIDML0vs1oX8k
+	 hgTzuZvTBTQiAn4DQg+x71lUfPXtXUm+GQnRptu6G+shgjzp0QUJKkF/d+LSyikWeblxn
+	 gIqLjMMrLnPeYtiiz+JfsR0VsgjM8WmNPfPN30Zr4AKO7qBkv1ipg4mGj7sVo071sz0G8
+	 NlyaDIx6psSivCpbQgIL0Rqa6qCXMZTh00TKYfblAX4x0hrFliekphOuwZOtCXXs+KV44
+	 uCuC+bW+mhIbAgWSbWNK8+5KGaHGXxnaabOBI85vvQgRL8Wp5792759vwsogs/zaipA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
-	b=0MFrO0fFmjbt+19cdOr5BZ2u6/xscsIA0o/v4LYkdMWOuxTWhzlDEwBeJG10TCIsxNHJ
-	 HuybRtx3lSrpkHtHTwbuRCLSohCxadovncYaI+/BCswkibx/QV+V5XlXSWWEd07FXQ4WP
-	 fP9uxAHDcFbEX1TgH+kdfRtKyTQd0Ic/jUnaK3WfrV3zFO1pgds3YU/fRkPO4EZ21o43d
-	 YfJxucprqssUD9ZG74cIqDM6f6DjdYKPGbFqNZzCkSwZh9McjKNoxOqG5KonK/rci29sj
-	 Q2LRB2rUghgbBc5yV6tsZe7CjsoAjCn8mPLhyy50NxvhLT4kbqSqKFeNYCCAg+QF3dw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
+	b=rWwVBeo8XYpoECdcZBzEeGzviKP+k3nvLBQc0ijYkIFHElOTNnDGUt42clW14S2K9vu8
+	 Zof4MeRUMxeJv2VKiVntCKMF+kIVAYlv/XZfpyh6QFElBl/19HhlAqBCj4VVdx0d0JbIV
+	 fPZ41EoW52iaK1MLVUJNTQ3MwKVFcqrwtq+cYW+CmJmrPUNJAA8Tz+VDyjDDEXwuI0PMC
+	 5tAcFH/2wu8rEMcUMueYS3oANgm9TRn4cynZ/lhITa7Xs8QDjmMQRycCl8VR4D0JlziIO
+	 FGHUvAwJ0w7tJz5WLH2ynUTuMHv2AMWBxkGFsIb/kwB/vHmQ0Jrj6JMXAOhqt3lYOqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CeCO3W47;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5T+U6Cu;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79232606A327
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 00:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79232606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CE3606A323
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 00:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CE3606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CeCO3W47
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71b689a4226so9712115eaf.1
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 16:16:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5T+U6Cu
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3869865a304so14866734eec.0
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 16:38:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170578; x=1796775378; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
-        b=CeCO3W472iBpYqNBaEANV50Sigy5CvgfLobZs5JF44GN22jITb8CQ+S3k69TqwvS7t
-         G3jFdRZWvqpGTpbg55EsCkMFqVBOcsm9m8PBhRSY6iKYbuwzf8jCiG+2TLkjlKSZJjvK
-         kXagU0GX3XmE/adOdUPOb3H0/WQSl8JEtAl79C3JQy3RoNmxLzs+A7CdOXHiN1YErA28
-         VmD5da4C7jSLjwySg5p1VCSCCjBat8jKCI/KXGW7mNE35BLwbTyRX0I5JjgHUwj+yHIu
-         k1/BlQeYIi0A89Q+El4plNkF0K2zjSETSdx1yzZbHx4ZeVlnHgIhAgPWS3+mBojrmzyq
-         edOg==
+        d=google.com; s=20260707; t=1796171925; x=1796776725; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
+        b=X5T+U6CuBG2e23OUbDcUvYLG8OA3GZhYCwEJfOUfn/0iB9VtEcI6N1AelVWnZo+aau
+         v5WRe5hp/g2KkOpVGLnR4dHIpTDqhlmNP3N1DFeG9Fn2Lw/tvYyIdcD6KykXlxaad5N2
+         KxkOmsdmKKsESD/F8SCB/8wR9nmiB2VgWgWxaL7zpltDuymJN1fdPwthSGvNO9TbB9Wg
+         SMum+wPwhL13vqPn+lXBppeRi7eyqQp0+dRmVr3FcaKbIVF6unexAEf3v5qsti7Q1Qb1
+         IfeA16TARnp1iNdg1aNUWVj2NlrD2UXgpt99bgEG6L/jEsuo6HueJluT3g136y++bit1
+         oaRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170578; x=1796775378;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
-        b=JCZtppoQAVlcjxTIMiMTw2x8UfV50ZQy0bGk5EsIdzd9aTrYqPT8swWiA66owYpp2P
-         ryCG6NbNaUyG4emW4x7L8UndhPozIloiAKhBWbjQfUfxP5JtALosEpY632vj4F8EONSG
-         S+9Lc7i0DbdSJNab/8Dfk+VcsbpP2+fPncCqJyv3Dk84ukkixq2OqIZYmzLA93M4VJdm
-         Xvua5h3vQfy+oJk8z4Gnz5GsuxLGUAm65BJ3xZ9C1PQnyv5BZTMex5EVnMN899EUYxDN
-         SYX298ZdjogoAOxlmqHMsKf5i5Ca17yMST4zK4uNNvAmzHhADbjZvGmKp3go6UUBLFAw
-         e2/A==
-X-Forwarded-Encrypted: i=1; AL+hErEdYWv1IWh+LTZy2g7VVV2biGg08uX0NrCtNzxukFTtfTZHWsYP29DXrODKMP9I3jBfpaKX@lists.linux.dev
-X-Gm-Message-State: APuU4Z/wDmr1OR5dFRfqjPf2WE+Yrm9swCkuD1OYQ85A2HwmsXRVRTxy
-	J3Gwd4KqPdQI+u/b/w13xCIzy6inniQBhgs1ox/HBTWk0USHUhO6ITRsnW450cXm2yREdLT++nT
-	B9Z6igM6D7VWpMg==
-X-Received: from oakt7-n1.prod.google.com ([2002:a05:687c:41c7:10b0:494:50e2:71dd])
- (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c319:b0:71a:fce5:c67b with SMTP id 006d021491bc7-71b394959b1mr25521883eaf.45.1796170578095;
- Tue, 01 Dec 2026 16:16:18 -0800 (PST)
-Date: Tue,  1 Dec 2026 16:13:51 -0800
-In-Reply-To: <20261202001344.2721429-12-wusamuel@google.com>
+        d=1e100.net; s=20260707; t=1796171925; x=1796776725;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
+        b=xpEqB7QqGdRCZY3KX1xSe4EAhOrF6R7dUtjscJk82Zc1quGNh1iULosNLlXPcqD0qK
+         qOrGppujqRWvI1Le5gxKlNxQu/QToNjMzfhcynRS+EvFRXzEQl3D7MxFIRHCsJgcJ+Cx
+         DFaxGKtj2LjceqYERdr8Pgm7Ydtukd9qucgyRReYj/Idxq+OJgGKzfhopTLanXsfHUlM
+         ClYUIZ2nlLoXqmwGi3HzfeLoqhHv424Y+fHxFsR6QnKTqp50zOT4/M5qs9J3OF9J87vx
+         qF62ozDAGHMVVXmBkuGO3arAOaj/Cb7FtTNJNzGVubJIb8V+evyNkTGyDEi7+r618IvR
+         P0pg==
+X-Forwarded-Encrypted: i=1; AL+hErFyb5tno1aiPXPbApEUQ5Driqs94zZvcj/alg7mEVWllBJ3UszgK006r+eiqMv/xcX/LiSk@lists.linux.dev
+X-Gm-Message-State: APuU4Z+9WCVgFvc/Kn3A+nCt+T7kIMPrWieZZI3QDkRuSnRhh3gsMPOU
+	pLtwcWBhMD/8k35ie4DfF38RbGZrPKwXGUGly8xv91Zz5OXtc87SIxKjHMBFj7HKhoC8BrCkh6e
+	bzA==
+X-Received: from dycmv8.prod.google.com ([2002:a05:693c:2808:b0:386:c2e4:36b6])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf1e:b0:36c:b138:651e
+ with SMTP id 5a478bee46e88-3857093fd1cmr43853301eec.22.1796171924642; Tue, 01
+ Dec 2026 16:38:44 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:38:10 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,104 +76,59 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001344.2721429-22-wusamuel@google.com>
-Subject: [PATCH bpf-next v4 10/10] selftests/bpf: Test typeless module ksym resolution
-From: Samuel Wu <wusamuel@google.com>
-To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>
-Cc: david.laight.linux@gmail.com, akpm@linux-foundation.org, pmladek@suse.com, 
-	Samuel Wu <wusamuel@google.com>, kernel-team@android.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	llvm@lists.linux.dev
+Message-ID: <20261202003810.3419327-1-elkin@google.com>
+Subject: [PATCH v2] scsi: fcoe: Fix use-after-free after pskb_may_pull() in fcoe_rcv()
+From: Elkin Cruz <elkin@google.com>
+To: Hannes Reinecke <hare@suse.de>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-The module ksym tests use typed ksyms, which libbpf resolves through
-BTF. Add a weak typeless module ksym to the ksyms test, to cover the
-module path of KALLSYMS_QUERY_BY_NAME.
+In fcoe_rcv(), eh = eth_hdr(skb) is cached before pskb_may_pull(). If
+pskb_may_pull() reallocates skb->head, eh is left pointing to freed
+memory when validating eh->h_dest against the FC frame header.
 
-Signed-off-by: Samuel Wu <wusamuel@google.com>
+Re-evaluate eh = eth_hdr(skb) after pskb_may_pull() succeeds.
+
+Fixes: 0ee31cb5df4b ("[SCSI] fcoe: Fix broken NPIV with correction to MAC validation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- tools/testing/selftests/bpf/prog_tests/ksyms.c | 9 +++++++++
- tools/testing/selftests/bpf/progs/test_ksyms.c | 4 ++++
- 2 files changed, 13 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms.c b/tools/testing/selftests/bpf/prog_tests/ksyms.c
-index dc7aab532fb1..801d38560473 100644
---- a/tools/testing/selftests/bpf/prog_tests/ksyms.c
-+++ b/tools/testing/selftests/bpf/prog_tests/ksyms.c
-@@ -11,6 +11,7 @@ void test_ksyms(void)
- 	struct test_ksyms *skel;
- 	struct test_ksyms__data *data;
- 	__u64 link_fops_addr, per_cpu_start_addr;
-+	__u64 testmod_ksym_addr = 0;
- 	struct stat st;
- 	__u64 btf_size;
- 	int err;
-@@ -27,6 +28,12 @@ void test_ksyms(void)
- 	if (!ASSERT_NEQ(err, -ENOENT, "__per_cpu_start: ksym_find"))
- 		return;
+Changes in v2:
+- Move eh = eth_hdr(skb) right before the h_dest check and add a comment
+  that skb->head may have been reallocated (thanks Hannes for the review).
+
+v1: https://lore.kernel.org/r/20261125221921.1425747-1-elkin@google.com
+
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
+
+Thanks,
+Elkin
+
+ drivers/scsi/fcoe/fcoe.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/scsi/fcoe/fcoe.c b/drivers/scsi/fcoe/fcoe.c
+index a2cf65fac297..2ad52241f103 100644
+--- a/drivers/scsi/fcoe/fcoe.c
++++ b/drivers/scsi/fcoe/fcoe.c
+@@ -1368,6 +1368,8 @@ static int fcoe_rcv(struct sk_buff *skb, struct net_device *netdev,
+ 	skb_set_transport_header(skb, sizeof(struct fcoe_hdr));
+ 	fh = (struct fc_frame_header *) skb_transport_header(skb);
  
-+	if (env.has_testmod &&
-+	    !ASSERT_OK(kallsyms_find("bpf_testmod_ksym_percpu",
-+				     &testmod_ksym_addr),
-+		       "bpf_testmod_ksym_percpu: kallsyms_find"))
-+		return;
-+
- 	if (!ASSERT_OK(stat(btf_path, &st), "stat_btf"))
- 		return;
- 	btf_size = st.st_size;
-@@ -47,6 +54,8 @@ void test_ksyms(void)
- 	ASSERT_EQ(data->out__bpf_link_fops1, 0, "bpf_link_fops1");
- 	ASSERT_EQ(data->out__btf_size, btf_size, "btf_size");
- 	ASSERT_EQ(data->out__per_cpu_start, per_cpu_start_addr, "__per_cpu_start");
-+	ASSERT_EQ(data->out__bpf_testmod_ksym_percpu, testmod_ksym_addr,
-+		  "bpf_testmod_ksym_percpu");
- 
- cleanup:
- 	test_ksyms__destroy(skel);
-diff --git a/tools/testing/selftests/bpf/progs/test_ksyms.c b/tools/testing/selftests/bpf/progs/test_ksyms.c
-index 6c9cbb5a3bdf..0506bb574c4a 100644
---- a/tools/testing/selftests/bpf/progs/test_ksyms.c
-+++ b/tools/testing/selftests/bpf/progs/test_ksyms.c
-@@ -9,6 +9,7 @@ __u64 out__bpf_link_fops = -1;
- __u64 out__bpf_link_fops1 = -1;
- __u64 out__btf_size = -1;
- __u64 out__per_cpu_start = -1;
-+__u64 out__bpf_testmod_ksym_percpu = -1;
- 
- extern const void bpf_link_fops __ksym;
- extern const void __start_BTF __ksym;
-@@ -16,6 +17,8 @@ extern const void __stop_BTF __ksym;
- extern const void __per_cpu_start __ksym;
- /* non-existing symbol, weak, default to zero */
- extern const void bpf_link_fops1 __ksym __weak;
-+/* module symbol, weak, zero if bpf_testmod is not loaded */
-+extern const void bpf_testmod_ksym_percpu __ksym __weak;
- 
- SEC("raw_tp/sys_enter")
- int handler(const void *ctx)
-@@ -25,6 +28,7 @@ int handler(const void *ctx)
- 	out__per_cpu_start = (__u64)&__per_cpu_start;
- 
- 	out__bpf_link_fops1 = (__u64)&bpf_link_fops1;
-+	out__bpf_testmod_ksym_percpu = (__u64)&bpf_testmod_ksym_percpu;
- 
- 	return 0;
- }
++	/* Re-fetch eh as pskb_may_pull() may have reallocated skb->head. */
++	eh = eth_hdr(skb);
+ 	if (ntoh24(&eh->h_dest[3]) != ntoh24(fh->fh_d_id)) {
+ 		FCOE_NETDEV_DBG(netdev, "FC frame d_id mismatch with MAC:%pM\n",
+ 				eh->h_dest);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
