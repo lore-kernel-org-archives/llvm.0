@@ -1,61 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232865;
-	b=uEfmJ79MawOoaRfLN8mFfQBa4szGQqa4D/48Gmdgk//AN51RkHIenI7bP4GBNN8R0Y5p
-	 y6ECr/1RR8fjUsDsMGxkQ4IQmMr9scBpjlegokvTTjM2ZuuX7odQN6S6EpF7kX6Dy+YDr
-	 7XvnZtdTPDO5ZSfiArbZEKrBpqid08zJ4Cl039i/JYEuVUF5wzPq3VohuxT9XrgUu7XTf
-	 uWOj/sy4pjdU/S8akFOI1iVnYaYmEIdYalMEGuK7UgrqgdIc7Yu7gEMtpt6WIaNkyunYP
-	 jXGVuCVjCzpZOWsXIcDdlmBPjVC82Gpj0dVNEmkw6JT1L43jfayMqJO12wNET5Lz4fw==
+	t=1796233951;
+	b=NQ1cbtsM3+S1HJorV8wtlM1dPFrJOlHe70C+sWDvrwjge/5dBtTiv5uS8OVlZxS3qGnQ
+	 NU+sH/Pfsn1Pwn4W9OMa2JiXHsZC/eCZAyvtfq/waIDv8vC6EwD2uDvI2REwX1jTC1Dlm
+	 SvCWhysrOq9H1lUpfgtL94B+J+ijEQJBCIjTmlz69YbbxTO5xed/q5l9VZyH29E9gevCI
+	 bEMM8DUw77S0ogItNrYE9CrYocwZO1jBXLFEpLrtFLvDBVltTINh6VpL1ZIb+FM6pqVom
+	 o8dmVSEcw9ZFd66QA2LaiakKoS69srtAAYrHF7FjV4o9JZ8BC5zMlEvKnvdJoYRWtjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232865;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
-	b=y4WGcVGzBAQWv78BODNYBQM7Nxqq4AY1lnDYtCLbwxWCUl9uyXKTXKZTl7Ie9/HvCd2n
-	 BBT3yNQ576SRpOAISRusEXbbSTGWfcC6sGnMbwv8d4yGWS1OrroXoO6kbrBXHmfdob7MM
-	 akDrODNwFk0grgwelQI7goGqhzsNsQqlmq0XVy7zZOmRmaPkw3QH4tDDYNK4D7Lg/C73P
-	 +Av/loOU3DdIsCCDQrMuPjJdFmK7GQ56VD92fe9nBN22sMvrMuzd2qSqmSZmJ+WE4kpXW
-	 Pard0sjWNkH7FSpvCUn6h1XmRpaOls0Mu8RW0lO3sdVn+1yA6z6CXdLNwqO0lj5UYlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233951;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ooN7LWd2/Oot+GtAZAuSg6pIqoHZxWRvkEziR3/kiEU=;
+	b=s3cYN+pSSBCzbiE+I/xEZwBS+oiYmg2Ge2MHVuqdt9EWJ1C0MiIuT6DTg/4s4lVX036t
+	 D6erhXfNHSMxhr2RJbCWDmNgqx1TCJjyliqFcBJ6PLBNRQymEj3tL/EjgjI+KzSqxzzCl
+	 4afbADEjjfVvqo1gO3k/Jcj4KGsiQYGMcCBQpNonvC4L1SeLd+zvPchXydYZCnRASnrJ9
+	 pkyuxiRbAnFVP3izUwXzzDs6AioWPIZfkDe+EoityRiIwAprcTToxs7angqBHG4pU9Kvr
+	 2O89CgaXKg5SLfgOCvr5wYsq6/AsJHLBQ8YeHiZoP7hb6G4BN7fLP2LUkd6zjsicQ8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+TEtkDz;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52C9606F92D
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 17:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D52C9606F92D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04232606A32D
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 17:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04232606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r;
-	Wed,  2 Dec 2026 17:34:23 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232863;
-	bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=E4hXEoBKCe7freN8u6bzh0R7pP0qv3XTcAnxq2ROoAr3Qz+cq9A6zoI74wWgFeuXL
-	 GXWpgqf9lgnchzxvdBhFYUGcpWmImsQwNfgDTlT/VRVw+S5BsovK+IgmNdo45PkWDW
-	 8BAMoDO+5QKquLfeVsdL9oPyA34FBgI8k54cWbdE=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173422eucas1p1c0bded15d94152e6de9c610fee428531~tgEWPDw3r2217822178eucas1p1l;
-	Wed,  2 Dec 2026 17:34:22 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173420eusmtip2ed0a8144b1650ac721bd003c389ec8bf~tgEUMdS8f1126211262eusmtip2Q;
-	Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:33:02 +0100
-Subject: [PATCH v3 18/18] lib/lz4: leave out lz4hc pattern analysis
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+TEtkDz
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so1068465e9.1
+        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 09:52:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796233949; x=1796838749; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ooN7LWd2/Oot+GtAZAuSg6pIqoHZxWRvkEziR3/kiEU=;
+        b=a+TEtkDzBeBrNInW8IAxzZcJ2WlnYxdZxG9orUC46+yg6t9Vb6SGfS07IpeX29Vgrx
+         r/ewrR5sRWub8EZjvhPPnQ5bPfL7RGs3DUwiHRhAbKF0L+cfAKQLUerqi2TeFphVd41e
+         VyFbVSgyjrUwKq0l6GaWGlZcB+ee9yS0yF1Ls89qXLudD+hOGuXOVCxwhVIH7ILj+w8p
+         0JXOZG0OH8ye3MjCu9g3cVFCbC7m6t/ReeFn2xrZhax10jX4O4MCueMVD1S5cQh1TwTE
+         To11SrBne6/qJX3dUbPyU/D11FzCfuZuMlqa4GmM+SQ9OOkxdXoJ/nlThzijsjsGGBB3
+         eu2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796233949; x=1796838749;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ooN7LWd2/Oot+GtAZAuSg6pIqoHZxWRvkEziR3/kiEU=;
+        b=yptVbjnekQZWk5M5fio+jeeMiImXYKQT/xm5gOQGsGUuHtUAiWw3/9P7ebsKlmH3kG
+         STn6DKh5Y0I9mQu39KJ0Pnkj60ABCDtstaXE+bIeO4DGNjzAPQ9mxXCZLPN18uqUCFyU
+         AqDmM5n0+9/p0NAiHXJi4blsmNSJ8WyUWYPa2eTlL0icwSOgw3PDAG3mZ0LJ7XrKRqiX
+         65qK4KAgqjcuqWZqbF2ced8F8/tIo7hLllEQ/YjlInobrkoWyXeqUslZknkODGneHqYQ
+         wQ+RgBjZ/6H7zFuhSORTsyaWOySXmoXHw4j4S8H+ymgf8TwImBAx/g4689vrvzFw3iq/
+         Hang==
+X-Forwarded-Encrypted: i=1; AL+hErFY20kHf0FBH3SkDZfaUCi9ksb48RIoZe7SlBnoL1aERckUl0HwG0BZe1ELhK0ABINujbE8@lists.linux.dev
+X-Gm-Message-State: APuU4Z++UXxWFI4Mptq6yO5skdx05RRyaa4ANES1d3XdTJQgRNfWopSx
+	bXOpnbSWzuoLyJsdU/wCcgyyok/1+kHb0cICcRb2nMq9hmcfCwbTj/Rs
+X-Gm-Gg: AZFdTZfZdblxDqwSw72SdJe1rmh/Wg4eh8UwwKht04EumnYV7QOBwOukjHHlpQcpiEE
+	YE98T89dRlax/8b4vO9azP93eGOB1GcUX7JEpL+pp8tQrShG71WTFLleJbdwNcmY1AuyhS345GP
+	eP1TJwvF/l2yBWngiVvWaDg5cjllaKDyP0UKk982g90PMU9h/18E52/BOxEsWR/22iTMBnmAIrx
+	0pnrDIN4XflMluhNO9b+kqT2ECxgkyEBeuMQ+g3lo78sjV7c9E2QqOITM8uPzeF1LGhmFReDZzw
+	fP93ojbFrDq8zHTrnsfrsHqWPg+97CwOF1+sy5YfS8cjJJv3bZDEcmBO8r8Uj+rIX5QFD0O3F/2
+	RL6C3PkCKggGslzzEASJrrUxOalC0knAkBp/9/9AfoTLMYrNMyKS1a8fkYeKjaRzBIKvIzLKNNd
+	TRvrFBXSunharwBn2DHcdWenkDuMdV4CbWN6Z7ZAk4mkBk726P8kdUUeVzpCvLXHOP9pkydQw6A
+	vhs/Fh5A0c9tSivN3MCr/TBCRfth41VxDASvSNsfpRbZzjN7JC+IYlSCaf278vpIlgrH4rDdtQW
+	IShFwuBjdEjHVIp1yPWtFN3l6ZVFo4alq0M/fjlcnH0Z5/TOVsALxmVph2tYzozU
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a59 with SMTP id 5b1f17b1804b1-4bbdb7730a3mr34441425e9.14.1796233949361;
+        Wed, 02 Dec 2026 09:52:29 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm3196845e9.12.2026.12.02.09.52.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:52:29 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:52:27 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
+ Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
+ <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
+ Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261202175227.68aedaa6@pumpkin>
+In-Reply-To: <2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+	<20261202095747.0009eb79@pumpkin>
+	<2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,112 +112,116 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-18-a53bffa82fbb@samsung.com>
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
-	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
-	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
-	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
-	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
-	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>,  Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>,  Herbert Xu
-	<herbert@gondor.apana.org.au>,  David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2643;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=8wb6e0uoA5gPwA1KVgByG3xERlmnvrsB3+hBIcJJS8s=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU1CxbXns/YPCXkMsPfuFvcEw+8Lcm5flzJb3ru0
-	uAnDBnOHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAioQsZGR6d3X3u86f5l6/6
-	vHvIe/9mb7j2gb5GtyLrxUfe/Yiee7Ob4X+BYMHLrt5fWR9DLmw8cq1htgxrgtiFglkGU47Pn/Z
-	3kSY/AA==
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173422eucas1p1c0bded15d94152e6de9c610fee428531@eucas1p1.samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Pattern analysis lets lz4hc levels 9 and up jump over long runs of a
-single byte. The fork never had it. In v1.11.1 its code sits in the
-match search every level runs. It causes most of lz4hc's slowdown at
-level 9, zram's default: with a dictionary, v1.11.1 is a third slower
-than the fork there on the memory of real programs.
+On Wed, 2 Dec 2026 11:13:24 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-zram stores pages that hold a single repeated value without
-compressing them, so pattern analysis seldom pays off there. Set
-LZ4HC_PATTERN_ANALYSIS to 0 in lz4_deps.h.
+> Le 02/12/2026 =C3=A0 10:57, David Laight a =C3=A9crit=C2=A0:
+> > On Mon, 30 Nov 2026 18:58:11 +0100
+> > "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+> >  =20
+> >> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no
+> >> direct hidden memory modification in the sequence. =20
+> >=20
+> > I found something horrid during testing:
+> > The compiler (gcc) will spill the value of a memory operand to stack.
+> > So:
+> > long f(long *p)
+> > {
+> >      register long x asm("r3");
+> >=20
+> >      asm( "opcode %[x],%[p]" : [x] "=3D&r" (x) : [p] "m" (*p));
+> >      return x;
+> > }
+> > compiles to:
+> > f:
+> >          ld 9,0(3)
+> >          std 9,-16(1)
+> >          ori 2,2,0
+> >          opcode 3,-16(1)
+> >          blr =20
+>=20
+> What 'opcode' is that ? Because powerpc is a RISC processor, there is no=
+=20
+> way ALU operation can operate on something else than registers.
 
-With this commit and the two before it, zram's write speed on the
-anonymous memory of four programs (headless Firefox and Chrome, cc1
-compiling kernel/sched/core.c, Python running scripts/kernel-doc), in
-a KVM guest on one core, median of 5 boots of 20 passes each, against
-today's kernel, before and after these three commits:
+A memory read would do.
+I was playing around trying to get the compiler to generate addressing
+modes that lq doesn't support.
+The point is that the asm block isn't given a reference to the address
+it expects.
+It also means that the size of the variable has to be right.
+If it can do the same for an output then asm blocks that try to do
+atomic operations will do them on a copy.
 
-                lz4hc:3        lz4hc:6        lz4hc:9   9, 16K dict
-  Firefox     -6.0  -1.3     -4.2  +2.3     -1.0 +10.9    -32.2 +10.4
-  Chrome      -6.1  -0.7     -3.1  +3.0     +2.5 +10.8    -31.4  +8.2
-  gcc (cc1)   -6.1  -1.1     -2.5  +4.1     -2.5 +14.4    -33.8 +12.5
-  Python      -5.0  -0.5     -2.2  +4.5     -5.8 +12.1    -40.4  +9.0
+Or consider (with -mno-altivec) this:
+u128 f(int xx, u128 *p)
+{
+    register u128 x asm("r4");
 
-in percent. Compressed size stays within 0.05% of today's.
+    asm( "lq %[x],%[p]" : [x] "=3D&r" (x) : [p] "m" (*p));
+    return x;
+}
+generates:
+f:
+        ld 9,0(4)
+        ld 10,8(4)
+        std 9,-16(1)
+        std 10,-8(1)
+        ori 2,2,0
+        lq 4,-16(1)
+        mr 3,4
+        mr 4,5
+        blr
 
-The other lz4hc users are f2fs and the crypto API's lz4hc. They lose
-the speedup on long runs of one byte too: at levels 9 to 12 such input
-compresses up to 22 times slower and up to 7% larger in upstream's own
-benchmark, and level 12 on source text is 8-18% slower. Levels 9 and
-10 on binaries and text get 6-29% faster. On other input, output at
-levels 9 to 12 grows slightly: by under 1% in most cases tested, up to
-1.8% at level 10 on a 4K block with a dictionary. Levels below 9
-compress the same.
+A little contrived and the byte order is wrong but it is failing to
+do the expected atomic read of the 128bit value.
 
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
----
- lib/lz4/lz4_deps.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+David
 
-diff --git a/lib/lz4/lz4_deps.h b/lib/lz4/lz4_deps.h
-index 2c6f5ecdccc6566e4433962149988e2b91fa9e48..baa9a75fd22e8f4f2d44a2e916f77b62ad952532 100644
---- a/lib/lz4/lz4_deps.h
-+++ b/lib/lz4/lz4_deps.h
-@@ -45,6 +45,12 @@
- #define LZ4_HEAPMODE 1
- #define LZ4HC_HEAPMODE 1
- 
-+/* Pattern analysis only helps lz4hc levels 9 and up on long runs of one
-+ * byte, and its code slows the match search of every level.  zram stores
-+ * pages of a single value without compressing them, so leave it out.
-+ */
-+#define LZ4HC_PATTERN_ANALYSIS 0
-+
- /* Failing stubs; nothing in the kernel reaches these. */
- static void *LZ4_malloc(size_t s) { return NULL; }
- static void *LZ4_calloc(size_t n, size_t s) { return NULL; }
-
--- 
-2.34.1
+>=20
+> With xor as opcode I get:
+>=20
+>    11              		.previous
+>    12              		.type	f, @function
+>    13              	.L.f:
+>    14              	.LFB0:
+>    15 ???? 00000010 		.cfi_startproc
+>    15      00000000
+>    15      017A5200
+>    15      04784101
+>    15      1B0C0100
+>    16 ???? E9230000 		ld 9,0(3)
+>    17 ???? F921FFF0 		std 9,-16(1)
+>    18 ???? 60420000 		ori 2,2,0
+>    19              	#APP
+>    20              	 # 5 "toto.c" 1
+>    21 ???? 7E030278 		xor 3,-16(1)
+> ****  Error: operand out of range (-16 is not between 0 and 31)
+> ****  Error: syntax error; found `(', expected `,'
+>    22              	 # 0 "" 2
+>    23              	#NO_APP
+>    24 ???? 4E800020 		blr
+>=20
+>=20
+> > That really isn't what was intended.
+> > (I suspect it can also to the same for an output.)
+> > The only way I can see to avoid that is to explicitly pass the address
+> > in a register and use a memory clobber.
+> >=20
+> > I wonder how much asm assumes a "m" operand references the
+> > 'obvious' memory area.
+> >=20
+> > I'm not sure what the 'ori 2,2,0' is for.
+> > I also tried casting the pointer to a struct with a 'char x[]'
+> > member - that generated an ICE when it tried to copy it.
+> > Using volatile makes no difference.
+> >=20
+> > David
+> >=20
+> >  =20
+>=20
+> Christophe
 
