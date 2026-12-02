@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229347;
-	b=yj+hNw6ce/IDqLIku6SkGjLAIJszVPmta/mpSbGok4xTtsuN/LFUa1c3xRmvK07M0o/f
-	 itT8mxNdovwBj8rO6IeN3IDlse/hOI0UrNsMhq95S280kGsb06WTktw2AY4IkYEYmovGY
-	 kG+buFH/CarJ6AgwllixGflVWjgZiJXmhVLY6zRogIoObXBickNVulKadPyMRWle/e1gf
-	 nPPzh/0T2ljw892eXrcxWO3MQV79pSfGKMtZpA96nutOFEbkzxZIjE0LxV/ubSHYNzA1Q
-	 IDYzgcrG1kcr+DY8Ar27/qBBZy8iQQmzzdRUYqfxZaT8sLbOUYQK/f0QEHzhS0vNh3Q==
+	t=1796231222;
+	b=g4duKuWn2J7I1CBK34yQqHX4d6Oooq+mEKXJwwO4zDea42UzRy2eUAfYoOe+tdkX8iTr
+	 QzRcFqG8kPG5CoR1CaH62K0TmfhKUunTGJD6p1RBzIueLCykItl+4G4++QnEAM9rLWyhD
+	 tAnvVUxXZd6WrB0cz/tgbH1l+LKd4MTuzPRjIvn9Jyl9E+NAaa6+cM7O3ukNNq58Sj1PJ
+	 8IT74K1KBP/0Ha76D7+EMRTezazAsZxocZmyrBa/9Z4s/yCSg7OKZhsp2U3qkESkYatob
+	 qmuVZlhrcgfqpOIOxcqg1MR6QIo3rKa8WiqT1cOIi8NT3Q7a46/Tsl0VookYI3mn3Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229347;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jUMTct8rYxsWeolLHqERjpNwpmM/qvkXhnWuFRtyxV0=;
-	b=dS+r3s6mmsK6neIAfhXCtt40N4yirurc8d0C/omIE+0FLhoxepANH9GjN6SBkVCj1wGL
-	 Y/fSIW9zIf3MnLnCgojubTNzUlCN2cE9+dM8h168BarZTsCK70g83DUQvcdqYB1et266/
-	 PyXOzyyqZndOSGwHdzjxhHeH2SyeUxgQ0U4erqCcq0Ql6puiLAuYN9H6nch97adJTJzW8
-	 KcM4uZqo3OXCwF5aICL5zNbswBa2B8LDYDw1yOd33Z6/ppZQfq4PEf0baFwI184EcNNIe
-	 HJGxrAFjkCDnTe5OOU55Z4fSzl13C52EnzWzZcwRRQIaLbozGoVrRDOEVUWM0i9dd/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231222;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
+	b=XYRkPLQUfivZHZkpanKbKENnkBnp7CEtQRaqZA23zfWza5+JdmbxULmOMGB//jJIdoiI
+	 Oj7yPNz3HdXNaDRkygiWM/cLDRStg1+IRg7n2SRNYA8l87chysLwURjDgUCMGp8FqAuMG
+	 Lp6nU2w3CCWdqqoO6wn9h/rtfX4wOGrOaNaWoTjHRg7z0+a2CjK94DIL0jXhk16iSOihI
+	 eDFHeQqbDbr3UnrpQHRLd0OZgKX7TbezCbAjq9Gsx9Hn1MpkSKzydf3JNAu6GkbAjfYt4
+	 30gmoSr7sYk38508Jc3bs39CzfMNCPHa0qKtQXgN10U3VDwigMcQwvLuk03j8bhIAxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQuq9cr2;
-	arc=none smtp.remote-ip=95.215.58.114
-Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91145606A327
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 16:35:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91145606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0307606A339;
+	Wed,  2 Dec 2026 17:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0307606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQuq9cr2
-X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=szGse/sNpqb8672sM/4dI+4W7/Ei0CMBgwyB43m90g4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796229344; v=1; x=1796834144;
- b=NQuq9cr2AAulsGkoqL7P1Rjz3/LYDls/PvFPsfkKb29GveW+yFCL8SwdOLF0ocjRdI7z9mji
- Has7l34OTNZ1l/Q2+zV1mtMH0tA5pYrJ/i5p5F3P7YSdLSm/FaeD6EKE2M/z8JKEzhJDz7cXA6Y
- WycD6vBUHNyN0UapNZG2e9/Y=
-X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f7e198698e8716f9;
-	Wed, 02 Dec 2026 16:35:41 +0000
-X-Mizu-Trace-ID: f7e198698e8716f9
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <68496180-7b1e-482a-bcbb-3e926e6d2152@linux.dev>
-Date: Wed, 2 Dec 2026 09:35:35 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796231222; x=1827767222;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
+  b=Mdh80h8c7H+1TkuwX5di30cFV6u82F3oEV7Nlt4d1grOZdS6RdBglXen
+   Ee41QRGLI3hpiu3T5uuibAlghlg7IcnXX5dvO0OJqCJzW5bEOH7IwT6QZ
+   B6YpqP/ymDABb+vcVPkD7krKhGJzK5OBeou0dLdR6MZZA9jKIwqQOl2jt
+   zzf4X86xtIqI/PZCCJyrG8JOuCLragqt8Z/v0etrq68rr0DxNLzP9nqqM
+   XJphVmz/Z8i/nugrWpyZzYKVwid2mUSI79Jq3n0eyjY3K+4rIhWlbOrEJ
+   i7Sw7tAywPya1ZdEjKdGI7T51p+D8Mn67KgjL8Q7SCPIuA6C/cPapM2le
+   g==;
+X-CSE-ConnectionGUID: YQT8xq3ITx6JmIJDvJxSTA==
+X-CSE-MsgGUID: QNEOcDrqSTetr/sTp/Be1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5046521"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5046521"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 09:06:58 -0800
+X-CSE-ConnectionGUID: 4eKmLbgGTQGEdY4wRSysOA==
+X-CSE-MsgGUID: WoLlIDFiSlS3WL+yUeGLHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13801520"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa002.fm.intel.com with ESMTP; 02 Dec 2026 09:06:54 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYnn8-00000001frx-2sKT;
+	Wed, 02 Dec 2026 17:06:50 +0000
+Date: Thu, 3 Dec 2026 01:06:08 +0800
+From: kernel test robot <lkp@intel.com>
+To: Kaho Jiang <kj2864@nyu.edu>, Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, co+408fcc361565713f@bugs.sh,
+	Kaho Jiang <kj2864@nyu.edu>
+Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS
+ worker
+Message-ID: <20261203010135.A4ixKV92-lkp@intel.com>
+References: <20261202045041.130195-2-kj2864@nyu.edu>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -58,161 +87,295 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
- declarations
-From: Vineet Gupta <vineet.gupta@linux.dev>
-To: dennis@kernel.org, tj@kernel.org, cl@gentwo.org
-Cc: chris@chrisdown.name, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
- daniel@iogearbox.net, acme@kernel.org, yonghong.song@linux.dev,
- eddyz87@gmail.com, martin.lau@linux.dev, nathan@kernel.org,
- ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
- llvm@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>
-References: <20261117220824.609017-1-vineet.gupta@linux.dev>
- <59a0bc6a-61d2-462c-92c5-445d29298d85@linux.dev>
-Content-Language: en-US
-In-Reply-To: <59a0bc6a-61d2-462c-92c5-445d29298d85@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
 
-+CC Andrew
+Hi Kaho,
 
-On 11/24/26 10:35 AM, Vineet Gupta wrote:
-> On 11/17/26 2:08 PM, Vineet Gupta wrote:
->> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
->> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
->> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
->> declaration specifier position on the variable's own type.
->>
->> arch/x86/include/asm/processor.h has
->>
->> 	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
->>
->> which an x86 defconfig preprocesses to
->>
->> 	extern __seg_gs __attribute__((btf_type_tag("percpu")))
->> 	__attribute__((section(".data..percpu" "..read_mostly")))
->> 	__typeof__(struct cpuinfo_x86) cpu_info;
->>
->> and GCC warns:
->>
->> 	processor.h:232:36: warning: ignoring attributes applied to
->> 	'struct cpuinfo_x86' after definition [-Wattributes]
->>
->> which -Werror turns into a build failure.
->>
->> The compiler is right to object to a type tag on the aggregate, and the
->> issue is fundamental: every variant of an aggregate shares one DIE, so
->> there is nowhere to put it. clang drops it silently and GCC warns.
->>
->> The tag is meant to record that a pointer points to per-cpu memory, and
->> cpu_info is not a pointer.
->>
->> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
->> the tag to the pointee, so
->>
->> 	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
->>
->> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
->> is the other way round: hrtimer_running lives in per-cpu memory and
->> points at ordinary memory, while that record says it is an ordinary
->> pointer to per-cpu memory. clang emits no tag there at all.
->>
->> Add __percpu_var, which skips the btf tag (__percpu under sparse) and
->> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
->>
->> 	extern __seg_gs
->> 	__attribute__((section(".data..percpu" "..read_mostly")))
->> 	__typeof__(struct cpuinfo_x86) cpu_info;
->>
->> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
->>
->> Before this patch the tag also qualified the variable's type, so &var
->> had type "T __percpu *", and a pointer does have a DIE of its own:
->> pahole emitted PTR -> TYPE_TAG 'percpu' -> T for each one.
->> this_cpu_ptr(&var) is that shape, and that is where the records came
->> from.
->>
->> Those are the records an x86 defconfig built with clang loses: 280 BTF
->> types, 140 TYPE_TAG and the 140 pointers carrying them, with .BTF
->> shrinking by 3360 bytes. They are the derived pointers -- clang never
->> recorded the declarations themselves. None of them were reachable: a
->> record points at a type only if something is declared with it, and
->> nothing is declared with these. The 803 places that do declare a
->> "T __percpu *" keep theirs -- the 110 tagged pointers that something
->> references are the same before and after. .text is byte-identical.
->>
->> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
->> Reviewed-by: Chris Down <chris@chrisdown.name>
->> Tested-by: Chris Down <chris@chrisdown.name>
-> If this patch is OK can someone pick this up please. I'm not sure what
-> subsys?
+kernel test robot noticed the following build errors:
 
-Hi Andrew,
+[auto build test ERROR on ceph-client/testing]
+[cannot apply to ceph-client/for-linus linus/master v7.4-rc5 next-20261130]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Looking it the git log of the percpu header, can this be routed via mm tree.
+url:    https://github.com/intel-lab-lkp/linux/commits/Kaho-Jiang/ceph-defer-the-blocklist-and-fence-off-the-MDS-worker/20261201-235041
+base:   https://github.com/ceph/ceph-client.git testing
+patch link:    https://lore.kernel.org/r/20261202045041.130195-2-kj2864%40nyu.edu
+patch subject: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
+config: loongarch-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/reproduce)
 
-Thx,
--Vineet
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203010135.A4ixKV92-lkp@intel.com/
 
->> ---
->> Changes in v2:
->>    - Dropped the "message is confusing" sentence: GCC's "after definition"
->>      refers to the definition of struct cpuinfo_x86, not to the declaration
->>      of cpu_info, so the message is accurate (Chris Down).
->>    - Dropped 2/2, "local_lock: do not put btf_type_tag on the lock guard
->>      type". Only the tag on the typedef generates a warning, and that
->>      needs a GCC fix [1] anyway. The pointer usage "T __percpu *" is fine
->>      (Chris Down).
->>    - Rebased onto v7.4-rc2.
->>
->> RFC: https://lore.kernel.org/r/20261110012235.1024461-1-vineet.gupta@linux.dev/
->>
->> [1] https://inbox.sourceware.org/gcc-patches/20261112191815.884167-1-vineet.gupta@linux.dev/
->>
->>    include/linux/compiler_types.h | 8 ++++++++
->>    include/linux/percpu-defs.h    | 2 +-
->>    2 files changed, 9 insertions(+), 1 deletion(-)
->>
->> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
->> index c5921f139007..b250d6870324 100644
->> --- a/include/linux/compiler_types.h
->> +++ b/include/linux/compiler_types.h
->> @@ -50,6 +50,7 @@
->>    # define __user		__attribute__((noderef, address_space(__user)))
->>    # define __iomem	__attribute__((noderef, address_space(__iomem)))
->>    # define __percpu	__attribute__((noderef, address_space(__percpu)))
->> +# define __percpu_var	__percpu
->>    # define __rcu		__attribute__((noderef, address_space(__rcu)))
->>    static inline void __chk_user_ptr(const volatile void __user *ptr) { }
->>    static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
->> @@ -68,7 +69,14 @@ static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
->>    #  define __user	BTF_TYPE_TAG(user)
->>    # endif
->>    # define __iomem
->> +/*
->> + * btf_type_tag records "points to per-cpu memory", so it belongs on the
->> + * pointer spelling only. Declaring the per-cpu variable itself puts the tag
->> + * in declaration specifier position, where clang drops it and GCC attaches it
->> + * to the wrong type, so __percpu_var leaves it out.
->> + */
->>    # define __percpu	__percpu_qual BTF_TYPE_TAG(percpu)
->> +# define __percpu_var	__percpu_qual
->>    # define __rcu		BTF_TYPE_TAG(rcu)
->>    
->>    # define __chk_user_ptr(x)	(void)0
->> diff --git a/include/linux/percpu-defs.h b/include/linux/percpu-defs.h
->> index dbe3267a0a13..f53fc430aaad 100644
->> --- a/include/linux/percpu-defs.h
->> +++ b/include/linux/percpu-defs.h
->> @@ -45,7 +45,7 @@
->>     * that section.
->>     */
->>    #define __PCPU_ATTRS(sec)						\
->> -	__percpu __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
->> +	__percpu_var __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
->>    	PER_CPU_ATTRIBUTES
->>    
->>    #define __PCPU_DUMMY_ATTRS						\
+All errors (new ones prefixed by >>):
 
+>> fs/ceph/mds_client.c:4377:59: error: invalid operands to binary expression ('struct inode_state_flags' and 'int')
+    4377 |         if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~
+   1 error generated.
+
+
+vim +4377 fs/ceph/mds_client.c
+
+  4158	
+  4159	/*
+  4160	 * Handle mds reply.
+  4161	 *
+  4162	 * We take the session mutex and parse and process the reply immediately.
+  4163	 * This preserves the logical ordering of replies, capabilities, etc., sent
+  4164	 * by the MDS as they are applied to our local cache.
+  4165	 */
+  4166	static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
+  4167	{
+  4168		struct ceph_mds_client *mdsc = session->s_mdsc;
+  4169		struct ceph_client *cl = mdsc->fsc->client;
+  4170		struct ceph_mds_request *req;
+  4171		struct ceph_mds_reply_head *head = msg->front.iov_base;
+  4172		struct ceph_mds_reply_info_parsed *rinfo;  /* parsed reply info */
+  4173		struct ceph_snap_realm *realm;
+  4174		unsigned int nofs_flags;
+  4175		struct dentry *lookup_dn;
+  4176		u64 tid;
+  4177		int err, result;
+  4178		int mds = session->s_mds;
+  4179		bool close_sessions = false;
+  4180	
+  4181		if (msg->front.iov_len < sizeof(*head)) {
+  4182			pr_err_client(cl, "got corrupt (short) reply\n");
+  4183			ceph_msg_dump(msg);
+  4184			return;
+  4185		}
+  4186	
+  4187		/* get request, session */
+  4188		tid = le64_to_cpu(msg->hdr.tid);
+  4189		mutex_lock(&mdsc->mutex);
+  4190		req = lookup_get_request(mdsc, tid);
+  4191		if (!req) {
+  4192			doutc(cl, "on unknown tid %llu\n", tid);
+  4193			mutex_unlock(&mdsc->mutex);
+  4194			return;
+  4195		}
+  4196		doutc(cl, "handle_reply %p\n", req);
+  4197	
+  4198		/* correct session? */
+  4199		if (req->r_session != session) {
+  4200			pr_err_client(cl, "got %llu on session mds%d not mds%d\n",
+  4201				      tid, session->s_mds,
+  4202				      req->r_session ? req->r_session->s_mds : -1);
+  4203			mutex_unlock(&mdsc->mutex);
+  4204			goto out;
+  4205		}
+  4206	
+  4207		/* dup? */
+  4208		if ((test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags) && !head->safe) ||
+  4209		    (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags) && head->safe)) {
+  4210			pr_warn_client(cl, "got a dup %s reply on %llu from mds%d\n",
+  4211				       head->safe ? "safe" : "unsafe", tid, mds);
+  4212			mutex_unlock(&mdsc->mutex);
+  4213			goto out;
+  4214		}
+  4215		if (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags)) {
+  4216			pr_warn_client(cl, "got unsafe after safe on %llu from mds%d\n",
+  4217				       tid, mds);
+  4218			mutex_unlock(&mdsc->mutex);
+  4219			goto out;
+  4220		}
+  4221	
+  4222		result = le32_to_cpu(head->result);
+  4223	
+  4224		if (head->safe) {
+  4225			set_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags);
+  4226			__unregister_request(mdsc, req);
+  4227	
+  4228			/* last request during umount? */
+  4229			if (mdsc->stopping && !__get_oldest_req(mdsc))
+  4230				complete_all(&mdsc->safe_umount_waiters);
+  4231	
+  4232			if (test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
+  4233				/*
+  4234				 * We already handled the unsafe response, now do the
+  4235				 * cleanup.  No need to examine the response; the MDS
+  4236				 * doesn't include any result info in the safe
+  4237				 * response.  And even if it did, there is nothing
+  4238				 * useful we could do with a revised return value.
+  4239				 */
+  4240				doutc(cl, "got safe reply %llu, mds%d\n", tid, mds);
+  4241	
+  4242				mutex_unlock(&mdsc->mutex);
+  4243				goto out;
+  4244			}
+  4245		} else {
+  4246			set_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags);
+  4247			list_add_tail(&req->r_unsafe_item, &req->r_session->s_unsafe);
+  4248		}
+  4249	
+  4250		/*
+  4251		 * Now that all mutex-protected state has been updated above
+  4252		 * (the request has been unregistered or added to the
+  4253		 * session's unsafe list), we can unlock it.
+  4254		 */
+  4255		mutex_unlock(&mdsc->mutex);
+  4256	
+  4257		doutc(cl, "tid %lld result %d\n", tid, result);
+  4258		if (test_bit(CEPHFS_FEATURE_REPLY_ENCODING, &session->s_features))
+  4259			err = parse_reply_info(session, msg, req, (u64)-1);
+  4260		else
+  4261			err = parse_reply_info(session, msg, req,
+  4262					       session->s_con.peer_features);
+  4263	
+  4264		/* Must find target inode outside of mutexes to avoid deadlocks */
+  4265		rinfo = &req->r_reply_info;
+  4266		if ((err >= 0) && rinfo->head->is_target) {
+  4267			struct inode *in = xchg(&req->r_new_inode, NULL);
+  4268			struct ceph_vino tvino = {
+  4269				.ino  = le64_to_cpu(rinfo->targeti.in->ino),
+  4270				.snap = le64_to_cpu(rinfo->targeti.in->snapid)
+  4271			};
+  4272	
+  4273			/*
+  4274			 * If we ended up opening an existing inode, discard
+  4275			 * r_new_inode
+  4276			 */
+  4277			if (req->r_op == CEPH_MDS_OP_CREATE &&
+  4278			    !req->r_reply_info.has_create_ino) {
+  4279				/* This should never happen on an async create */
+  4280				WARN_ON_ONCE(req->r_deleg_ino);
+  4281				iput(in);
+  4282				in = NULL;
+  4283			}
+  4284	
+  4285			in = ceph_get_inode(mdsc->fsc->sb, tvino, in);
+  4286			if (IS_ERR(in)) {
+  4287				err = PTR_ERR(in);
+  4288				mutex_lock(&session->s_mutex);
+  4289				goto out_err;
+  4290			}
+  4291			req->r_target_inode = in;
+  4292			ceph_inode_set_subvolume(in, rinfo->targeti.subvolume_id);
+  4293		}
+  4294	
+  4295		mutex_lock(&session->s_mutex);
+  4296		if (err < 0) {
+  4297			pr_err_client(cl, "got corrupt reply mds%d(tid:%lld)\n",
+  4298				      mds, tid);
+  4299			ceph_msg_dump(msg);
+  4300			goto out_err;
+  4301		}
+  4302	
+  4303		/* snap trace */
+  4304		realm = NULL;
+  4305		if (rinfo->snapblob_len) {
+  4306			down_write(&mdsc->snap_rwsem);
+  4307			err = ceph_update_snap_trace(mdsc, rinfo->snapblob,
+  4308					rinfo->snapblob + rinfo->snapblob_len,
+  4309					le32_to_cpu(head->op) == CEPH_MDS_OP_RMSNAP,
+  4310					&realm);
+  4311			if (err) {
+  4312				up_write(&mdsc->snap_rwsem);
+  4313				close_sessions = true;
+  4314				if (err == -EIO)
+  4315					ceph_msg_dump(msg);
+  4316				goto out_err;
+  4317			}
+  4318			downgrade_write(&mdsc->snap_rwsem);
+  4319		} else {
+  4320			down_read(&mdsc->snap_rwsem);
+  4321		}
+  4322	
+  4323		/* insert trace into our cache */
+  4324		mutex_lock(&req->r_fill_mutex);
+  4325	
+  4326		/*
+  4327		 * ceph_fill_trace() may end the lookup of an in-lookup r_dentry
+  4328		 * (d_splice_alias()), which lockdep sees as releasing its
+  4329		 * DCACHE_PAR_LOOKUP lock: own it here meanwhile, see
+  4330		 * ceph_mdsc_do_request().  splice_dentry() may replace r_dentry.
+  4331		 */
+  4332		lookup_dn = NULL;
+  4333		if (test_bit(CEPH_MDS_R_LOOKUP_HANDOFF, &req->r_req_flags)) {
+  4334			lookup_dn = req->r_dentry;
+  4335			d_lookup_acquire(lookup_dn);
+  4336		}
+  4337	
+  4338		/* disable fs reclaim while we are using current->journal_info
+  4339		 * for our own purposes, or else shrinkers of other
+  4340		 * filesystems might dereference this pointer as a different
+  4341		 * type
+  4342		 */
+  4343		nofs_flags = memalloc_nofs_save();
+  4344	
+  4345		current->journal_info = req;
+  4346		err = ceph_fill_trace(mdsc->fsc->sb, req);
+  4347		if (err == 0) {
+  4348			if (result == 0 && (req->r_op == CEPH_MDS_OP_READDIR ||
+  4349					    req->r_op == CEPH_MDS_OP_LSSNAP))
+  4350				err = ceph_readdir_prepopulate(req, req->r_session);
+  4351		}
+  4352		current->journal_info = NULL;
+  4353		memalloc_nofs_restore(nofs_flags);
+  4354	
+  4355		if (lookup_dn)
+  4356			d_lookup_release(lookup_dn);
+  4357		mutex_unlock(&req->r_fill_mutex);
+  4358	
+  4359		up_read(&mdsc->snap_rwsem);
+  4360		if (realm)
+  4361			ceph_put_snap_realm(mdsc, realm);
+  4362	
+  4363		if (err == 0) {
+  4364			if (req->r_target_inode &&
+  4365			    test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
+  4366				struct ceph_inode_info *ci =
+  4367					ceph_inode(req->r_target_inode);
+  4368				spin_lock(&ci->i_unsafe_lock);
+  4369				list_add_tail(&req->r_unsafe_target_item,
+  4370					      &ci->i_unsafe_iops);
+  4371				spin_unlock(&ci->i_unsafe_lock);
+  4372			}
+  4373	
+  4374			ceph_unreserve_caps(mdsc, &req->r_caps_reservation);
+  4375		}
+  4376	out_err:
+> 4377		if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
+  4378			discard_new_inode(req->r_target_inode);
+  4379	
+  4380		mutex_lock(&mdsc->mutex);
+  4381		if (!test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags)) {
+  4382			if (err) {
+  4383				req->r_err = err;
+  4384			} else {
+  4385				req->r_reply =  ceph_msg_get(msg);
+  4386				set_bit(CEPH_MDS_R_GOT_RESULT, &req->r_req_flags);
+  4387			}
+  4388		} else {
+  4389			doutc(cl, "reply arrived after request %lld was aborted\n", tid);
+  4390		}
+  4391		mutex_unlock(&mdsc->mutex);
+  4392	
+  4393		mutex_unlock(&session->s_mutex);
+  4394	
+  4395		/* kick calling process */
+  4396		complete_request(mdsc, req);
+  4397	
+  4398		ceph_update_metadata_metrics(&mdsc->metric, req->r_start_latency,
+  4399					     req->r_end_latency, err);
+  4400	out:
+  4401		ceph_mdsc_put_request(req);
+  4402	
+  4403		/* Defer closing the sessions after s_mutex lock being released */
+  4404		if (close_sessions)
+  4405			ceph_mdsc_schedule_snap_fence(mdsc);
+  4406		return;
+  4407	}
+  4408	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
