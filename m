@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290905;
-	b=3GCXwbR6xVmbXn6jh6/9iifeoXd3MA2QemJIhz1/sXftydVq6tuyVSFRmYjGh4bl3+4q
-	 McqFzQywbNB33mOGrHGuRGOPehS9Ic4v4nj+dsUQY/dgjCszon/e4xT8CcB4mzhNqcTv+
-	 RbOgbybIM45zcAEas8zsIVcABfME0gFGkO3Gx9ZaCOfaGxUjUdO0u/M+ECYL0kmkAd9h6
-	 OzsA+WmpZgsxs2E8uBVBpqSHINzvb/ay6JdK6YcLalzzc3NLTFfFFbBPZKYpZbJ0Hy9VX
-	 0KRf9aRSB6PIscXEUJMJbXPXxnjQobhQ+P+GYlAN/L7QkCUOgpQGHLMNdOIq+Y9TFmw==
+	t=1796290981;
+	b=vPVBLsLRs2+aYiPr2IlE13+eGSloIlJNy8k0gdXwSU4d19lWIyl59xDAXr+xsgrGBKkE
+	 tVl7CDUAjCcF0QQzSw2wqPc0u1RNw4s0aFi///Nfqm61o9BrOvjoCG3gvew8t/Rqp/TcC
+	 G0ze9+IafH2Cd8wVNyM1hejBqiREpeqQHtZKGDFOvrEte5aGmjSMtU+awbVKI2lTvnQL2
+	 TDJbzTYGdRHWa+tnqPj3kJnAed5As3TLMnwx3eOoZG9K0bhGbWi1JyVb5VntpKb10IZws
+	 BswyA4Yvl8JGrCdW9Zm+HL8O4jCaHBRrvqFB9hajcGRt57bdVfEYacyZTONi80o4v7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290905;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E8yItthxEGpNKxO4V1u22xeKpjOW/FL7zCSi5I6vDPI=;
-	b=jsSzkfP9hwbqQl42uybycNtnDKcW6qzLwbPCbhni1yrkdgd5Ut+oghd2XnZktaR/+YRY
-	 ClP9MXwHFQOQTB71/Ofo+cWutJ9r2zdK7b0mNjY+Nw5a85ERCpy/mXRlAeGqrvdu/X2+o
-	 +pgC0oGJ9JwxDtPYSmdy7Ppn3uM3jTLwzU0k97PYEPf9ywV9WD5yWLa6EZgGwlJdoHZwD
-	 HSz+nfW8FMHGZGPJ3J89MWyUNSLRULgJfWsxYqGElIrnmmVr4VfA0b1gha3tim+bLXMZ1
-	 jEs3/uCaksjpDmzF8hJT43oAHG1vg7u5xqUwT1mMWH4fpo1vAHvxznqTdtyVIvdhKVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290981;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=iqSRG7jCnj4v1RMJCpd2x8OZiffALjd1vwm7aGkldP0=;
+	b=jR0qVzgZT1KAip5Z6e5FHfBxwvzGgI/3O1Bxg7Xa1ks3TcJJToHHsL2NAbPh8fib5eHO
+	 Q6V788Bjcq89TgWJ2zSwyF5fccZ/m6SpuM4RlJ5ZKMRYR+a9ZXjN/4CBpPtbIiaKbnJrp
+	 WZw3EWUMLwNOnGRpSS3S1y42xbIwQjSbcbC3I5YC3ThMeiuuDxm2c50Pu8wfuh4bLNkbN
+	 /5Cz1UCsUm4l50xr67oO+9jv2KHAch4/oi/T1Hkk41oTlCuVd0Ql5tXMnr7zf6HrgskRS
+	 2eFHvmQnn4C04jLEYTng2miyLAV39iSS2D0bF1l8l2uf3glIqSxrXfEtdiSnIppAoJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtTLCCgA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSldISCg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37602606A322;
-	Thu,  3 Dec 2026 09:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2951D606A322;
+	Thu,  3 Dec 2026 09:43:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtTLCCgA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266E91F00893;
-	Thu,  3 Dec 2026 09:41:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSldISCg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D621F00893;
+	Thu,  3 Dec 2026 09:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290904;
-	bh=E8yItthxEGpNKxO4V1u22xeKpjOW/FL7zCSi5I6vDPI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GtTLCCgA5Bap2VqSoxAgNgnGD+u7MLqC5L0ycbU9NsxX/hqXRq4cKmXbxJ/DZqlYG
-	 I8/U2PNRr4k8yFdwfNAikW+TRQuiptWZRPc+IHz47LDyKhtohvEB1Pav5rrIl6saws
-	 XIb5K7hJqv7s4ZEo9KEFxSKDm96mKLHg0xfSgfch6yPEOnb0vMitSIXm6cIdC4MIes
-	 TOqw5Vx8VgrBLX3HEcrBG4McALLBeG5Xyg6bJapa+B31w6ryUX3Wt7bZqbNCe4WOg2
-	 5rY/dgrOnoY8NiCa7EPJuyg9KKI2pX2Vrik0S5L481lgPZpSwc+KEgw6y7m5zLcMge
-	 +vfkbWWro3OVg==
-Message-ID: <30fbd121-8ada-4619-bb61-08ded9af6268@kernel.org>
-Date: Thu, 3 Dec 2026 10:41:27 +0100
+	s=k20260515; t=1796290980;
+	bh=iqSRG7jCnj4v1RMJCpd2x8OZiffALjd1vwm7aGkldP0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=lSldISCgCGu6LNE3eC04etdT8d7sp8iA1JUkFMv3AIB8y1pT5HPi2PFuGoLj3Xqj1
+	 nyLgRlBXT6fE7jlcY7oP9keAqAT234bH9Z5YH8PhwKm3wjWdssGeECTulOS5u7KpPJ
+	 joKU4CIu2EQnSye628ZQzgrGzWZzlqJmPmP89IRZw4L5bt3PlcycxcF+hdfRpfgV5j
+	 TrKHbSrxlxbTvzWn904xSFFDQh1+sFBbi51BRIO1xOy1y2LMKp9zynlE99XefO3LBH
+	 d42pUzzis1xAvAQPKhE27KwEPitq1ULnGwlRDV9RcgVBGaOktx9nShCMlWqNn+sxKj
+	 oJWgefN0YqSDA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 80D3835717C0;
+	Thu, 03 Dec 2026 09:42:58 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev
+In-Reply-To: <20261201180855.740952-7-sashal@kernel.org>
+References: <20261201180855.740952-7-sashal@kernel.org>
+Subject: Re: [PATCH] spi: spidev_fdx: Remove the unused verbose counter
+Message-Id: <179623423387.888730.2108705987469425575.b4-ty@b4>
+Date: Wed, 02 Dec 2026 17:57:13 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -51,124 +62,46 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-To: David Laight <david.laight.linux@gmail.com>
-Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
- Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
- Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
- <20261125174035.1412724-2-nysal@linux.ibm.com>
- <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
- <20261202095747.0009eb79@pumpkin>
- <2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
- <20261202175227.68aedaa6@pumpkin>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202175227.68aedaa6@pumpkin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1113; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=0BshUhs+iMBAPSZMt/nMpJ0yCMUx4vT3Ay+errhDMbo=;
+ b=kA0DAAoWL+9zsLPQOIkByyZiAGsROaLIeaFDHY7p0rQQz6YqAYZqJ6U8Ho896ZqNno+JkC9yW
+ Yh1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmsROaIACgkQL+9zsLPQOIlCcgD/b44l
+ RISBrrXvjKJ4ew6REjSVDsXVIEcb/ddabXzscqUBANihxdGMD4lK/oqMa8R2s8hOqy126LTuUs8
+ 6NOz51s8L
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Tue, 01 Dec 2026 13:08:55 -0500, Sasha Levin wrote:
+> spi: spidev_fdx: Remove the unused verbose counter
 
+Applied to
 
-Le 02/12/2026 à 18:52, David Laight a écrit :
-> On Wed, 2 Dec 2026 11:13:24 +0100
-> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
-> 
->> Le 02/12/2026 à 10:57, David Laight a écrit :
->>> On Mon, 30 Nov 2026 18:58:11 +0100
->>> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
->>>    
->>>> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no
->>>> direct hidden memory modification in the sequence.
->>>
->>> I found something horrid during testing:
->>> The compiler (gcc) will spill the value of a memory operand to stack.
->>> So:
->>> long f(long *p)
->>> {
->>>       register long x asm("r3");
->>>
->>>       asm( "opcode %[x],%[p]" : [x] "=&r" (x) : [p] "m" (*p));
->>>       return x;
->>> }
->>> compiles to:
->>> f:
->>>           ld 9,0(3)
->>>           std 9,-16(1)
->>>           ori 2,2,0
->>>           opcode 3,-16(1)
->>>           blr
->>
->> What 'opcode' is that ? Because powerpc is a RISC processor, there is no
->> way ALU operation can operate on something else than registers.
-> 
-> A memory read would do.
-> I was playing around trying to get the compiler to generate addressing
-> modes that lq doesn't support.
-> The point is that the asm block isn't given a reference to the address
-> it expects.
-> It also means that the size of the variable has to be right.
-> If it can do the same for an output then asm blocks that try to do
-> atomic operations will do them on a copy.
-> 
-> Or consider (with -mno-altivec) this:
-> u128 f(int xx, u128 *p)
-> {
->      register u128 x asm("r4");
-> 
->      asm( "lq %[x],%[p]" : [x] "=&r" (x) : [p] "m" (*p));
->      return x;
-> }
-> generates:
-> f:
->          ld 9,0(4)
->          ld 10,8(4)
->          std 9,-16(1)
->          std 10,-8(1)
->          ori 2,2,0
->          lq 4,-16(1)
->          mr 3,4
->          mr 4,5
->          blr
-> 
-> A little contrived and the byte order is wrong but it is failing to
-> do the expected atomic read of the 128bit value.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-Looks like the "m" generates the copy.
-When you use "+m" it doesn't.
-By the way you should use "+Q" instead of "+m" I think.
+Thanks!
 
-With:
+[1/1] spi: spidev_fdx: Remove the unused verbose counter
+      https://git.kernel.org/broonie/spi/c/aee810fc88a9
 
-u128 f(int xx, u128 *p)
-{
-     register u128 x asm("r4");
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-     asm volatile("lq %[x],%[mem]" : [x] "=&r" (x), [mem] "+Q" (*p));
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-     return x;
-}
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-I get
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-0000000000005490 <f>:
-     5490:       78 23 89 7c     mr      r9,r4
-     5494:       00 00 89 e0     lq      r4,0(r9)
-     5498:       78 23 83 7c     mr      r3,r4
-     549c:       78 2b a4 7c     mr      r4,r5
-     54a0:       20 00 80 4e     blr
+Thanks,
+Mark
 
-Christophe
