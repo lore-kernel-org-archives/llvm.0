@@ -1,83 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231222;
-	b=g4duKuWn2J7I1CBK34yQqHX4d6Oooq+mEKXJwwO4zDea42UzRy2eUAfYoOe+tdkX8iTr
-	 QzRcFqG8kPG5CoR1CaH62K0TmfhKUunTGJD6p1RBzIueLCykItl+4G4++QnEAM9rLWyhD
-	 tAnvVUxXZd6WrB0cz/tgbH1l+LKd4MTuzPRjIvn9Jyl9E+NAaa6+cM7O3ukNNq58Sj1PJ
-	 8IT74K1KBP/0Ha76D7+EMRTezazAsZxocZmyrBa/9Z4s/yCSg7OKZhsp2U3qkESkYatob
-	 qmuVZlhrcgfqpOIOxcqg1MR6QIo3rKa8WiqT1cOIi8NT3Q7a46/Tsl0VookYI3mn3Ag==
+	t=1796232829;
+	b=uFqEQ/phjIB+YZAXjJ4/ZHlWUecgOizliJEDCXvDPWUOwDQFch+tG54eu0Olp0ECy6WW
+	 JFPVE2oE7TdlkGR62AHWIaqAAK4xWpM9Nhu3jOQisMxHuERoPcfLByo4WNhdDxLAk2y80
+	 50bbdLXyXvznlDIgfFrLvJ/D5qvtvYVaOimuecTvnSe5YJXvl8DYwq5Ofoq6an4V32BqD
+	 5UqHl3QrJ0DAKv1OAzqzOk5YrPSAhnql78J3FZZ6X5TyAboqGxUkOyx2dZHMeDjLdjtAJ
+	 B8eHdQDxv+LniES/Kt01U76LqRWfbsL+5eX1Vt9FFYmUCTXpYCpQuZeK7ParpEJu6XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231222;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
-	b=XYRkPLQUfivZHZkpanKbKENnkBnp7CEtQRaqZA23zfWza5+JdmbxULmOMGB//jJIdoiI
-	 Oj7yPNz3HdXNaDRkygiWM/cLDRStg1+IRg7n2SRNYA8l87chysLwURjDgUCMGp8FqAuMG
-	 Lp6nU2w3CCWdqqoO6wn9h/rtfX4wOGrOaNaWoTjHRg7z0+a2CjK94DIL0jXhk16iSOihI
-	 eDFHeQqbDbr3UnrpQHRLd0OZgKX7TbezCbAjq9Gsx9Hn1MpkSKzydf3JNAu6GkbAjfYt4
-	 30gmoSr7sYk38508Jc3bs39CzfMNCPHa0qKtQXgN10U3VDwigMcQwvLuk03j8bhIAxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232829;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:
+	 X-EPHeader:X-CMS-RootMailID:References;
+	bh=cJrJPnC/90MGbpYeWhYy5IJbJrHSg5YHQP8n3mbAUHg=;
+	b=YHU6RhiCQSDp8P+++NaSa5LdXoyrnyv6Xu8szPd1R/JNVDS5bUqVXQQNBff0KcsBr/kC
+	 4zlzi2CktQB7xzPpwlRx44PlK35+SyoSxKxHvGv+LW1DNrljZTQrgODUbuE9GChDxWxiq
+	 poXOkcz5u8L9AHfv3sLkcJbyw6dgB1HWMEVIvz24+3DhKwh1goUv6iqUrjSjPV4kQc7MP
+	 KnfQtXsuynJ5x272ZSuGTbfse6Oo/SIgw1OXOQ6F2Mtc7HlPbjrwIJYF2KhXlQlCRhrh1
+	 WqmEQkr1qv2bpxSJWGi46Y5qVqTkMYpbKyG9s83E5j4RUuWgxKmlPEVjCOB8y55blIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mxEKxeuQ;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0307606A339;
-	Wed,  2 Dec 2026 17:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0307606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C05B606A325
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 17:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C05B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796231222; x=1827767222;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
-  b=Mdh80h8c7H+1TkuwX5di30cFV6u82F3oEV7Nlt4d1grOZdS6RdBglXen
-   Ee41QRGLI3hpiu3T5uuibAlghlg7IcnXX5dvO0OJqCJzW5bEOH7IwT6QZ
-   B6YpqP/ymDABb+vcVPkD7krKhGJzK5OBeou0dLdR6MZZA9jKIwqQOl2jt
-   zzf4X86xtIqI/PZCCJyrG8JOuCLragqt8Z/v0etrq68rr0DxNLzP9nqqM
-   XJphVmz/Z8i/nugrWpyZzYKVwid2mUSI79Jq3n0eyjY3K+4rIhWlbOrEJ
-   i7Sw7tAywPya1ZdEjKdGI7T51p+D8Mn67KgjL8Q7SCPIuA6C/cPapM2le
-   g==;
-X-CSE-ConnectionGUID: YQT8xq3ITx6JmIJDvJxSTA==
-X-CSE-MsgGUID: QNEOcDrqSTetr/sTp/Be1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5046521"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5046521"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 09:06:58 -0800
-X-CSE-ConnectionGUID: 4eKmLbgGTQGEdY4wRSysOA==
-X-CSE-MsgGUID: WoLlIDFiSlS3WL+yUeGLHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13801520"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 02 Dec 2026 09:06:54 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYnn8-00000001frx-2sKT;
-	Wed, 02 Dec 2026 17:06:50 +0000
-Date: Thu, 3 Dec 2026 01:06:08 +0800
-From: kernel test robot <lkp@intel.com>
-To: Kaho Jiang <kj2864@nyu.edu>, Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, co+408fcc361565713f@bugs.sh,
-	Kaho Jiang <kj2864@nyu.edu>
-Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS
- worker
-Message-ID: <20261203010135.A4ixKV92-lkp@intel.com>
-References: <20261202045041.130195-2-kj2864@nyu.edu>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mxEKxeuQ
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173345euoutp02b6683b34af98581a6a1dc0f90af92be0~tgDzUxulZ0751507515euoutp02g;
+	Wed,  2 Dec 2026 17:33:45 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173345euoutp02b6683b34af98581a6a1dc0f90af92be0~tgDzUxulZ0751507515euoutp02g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796232825;
+	bh=cJrJPnC/90MGbpYeWhYy5IJbJrHSg5YHQP8n3mbAUHg=;
+	h=From:Subject:Date:To:Cc:References:From;
+	b=mxEKxeuQhkTGgaVTpBjZxuYcsQlKK9WjHlSSZfByiW6mGNU7f+GXdPK4dzkBYbuyg
+	 epKVRnY7qADVlrkYF2NPnDmYY7364l0xnKY8mwfcCwvibmr+TbjfWuGd98fOY2m0cC
+	 8gId5FuOn326TRB/PVPd1QzijX2RZLTFWQBKhexU=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65~tgDy3GfHE1238712387eucas1p2V;
+	Wed,  2 Dec 2026 17:33:44 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202173342eusmtip29f78c0f1c81f17963d5978ef70ba400c~tgDw_nYLI1224412244eusmtip29;
+	Wed,  2 Dec 2026 17:33:42 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Subject: [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+Date: Wed, 02 Dec 2026 18:32:44 +0100
+Message-Id: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -87,295 +67,436 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADxWEGsC/23NwQ6CMAyA4VchOzvTjQnRk+9hPEDXwRIZZINFJ
+	by7gxgTE45/036dWSBvKbBLNjNP0QbbuxT5IWPYVq4hbnVqJkEWcAbFH2/FIzndez4NYfRUdVz
+	VKNOCBmOQpcvBk7HPTb3dU7c2jL1/bU+iWKdfT552vSg4cIGlMTVJgaq+hqoLk2uO2HdsFaP8K
+	UJAsa/IpBCBwtyALjX+K8uyfABGQ1Kx/gAAAA==
+X-Change-ID: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
+	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
+	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
+	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
+	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
+	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>,  Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>,  Herbert Xu
+	<herbert@gondor.apana.org.au>,  David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=20376;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=fSaermc3wlKF09Z94//B5Vn+7GAJAscr7uIG/V9Jdm0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJVOd9Jo/VpoOGcuZ2H9sXgdr0e8cbx96YtOlqWWd
+	MkqJh/sKGVhEONgkBVTZDm7MdpI8h/D0/Ljj3/BzGFlAhnCwMUpABP58YbhF5Of8Nazp+J6Lln4
+	Z0xjeTXr+u2Z3zhsMj9l/g7R/CaZ/JHhf4XS7V8vPzstixPaJpbCHsZTzX6Abec1u1+niwq4nOw
+	cOAE=
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
 
-Hi Kaho,
+The in-kernel LZ4 is a fork. The decompressor was last synced with
+upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+hand. Upstream has made over 600 commits against lib/ since, and the gap
+is maintained one cherry-pick at a time.
 
-kernel test robot noticed the following build errors:
+That has left real bugs in place: for example, the forked
+LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+input reads past its end and before the output buffer.
 
-[auto build test ERROR on ceph-client/testing]
-[cannot apply to ceph-client/for-linus linus/master v7.4-rc5 next-20261130]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+This series vendors the upstream sources unmodified and adapts them at
+build time, so a re-sync becomes a directory copy:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kaho-Jiang/ceph-defer-the-blocklist-and-fence-off-the-MDS-worker/20261201-235041
-base:   https://github.com/ceph/ceph-client.git testing
-patch link:    https://lore.kernel.org/r/20261202045041.130195-2-kj2864%40nyu.edu
-patch subject: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
-config: loongarch-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/reproduce)
+  upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+  upstream/lz4hc.c, upstream/lz4hc.h
+  lz4_deps.h                        the build environment
+  lz4_kernel_api.h                  hands the LZ4 names back
+  freestanding/                     ISO C headers -nostdinc drops
+  lz4_compress.c                    the kernel's entry points
+  lz4_decompress.c
+  lz4hc_compress.c
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203010135.A4ixKV92-lkp@intel.com/
+Patches 1-5 prepare the fork: the pre-boot decompressor moves off
+LZ4_decompress_fast(), which then goes, and zram and f2fs size their
+streams by the library's constants and the new lz4hc_mem_compress()
+rather than sizeof(). Patches 6-12 import the sources and switch the
+compressor, HC compressor and decompressor over one at a time; patch 11
+also widens the in-place margin erofs relies on. Patch 13 has zram
+compress lz4hc levels above 9 as level 9, patch 14 (S. Biplab Raut)
+adds KUnit tests, and patch 15 gives lib/lz4 its first MAINTAINERS
+entry.
 
-All errors (new ones prefixed by >>):
+Patches 16 and 17 take two lz4hc changes I have filed upstream as lz4
+pull requests #2216 and #2217, not merged yet, and patch 18 has
+lib/lz4 use the second to leave out lz4hc pattern analysis. With them,
+lz4hc in zram is faster than today at levels 6 and 9 on program
+memory; level 3 stays 0.5-2% slower. They come last so they can be
+taken or left on their own: patches 1-15 do not depend on them, and
+they go away at the next re-sync to a release that has them.
 
->> fs/ceph/mds_client.c:4377:59: error: invalid operands to binary expression ('struct inode_state_flags' and 'int')
-    4377 |         if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
-         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~
-   1 error generated.
+This is meant to go through Andrew's tree and is based on linux-next,
+which carries the zram rework the lz4 backends saw this cycle; patch 8
+needs acks from the boot maintainers, and patch 5 from f2fs.
 
+The exported API changes in four ways.
 
-vim +4377 fs/ceph/mds_client.c
+The three stream types become incomplete. <linux/lz4.h> spelled out
+their layout for the fork's benefit, upstream headers define the same
+types and lib/decompress_unlz4.c ends up with both in one translation
+unit. Callers allocate LZ4_MEM_COMPRESS, lz4hc_mem_compress(level) or
+LZ4_MEM_DECOMPRESS bytes instead of sizeof(), as every caller but zram
+already did. Each conversion patch makes its own type incomplete so no
+step leaves the tree broken.
 
-  4158	
-  4159	/*
-  4160	 * Handle mds reply.
-  4161	 *
-  4162	 * We take the session mutex and parse and process the reply immediately.
-  4163	 * This preserves the logical ordering of replies, capabilities, etc., sent
-  4164	 * by the MDS as they are applied to our local cache.
-  4165	 */
-  4166	static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
-  4167	{
-  4168		struct ceph_mds_client *mdsc = session->s_mdsc;
-  4169		struct ceph_client *cl = mdsc->fsc->client;
-  4170		struct ceph_mds_request *req;
-  4171		struct ceph_mds_reply_head *head = msg->front.iov_base;
-  4172		struct ceph_mds_reply_info_parsed *rinfo;  /* parsed reply info */
-  4173		struct ceph_snap_realm *realm;
-  4174		unsigned int nofs_flags;
-  4175		struct dentry *lookup_dn;
-  4176		u64 tid;
-  4177		int err, result;
-  4178		int mds = session->s_mds;
-  4179		bool close_sessions = false;
-  4180	
-  4181		if (msg->front.iov_len < sizeof(*head)) {
-  4182			pr_err_client(cl, "got corrupt (short) reply\n");
-  4183			ceph_msg_dump(msg);
-  4184			return;
-  4185		}
-  4186	
-  4187		/* get request, session */
-  4188		tid = le64_to_cpu(msg->hdr.tid);
-  4189		mutex_lock(&mdsc->mutex);
-  4190		req = lookup_get_request(mdsc, tid);
-  4191		if (!req) {
-  4192			doutc(cl, "on unknown tid %llu\n", tid);
-  4193			mutex_unlock(&mdsc->mutex);
-  4194			return;
-  4195		}
-  4196		doutc(cl, "handle_reply %p\n", req);
-  4197	
-  4198		/* correct session? */
-  4199		if (req->r_session != session) {
-  4200			pr_err_client(cl, "got %llu on session mds%d not mds%d\n",
-  4201				      tid, session->s_mds,
-  4202				      req->r_session ? req->r_session->s_mds : -1);
-  4203			mutex_unlock(&mdsc->mutex);
-  4204			goto out;
-  4205		}
-  4206	
-  4207		/* dup? */
-  4208		if ((test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags) && !head->safe) ||
-  4209		    (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags) && head->safe)) {
-  4210			pr_warn_client(cl, "got a dup %s reply on %llu from mds%d\n",
-  4211				       head->safe ? "safe" : "unsafe", tid, mds);
-  4212			mutex_unlock(&mdsc->mutex);
-  4213			goto out;
-  4214		}
-  4215		if (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags)) {
-  4216			pr_warn_client(cl, "got unsafe after safe on %llu from mds%d\n",
-  4217				       tid, mds);
-  4218			mutex_unlock(&mdsc->mutex);
-  4219			goto out;
-  4220		}
-  4221	
-  4222		result = le32_to_cpu(head->result);
-  4223	
-  4224		if (head->safe) {
-  4225			set_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags);
-  4226			__unregister_request(mdsc, req);
-  4227	
-  4228			/* last request during umount? */
-  4229			if (mdsc->stopping && !__get_oldest_req(mdsc))
-  4230				complete_all(&mdsc->safe_umount_waiters);
-  4231	
-  4232			if (test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
-  4233				/*
-  4234				 * We already handled the unsafe response, now do the
-  4235				 * cleanup.  No need to examine the response; the MDS
-  4236				 * doesn't include any result info in the safe
-  4237				 * response.  And even if it did, there is nothing
-  4238				 * useful we could do with a revised return value.
-  4239				 */
-  4240				doutc(cl, "got safe reply %llu, mds%d\n", tid, mds);
-  4241	
-  4242				mutex_unlock(&mdsc->mutex);
-  4243				goto out;
-  4244			}
-  4245		} else {
-  4246			set_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags);
-  4247			list_add_tail(&req->r_unsafe_item, &req->r_session->s_unsafe);
-  4248		}
-  4249	
-  4250		/*
-  4251		 * Now that all mutex-protected state has been updated above
-  4252		 * (the request has been unregistered or added to the
-  4253		 * session's unsafe list), we can unlock it.
-  4254		 */
-  4255		mutex_unlock(&mdsc->mutex);
-  4256	
-  4257		doutc(cl, "tid %lld result %d\n", tid, result);
-  4258		if (test_bit(CEPHFS_FEATURE_REPLY_ENCODING, &session->s_features))
-  4259			err = parse_reply_info(session, msg, req, (u64)-1);
-  4260		else
-  4261			err = parse_reply_info(session, msg, req,
-  4262					       session->s_con.peer_features);
-  4263	
-  4264		/* Must find target inode outside of mutexes to avoid deadlocks */
-  4265		rinfo = &req->r_reply_info;
-  4266		if ((err >= 0) && rinfo->head->is_target) {
-  4267			struct inode *in = xchg(&req->r_new_inode, NULL);
-  4268			struct ceph_vino tvino = {
-  4269				.ino  = le64_to_cpu(rinfo->targeti.in->ino),
-  4270				.snap = le64_to_cpu(rinfo->targeti.in->snapid)
-  4271			};
-  4272	
-  4273			/*
-  4274			 * If we ended up opening an existing inode, discard
-  4275			 * r_new_inode
-  4276			 */
-  4277			if (req->r_op == CEPH_MDS_OP_CREATE &&
-  4278			    !req->r_reply_info.has_create_ino) {
-  4279				/* This should never happen on an async create */
-  4280				WARN_ON_ONCE(req->r_deleg_ino);
-  4281				iput(in);
-  4282				in = NULL;
-  4283			}
-  4284	
-  4285			in = ceph_get_inode(mdsc->fsc->sb, tvino, in);
-  4286			if (IS_ERR(in)) {
-  4287				err = PTR_ERR(in);
-  4288				mutex_lock(&session->s_mutex);
-  4289				goto out_err;
-  4290			}
-  4291			req->r_target_inode = in;
-  4292			ceph_inode_set_subvolume(in, rinfo->targeti.subvolume_id);
-  4293		}
-  4294	
-  4295		mutex_lock(&session->s_mutex);
-  4296		if (err < 0) {
-  4297			pr_err_client(cl, "got corrupt reply mds%d(tid:%lld)\n",
-  4298				      mds, tid);
-  4299			ceph_msg_dump(msg);
-  4300			goto out_err;
-  4301		}
-  4302	
-  4303		/* snap trace */
-  4304		realm = NULL;
-  4305		if (rinfo->snapblob_len) {
-  4306			down_write(&mdsc->snap_rwsem);
-  4307			err = ceph_update_snap_trace(mdsc, rinfo->snapblob,
-  4308					rinfo->snapblob + rinfo->snapblob_len,
-  4309					le32_to_cpu(head->op) == CEPH_MDS_OP_RMSNAP,
-  4310					&realm);
-  4311			if (err) {
-  4312				up_write(&mdsc->snap_rwsem);
-  4313				close_sessions = true;
-  4314				if (err == -EIO)
-  4315					ceph_msg_dump(msg);
-  4316				goto out_err;
-  4317			}
-  4318			downgrade_write(&mdsc->snap_rwsem);
-  4319		} else {
-  4320			down_read(&mdsc->snap_rwsem);
-  4321		}
-  4322	
-  4323		/* insert trace into our cache */
-  4324		mutex_lock(&req->r_fill_mutex);
-  4325	
-  4326		/*
-  4327		 * ceph_fill_trace() may end the lookup of an in-lookup r_dentry
-  4328		 * (d_splice_alias()), which lockdep sees as releasing its
-  4329		 * DCACHE_PAR_LOOKUP lock: own it here meanwhile, see
-  4330		 * ceph_mdsc_do_request().  splice_dentry() may replace r_dentry.
-  4331		 */
-  4332		lookup_dn = NULL;
-  4333		if (test_bit(CEPH_MDS_R_LOOKUP_HANDOFF, &req->r_req_flags)) {
-  4334			lookup_dn = req->r_dentry;
-  4335			d_lookup_acquire(lookup_dn);
-  4336		}
-  4337	
-  4338		/* disable fs reclaim while we are using current->journal_info
-  4339		 * for our own purposes, or else shrinkers of other
-  4340		 * filesystems might dereference this pointer as a different
-  4341		 * type
-  4342		 */
-  4343		nofs_flags = memalloc_nofs_save();
-  4344	
-  4345		current->journal_info = req;
-  4346		err = ceph_fill_trace(mdsc->fsc->sb, req);
-  4347		if (err == 0) {
-  4348			if (result == 0 && (req->r_op == CEPH_MDS_OP_READDIR ||
-  4349					    req->r_op == CEPH_MDS_OP_LSSNAP))
-  4350				err = ceph_readdir_prepopulate(req, req->r_session);
-  4351		}
-  4352		current->journal_info = NULL;
-  4353		memalloc_nofs_restore(nofs_flags);
-  4354	
-  4355		if (lookup_dn)
-  4356			d_lookup_release(lookup_dn);
-  4357		mutex_unlock(&req->r_fill_mutex);
-  4358	
-  4359		up_read(&mdsc->snap_rwsem);
-  4360		if (realm)
-  4361			ceph_put_snap_realm(mdsc, realm);
-  4362	
-  4363		if (err == 0) {
-  4364			if (req->r_target_inode &&
-  4365			    test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
-  4366				struct ceph_inode_info *ci =
-  4367					ceph_inode(req->r_target_inode);
-  4368				spin_lock(&ci->i_unsafe_lock);
-  4369				list_add_tail(&req->r_unsafe_target_item,
-  4370					      &ci->i_unsafe_iops);
-  4371				spin_unlock(&ci->i_unsafe_lock);
-  4372			}
-  4373	
-  4374			ceph_unreserve_caps(mdsc, &req->r_caps_reservation);
-  4375		}
-  4376	out_err:
-> 4377		if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
-  4378			discard_new_inode(req->r_target_inode);
-  4379	
-  4380		mutex_lock(&mdsc->mutex);
-  4381		if (!test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags)) {
-  4382			if (err) {
-  4383				req->r_err = err;
-  4384			} else {
-  4385				req->r_reply =  ceph_msg_get(msg);
-  4386				set_bit(CEPH_MDS_R_GOT_RESULT, &req->r_req_flags);
-  4387			}
-  4388		} else {
-  4389			doutc(cl, "reply arrived after request %lld was aborted\n", tid);
-  4390		}
-  4391		mutex_unlock(&mdsc->mutex);
-  4392	
-  4393		mutex_unlock(&session->s_mutex);
-  4394	
-  4395		/* kick calling process */
-  4396		complete_request(mdsc, req);
-  4397	
-  4398		ceph_update_metadata_metrics(&mdsc->metric, req->r_start_latency,
-  4399					     req->r_end_latency, err);
-  4400	out:
-  4401		ceph_mdsc_put_request(req);
-  4402	
-  4403		/* Defer closing the sessions after s_mutex lock being released */
-  4404		if (close_sessions)
-  4405			ceph_mdsc_schedule_snap_fence(mdsc);
-  4406		return;
-  4407	}
-  4408	
+Sixteen macros go with them: the hash geometry (LZ4_HASHLOG,
+LZ4_HASHTABLESIZE, LZ4_HASH_SIZE_U32, LZ4HC_DICTIONARY_LOGSIZE,
+LZ4HC_MAXD, LZ4HC_MAXD_MASK, LZ4HC_HASH_LOG, LZ4HC_HASHTABLESIZE,
+LZ4HC_HASH_MASK) and the sizes derived from it (LZ4_MEMORY_USAGE,
+LZ4_STREAMSIZE{,_U64}, LZ4_STREAMHCSIZE{,_SIZET},
+LZ4_STREAMDECODESIZE{,_U64}). They existed to lay out structures the
+fork defined here; none has an in-tree user outside lib/lz4.
+LZ4_compressBound() goes too: a static inline whose only caller was
+lib/decompress_unlz4.c, now using the LZ4_COMPRESSBOUND() macro.
 
+LZ4_MEM_DECOMPRESS, LZ4HC_MEM_COMPRESS_OPT, LZ4HC_OPT_MIN_CLEVEL and
+lz4hc_mem_compress() are new.
+
+LZ4_decompress_fast(), LZ4_decompress_fast_continue() and
+LZ4_decompress_fast_usingDict() go. Upstream has deprecated them since
+v1.9, and their last in-tree user, the pre-boot decompressor, now uses
+LZ4_decompress_safe().
+
+Three behaviour changes come from upstream. I have kept them rather
+than patch the vendored sources, which is the divergence this series
+removes.
+
+ - LZ4HC levels 10 to 12 select upstream's optimal parser, and levels
+   above 12 compress as 12. The fork had no optimal parser - level only
+   scaled search depth - and its levels 10-16 compressed within 0.2% of
+   its level 9, 0.05% on 4K pages. The parser's ~64K workspace follows
+   the state (LZ4_STREAMHC_EXTSIZE), so callers allocate
+   lz4hc_mem_compress(level) bytes: 64K more than LZ4HC_MEM_COMPRESS
+   from level 10 up, nothing more below. A caller that still allocates
+   LZ4HC_MEM_COMPRESS and asks for level 10 or more now writes past its
+   state; the in-tree ones allocate by lz4hc_mem_compress() or, like
+   crypto's lz4hc, compress at level 9, and patch 14's tests catch it
+   under KASAN. The parser suits data compressed once and read many
+   times. Level 12 against the fork's level 16, in independent blocks,
+   library level with the kernel's code generation flags:
+
+                       binary            kernel source
+       block      size     speed      size     speed
+          4K    -0.07%     -80%     -0.29%     -54%
+         16K    -0.10%     -80%     -0.45%     -44%
+         64K    -0.14%     -79%     -0.63%     -33%
+        256K    -0.18%     -78%     -0.73%     -21%
+
+   Level 10 is seldom worth it: on the binary from 64K up it is 1%
+   larger than level 9, in upstream's own lz4 tool too. f2fs, which
+   compresses clusters of 16K and more, gets these levels as upstream
+   has them. zram compresses single pages, so patch 13 has it compress
+   levels above 9 as level 9 and log it, recompression included, so
+   existing zram settings do not drop to a quarter or half of their
+   speed.
+
+ - LZ4_decompress_safe_partial() with a zero-length target returns 0
+   rather than -1, matching upstream since 725cb0aafdf7. No in-tree
+   caller depends on it.
+
+ - The compressors require wrkmem aligned to 8 bytes. Upstream checks
+   this and LZ4_initStream() returns NULL, which upstream's own callers
+   then dereference or ignore. The entry points check the alignment
+   themselves, warn once and fail the call. Every in-tree caller uses
+   kmalloc() or vmalloc() and is already aligned; <linux/lz4.h> now
+   documents the requirement.
+
+The layout follows lib/zstd, except that LZ4 has no upstream import
+tool or deps header, so the glue lives outside the vendored files.
+
+The import is the v1.11.1 release tag, unmodified. v1.11.0 contains the
+three upstream commits v2 backported on top of v1.10.0, and v1.11.1
+fixes LZ4_resetStreamHC() on uninitialised memory and turns on the fast
+decode loop on ppc64.
+
+checkpatch reports about 3400 errors against patch 6, and a few against
+patches 16 and 17: upstream's coding style, and no SPDX tags, in files
+kept verbatim.
+
+Measured in the kernel: three kernels differing only in lib/lz4, booted
+one core under KVM, each reading 1.3GB of kernel source from an LZ4
+erofs image with the page cache dropped before every pass, median of
+140 passes on an idle machine. The middle column is upstream v1.11.1
+with LZ4_FAST_DEC_LOOP=0, to separate the version bump from the decode
+loop upstream added in v1.9.0.
+
+                        erofs read, MB/s
+  erofs cluster    today   v1.11.1   + fast loop    net
+             4K     2131      2155          2356   +11%
+            64K     2602      2627          2869   +10%
+
+The same three decoders at the library level, each block decoded on
+its own as zram does a page: x86_64, the kernel's code generation flags
+(no SSE), median of 21 interleaved runs, on upstream's datagen with a
+fixed seed (byte-identical anywhere) and on a tar of kernel sources:
+
+                                 decompression, MB/s
+  corpus           block  ratio    today   v1.11.1  + fast loop   net
+  datagen -s0 -P60   4K  1.09x     4451      4446         5660   +27%
+                    16K  1.34x     3835      3825         5022   +31%
+                    64K  1.90x     4620      4651         5617   +22%
+                   256K  1.92x     6665      6767         8160   +22%
+  kernel source tar  4K  2.31x     3616      3527         4136   +14%
+                    16K  2.60x     3641      3569         4176   +15%
+                    64K  2.85x     3640      3570         4097   +13%
+                   256K  2.98x     4022      4078         4741   +18%
+
+Compression is slower in places without patches 16-18. Measured
+in zram under KVM on the anonymous memory of four programs (setup in
+the section at the end), write speed and compressed size against
+today's kernel, with patches 1-15:
+
+                     lz4            lz4hc:3   lz4hc:9   lz4hc:9
+                 speed    size                          16K dict
+  Firefox        +0.5%   -1.47%      -6.0%     -1.0%    -32.2%
+  Chrome         +1.6%   -0.43%      -6.1%     +2.5%    -31.4%
+  gcc (cc1)      +1.1%   -0.43%      -6.1%     -2.5%    -33.8%
+  Python         +0.1%   -0.44%      -5.0%     -5.8%    -40.4%
+
+lz4 is within 2% of today and compresses up to 1.5% smaller; on
+synthetic data it is within 3%. lz4hc is slower at most levels, up to
+40% at zram's default level 9 with a dictionary, and compresses up to
+0.3% smaller. That is upstream's own behaviour; the section at the end
+explains it. With all 18 patches, the same test gives:
+
+                     lz4            lz4hc:3   lz4hc:9   lz4hc:9
+                 speed    size                          16K dict
+  Firefox        -0.1%   -1.47%      -1.3%    +10.9%    +10.4%
+  Chrome         +1.1%   -0.43%      -0.7%    +10.8%     +8.2%
+  gcc (cc1)      +1.8%   -0.43%      -1.1%    +14.4%    +12.5%
+  Python         +0.2%   -0.44%      -0.5%    +12.1%     +9.0%
+
+lz4hc's size is then within 0.05% of today's. Level 3 stays 0.5-1.3%
+slower, and on the binary and synthetic inputs of the section at the
+end levels 3 to 9 stay up to 5% slower. Patches 9 and 10 have
+library-level numbers.
+
+The cost is size: lib/lz4 grows from 45K to 89K of text on x86_64,
+the compressors most (lz4 21K to 40K, lz4hc 12K to 36K). That is
+upstream code the fork never had.
+
+========================================================================
+Background: lz4hc on small blocks, and the upstream changes
+========================================================================
+
+This explains the lz4hc numbers above and patches 16-18. The table
+below is an earlier run, with lz4hc.c from earlier revisions of the
+pull requests; its v1.11.1 rows differ from the tables above by up to
+3%, run-to-run spread on another day.
+
+The time goes to LZ4HC_InsertAndGetWiderMatch(), which every lz4hc
+level runs. Since the fork it has gained a separate maximum match
+length (upstream 502b02b44630), an external dictionary branch and the
+level 9+ pattern analysis, and it now keeps more values live than
+x86_64 has registers; perf shows no extra cache or branch misses. I
+have filed two pull requests against upstream's dev branch:
+
+ 1. https://github.com/lz4/lz4/pull/2216
+    Check the maximum match length on pointers the search already
+    holds, and build the hash chain search a second time without the
+    external dictionary branch, for input without a dictionary. Same
+    output, no opt-in.
+ 2. https://github.com/lz4/lz4/pull/2217
+    LZ4HC_PATTERN_ANALYSIS=0 leaves pattern analysis out. The default
+    builds the same code as today.
+
+zram write speed against today's kernel: one core under KVM, 20 passes
+in each of 5 boots per kernel, kernels interleaved, median of the
+per-boot ratios. The data is the anonymous memory of four programs
+started fresh (Firefox and Chrome headless on local pages, cc1
+compiling kernel/sched/core.c, Python running scripts/kernel-doc),
+same-filled pages dropped, 27-32MB each, plus four synthetic inputs.
+"1" and "1+2" are v1.11.1 with those changes:
+
+                           no dictionary        16K dictionary
+                        lz4hc:3  :6     :9    lz4hc:3  :6     :9
+  Firefox     v1.11.1      -8%   -6%    -4%      -8%   -6%   -34%
+              1            -2%   -2%     0%      -8%   -6%   -33%
+              1+2          -3%   +1%   +10%      -2%    0%   +10%
+  Chrome      v1.11.1      -7%   -4%     0%      -7%   -4%   -34%
+              1            -1%   +1%    +4%      -7%   -4%   -33%
+              1+2          -1%   +2%   +10%      -1%    0%    +8%
+  cc1         v1.11.1      -7%   -4%    -5%      -7%   -4%   -36%
+              1            -2%   -1%    -3%      -7%   -5%   -35%
+              1+2          -2%   +2%   +13%      -2%   +1%   +12%
+  Python      v1.11.1      -7%   -4%    -8%      -7%   -5%   -42%
+              1            -2%    0%    -6%      -7%   -5%   -41%
+              1+2          -2%   +3%   +11%      -1%   +2%    +9%
+  binary      v1.11.1      -9%   -7%   -14%      -8%   -7%   -26%
+              1            -2%   -1%    -9%      -9%   -7%   -25%
+              1+2          -3%   -1%    -1%      -3%   -3%    -1%
+  kernel src  v1.11.1      -7%   -5%    -1%      -7%   -4%    -8%
+              1            -1%   +1%    +4%      -7%   -4%    -8%
+              1+2          -3%   +1%    +5%      -1%   +1%    +8%
+  datagen     v1.11.1     -14%  -15%   -15%     -12%  -12%   -11%
+              1            +3%   +3%    +3%     -12%  -11%   -11%
+              1+2          -5%   -5%    -5%      -4%   -4%    -4%
+  byte runs   v1.11.1      -3%   -2%  +184%      -2%    0%  +254%
+              1            -2%   -2%  +188%      -1%    0%  +258%
+              1+2          -2%    0%   +39%      -1%   +2%   +41%
+
+Upstream dev unchanged measures as v1.11.1 within 1% on the synthetic
+inputs. 1 does not touch the dictionary path. Without pattern analysis,
+byte runs at level 9 drop from +184% to +39%, and level 9 output on the
+program memory grows by up to 0.3%; zram never compresses pages of a
+single value. Patch 18 sets the macro in lz4_deps.h, so a re-sync to a
+release with the changes keeps it, and lz4hc stays at 36K. In upstream's
+own -O3 build, 1 adds 13-21K to lz4hc.o and 2 removes 11-16K; the pull
+requests have upstream's benchmark numbers.
+
+---
+Changes in v3:
+- Rebase on linux-next (next-20261201), which carries this cycle's
+  rework of zram's lz4 backends (Sergey)
+- Patch 8 also covers alpha's new pre-boot decompressor stub
+- Import upstream v1.11.1 instead of v1.10.0; the three backports are
+  in the release, so patches 5-7 of v2 go
+- Drop v2's patch 3: linux-next's zram resets the lz4hc dictionary
+  stream once in setup_params (Sergey)
+- New patch 4 has zram size its streams by LZ4_MEM_COMPRESS and
+  lz4hc_mem_compress(), so the lib/lz4 patches no longer touch
+  drivers/block/zram (Sergey)
+- Keep LZ4HC levels 10-12 as upstream has them rather than clamping
+  them to 9: new patch 3 adds lz4hc_mem_compress(), patches 4 and new 5
+  have zram and f2fs size their lz4hc states by it
+- New patch 13: zram compresses lz4hc levels above 9 as level 9, since
+  on a page the optimal parser takes 2-5 times as long for under 0.3%
+  smaller output
+- New patch 14: KUnit tests for lib/lz4 (S. Biplab Raut), with the HC
+  level test sizing its work memory by lz4hc_mem_compress()
+- Fold the in-place margin into the decompressor switch (Gao Xiang),
+  and widen it to upstream dev's (compressedSize >> 8) + 65 (lz4 PR
+  #2104) for v1.11's 64-byte match copies; +65 is upstream's bound,
+  where an earlier reply in the v2 thread said +68
+- Patch 1 decodes with LZ4_decompress_safe() rather than the partial
+  variant, and rejects an image that ends before its stated size
+- Restore the current macro after the vendored sources: fixes the arc
+  allmodconfig build (kernel test robot)
+- Predefine LZ4_FORCE_NOINLINE, new in v1.11, which the kernel's
+  noinline macro otherwise expands inside
+- Remeasure everything with v1.11.1
+- Measure compression in zram; explain the lz4hc slowdown on small
+  blocks and the upstream changes that would fix it, in a separate
+  section at the end
+- New patches 16-18, optional and last: take the two lz4hc changes
+  filed upstream as lz4 pull requests #2216 and #2217, and leave out
+  pattern analysis, so lz4hc in zram is faster than today at levels 6
+  and 9 on program memory instead of slower
+- Link to v2: https://lore.kernel.org/r/20261106-lz4-vendor-upstream-v2-0-ee04c3f0d7dc@samsung.com
+
+Changes in v2:
+- Drop the RFC prefix
+- New patches 1-2: move the pre-boot decompressor to
+  LZ4_decompress_safe_partial() and remove LZ4_decompress_fast() and its
+  variants from the fork, ahead of the import (Sergey)
+- New patch 3: zram's lz4hc backend resets its stream once, not per page
+- New patches 6-7: backport upstream's arm64 fast decode loop (Sergey)
+  and its match length limit fix
+- New patch 12: widen LZ4_DECOMPRESS_INPLACE_MARGIN for the fast decode
+  loop
+- Compressor entry points check wrkmem alignment, warn and fail (Sergey)
+- Patch 13 names the upstream counterpart of each retired local patch
+  (Sergey)
+- MAINTAINERS: also cover lib/decompress_unlz4.c and
+  include/linux/decompress/unlz4.h (Eric)
+- Remeasure erofs reads with more runs on an idle machine
+- Link to v1: https://lore.kernel.org/r/20260925-lz4-vendor-upstream-v1-0-1c7ffbe21c4b@samsung.com
+
+---
+Michal Wilczynski (17):
+      lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+      lib/lz4: remove LZ4_decompress_fast() and its variants
+      lib/lz4: add lz4hc_mem_compress()
+      zram: lz4/lz4hc: size the streams by the library's constants
+      f2fs: size the lz4hc context by the compression level
+      lib/lz4: import upstream LZ4 sources verbatim
+      lib/lz4: add the build environment for the vendored sources
+      arch: boot: put the LZ4 freestanding headers on the decompressor path
+      lib/lz4: switch the compressor to the vendored sources
+      lib/lz4: switch the HC compressor to the vendored sources
+      lib/lz4: switch the decompressor to the vendored sources
+      lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+      zram: lz4hc: compress levels above 9 as level 9
+      MAINTAINERS: add an entry for the LZ4 compression library
+      lib/lz4: take lz4 PR #2216's lz4hc hash chain search speedup
+      lib/lz4: take lz4 PR #2217's LZ4HC_PATTERN_ANALYSIS build macro
+      lib/lz4: leave out lz4hc pattern analysis
+
+S. Biplab Raut (1):
+      lib/lz4: add KUnit tests for compression and decompression
+
+ Documentation/admin-guide/blockdev/zram.rst |    4 +
+ Documentation/filesystems/f2fs.rst          |    2 +
+ MAINTAINERS                                 |   10 +
+ arch/alpha/boot/compressed/Makefile         |    3 +
+ arch/arm/boot/compressed/Makefile           |    3 +
+ arch/mips/boot/compressed/Makefile          |    4 +
+ arch/parisc/boot/compressed/Makefile        |    3 +
+ arch/s390/boot/Makefile                     |    3 +
+ arch/x86/boot/compressed/Makefile           |    3 +
+ drivers/block/zram/backend_lz4.c            |    6 +-
+ drivers/block/zram/backend_lz4hc.c          |   23 +-
+ fs/f2fs/compress.c                          |    2 +-
+ include/linux/lz4.h                         |  265 +--
+ lib/Kconfig                                 |   15 +
+ lib/decompress_unlz4.c                      |   22 +-
+ lib/lz4/.kunitconfig                        |    5 +
+ lib/lz4/Makefile                            |   17 +-
+ lib/lz4/freestanding/limits.h               |   14 +
+ lib/lz4/freestanding/stddef.h               |   15 +
+ lib/lz4/freestanding/stdint.h               |   14 +
+ lib/lz4/freestanding/string.h               |   14 +
+ lib/lz4/lz4_compress.c                      |  946 +--------
+ lib/lz4/lz4_decompress.c                    |  724 +------
+ lib/lz4/lz4_deps.h                          |  133 ++
+ lib/lz4/lz4_kernel_api.h                    |   36 +
+ lib/lz4/lz4defs.h                           |  247 ---
+ lib/lz4/lz4hc_compress.c                    |  799 +-------
+ lib/lz4/tests/Makefile                      |    2 +
+ lib/lz4/tests/lz4_kunit.c                   |  912 +++++++++
+ lib/lz4/upstream/lz4.c                      | 2955 +++++++++++++++++++++++++++
+ lib/lz4/upstream/lz4.h                      |  871 ++++++++
+ lib/lz4/upstream/lz4hc.c                    | 2356 +++++++++++++++++++++
+ lib/lz4/upstream/lz4hc.h                    |  402 ++++
+ 33 files changed, 8078 insertions(+), 2752 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Michal Wilczynski <m.wilczynski@samsung.com>
+
