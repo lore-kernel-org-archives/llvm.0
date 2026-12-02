@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251831;
-	b=blumXMvGO3kwxP4/K48Vdwcs0BezYnj+pUofI6jKU4HcIw9WPsbtvzn44Vy4FM7+R6y8
-	 R2pUTvQ1qXFYga79bblsU4iDsm3vigABm7rcmMUav/LPco7OrVnOIfgiouHbQM1EK8ZNB
-	 qL821+Ja0+FuEecjW0l7KTclWL+9hWw2+7VFynsQeWyz/Hbia2vDugIiPRZ0yOmPwG9YQ
-	 0V0F5mVJNhgzCZoLBKQPIEYL8lfUhkEsazko8nZGK3Tn29zUgo2ocyshn1HmFDRq2CBeu
-	 /olM+qTFVurdY34du0OMorYxZU9075krcjc5jM/UkBhQPdWrMTBJmiyYITNLGvyYKng==
+	t=1796255900;
+	b=SNqkfXAXCOk1g2Q2Bf/5Dgjd2mWSeTaU+zya/8FT2ogSVxHdInSIEq7ecccOxKvpvnGN
+	 N0lxVgKDFJv9OodlALuVy2BMll7sTY1vscuhQakq1kaVrw0+TAPhjG5IrfA5RUZfb/xkS
+	 FAQrfU5+P1JiaowRZjgjsWp30nsOBWPDbfBz6G0ZWFdUKMTQpE0yw8iQsprd1YWUmPvyQ
+	 Zn2sTjFKTrsyUp2GAgV3Bmp3FvsCIQ8pe9VZbigK9C6yy/I9ScMUxXcWML5CFLoAoSuTV
+	 ASis/rOZUe0jjK3GgYf7o/6IgWRzg8k2P9417xSlzNA6K+myhBVTUlDeh4lpFuU8NAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251831;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent;
-	bh=2AI+3LihXItYBkBM0vhz2EEeODf6ecOyeRe38ZiRfck=;
-	b=vH8U+CIrulgrxiK4e0RoXYQMG+rwqr9IRmbjU2xdlYG+yfzIftOrdrGMF0c7dFxo7CZT
-	 kiSb1Dv5K/1oAYhRjcpQ2CGLQef5flZ6emQ4IpvUZu8p4BRioL5ljvBVXFzFOjGHuAfx6
-	 0XS1nWtzPWwZSlfmdj4VtSixq0Wp8afqsMJZh8hjQBHs0Fixf7B9Pha2RDA5zjmzKnkxd
-	 IeR6EDUzAc834LAk+bV/RMb980+zgqkHS3sLGasMiO3FSr8r7LPp5BTctYKdzQCOdfy9L
-	 FiPA/4zJL5LTbnLPAHNI2aWyhWlWmbpWpNpUkwJHMyAAgxP9qVYohUyaSnyzEzF1rDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255900;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UTe9gb+C/W+zKjlAGPxf91TYUy0vCtRN4Ct7fyewFyw=;
+	b=b/unjcn3fCwLYvaiJDYJTMTgOwCtfAfwIFLB6/rUEoh8AaxbEiTPYbpClXuLlOfXd0oX
+	 ctCq3mGGDi/Pp9i4xxIrPRs3e1H6GqAuMCdJ0L6H8oyL+aAbYHQBM8oZZceqTwbsBrYlf
+	 4nWgDDHyOVL8pfaiAGXe+LRueMXbCrNmbDuhBBlIW+evs+wgx/EV6j4UuK9e5BDkmaUKn
+	 ++Xthv6gfxZh1NWsxiPan6O9xYRmfYaznbhkzeQ03nrkt/QliGZ/IG0dYhXPSsgf60Ve5
+	 LTK7FMW9+oNpGyhV3aORZOvOWmPW7eswYwow4YNu39OLiFsDyKNWsUdH0C07abQRTnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GquUOoMA;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKhpEf1t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7E6606A686;
-	Wed,  2 Dec 2026 22:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7E6606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633A2606A32C
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GquUOoMA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796251830; x=1827787830;
-  h=date:from:cc:subject:message-id;
-  bh=2AI+3LihXItYBkBM0vhz2EEeODf6ecOyeRe38ZiRfck=;
-  b=GquUOoMA0hGbL2LTHJd+AThzwY230n+B7cwluJnPvqzFbOh7ojXzQwng
-   iMWT2XVHHzNOrqxRgHtvujpwwGCMis07iqYWmlxUwa4QPjdnPj7IzBpyT
-   I0fZxS+T2WqgbxM73kVQXg6DyZusoUFG+et++4nao6I6VjRNismZTAa/q
-   dVpoBU8GfMeDRe3u3WjCmfonUSQwhkIQrXxaNfRulBaocFRTZNQ2flLP7
-   kgWaRlpFnOVH5gW6EGQs28fG4lEwdnagNE4kuJRVV4R/akTfGRvCWO/Lz
-   1E2E3HgETL7eeHNTuIYndvL5UQVkzxxIv2qORRBoAgbc3NWjutGr2WJMF
-   Q==;
-X-CSE-ConnectionGUID: i+1Hw5l1QyqwV70nsIQpvw==
-X-CSE-MsgGUID: QzTp2BLgR3+g5EK3o0c1Eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5053548"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5053548"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:50:29 -0800
-X-CSE-ConnectionGUID: enMKjAAqQZyMFFDDGm2dAg==
-X-CSE-MsgGUID: 20zk+ENKR1KZtUtu5NH4Nw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13846578"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 02 Dec 2026 14:50:29 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYt9e-000000003Fm-2zXh;
-	Wed, 02 Dec 2026 22:50:26 +0000
-Date: Wed, 02 Dec 2026 23:50:25 +0100
-From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, llvm@lists.linux.dev
-Subject: [ardb:single-pass-kallsyms 8/8] ld.lld: error:
- vmlinux.o:(__ftr_alt_97+0x74): relocation R_PPC_REL14 out of range: -23926976
- is not in [-32768, 32767]; references section '.text'
-Message-ID: <20261202234619.HDS5nl5F-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKhpEf1t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0688F1F008A0
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 23:58:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796255900;
+	bh=UTe9gb+C/W+zKjlAGPxf91TYUy0vCtRN4Ct7fyewFyw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=lKhpEf1tV2BvQcIA7GARFFmlWqTM8lacb+YHFNQlJ1KTv19/z3P4Exl9PeXaybs2P
+	 yaHJI5AfxAqkU6o+SL1wA7Y+Q7tPRSY8Ne7fDhK8zwAsAfN4GK8HYXnTWCJWhFRJq7
+	 o3AQwwfnR+pLwNHAdFfnG2b/5gLODHiYM29r3fn4bQUp+mtrIVlcPUKv1AKuPKGBQ5
+	 UJxSsDmPQK1/S4r7sjv6qOueQg1S1lIGsJIBU7ylprN4EyFH2INocN6ESnp+Y//K/c
+	 od6GyN9Hfu8hzJFy4Oh0oxIpxH8230bO35lCXyMveqwoBVG34uOQjQoIaoo4GwMSUE
+	 QjaSgb43y2tdA==
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-15ea896ddc8so22177836c88.0
+        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 15:58:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFbcbKirOdWbulGR77hJAalCW167SBivkXv+5d0L64ODMEF1UIOpYfC/CdjURU7dLAGrT7c@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Ne5JWzMvShmH+vnyFCCAY1jcgG/RkUG8M5Qhpyy1NJR6tDiMf
+	QnEg6ajPknQkUiH7LtKpaQ8R0g4G60DB09k1033Fnqmf0u+TPK1hKDW4AvJC/a+ZnnYxfUpuGTd
+	Pq9b0Os8hknKfoA4iP0R0P8wwNDqepQ==
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:aa92:b183 with SMTP id
+ a92af1059eb24-1b556898c1bmr42042608c88.15.1796255899401; Wed, 02 Dec 2026
+ 15:58:19 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,26 +58,52 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261119171053.1537233-1-irogers@google.com>
+In-Reply-To: <20261119171053.1537233-1-irogers@google.com>
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Date: Wed, 2 Dec 2026 23:57:51 +0000
+X-Gmail-Original-Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
+X-Gm-Features: Aa3M54oGpVJjq_FhI_909e4W8rQYCQ1Gbv1B6Tt-YytXq7STHZvNbW_JQOXzZt4
+Message-ID: <CAAOTY__rOx4L3Ta5q9PMZ2_XdNxQ7KDWxov-ACxPrGFaRPOyyw@mail.gmail.com>
+Subject: Re: [PATCH] drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_build()
+To: Ian Rogers <irogers@google.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, dri-devel@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-TO: Ard Biesheuvel <ardb@kernel.org>
+Ian Rogers <irogers@google.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=E6=97=
+=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:10=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> of_graph_is_present() returns true when a port or ports node exists in
+> Device Tree even if it has zero enabled endpoint children. In that
+> case, for_each_endpoint_of_node() in mtk_drm_of_ddp_path_build()
+> executes zero iterations and 'if (ret)' evaluates an uninitialized
+> stack variable, aborting probe with stack garbage.
+>
+> Initialize ret to 0.
+>
+> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
+> build. Verified by building drivers/gpu/drm/mediatek/mtk_drm_drv.o
+> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
+> runtime-tested on MediaTek SoC hardware.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git single-pass-kallsyms
-head:   d44ac1c961133ee48e858699c94d13fbee643b76
-commit: d44ac1c961133ee48e858699c94d13fbee643b76 [8/8] kallsyms: Generate the tables from vmlinux.o
-config: powerpc-randconfig-2002-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202234619.HDS5nl5F-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202234619.HDS5nl5F-lkp@intel.com/reproduce)
+Applied to mediatek-drm-fixes [1], thanks.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202234619.HDS5nl5F-lkp@intel.com/
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
+log/?h=3Dmediatek-drm-fixes
 
-All errors (new ones prefixed by >>):
+Regards,
+Chun-Kuang.
 
->> ld.lld: error: vmlinux.o:(__ftr_alt_97+0x74): relocation R_PPC_REL14 out of range: -23926976 is not in [-32768, 32767]; references section '.text'
-   >>> referenced by xarray.c
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>
+> Fixes: 4c932840db1d ("drm/mediatek: Implement OF graphs support for displ=
+ay paths")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
