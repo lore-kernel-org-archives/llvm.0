@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238144;
-	b=xG2SSBCSoepgRuZpJOUH74EMDplKC7Kr8epFpDbJasEhWsgpDW/teenpouiW055x39U/
-	 ay86ZTHpAluUy+yFr53GycGHaQV6vGeD0pmpLZHKpF2VaK7DCiiKdsPkWDzsUf7L2Is/A
-	 Xe8pM+n3IsS4gfE6kTLAxaea7pQ/08WmjNPiGU0ftEM7aEpdrw8J5cnBR8cesNhElo9KM
-	 xbB7yS7xQvY4Ocs05K70j9sRWvetobhcqF11beTsRzJe8dBueqUZR/kBp0YIRejTPD3lu
-	 VKjN1hCUptzDmL+4+IBxXZOthiTO3cV6TAoYJNMhW112FKCxubAcmjxs55zuP4m2Jcw==
+	t=1796238217;
+	b=g4EOORpjhXwwYJyOYJe8N3ZdVzZ0QX3pe7OBhIaJjtNBFBf4Nh3zr7S92roT4TwCP5Ow
+	 e53m8kVFhZlpl6kEsDbDxkvSbYDhS3MWdETFaTjGM+tNtCftg6JroyuV2LMgVFDsk64oO
+	 FrgYNrjif9/jP7cuvfOTGoyr+eyG2t4VIhRmYj3MQBUajs1ah1MP2Q1o/Qh1eECvzLnnc
+	 pL8WG8MzDkqqOJMMoaLoxssImD/TDSynEW0gzDTHQK4pKS37TJn7mgFUpq9XVbolN2xFp
+	 AWc6Z4TiA3SEfTZ7SF+mtFpvenyzbSUCWtzNTAy6KDQ5URi5gmt+GMpji1V2DkTxwKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238144;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=bhjiwNhM3rOo8+bJQy1snMfOIGfZV3loLe35wIbuD3M=;
-	b=x0PT7cmvbT953rA0PbSfj78TtCB3xQI7SGuDIXK7v2Ncwu73Ag5zXvEbk+NCQkjSKKWK
-	 dMU4i3+Z2R3a0ucTotvycn7yHVs3ILHTY+IqDberRmUmCH1Iatvu/GxdcHOeAn7fddDDZ
-	 AxIOB2/eN+RJo/gtPTiHsCrzXVdvbAyFAWYMpIqCoZeLgpPkbMznsJ+/UugOGinJ4v4Cy
-	 tz6fORQbRITcOcWc7MBHuzQiQ6oxtR1r5n8PCGFRDBtqzIQndGQRr/zdzRg4F1zUIQk1/
-	 CTjj2kD6eObNW/+4AEIBo5ngQXb9Wdi3P8x+3es5oAVD3LkhqInk3ALai1Jm6eOALxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238217;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZFTXBHPx6QaLXx+0N3+DB7ZLV0gU2x3zeXbqaOfHhQs=;
+	b=llUA5IUk8wb3z7Eyoq+h/dHFAxye0qVdF9aeQv6nEr+zC/s088zEOs9D59tmTdKpKUzQ
+	 ePqmp2cc5TTFdXYYL5iScDOH/0x6ySluxVcbzWfrqXh/UALS7St750fQJ8El2HrSnecFe
+	 n1IPle78vhstSm3lPaRjkAKqYd9Rqiau4v4rWvT/aqcOP1uSVKYCfH/PNtQq1kI5S0ma1
+	 x+HAeMvfQ10fKOfFONe36Ccl3EsXngdQmyDfrR6bk7cfcI6FWOS4hu1+y5r845xb0WYM2
+	 mhd4MAyhVVMpet42uOWo1oKshHGSPKHxR1KxIvKjm9szY5v92mbhPRHgnMkWti9CZtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="UG/Xp2ks";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YFYoeWuK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B6B606A322;
-	Wed,  2 Dec 2026 19:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B6B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BC6606A336;
+	Wed,  2 Dec 2026 19:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UG/Xp2ks
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YFYoeWuK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C66F91F00897;
+	Wed,  2 Dec 2026 19:03:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796238143; x=1827774143;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=bhjiwNhM3rOo8+bJQy1snMfOIGfZV3loLe35wIbuD3M=;
-  b=UG/Xp2ksu0i99C+XlG1+7atmmTyQxDA2WItoyE+Qbto3nOdlowVnYm7v
-   LN0AmmB33pYgW6DarvzWae6ZnmaSBPRtjtXGm1AKFSy1ThONppE5OhdoW
-   CMA36gEpC1PNWC7vAegYlYHzYPGlc8Ny9te597XwuUTyCg669m/6Ddy4S
-   eww1OcGUDMugHip031PAgrV+M3xiiIDGZtY99DKCe63/Exd7OVx+3kP3C
-   tPzGM8X57AJH+vl9jOT4ynWqRUW82lvAM/5aXh+enZXnYbykJuDMTQhbu
-   7BWwzZ4bQMg/IjcgjE91YtjCRYXt9758Q5o3q50VHA1z3xltkhBBi0Rc0
-   Q==;
-X-CSE-ConnectionGUID: 5ih9+tfbRVWJc+RNpapsjA==
-X-CSE-MsgGUID: FT/FttYdQkG6K9U6EX/zYg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5250463"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5250463"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:02:23 -0800
-X-CSE-ConnectionGUID: moSSuhf+R1iZ+Ro++g8y+A==
-X-CSE-MsgGUID: n9/ITMJwTGelPnJEaI8woQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13423423"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 11:02:21 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYpat-00000000396-1bfr;
-	Wed, 02 Dec 2026 19:02:19 +0000
-Date: Wed, 02 Dec 2026 20:02:11 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Thomas =?utf-8?Q?Wei=C3=9Fschuh"?= <linux@weissschuh.net>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [thomas-weissschuh:b4/vdso-no-fallback 11/14]
- arch/riscv/kernel/vdso/vgettimeofday.c:25:9: error: call to undeclared
- function '__cvdso_clock_getres'; ISO C99 and later do not support implicit
- function declarations
-Message-ID: <20261202195408.yGKw6sDc-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	d=linux-foundation.org; s=korg; t=1796238217;
+	bh=ZFTXBHPx6QaLXx+0N3+DB7ZLV0gU2x3zeXbqaOfHhQs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YFYoeWuKG8SrAw/Z0iJhG5ZROjodT9J1Yhi8Hs2nWH38jmKP+BVRhYD5TWUl08lnT
+	 RnCSypoOeHVpdTU6Js4RyIGKt4rwAAXmezUeSbbSrn0p2UwwG/7/TMDQGmpyvBQDwO
+	 kUaRoDDKSFKQjxT8tySLPteRJrbsrZ4d/ZxXIDcw=
+Date: Wed, 2 Dec 2026 11:03:36 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Vineet Gupta <vineet.gupta@linux.dev>
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+ ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
+ justinstitt@google.com, llvm@lists.linux.dev
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+Message-Id: <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
+In-Reply-To: <20261117220824.609017-1-vineet.gupta@linux.dev>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -81,58 +60,63 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/linux.git b4/vdso-no-fallback
-head:   e7585172d6d3d2531251aa75b9e9d84b1634d58d
-commit: a0f17d0fecca3ef7c9fd8cf0f0240027d1cf5733 [11/14] riscv
-config: riscv-randconfig-2001-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202195408.yGKw6sDc-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 31d2179357f4fa69013af12b6480307c9ce750d4)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202195408.yGKw6sDc-lkp@intel.com/reproduce)
+On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202195408.yGKw6sDc-lkp@intel.com/
+> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+> declaration specifier position on the variable's own type.
+> 
+> arch/x86/include/asm/processor.h has
+> 
+> 	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+> 
+> which an x86 defconfig preprocesses to
+> 
+> 	extern __seg_gs __attribute__((btf_type_tag("percpu")))
+> 	__attribute__((section(".data..percpu" "..read_mostly")))
+> 	__typeof__(struct cpuinfo_x86) cpu_info;
+> 
+> and GCC warns:
+> 
+> 	processor.h:232:36: warning: ignoring attributes applied to
+> 	'struct cpuinfo_x86' after definition [-Wattributes]
+> 
+> which -Werror turns into a build failure.
+> 
+> The compiler is right to object to a type tag on the aggregate, and the
+> issue is fundamental: every variant of an aggregate shares one DIE, so
+> there is nowhere to put it. clang drops it silently and GCC warns.
+> 
+> The tag is meant to record that a pointer points to per-cpu memory, and
+> cpu_info is not a pointer.
+> 
+> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+> the tag to the pointee, so
+> 
+> 	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+> 
+> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+> is the other way round: hrtimer_running lives in per-cpu memory and
+> points at ordinary memory, while that record says it is an ordinary
+> pointer to per-cpu memory. clang emits no tag there at all.
+> 
+> Add __percpu_var, which skips the btf tag (__percpu under sparse) and
+> use it in __PCPU_ATTRS().
+>
+> ...
+>
 
-All errors (new ones prefixed by >>):
+Sorry, I've been hiding from this patch because I don't understand the
+BTF stuff at all :( Would it be more appropriate for a BPF person to
+handle this?
 
->> arch/riscv/kernel/vdso/vgettimeofday.c:25:9: error: call to undeclared function '__cvdso_clock_getres'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      25 |         return __cvdso_clock_getres(clock_id, res);
-         |                ^
-   arch/riscv/kernel/vdso/vgettimeofday.c:25:9: note: did you mean '__vdso_clock_getres'?
-   arch/riscv/kernel/vdso/vgettimeofday.c:23:5: note: '__vdso_clock_getres' declared here
-      23 | int __vdso_clock_getres(clockid_t clock_id, struct __kernel_timespec *res)
-         |     ^
-      24 | {
-      25 |         return __cvdso_clock_getres(clock_id, res);
-         |                ~~~~~~~~~~~~~~~~~~~~
-         |                __vdso_clock_getres
-   1 error generated.
-   make[3]: *** [scripts/Makefile.build:290: arch/riscv/kernel/vdso/vgettimeofday.o] Error 1 shuffle=3777578357
-   make[3]: Target 'include/generated/vdso-offsets.h' not remade because of errors.
-   make[2]: *** [arch/riscv/Makefile:156: vdso_prepare] Error 2 shuffle=3777578357
-   make[2]: Target 'prepare' not remade because of errors.
-   make[1]: *** [Makefile:248: __sub-make] Error 2 shuffle=3777578357
-   make[1]: Target 'prepare' not remade because of errors.
-   make: *** [Makefile:248: __sub-make] Error 2 shuffle=3777578357
-   make: Target 'prepare' not remade because of errors.
+The patch does address some real problems so I can queue this for some
+-next exposure, would prefer not to be the one to upstream it!
 
-
-vim +/__cvdso_clock_getres +25 arch/riscv/kernel/vdso/vgettimeofday.c
-
-ad5d1122b82fbd6 Vincent Chen 2020-06-09  22  
-ad5d1122b82fbd6 Vincent Chen 2020-06-09  23  int __vdso_clock_getres(clockid_t clock_id, struct __kernel_timespec *res)
-ad5d1122b82fbd6 Vincent Chen 2020-06-09  24  {
-ad5d1122b82fbd6 Vincent Chen 2020-06-09 @25  	return __cvdso_clock_getres(clock_id, res);
-
-:::::: The code at line 25 was first introduced by commit
-:::::: ad5d1122b82fbd6a816d1b9d26ee01a6dbc2d757 riscv: use vDSO common flow to reduce the latency of the time-related functions
-
-:::::: TO: Vincent Chen <vincent.chen@sifive.com>
-:::::: CC: Palmer Dabbelt <palmerdabbelt@google.com>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+otoh, Chris had a good look at the previous version so that and a few
+weeks of -next exposure is enough.
