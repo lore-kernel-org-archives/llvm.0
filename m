@@ -1,146 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240925;
-	b=P2PrixF9ctiZDiMeS7HmW6ZjfmUpzH7rTUTpLB0pMSCKNZuxwOVspEtW8Moi6fm3Gm/m
-	 L4ELzqK3X3yAvN7y5t38H91RWKbLgdub1qu7WB3Cw8c7O7xTXhs428wCrbWkdH2xoqXl0
-	 DKE77FmelvHTiOM7bGZ1D9lgOJ3p4bT4/BEIKwaa+JZjFS+GRKKkWwNEfDIfCbFNYDpAC
-	 w0Tib77uk2g4S9pFy9tmwreLvGd6kusf2qwwgD7+Uo8t9DN+QR2afrSv8Wm5Ik7bgJ9D2
-	 gzSNlySx7wXgaQq5rV9wk0VgsGdHYMsnc3K9yR+4eKn2Lx7scc0O2NLJDWUCD2MXJNQ==
+	t=1796240934;
+	b=rY8tt8XwpYxi8v59Z9xwdlN06DEr3/YxCJaVz7+ZNih6M/OQEdKUHqQVsc1rsrWrZV0b
+	 FjgPzGYdBRgqopkzREQgEmduG6wLJB3dYoZ8G/EF0Bqu0Mct/jjWUXtlQlZNDrxSmHJuM
+	 WbktILTIiwz5Qc1LlTqfTC00NrlcCqRRlhiUbT062a85NJWmXemCdy7PCta5e5XvyJkzO
+	 GUQ8JPqdWGgANgliZ7crreKlpbzU+/j2CM8P9DAhPTEJYMF5qcnrAZ4PSSHJK7SQmSq2G
+	 E6dIU43FR1J5OOG7X6/Hu2XKLGuM+lIhnYuxiSbnifqiBy7dTurvCZmEeyUkSxRK3Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240925;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=;
-	b=iwGjkKJSk28MTryPxX1uO8NtSFNdTAPCCbOJF4QoWC6xd1fFh9mT8UaGfnGVTyq4BbjP
-	 cuk4NXnkxygKIpPaOxjsqDAw7RS90y8w3cRVbRmV13oqazF7/+ezRN4LWMwkdpqFhzr1x
-	 u/C6ovPJf9PO86cWtbZHY7OdT4OrSXi+wiZYNmJRed4bmpPeBd7fzLWgQAlUkEXLtv/ut
-	 61WzMNXnf4pLv4Y17C/uF4T+16QxQrej4j9lo+CdZtkRKirXM6yTfZFz5+IwVi9PKxgxS
-	 g+TSSNMYE8C4F7m1t8DDB5iTzvNRz11UZ9+qaugdn1ksdTxkZpb65nYFz3vCX9AACAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240934;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
+	b=NJPa2oq7CFNFDDFcrl/PtiuQAkZ+YPsigxmh9QnwyjlZDiZiKh4BNbYHaHrnIi90U8Ho
+	 0llpjBkvRw+nyT6V0KQvp68KqHP3IiDsdkfJaweTbFiGl+jBOmw9HBekOFtMaDn7JZC0i
+	 BjaL92+steobf+d99NbzepByeTDi8bgRtPabqTmsv7Gx4m11D1qs2RooGD9Cz8gi1lvFa
+	 ZEUL1naTq5TVx1wxu6JxpLUxGiyDIVS7kBf4dUtMybt5jior4Nj23lDwHPvShDv6//JPS
+	 BCh+jGMva3aA3J80RaBzMsJxV3tGcmWS7TmVxBSmdZknrjdHmRJboJAQhuAhL8/yCgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYYq1S3G;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jfTM15ti;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vzyv/zcN";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6893A606A330
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 19:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6893A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB06606A333
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 19:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB06606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYYq1S3G;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jfTM15ti
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Iu67m1025548
-	for <llvm@lists.linux.dev>; Wed, 2 Dec 2026 19:48:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=; b=jYYq1S3GRZHefD5/
-	9yzh2DXZhF2f76im/kCz98FBsJ3ARrjJmtNWZbKtsIwnTr7kA/ybgQI/sf4bk45I
-	d9h9z55dVmvOD1mR7BJupEaRm8wnU4bUr0gYCYine3aFuqZDeI4Gq/sHtemRHodP
-	FGD4WIkEeRAqhYqUBFRPpAuHngvBZsJzp7gcL4XlTlOL9Tyo+kgWoLmZmWFPqqEM
-	aRuhbZvHAAJfM8bBObaEWUb9+mXLDt0VPp8eyyWksRHl4PKblUI/IeiaJ5DTXYnq
-	1ClPOZQDbkWaTX74W5F5/WmGq63KD6tvfYT+LvY5qXSj3odf56fOVIeaPHPAT0d7
-	+ZLVeQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a22sk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 19:48:43 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a0f79047so15265278eec.1
-        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 11:48:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzyv/zcN
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f11330e550so33185875ad.0
+        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 11:48:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796240923; x=1796845723; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=;
-        b=jfTM15tiW+0jWDjaA67oGX97S3gA/RKBW8A6zuyHPrPRTZYxVppAfHu/eeOQjJvhKC
-         kDNv14swl6liMM4pjuFI7IAS6mVnxkZFTfDegsOxgEDfftgV9gccwl/GHuREPm2aQ6Ra
-         8haY3oHi+x8HLzir5ijna+B9nRRjVWK9D/rRe4yNd3DHNfzTFU4418TCmsIUfN9pTDCk
-         QoSbvIpnwcud4iBW3gqfJzfviCr3Us/ASnfNYCkLI2dVxEXbfTVdQ8MbGFg/wkrtnZrk
-         Tf/I8Cx5Rk1OpRNlW4OeUbUuy+EmWm702fRgwQcu6wVtqCSF/qkNsAXXO7aBAHcCfXgu
-         WvBA==
+        d=gmail.com; s=20260707; t=1796240933; x=1796845733; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
+        b=vzyv/zcNAUrIYNXEEJv0qu0HtmNOiQyd88qIIz4HnNACtojctjsm8Kr9KdH9gV7jvm
+         VCFYsTluQCdTZJJKofM3lG0G6e90UypQMTSiTRN4FCPUHLSRwEjDEeXlYjf46uAEnu2w
+         n/rrS9yL91VNLGZL4ASq02L3ISGGApXMrh3Q85k6N7gzH9I2zqX2WvsavwCgUEFvDOYY
+         0Oyl6TUJAvymM1iz21cl1zkOQNmKC7gY/zKfWjttNO8+KkbJzXf6i05OgSw1gSZq/j7S
+         hS19gAG0yB+Mxyd8nndNtRFhvnTOA1hSEg8iweeypTzC5gT5XGDUQ32SUHCyCRwJ4Ru+
+         O0Jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796240923; x=1796845723;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796240933; x=1796845733;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=;
-        b=ayBrAoBwxr1XWvgLWWrKYChmJCr6IV6y+tebAnAKlmpr93H2SNJXSNDdsoix7BIVCe
-         zJ33J4obqxaYFDujtufFI66A8BmFnHwHYWLxd3QTikkUBwrp88tYX6NhsTh0wmpUN6XW
-         077ejFIQdJ1CrXihEgkKtWr8CVLu3hoV6NLHnK2FH+j2ZHiwsV7VbcRZOT03MfoDQSuR
-         UheP+057i2PiPGHahL3v5N+6yhaCBuFaucbkuPoqCBgqxkDPr2DBh/FqY/H8WFWe2JOg
-         bgvfqO9s/aLNGh4Jj0KasGo2MTypznFNNzIsfBVjhTo9F0iqIZ4540TEjCK5IdmhoOZv
-         KzQw==
-X-Forwarded-Encrypted: i=1; AL+hErE/k5N716Fb4N9/dwrUIQPTxfdjdTv+/FA9dsc9YKHZQ6N1R/Y8YPy28wS5kxrz/2+KpaMu@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vAYOQVEWYVBUCN7Jfanm+dL69Srk9TUNj/LRNpB6umt4NsYTE
-	yJXFQmhiDMVTkviF3SbtjnCQVWKVtFX55TilHbXZkb5q8m4W3A0MoaErFfP6ban6Vapx/fF8Eyl
-	a07Je1bdKOvydrgpBiPKZruvhYL/T69lqaD26X9pEJZbhcPZfN95ymOJW
-X-Gm-Gg: AZFdTZdOlW8z2xfPpY7c6IhxivYG6MZZGy1s26Ssu8IS1dmp08hyRwyFs+9C5y7fuaM
-	OD74qGTBwUVg7joK/PpZgfCt1KsJtgJ/WBnzXqyt87uGJosXuSE+h+IYqg8g4IPIZAWtEbY3xpc
-	9v1v7ZP2SBj58UxCfxxuwnbMmPh6tuxFaIPpxhkiB7GlRtt2X4FQvKPDW1/P9eET6TaldNCdvgc
-	NAvQF6ouThWNv1x7z0SicCJbTUjGvP7c9hIIjLAfybPXJhqgV09cSKYyrMM1Vid7paUGym9YGdX
-	K2T7cfDOvbNao6xKew46VyMHv66NE3Fa5OLdxUBExWsGGxOVFcyaRF/x+LRf8QnNo4QKFlvNCuZ
-	D8+wBt9O5U4vNGfUV+aYAF5+RalO4J/hW/JhafplySfVcksRLBFWI+qMYFdiBsCUEMB157TFUhc
-	cwijxxk82il7X7c8SABSk7K+S8tys=
-X-Received: by 2002:a05:7300:bf11:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-3856fe5971amr42823161eec.13.1796240922780;
-        Wed, 02 Dec 2026 11:48:42 -0800 (PST)
-X-Received: by 2002:a05:7300:bf11:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-3856fe5971amr42823124eec.13.1796240922096;
-        Wed, 02 Dec 2026 11:48:42 -0800 (PST)
-Received: from localhost (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm83117845eec.17.2026.12.02.11.48.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:48:41 -0800 (PST)
-Date: Wed, 2 Dec 2026 11:48:37 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-        Ard
- Biesheuvel <ardb@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Ilias Apalodimas
- <ilias.apalodimas@linaro.org>,
-        Justin Stitt <justinstitt@google.com>,
-        linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
-        linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
-        llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
-        Bill Wendling
- <morbo@google.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers
- <ndesaulniers@google.com>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Paul
- Walmsley <pjw@kernel.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan
- <skhan@linuxfoundation.org>, Will Deacon <will@kernel.org>,
-        linux-integrity@vger.kernel.org, patches@lists.linux.dev,
-        Piotr
- =?ISO-8859-1?Q?Kr=F3l?= <piotr.krol@3mdeb.com>,
-        Ross Philipson
- <ross.philipson@gmail.com>
-Subject: Re: [PATCH v3 03/11] efi/libstub: Have efi_kaslr_relocate_kernel()
- handle extra_size
-Message-ID: <20261202114837.00004961@oss.qualcomm.com>
-In-Reply-To: <3-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-	<3-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        bh=UQU0HDRwxXSmzLL0aUD2BKkkuahs59x3sRJ7BXxwPec=;
+        b=NfODzZDX2jPtrk4BOu4CSjayJlky8Q2m/26OZjS5ePASKlPwPaKSjqFT0p0IC5SqOt
+         DvxvMbYIk3T+b1x3lnO9ZreACNfrqvFoOE/grMpomX2hL5yIl+we7fHI18qz4jLyAsQr
+         U1rh50/MU4tWz+eG+RlyGxK429brgIfPax1HIqnMjjwZnrpNEHQOSGq+dwco/reMlqb6
+         SmLztWdyrgUICG4suZw4U0fUgjiY/Ydp2ukCOTvPrX7CS/+EhY4wuy3Mgsy1T0uxjOAE
+         ISdQqaaJFxmyjRgH6uyJkVGzRE1qxgbskywNbQunim7QtHzNy8fRGHO8BiDMIB2z3KLg
+         OB2A==
+X-Forwarded-Encrypted: i=1; AL+hErEIoDkDKZTLvwHHEwNkRFAs0JjbWgfJmI3FtBF7WL4V+4OXJ7y2BNulD8xRVHJmONApRvWc@lists.linux.dev
+X-Gm-Message-State: APuU4Z8umMzBwnRodXedl1luKGIG8FUV1kazFvgGQR0obxlIcgH5jRon
+	TR8X/PVr7GTV2OIlmMyYPnzetF+LDa1n2h38iY8wHa80SG2SbiggNJMv
+X-Gm-Gg: AZFdTZdIAYDhsIY0Jr+Ljalo+rrSbR/P4eu4EleUq6xigTFuDl3ea/CJQEWfdv8Q6Nl
+	IcwjT+bMRjbYoWQUgF+75TUthvo8x3wr4QxAIVmV902H6kOuQHoA7WYRZHIBo28y/hj+lF7qU30
+	yOT6SfOGoO24h3w7asSAFXDJUncuf53ToqT7BBsP7IAf53yVtc7glyQhtJTA+ClCPCN0+kx7B1r
+	ip+NtefVYDoWCm0iRan6eVIerAF/fKtdKsM1IdDO3G8q84eXCGPrIYQe3hSKIL7RRVh46akOpoR
+	t+EovQR90/1iEPhZNlUkxg8qZYAOC/71h99uITy5S85sLWQTHvNfjIPFtZiqNaqxMjHsXf+i9KB
+	ewDxAjuUGxiEn5CNCp7J/oVTCgIRustDJw8RbhXHhN0PR7MJvpQ+OhNbbAtoxvijs+XgA4BOXwX
+	AOJlY6aNWE107a3Tgc4mn1urwNuhI6U1CamKfBCjeIn7Rm4eBpO0JZ3fBYSAZcEgF68ZxSQnFUp
+	GCz8u7MX7XbmKKNadpn8Ho6qpC8dMYcc0oDNyaVSPThAPIEVEH7++AcK8v0RSM6qcLcZJE3XmOI
+	N5idZwukRZMKeszfc2R18G7zM8RgEC8jzBL9OSpaunf+SeANscPqV+MeVGLhyVQW5TC7aVUOpfx
+	ghqEAt6nKMIuVNCHPrTaGJqYM0hzgRXpkBA==
+X-Received: by 2002:a17:902:dacc:b0:2f0:25ea:8fc6 with SMTP id d9443c01a7336-2f03f1a47dbmr417558905ad.28.1796240932811;
+        Wed, 02 Dec 2026 11:48:52 -0800 (PST)
+Received: from localhost ([153.61.198.254])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42b1sm206137875ad.17.2026.12.02.11.48.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 11:48:52 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 19:48:51 +0000
+Message-Id: <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
+To: "Andrew Morton" <akpm@linux-foundation.org>, "Vineet Gupta"
+ <vineet.gupta@linux.dev>
+Cc: <dennis@kernel.org>, <tj@kernel.org>, <cl@gentwo.org>,
+ <chris@chrisdown.name>, <linux-mm@kvack.org>,
+ <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
+ <daniel@iogearbox.net>, <acme@kernel.org>, <yonghong.song@linux.dev>,
+ <eddyz87@gmail.com>, <martin.lau@linux.dev>, <nathan@kernel.org>,
+ <ndesaulniers@google.com>, <morbo@google.com>, <justinstitt@google.com>,
+ <llvm@lists.linux.dev>
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev> <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -150,57 +107,31 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 1aw27JcHfKcQXTLQaMzljq25e-6QgfO7
-X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b10761b cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=Ikd4Dj_1AAAA:8 a=EUspDBNiAAAA:8 a=Jw3Q2Ysju7ncA0wcSGUA:9 a=CjuIK1q_8ugA:10
- a=ZXulRonScM0A:10 a=zZCYzV9kfG8A:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3OCBTYWx0ZWRfX2HAJXNA15Pj9
- tplriyXdbjlHp1rkkkyXt/umecxj2wIgsVyfC8kGrUJHI3+gHvSALXw7m/mH0OJCmkkjPdRYnsY
- nJyKIahTjJDq4l+mBhjcIDqm+2CneAXxjvNgasKs5ls8qwGved4KBbM3BBY8yafhvcsb7FvCP36
- 4tdgrvdk3dkwhCVOIjACO3H/7NuWFpfAw/kS9QIQB9vElbcySddbAo5DNWGek8OQoH3WCkyNkls
- M6YDpTaRCmhBHvYLk7rO/fH/46oiSW09MqVgIqkD0u24hdxKf+FoszTW7krWsqhY/nYwz6SpU/y
- VPG4DBlLCrduD99ZKPZOy2GkESVfBInQJcByd995BzyZSYv/Ta19FGeBtQBSqNHci46F9LXBXF3
- iEMp6ubwN2sHXCTzpQxlYmrWSj8OFaKQAfogl7q3pQakE4+tlltiRhddBaAOl9Vg0xqgR2je1kR
- KtDVDSy7YULZY8r1MsA==
-X-Proofpoint-GUID: 1aw27JcHfKcQXTLQaMzljq25e-6QgfO7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3OCBTYWx0ZWRfX1TRHthCmWM5h
- syEK1Vo9Sh65J/gpbxJaEhEcvWj86OySuZFawYjX8/uUEzL9v/4COwzKtLJWrFugPwbtgZ7+WSv
- EB6XbcNmVeU0kXe+lsalPf8Niy9II8w=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
- phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020078
 
-On Fri, 20 Nov 2026 13:51:56 -0400
-Jason Gunthorpe <jgg@nvidia.com> wrote:
+On Wed, Dec 02, 2026 at 11:03 AM Andrew Morton <akpm@linux-foundation.org> wrote:
+> On Tue, 17 Nov 2026 14:08:24 -0800 Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>
+>> and GCC warns:
+>>
+>> 	processor.h:232:36: warning: ignoring attributes applied to
+>> 	'struct cpuinfo_x86' after definition [-Wattributes]
+>>
+>> which -Werror turns into a build failure.
 
-> extra_size is additional memory required that must be immediately after
-> the image.
-> 
-> There are three possibilities here, each a little different:
-> - relocating for kaslr, just request extra_size like the zboot flow does
->   when allocating the random placement from EFI
-> - in place, attempt to allocate from EFI precisely after Image to
->   confirm nothing weird is there, failing that
-> - like any other error with the in place EFI location allocate
->   non-randomly with extra_size included
-> 
-> Adjust things to use a kernel_allocsize which is >= the memsize computed
-> from the image_info.
-> 
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+It's a prep for GCC support.
 
-Comment on patch 2 follows through.  Assuming you'll either resolve
-that or convince me otherwise,
+> Sorry, I've been hiding from this patch because I don't understand the
+> BTF stuff at all :( Would it be more appropriate for a BPF person to
+> handle this?
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+The BPF side is fine.
+It's really GCC behavior. clang does fine as-is.
+It's arguable whether it's a gcc bug or correct behavior.
+I feel the latter.
 
+> otoh, Chris had a good look at the previous version so that and a few
+> weeks of -next exposure is enough.
+
+I think it better fits in Nick's build tree, since it's about GCC
+and less about bpf/btf.
+But if folks are fine I can take it into bpf-next.
