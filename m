@@ -1,72 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171926;
-	b=Her9rw3R1BZqALIhth8jUtvfHQsKlTpKF0MWQOW/GeZdb6FIPxpHk33kIDML0vs1oX8k
-	 hgTzuZvTBTQiAn4DQg+x71lUfPXtXUm+GQnRptu6G+shgjzp0QUJKkF/d+LSyikWeblxn
-	 gIqLjMMrLnPeYtiiz+JfsR0VsgjM8WmNPfPN30Zr4AKO7qBkv1ipg4mGj7sVo071sz0G8
-	 NlyaDIx6psSivCpbQgIL0Rqa6qCXMZTh00TKYfblAX4x0hrFliekphOuwZOtCXXs+KV44
-	 uCuC+bW+mhIbAgWSbWNK8+5KGaHGXxnaabOBI85vvQgRL8Wp5792759vwsogs/zaipA==
+	t=1796173157;
+	b=OVYqeFV/lMm/SAqjQmuyXY2Prhd9AB+h7hugX4F33FIoUyYPts3X94NNlueZDvUALuN3
+	 zSUUAkImQGkq0jyL2Asc2uR4yykFU8eDs4mZKxBV8et5odDJJAtkYND634IrX3rmuHFBO
+	 U9INg7RQpNmQBcL44GFl5wzzF9NyRGv7PHK+JEaPBGYNlqG/xTXqPKmu2+ZXrfQrJFv1B
+	 R9pN0gASqnk0357Ab4o4HylKGpec/mQHYnC0KlE5/d8LMPMpGMiKs4TByEbNSLk4XkuRS
+	 D7LT/OpHbw9ofRfN6Kt4yY4GGxeIaVHG9NhFa2GUijMwcp7gb/ZSxYJYS3D8g4d/uPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
-	b=rWwVBeo8XYpoECdcZBzEeGzviKP+k3nvLBQc0ijYkIFHElOTNnDGUt42clW14S2K9vu8
-	 Zof4MeRUMxeJv2VKiVntCKMF+kIVAYlv/XZfpyh6QFElBl/19HhlAqBCj4VVdx0d0JbIV
-	 fPZ41EoW52iaK1MLVUJNTQ3MwKVFcqrwtq+cYW+CmJmrPUNJAA8Tz+VDyjDDEXwuI0PMC
-	 5tAcFH/2wu8rEMcUMueYS3oANgm9TRn4cynZ/lhITa7Xs8QDjmMQRycCl8VR4D0JlziIO
-	 FGHUvAwJ0w7tJz5WLH2ynUTuMHv2AMWBxkGFsIb/kwB/vHmQ0Jrj6JMXAOhqt3lYOqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173157;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=u6FdmzH4QaZAtZoodFPCGE2q13MF6kmQ9eET0oLW3po=;
+	b=AZm/zmBkpO6g2xvAa5rPaXKZlU3QySHXoWxPAUft3hnmkI/XhvwkOcbXRCIW7bDxrutP
+	 0U3zLfgbwFB/YJc961DL1yi+MSF3o4YOUCLYkGhv/UwqyTG93gGH55hdQdlkbUajoobdo
+	 BVMd08viimFQnlnSfZiuo7X0OagG2HxaiEvhc2XzGSeG5bLhJbVH9RfgsgDXj70MbSyCt
+	 QwM2NMsD3HO6v+UTSuAqZ/uURDP16vkKXM49O//qHoeFoP/ChrU+T5BrBWBkh15pW3mQL
+	 bKBpXFCS4fQdQKLWBYRpRV4dcuYuVAcObwCnZhPgIL4mGa/kxwVahvh+niT54YuzCsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5T+U6Cu;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPjkBxoR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CE3606A323
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 00:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CE3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC03606A31A;
+	Wed,  2 Dec 2026 00:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X5T+U6Cu
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3869865a304so14866734eec.0
-        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 16:38:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796171925; x=1796776725; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
-        b=X5T+U6CuBG2e23OUbDcUvYLG8OA3GZhYCwEJfOUfn/0iB9VtEcI6N1AelVWnZo+aau
-         v5WRe5hp/g2KkOpVGLnR4dHIpTDqhlmNP3N1DFeG9Fn2Lw/tvYyIdcD6KykXlxaad5N2
-         KxkOmsdmKKsESD/F8SCB/8wR9nmiB2VgWgWxaL7zpltDuymJN1fdPwthSGvNO9TbB9Wg
-         SMum+wPwhL13vqPn+lXBppeRi7eyqQp0+dRmVr3FcaKbIVF6unexAEf3v5qsti7Q1Qb1
-         IfeA16TARnp1iNdg1aNUWVj2NlrD2UXgpt99bgEG6L/jEsuo6HueJluT3g136y++bit1
-         oaRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171925; x=1796776725;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
-        b=xpEqB7QqGdRCZY3KX1xSe4EAhOrF6R7dUtjscJk82Zc1quGNh1iULosNLlXPcqD0qK
-         qOrGppujqRWvI1Le5gxKlNxQu/QToNjMzfhcynRS+EvFRXzEQl3D7MxFIRHCsJgcJ+Cx
-         DFaxGKtj2LjceqYERdr8Pgm7Ydtukd9qucgyRReYj/Idxq+OJgGKzfhopTLanXsfHUlM
-         ClYUIZ2nlLoXqmwGi3HzfeLoqhHv424Y+fHxFsR6QnKTqp50zOT4/M5qs9J3OF9J87vx
-         qF62ozDAGHMVVXmBkuGO3arAOaj/Cb7FtTNJNzGVubJIb8V+evyNkTGyDEi7+r618IvR
-         P0pg==
-X-Forwarded-Encrypted: i=1; AL+hErFyb5tno1aiPXPbApEUQ5Driqs94zZvcj/alg7mEVWllBJ3UszgK006r+eiqMv/xcX/LiSk@lists.linux.dev
-X-Gm-Message-State: APuU4Z+9WCVgFvc/Kn3A+nCt+T7kIMPrWieZZI3QDkRuSnRhh3gsMPOU
-	pLtwcWBhMD/8k35ie4DfF38RbGZrPKwXGUGly8xv91Zz5OXtc87SIxKjHMBFj7HKhoC8BrCkh6e
-	bzA==
-X-Received: from dycmv8.prod.google.com ([2002:a05:693c:2808:b0:386:c2e4:36b6])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf1e:b0:36c:b138:651e
- with SMTP id 5a478bee46e88-3857093fd1cmr43853301eec.22.1796171924642; Tue, 01
- Dec 2026 16:38:44 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:38:10 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPjkBxoR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2641F000C1;
+	Wed,  2 Dec 2026 00:59:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796173157;
+	bh=u6FdmzH4QaZAtZoodFPCGE2q13MF6kmQ9eET0oLW3po=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PPjkBxoRnqFX3dPoKc0RJ+o7nEXT6rlJ2EfElPG2KlShgq7faa5ZQfE/uxpiuz8KC
+	 F5hbcltrj01R2F0I6iYtbHB6yxbQKg+nPR4/DIS3KgobLBQPGzM3EJT5uAyNjh6DLt
+	 XP1Q9qhQdWwKYrTYhFqIZN6+uAi9R9f0dERL/0B9M6W4yONPke/J8yFGqjmD4f6VxV
+	 cMX2wd19JsmSbBlrORVNC24LH3sFp3kFP2Frjs2zpRtdvak+sCxEnNmHwLSCAnheY/
+	 P0vjN76sMQ6CoMex7uOYHgt90TjGMwj7TjIj3DUk+72p/G5SCvaymYHhmZ2+qBREBu
+	 6J/R6sD4xNubQ==
+Content-Type: multipart/mixed; boundary="===============2901454638864950353=="
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -75,60 +48,122 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003810.3419327-1-elkin@google.com>
-Subject: [PATCH v2] scsi: fcoe: Fix use-after-free after pskb_may_pull() in fcoe_rcv()
-From: Elkin Cruz <elkin@google.com>
-To: Hannes Reinecke <hare@suse.de>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-Id: <bf9eae04e0794041d3636b815e35f95a712aa39360d46a30baa1543e7aa13850@mail.kernel.org>
+In-Reply-To: <20261202001344.2721429-21-wusamuel@google.com>
+References: <20261202001344.2721429-21-wusamuel@google.com>
+Subject: Re: [PATCH bpf-next v4 09/10] libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
+From: bot+bpf-ci@kernel.org
+To: wusamuel@google.com,corbet@lwn.net,skhan@linuxfoundation.org,rdunlap@infradead.org,ast@kernel.org,daniel@iogearbox.net,john.fastabend@gmail.com,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,mcgrof@kernel.org,petr.pavlu@suse.com,da.gomez@kernel.org,samitolvanen@google.com,atomlin@atomlin.com,viro@zeniv.linux.org.uk,brauner@kernel.org,jack@suse.cz,nathan@kernel.org,ndesaulniers@google.com,morbo@google.com,justinstitt@google.com
+Cc: david.laight.linux@gmail.com,akpm@linux-foundation.org,pmladek@suse.com,wusamuel@google.com,kernel-team@android.com,linux-kernel@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-doc@vger.kernel.org,bpf@vger.kernel.org,linux-modules@vger.kernel.org,linux-kselftest@vger.kernel.org,llvm@lists.linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 00:59:13 +0000 (UTC)
 
-In fcoe_rcv(), eh = eth_hdr(skb) is cached before pskb_may_pull(). If
-pskb_may_pull() reallocates skb->head, eh is left pointing to freed
-memory when validating eh->h_dest against the FC frame header.
+--===============2901454638864950353==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Re-evaluate eh = eth_hdr(skb) after pskb_may_pull() succeeds.
+> libbpf: Resolve typeless ksyms via KALLSYMS_QUERY_BY_NAME ioctl
 
-Fixes: 0ee31cb5df4b ("[SCSI] fcoe: Fix broken NPIV with correction to MAC validation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
+TL;DR: Dropping the old 'd'-only restriction on ".llvm." matches may make some
+typeless ksym externs fail with -ENOTUNIQ or bind new addresses on ThinLTO
+kernels. Standalone libbpf builds may also lack the linux/fs.h definitions.
+
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
+> @@ -31,6 +31,7 @@
+>  #include <linux/bpf.h>
+>  #include <linux/btf.h>
+>  #include <linux/filter.h>
+> +#include <linux/fs.h>
+>  #include <linux/limits.h>
+
+This isn't a bug, but libbpf.c now depends on KALLSYMS_QUERY_BY_NAME,
+KALLSYMS_QUERY_NAME_PREFIX, struct kallsyms_query_by_name and struct
+kallsyms_query_sym coming from <linux/fs.h>.
+
+The in-tree build is fine since tools/include/uapi is used.  The
+stand-alone build from the mirror would pick up the system <linux/fs.h>,
+and with a header older than this series libbpf.c would fail to compile.
+
+libbpf.c usually guards constants from headers it does not carry with
+fallbacks, for example #ifndef BPF_FS_MAGIC and #ifndef MFD_CLOEXEC.
+Should local definitions be added here, or should the commit message
+state that the mirror must start shipping linux/fs.h (and the
+linux/mount.h and linux/fscrypt.h it includes)?
+
+[ ... ]
+
+> +static int query_ksym_by_name(int fd, struct extern_desc *ext, bool lto_prefix)
+> +{
+[ ... ]
+> +	if (lto_prefix) {
+> +		n = snprintf(prefix_buf, sizeof(prefix_buf), "%s.llvm.", ext->name);
+> +		if (n < 0 || n >= sizeof(prefix_buf))
+> +			return 0;
+> +		q.query_name = ptr_to_u64(prefix_buf);
+> +	}
+> +
+> +	while (!ioctl(fd, KALLSYMS_QUERY_BY_NAME, &q)) {
+> +		if (!ext->is_set) {
+> +			ext->is_set = true;
+> +			ext->ksym.addr = sym.sym_addr;
+> +			pr_debug("extern (ksym) '%s': set to 0x%llx\n", ext->name, ext->ksym.addr);
+> +		} else if (sym.sym_addr != ext->ksym.addr) {
+> +			pr_warn("extern (ksym) '%s': resolution is ambiguous: 0x%llx or 0x%llx\n",
+> +				ext->name, ext->ksym.addr, (unsigned long long)sym.sym_addr);
+> +			return -ENOTUNIQ;
+> +		}
+> +		q.pos++;
+> +	}
+
+Was dropping the 'd' restriction on the "<name>.llvm." match intended?
+
+The text parser this replaces only did that for 'd' (static data)
+symbols:
+
+	res = strstr(sym_name, ".llvm.");
+	if (sym_type == 'd' && res)
+		ext = find_extern_by_name_with_len(obj, sym_name, res - sym_name);
+	else
+		ext = find_extern_by_name(obj, sym_name);
+
+That restriction came from c56e59776f46 ("libbpf: Handle
+<orig_name>.llvm.<hash> symbol properly").  KALLSYMS_QUERY_BY_NAME does
+not filter by type and struct kallsyms_query_sym does not return the
+type, so the old rule cannot be kept.  The commit message ("exact names,
+plus "<name>.llvm." prefix matches") does not mention this.
+
+On Clang ThinLTO kernels, promoted static functions, bss and rodata
+appear as 't'/'b'/'r' foo.llvm.<hash>, which gives two visible changes.
+
+First, suppose there is an exact global symbol foo (type 'T') and an
+unrelated static foo.llvm.<hash> of type 't', 'b' or 'r' at another
+address.  The old code resolved extern foo uniquely.  Now the exact
+lookup sets ext->ksym.addr, the prefix lookup finds a different address
+and returns -ENOTUNIQ, and bpf_object__resolve_typeless_ksyms() skips
+the text fallback for -ENOTUNIQ.  Can this make
+bpf_object__resolve_externs() return -EINVAL for an object that loaded
+before?
+
+Second, a weak typeless extern that used to stay 0, because only a
+non-'d' foo.llvm.<hash> existed, now binds to that symbol's address.
+Does this change `if (&foo)` style feature checks?
+
+Also, the ambiguity message prints ext->name rather than the symbol that
+matched, so the user sees "'foo': resolution is ambiguous" without
+knowing which foo.llvm.<hash> caused it.  The old message printed
+sym_name.  Should the matched name be reported?
+
+If the 'd' restriction was dropped intentionally, should the changelog
+say so and explain why ambiguity against non-data .llvm. symbols should
+fail the load?
+
+
 ---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-Changes in v2:
-- Move eh = eth_hdr(skb) right before the h_dest check and add a comment
-  that skb->head may have been reallocated (thanks Hannes for the review).
-
-v1: https://lore.kernel.org/r/20261125221921.1425747-1-elkin@google.com
-
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
-
-Thanks,
-Elkin
-
- drivers/scsi/fcoe/fcoe.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/scsi/fcoe/fcoe.c b/drivers/scsi/fcoe/fcoe.c
-index a2cf65fac297..2ad52241f103 100644
---- a/drivers/scsi/fcoe/fcoe.c
-+++ b/drivers/scsi/fcoe/fcoe.c
-@@ -1368,6 +1368,8 @@ static int fcoe_rcv(struct sk_buff *skb, struct net_device *netdev,
- 	skb_set_transport_header(skb, sizeof(struct fcoe_hdr));
- 	fh = (struct fc_frame_header *) skb_transport_header(skb);
- 
-+	/* Re-fetch eh as pskb_may_pull() may have reallocated skb->head. */
-+	eh = eth_hdr(skb);
- 	if (ntoh24(&eh->h_dest[3]) != ntoh24(fh->fh_d_id)) {
- 		FCOE_NETDEV_DBG(netdev, "FC frame d_id mismatch with MAC:%pM\n",
- 				eh->h_dest);
--- 
-2.56.1.911.g883d8bcb20-goog
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46779970959
+--===============2901454638864950353==--
