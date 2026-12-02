@@ -1,155 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796193274;
-	b=PYjJApNvnZ0sCjOr+uhRV5QEWUpAgh/WC0zKSt6yUFrSWzpFShYIFnfKNqvyOltUJvRG
-	 CrmpekAbuI4iNPyO9y8yq+90nPzbflvpL1/PKlYCY8/s0bvSnf6SpxlsPZvPrdgM976nD
-	 jmf3TN+K6hVewLTiGGDDdW3UxITgQBxoXONyZHMihiiSb213wgIcYAWgQlKbaA+RazRgF
-	 enicNNs5Fyn3L2UL6k7kSsz2pHKDaXYZ6uou1A1Zrx6hkqfhifofAZrodAz6HhVK11Lkd
-	 fr41ryKLJruvpupqZuLba2cKS7drM9f5Wc739rYQM8rpcCNFIpTMo8JpwxddOu4wp1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193274;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lGawHYif7UDq2qSYJR4rlAMwrlaw4hg6WpQV55+DfDY=;
-	b=h+MwrY/IeYAtK2j57iNA+wZis/ozXMMqLm30Yx+UqS6EBGcbuQIkUl4BOR76t7haMhZ1
-	 GnniZFg1Ij9CO/qBu1uhdOd1f6m8Elx9FtuP/szG8CpkVCEgEFhhW5XBzU80F5sZfYO7P
-	 i74i4Y7Jyfzr0vAvQZDf4lqOqDNbZ5rsUow79PLEeMSSAZtikCaL++5dqI/M6+3VBT452
-	 ueQ03O1fIi6s+IZet5cHMEQKTfCBwniZPRc5rxSzm8gELorZ93TfJS8EzyXKEippdLwi0
-	 SRUMDQnS7/NZIwnN6FV938UctTrui33mb5Us/o12tI2Qij4CrNiVApa/c7952p3MIQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=K35MbIuJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.27
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012027.outbound.protection.outlook.com [40.107.200.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796193543;
+	b=aZhYtdU9qqJ38egR9EsrrJjXn52INDOpOWEjdfk+zyz/PDu5P19olyLDxWNKiOO4ZaYr
+	 gOwxziQMjhCLTmBptJSOjw+lmQ36ETLnPNUStuMoX72qUr7eELMFXTkbe0bfA3TAUgC3p
+	 VP3h1BlADI/h7twsOmv6RIhA/rUuVZn5fpwt7HRQLWLy9ZpVCzfNBph7hYN1DK01p4DXd
+	 VGo0lyJt3I//u9o9L10aKWCEOurF5be2rj9QPgHQdCnUXAjTjqZeup/PT143wgtdpyQvw
+	 NQ0s0AFF6Of0nleoW2qV5VC8XsPg4wRgrnwI0iWCGrT0WELd+v31QJtV/NDTso4yt6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193543;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=X4+Y4YVlDgU/iQIwgDcTbxa6Mdk0fgw6SkI9SFfRT+Q=;
+	b=0ycA6ClauJMzzlTCl/kuVdaZzM5P6tnWfInE/ihQJiDmg0R8sjsD97IxiB58httQTFkp
+	 wCfMtaYjU+acmIgSFlInxjClg5QLQOVbzFVaO7skvqAHNOUzFymmVXod6lrIxBPaujfbu
+	 0e1mQDeaaB4as8jcK/TGQDeeuaIaA7vcuK546IwQmNjcFiAt8MB8lZ8KhhjwbreaaVVvW
+	 URMMaikEqQowReqp9U51S156Vq0qdwIjbEBv8Gcma7RcPlbQz8jkTA2QOaPcrUsKf3KOO
+	 iiJnQgt5f9qbGKiDtWDYUPWddeMUrfB10sCoSsqbcvBiF9OEvToo18OTILf6y4G5+OA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fYPS/2dI";
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FBF606A323
-	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 06:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FBF606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BC8606A323
+	for <llvm@lists.linux.dev>; Wed,  2 Dec 2026 06:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39BC8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=K35MbIuJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HmZad+5WBphcMEJ4AIXLUAqLsG3eaeOsRLdIwbnRmScDKV/DkaTApSQWFFXoJpZn0JBPQhmkXD6m04RwnzQKQfR1WrbmS5mMgm/FI5b/l6jTkXAokVu4TH9Ih9oJ7f8dLHa0WIUHVKKXiGLVM1W/9K4xsDw8+5Yzd/Fqcezhzs4jNGzc1OikZasFGZFN93HjAYL9rmxh2JqPK9g12weFGTXV1UxgyQq6kO8r3UceQcODGXjgzgGYz+XjQ0/ucZDX+HxD+0IOBV6E1hcQSCLqKg9NAfHls4CiMBdeGBOkK/ct6yw8CbstVeA6oKfd1Qd8ngqtRGnraOcKibhTSzuZWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lGawHYif7UDq2qSYJR4rlAMwrlaw4hg6WpQV55+DfDY=;
- b=wrQpACG5ut1e9Ba8cAxZMR9FjZvpvVnta/g9YFJpZChX3QBxDFFWQAHn5YEelcaNOFeKwHjkwzQDWcvPai1Ni3TYRN6O1M/2px0mTYtvC9e3MKCbxjnhS0UI1h+O65k8XoKVTt54SLd9+Fo0Y269eQRVF6iUPPIl58Dx/GVm/wCYM5SIIfn+sTCg3FU4Fdi1CJJ3c7zvBRDBk0MBe5ODL/6VyNDNgUYzIrU8hNx0/8ZniFkOOL8k2whR94RKpY3PpsuORjYmQWMu6xWqTrOPG/ZsTHm/RynWm27LjYkSv2cz2OEWwwtImryeIYoCsXqJxoiqYtmOm8TTqNNMZ6kKCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lGawHYif7UDq2qSYJR4rlAMwrlaw4hg6WpQV55+DfDY=;
- b=K35MbIuJx/krgyoWkNJMy+8SLWZGDmsI30s6hKhW5YEJd3rR5fUcF2yC4F1hlvJMsXzKoP1SdtI1B1XIQet8Bq0Zha+z/g7eSAr/kgNG99zwicaI9k7ATgxMtHze2pL7/FRuRt680kOMTQ+7z/7R5SCTuYNm87GGD4RaeIPKJxo=
-Received: from DS4PR12MB464383.namprd12.prod.outlook.com (2603:10b6:8:506::11)
- by SJ2PR12MB8739.namprd12.prod.outlook.com (2603:10b6:a03:549::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 06:34:28 +0000
-Received: from DS4PR12MB464383.namprd12.prod.outlook.com
- ([fe80::a014:862e:20e1:de57]) by DS4PR12MB464383.namprd12.prod.outlook.com
- ([fe80::a014:862e:20e1:de57%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 06:34:28 +0000
-From: "Agarwal, Nikhil" <nikhil.agarwal@amd.com>
-To: Ian Rogers <irogers@google.com>, Alex Williamson <alex@shazbot.org>,
-	"Gupta, Nipun" <Nipun.Gupta@amd.com>
-CC: Jason Gunthorpe <jgg@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Yi
- Liu <yi.l.liu@intel.com>, Nathan Chancellor <nathan@kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "llvm@lists.linux.dev"
-	<llvm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2] vfio/cdx: Fix missing detach_ioas op
-Thread-Topic: [PATCH v2] vfio/cdx: Fix missing detach_ioas op
-Thread-Index: AQHdgbkNFqB7wxWll0iAMqf8soe1OLdJSk5Q
-Date: Wed, 2 Dec 2026 06:34:28 +0000
-Message-ID:
- <DS4PR12MB46438300ACC938717EFEF654DF9D4C2@DS4PR12MB464383.namprd12.prod.outlook.com>
-References: <20261201172554.1402224-1-irogers@google.com>
-In-Reply-To: <20261201172554.1402224-1-irogers@google.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_ActionId=ba2c4cfe-c507-4e62-80d0-db6d84a975a2;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_ContentBits=0;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Enabled=true;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Method=Privileged;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Name=Non-Business
- v26;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_SetDate=2026-12-02T06:33:20Z;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Tag=10,
- 0, 1, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PR12MB464383:EE_|SJ2PR12MB8739:EE_
-x-ms-office365-filtering-correlation-id: 7c804cb7-f09e-4fe4-128f-08df503e50df
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|38070700021|10067099003|56012099006|11063799006|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|18002099003|22082099003|6133799003;
-x-microsoft-antispam-message-info:
- KLruMLUT0GHrujwRo84PvdB3JLr6kHPaV6YgELayaADp8GMN/1oGiMZJ9iaI3+ioTGzNS+XCA0a6N/78e3A8Fn4BLV3+TlRtqZtKvGP0PJcjLZ3TXG+zVy5M08XrWb4tasbF3/AP9GEOTe7rQVPLca6nKnAIWCFcqTHGX7xX5g/O6UobgC9KoA8Iy8q8mHPoI1B2sBqZuu+5W1fo+o+uij3QlwzV9ZDuQuNdUhZypbu3LEM27ZFsJvXJsc0fj4sIoAvwoby5pjSaIh/nme6ID7yipF4+mDyVX2uofv3dZvNOnm5cz9WLAJhv+W2ZnBVc1WzCZxVoPi8CjA+r4V0qC7R0k6AyeJjDc4tQWy6gvbS88A6s/oWTxjehEn/qxm8f2RjNqqSfYwX1oFbKrksSLbHBXq1WlKMZAkiMha4n3N3023U+4h0/sor8xej8FYPnDZUoozU75w/l3n4mzesMODmKZVs1Kyc/S9BCmT9MoC2cPuI7sQjosjYZrxpGTra3IvoCN/kmfv/DvY+32qO+27WzlbK42uX8hruQy2W2tZaPHMoPUQf8kHQga6OzQggR6/CRzRT1WfcN9CIkVValYp+tlExoHHYCZyMbU9hM2jF408tKeASt1J7ZmCL+pKIg1iN3EHBOFWmVko9Hf3fVsLv6gqNnLoesq95fI8jguffMZ4BYOMrPG4jb0yXGsmPzSjEeJXe9phbqQbr8jf2DI5nTo4A2T4UJqdpFB6C3Le8=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB464383.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(38070700021)(10067099003)(56012099006)(11063799006)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?WjVmOWE2LzdERGpVVytsS2NiNi9mWTB5d2hxVGIrZ2FEaTFDd1JkVWhNVlhq?=
- =?utf-8?B?b3NGQUtrV283aCtPVmYvTk0yVUd3eURoNVlZY0dvZUhZSm9kTEx0TzVacWps?=
- =?utf-8?B?dlRlZ2xvczFSeGgxaTIrWmJUck1PNkJxbVlQVEd4WG1NNDAxcGxIUG9tNUVG?=
- =?utf-8?B?Z2lNUUptaEp1NkdYVXZtU1NISGVVNE5iblBjNnNlQjJVUEpmbDQvZzF6dnpk?=
- =?utf-8?B?NjU0QzAvdGxTY3Bsb3Q0d2hwdWovVmtaTXVkSURsYjB4V1llazBQc2g3TS9U?=
- =?utf-8?B?NkZ6bFJWZFlzSEJad0FZR2pvNlFCbFYrVmNRV0ZKbzMvOEJUNVJnYjlHQzVR?=
- =?utf-8?B?cHdNU2J4K2FwS0hoVnJjckNUWm9BUVBsb0lIOTY5MUdCMlpMR1dOWlpMOUlL?=
- =?utf-8?B?Q0pZTndmWERvQmZmWHRYRVVTSTVMQ2JaYzA5NnEwWVRVbjJyYndPUnpmaGhS?=
- =?utf-8?B?OUd1MlIwMVBlMVQwSGgyRGJrRzhNbEpUUDc3eXI1dGRnOXZKM09OSDRlY3F1?=
- =?utf-8?B?ZG5FY2xZWkg0ajdVZnVBM2w4NjVwamJXR3lBbmVyWXM4aVQwaFlwS0x3aEp2?=
- =?utf-8?B?RTY0TGRqQlpBQjhiTGR4ZW5Pb1RDNjFFN0hhZ2lDNkhpUTRnKzVSZGFqRnJX?=
- =?utf-8?B?RXZvSFY2ZzF5ZXVaUk5GRHJNRXNWVEZPNUxMYmx4c1VQUFR3UzZmaW53YTYw?=
- =?utf-8?B?c0J2djVIUk4xMGYvOWZ6emtlWEJwRWhzZEpsSXhGd2VZUVVIY01kSVViMGVl?=
- =?utf-8?B?SGo0TUJ3VVdXMHNLWVpnTXRvaWc1aFVFZEZqbllteHZaTllRamtkeWpHUzVM?=
- =?utf-8?B?TjF6SnJUMG94WktveGxrcnp5eEpWT3FRMStveGtIY2VHQ3VZS1l1ZmkyQ3du?=
- =?utf-8?B?OUJvWjVKanVzRVg2K3IyZS95a1hZYmZzTnBjWk1reUZzNER4UkMwUkhjU2p4?=
- =?utf-8?B?REljYkRXY2Z2a00ycUZxT2JnVUdSV1E3RXBMRkIyS2pJOXRhTXFsdEFtUVpr?=
- =?utf-8?B?VCtydmZEbUg5by9GUC9KUGJsMnhCMjV4c3RlazZ6V1dzWStETEVTWEJRa1NQ?=
- =?utf-8?B?elBFSVp0RDJaRk5zTnYzVVZndUFVbjNrOHVKV0NSRm9YN0V0bkYyV1dmcEI0?=
- =?utf-8?B?TGExSUhxekVZcVdac1JRTHdJNFhwelZOQnFJZHNSZ2FiWnB4VHJ2RUFPSnI4?=
- =?utf-8?B?eTZNMGhwM3lJNDlRTnZ0b1FjMU05UXFiK25YQ0VhU3pISFcvSWoxU0tzMFl3?=
- =?utf-8?B?b3J6bzdIbXRnMjFib3pvVE5yYmx1UXlVM2FrQUFZYzVUQmxyY1g4V3laQTNO?=
- =?utf-8?B?RVV0ZGx4YUlEWExKS2drU0pWVzRvVjlPWkJtS1pDSVZibWJKNkVEZ01TQ0hn?=
- =?utf-8?B?YThXQmkvR3RwU3dwcERxdmtudDBvNUgrUUtld2xVSWNQbTN5QVVMYlZHQnhQ?=
- =?utf-8?B?bXJOa1hVd1F0R29qQ0JCZVVicDQ0elZMREdPV2pIY0VwK0VjT3JVaFhncjVS?=
- =?utf-8?B?bm4wTTJtNE5lei8reDU5WkNibDNMdTJoMkRQQWlBMUFONmlaN2E1TDNPMWM5?=
- =?utf-8?B?ZnlpNTljWllaL01pYUxuVEUwcW9SQUpOc1pzVnBUeGRSbGl4MEQrbC9odHhP?=
- =?utf-8?B?SkZ6VnRHTXdqS3ptZk5tV0o5UFpHMHpnVDJUUGF0MEtDSlh1OXZUdXFMUmRJ?=
- =?utf-8?B?bDVJOFRhRnl3V0twc1lCczlYVm9maDBOc3BDdTdUcFI0V0ZQVTRRZXArUzJM?=
- =?utf-8?B?WWhkWUx0LzdDRy95RUpSVnlNQ242aWpQYkZNek1JMnVib1diQ0ZGUFpwb1lF?=
- =?utf-8?B?Q2NEaE5NSTJmdGFwY0YwUFErM2gxUzdzQVVFc2FkaW9qYURvRXgxMjVGc2FI?=
- =?utf-8?B?VlR4REE1Q3RmY2FoWDhmSWFscElzY1ZaMHVwWWh0cnNMSk5sVFRpTmZSM0w5?=
- =?utf-8?B?eTRnVEFYOVdBYWZGYXFwR0dnKzZscVl3MFVrY0xQMU9WUG9vSEV4WkJkVWxz?=
- =?utf-8?B?Q1pTUVNMVDFCUUU3N0w1b0d0cFZVd0Rnc0docm9XcmxTMitNRDNneFRkUTdM?=
- =?utf-8?B?LzNaK3hLaWFBQ2UrS3ZpWklqU0l1UTFEMXdNS2lsUHRZNTcrU2paS1QrazRJ?=
- =?utf-8?B?WkhwYm9ZZ2pKWUE1TGk5VGtYRnlKdVE5WUJiS2ZrN2l5TUNSVEVPZm1QekNo?=
- =?utf-8?B?cmVTajFzUFZVbGx1ODZIdXZiY0J6bm1yQjgwbkdsckVTcTZFcU5xY0RkdDIz?=
- =?utf-8?B?cDNDZWprdm1GV2Excks4a21QbXRaNnZuQXhxZ1ZBNTlzcWdCZXdPbE90WnFK?=
- =?utf-8?Q?EBXBKhqKCG0vlx6J67?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fYPS/2dI
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5bccecba199so12221709e87.1
+        for <llvm@lists.linux.dev>; Tue, 01 Dec 2026 22:39:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796193541; x=1796798341; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X4+Y4YVlDgU/iQIwgDcTbxa6Mdk0fgw6SkI9SFfRT+Q=;
+        b=fYPS/2dIUNkyrk80XIghwINj+8OyA8gMwWxGhd5ZEdrN06VIow/3tCRVhUNltWVVTo
+         FmmPl0ib2tOIEnxX2FJBznCtvteBSsJs6t4oFxBs5GMdWl6+hEhn3EmiTH0m6IWz0Vr/
+         n8EQ32U43v+D1KDxAEVY75SAICs4ONj65S98ev9M+wB5YZPk5um5S3bjizYIHp8c2Faw
+         g3dmLPFWXilIDsoS+NXmrvKmHeMvu3epXkdy8LB2Xu+aqTfjz1gOf8khqLhYSuP6a/uj
+         P9Cl2FQ4wFwiQwfrzy4u6DVDfPNbarDau0TQr8Rib0omn+BEPb3WdQWsWcEiDOmvGWmx
+         PfTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796193541; x=1796798341;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X4+Y4YVlDgU/iQIwgDcTbxa6Mdk0fgw6SkI9SFfRT+Q=;
+        b=kfm5l0nJsXpM1jFC9EpW/ZkkRHJuKpD4e/xFB4J7l0o7mkC3xRAWdMfOdsHM4PDcBt
+         AIv2tdpy08XYHAQ6aWQtLHz2g6WoDDnO4QZ750SiGa/yfWtYlulsbBS6IJIGmhDoMGD5
+         zjTYBaAo1oCLYD13mpMWv28OA31KbETa7Ew5MDid0zN3xcCJ1lsJYisqG5kBX9phMMqf
+         jWU/Qus8QNrCl46U9S3EUhtaMKKVQLkJ+OWGm8VPAbsK5Q0RG9ceGfRiFjXHD3aHiLGK
+         bnj4W87SB8g1o2d5s+VM5tt97B6xGfs33g+RjE8kBAT4DcwKKdlt921UbS+qA9M3MGer
+         54kA==
+X-Forwarded-Encrypted: i=1; AL+hErFNkE0Ce2ro2IN/DFmyrft6sb5GvDxYOy/msW7RhjZtMi675u0qsFVhHORYllLOBd6XSJ8U@lists.linux.dev
+X-Gm-Message-State: APuU4Z8z4JwfoGQwRCcrUOp1zD0WE3sRaFGnbfgiX6V6pXE27YytSzrC
+	W9vL3PlmIhEe9/us6SeYKB7qR4vQd/i4mJzhDbJRAW5X/FezcV5WJuzz
+X-Gm-Gg: AZFdTZeznk3FTCP0dgPlldkqwLD0jAUL1mIDEUvuVj/eFwsbga7SA5Xp/kf+tFr2WzF
+	Bbe8GUUxGJzvqy8VEy+vPAvcLVz5YOnRenv7EM1PGIOogd9l43BD8eShsqDs6qKek/s0BV44HIA
+	LOj3n+8A2lX09J1zeXDWo9lMBr7mSB03sAONbApCCV+ZScMZ4Mza68vHqUjRG7kF000boPf5+1J
+	Gon54YDokC/k/yN/5q17Sfyfah3WJ5R+blyi0FwYknJjzjE8sYmmKNk2X/SdRznOvcWD71UhAf8
+	pem2GeKFaN1V2W90HOgnXI8D3uKeBbVxJYHRtw8eXZwLOW+BaOZ6SVvi8UPCwpfeV+xP46Qhm31
+	bnyxWZdmbO9UjtxapErTYX9tJALpj7pCz2Kz20sUqLrcEbMIngS39WAseaKKHcHwa8JddtiniMo
+	O8g3oLWlEtni1l7hqRNMeKpgjBuXMr4Zb3WIOUbP/5GlrF0Yb3w+wQ7tV5jAcuiWAMoTuIaXkX4
+	JI4Gfa+TeIbWEvQEbzadwkODRojKwQzxeMc4Qn6f+0mZYgWjqtWi8haRvTUDrO2OKXa2HCvJXU2
+	Zve0lYyO3vxApzuw83WOlYbQ0nJZld3i9qKEVsEMpsKr24hNi4obbY+DkwuUVgwZfOpzprLGolU
+	PCQZ8HqPK
+X-Received: by 2002:a05:6512:3f03:b0:5bf:e7af:8db6 with SMTP id 2adb3069b0e04-5c1bc7c3b6bmr15056480e87.15.1796193540991;
+        Tue, 01 Dec 2026 22:39:00 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8044e3c4sm95994121fa.4.2026.12.01.22.39.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 22:39:00 -0800 (PST)
+Message-ID: <af57a823-ea32-4e4e-ac44-c4b85fe6bad1@gmail.com>
+Date: Wed, 2 Dec 2026 08:38:59 +0200
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -159,40 +93,126 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB464383.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7c804cb7-f09e-4fe4-128f-08df503e50df
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 06:34:28.4741
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 7IDnfDk0MRCJJAHuj2bpsfPbBmbz/pj2OVYbo/xhzANQ1iTbQQ+Xyo9w3BYxIieo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8739
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
+ watchdog_ops
+To: Guenter Roeck <linux@roeck-us.net>, Ian Rogers <irogers@google.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+References: <20261130225410.98349-1-irogers@google.com>
+ <20261130225410.98349-3-irogers@google.com>
+ <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+ <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
+ <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
+ <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+ <c58ee0fb-72e6-4307-bd8d-3921f458c661@roeck-us.net>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <c58ee0fb-72e6-4307-bd8d-3921f458c661@roeck-us.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IElhbiBSb2dlcnMgPGlyb2dl
-cnNAZ29vZ2xlLmNvbT4NCj4gU2VudDogVHVlc2RheSwgRGVjZW1iZXIgMSwgMjAyNiAxMDo1NiBQ
-TQ0KPiBUbzogQWxleCBXaWxsaWFtc29uIDxhbGV4QHNoYXpib3Qub3JnPjsgR3VwdGEsIE5pcHVu
-IDxOaXB1bi5HdXB0YUBhbWQuY29tPjsNCj4gQWdhcndhbCwgTmlraGlsIDxuaWtoaWwuYWdhcndh
-bEBhbWQuY29tPg0KPiBDYzogSmFzb24gR3VudGhvcnBlIDxqZ2dAbnZpZGlhLmNvbT47IEtldmlu
-IFRpYW4gPGtldmluLnRpYW5AaW50ZWwuY29tPjsgWWkgTGl1DQo+IDx5aS5sLmxpdUBpbnRlbC5j
-b20+OyBOYXRoYW4gQ2hhbmNlbGxvciA8bmF0aGFuQGtlcm5lbC5vcmc+OyBrdm1Admdlci5rZXJu
-ZWwub3JnOw0KPiBsbHZtQGxpc3RzLmxpbnV4LmRldjsgbGludXgta2VybmVsQHZnZXIua2VybmVs
-Lm9yZzsgSWFuIFJvZ2Vycw0KPiA8aXJvZ2Vyc0Bnb29nbGUuY29tPg0KPiBTdWJqZWN0OiBbUEFU
-Q0ggdjJdIHZmaW8vY2R4OiBGaXggbWlzc2luZyBkZXRhY2hfaW9hcyBvcA0KPiANCj4gdmZpb19j
-ZHhfb3BzIHNldHMgYmluZF9pb21tdWZkLCB1bmJpbmRfaW9tbXVmZCwgYW5kIGF0dGFjaF9pb2Fz
-IHRvIHRoZQ0KPiB2ZmlvX2lvbW11ZmRfcGh5c2ljYWxfKiBoZWxwZXJzLCBidXQgb21pdHMgZGV0
-YWNoX2lvYXMuIFdoZW4gQ09ORklHX0lPTU1VRkQNCj4gaXMgZW5hYmxlZCwgX192ZmlvX3JlZ2lz
-dGVyX2RldigpIGNoZWNrcyAhZGV2aWNlLT5vcHMtPmRldGFjaF9pb2FzIGFuZCBmYWlscw0KPiBy
-ZWdpc3RyYXRpb24gd2l0aCBXQVJOX09OKCkgYW5kIC1FSU5WQUwgZHVyaW5nIHZmaW9fY2R4X3By
-b2JlKCkgLT4NCj4gdmZpb19yZWdpc3Rlcl9ncm91cF9kZXYoKS4NCj4gDQo+IENvbW1pdCA5MDQ4
-YzczNDFjNGQgKCJ2ZmlvLWlvbW11ZmQ6IEFkZCBkZXRhY2hfaW9hcyBzdXBwb3J0IGZvciBwaHlz
-aWNhbCBWRklPDQo+IGRldmljZXMiKSBhZGRlZCBkZXRhY2hfaW9hcyBhY3Jvc3MgdGhlIG90aGVy
-IHBoeXNpY2FsIFZGSU8gZHJpdmVycyB3aGlsZSBvbWl0dGluZw0KPiB2ZmlvX2NkeF9vcHMuDQo+
-IA0KPiBBZGQgdGhlIG1pc3NpbmcgdmZpb19pb21tdWZkX3BoeXNpY2FsX2RldGFjaF9pb2FzIGNh
-bGxiYWNrLCBmb3VuZCB3aXRoIENsYW5nJ3MNCj4gcmVxdWlyZV9leHBsaWNpdF9pbml0aWFsaXph
-dGlvbiBhdHRyaWJ1dGUuDQo+IA0KPiBGaXhlczogOTA0OGM3MzQxYzRkICgidmZpby1pb21tdWZk
-OiBBZGQgZGV0YWNoX2lvYXMgc3VwcG9ydCBmb3IgcGh5c2ljYWwgVkZJTw0KPiBkZXZpY2VzIikN
-Cj4gU2lnbmVkLW9mZi1ieTogSWFuIFJvZ2VycyA8aXJvZ2Vyc0Bnb29nbGUuY29tPg0KDQoNCkFj
-a2VkLWJ5OiBOaWtoaWwgQWdhcndhbCA8TmlraGlsLmFnYXJ3YWxAYW1kLmNvbT4NCg0K
+On 01/12/2026 21:24, Guenter Roeck wrote:
+> On 12/1/26 09:43, Matti Vaittinen wrote:
+>> On 01/12/2026 19:19, Ian Rogers wrote:
+>>> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
+>>>>
+>>>> On 12/1/26 00:03, Matti Vaittinen wrote:
+>>>>> On 01/12/2026 00:54, Ian Rogers wrote:
+>>>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+>>>>>> watchdog driver module from being unloaded while /dev/watchdog is 
+>>>>>> open,
+>>>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
+>>>>>> try_module_get(NULL) succeeds without incrementing any module 
+>>>>>> reference
+>>>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+>>>>>> while the watchdog character device is open.
+>>>>>>
+>>>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+>>>>>> require_explicit_initialization attribute.
+>>>>>>
+>>>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+>>>>>> Signed-off-by: Ian Rogers <irogers@google.com>
+>>>>>
+>>>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>>
+>>>>> Thanks a lot!
+>>>>>
+>>>>> This made me wonder, would it be possible to do some macro-magic so 
+>>>>> the .owner was automatically set upon driver registration to wdg- 
+>>>>> core, when driver is built as a module?
+>>>>>
+>>>>
+>>>> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
+>>>> or by moving ownership out of watchdog_ops (no idea though if/how
+>>>> that might work, and it sounds complicated).
+>>
+>> I was thinking something like renaming
+>> devm_watchdog_register_device() to
+>> __devm_watchdog_register_device()
+>>
+>> and adding a macro
+>> #define devm_watchdog_register_device(...)
+>>
+>> which fills the .owner with THIS_MODULE and calls the 
+>> __devm_watchdog_register_device().
+>>
+> 
+> That would only work if watchdog_ops is not constant, and I really
+> would not want to change that.
+
+Right. I missed this. It makes sense to keep ops const. Thanks for the 
+explanation. Let's drop this idea then.
+
+> 
+> $ git grep "const struct watchdog_ops" | wc
+>      152    1059   12427
+> 
+>> Not sure how big of a hassle that would be though.
+>>
+>>>>
+>>>> It might be simpler to just add a check into the watchdog core
+>>>> and ensure that the owner is set when a watchdog is registered.
+>>
+>> I was considering this but if I understand it right, omitting setting 
+>> the .owner is legitimate when driver is built-in. I couldn't figure 
+>> out how the core could check if driver doing the registration was 
+>> built as a module.
+>>
+> 
+> Oh, I don't know. I would think this should be an acceptable burden
+> for the (I think) two watchdog drivers which must be built into
+> the kernel.
+
+You know it far better than me how requiring the .owner to be always 
+populated impacts the drivers overall. I didn't know how common it is to 
+only support building in the watchdog.
+
+I think there's still another problem. Looking at the init.h, we have:
+
+#ifdef MODULE
+extern struct module __this_module;
+#define THIS_MODULE (&__this_module)
+#else
+#define THIS_MODULE ((struct module *)0)
+#endif
+
+How to distinguish a case where the driver is configured to be built in 
+"((struct module *)0)", from the case where the .owner is not set? 
+Wouldn't the core check cause false alarms for all drivers when built in?
+
+Anyways, adding the __must_init as suggested by Ian should help though. 
+I've understood using Clang is quite popular (even though I still use 
+gcc for a lot of my work).
+
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
