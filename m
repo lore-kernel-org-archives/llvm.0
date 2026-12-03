@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318191;
-	b=YrkEl3dDaR/AaJnWpSMHX1BlOePDNgrVoCm9QcAHwvCmy4jiGZaQiRrB0XLf7Dm1S83T
-	 NSu0en7Wt+8eUHjEygEw5otJCWx2xFJLD80UyddfGmRxdiOjkyplpVU622kvMkS+Y4N+c
-	 1yfgfzUCMD4fULUjQ7LIgVNPegmGzfB3W94jV05o97rnG7PMYcQmyudi6AqOxi5Anyh2p
-	 mtmVrHmCyC+54ue46oFfsqlQqtEugJYj1HQ51QZ4HOxdqVF+CxNjRTes3zahx/sIPt0g7
-	 EEIvVrJo4DxPPBIjNIZuO+dHNwgqEjCeQik4sPs9oNYocLYygi+owfFM1b8fJNnXluQ==
+	t=1796318194;
+	b=cEHaShHZu0jbovT8SHyrS0T0TrmdQgqdQRxxCwyI/RpAqhimaZG00YJNkD5MAGpELTV6
+	 ORhb4VxyaQuh3YYdWFjadmbgZzw4/PanzZWhVf7joGYuNffpBYZ1iyWUV/a0lzPjbUCMX
+	 vz5uS3V4HEfBytc+OyiDBTKf4b6CmvbhqBPDkLq2r149gPJrxskCFtulo1YapoyZTXWyk
+	 9nvCUeO6ObVefFi5UhqzJ+j99R+cUhEyq8Vpf2vV1cjPYw0E/LztXLgGJEki7AhwVJwdB
+	 ONmJTHaAop4AgWRSPI1uyLE55yWfnLfBWCT8nwGyGkjHchppuJGpVvKyo+M3npjpwmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318194;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4vQdzmGlgA5hbN5vbGAblfqOXD2NLcajL9R/J4oZpFc=;
-	b=qOtrQSl3GhFuoCVg5vWS6f9Vp49lghftbn3XSl0PNTYDqjhp6KR7ESWpd/5Tt3F51hOw
-	 ygVgAUmuH1sR+tZHcs7h5IuwDR0WkT3UDEbcqPgbYA5RLGBadSb8cNFtZXyMDQGDF2DQJ
-	 vkfO94TKZu9s9ECdcJXF2rw2MqgREuOamh2k1QKN0zKyMeolRmUqHaCUps7Vtmv4nJ4Gl
-	 tAxEaS2BwnMxoJdGT08H5p/SjlzlNwMxfe4/vRtELI8ousPtwIyR0sNiZyssBxd3C9+DX
-	 V3mlJPz5uaEz8N13l1/ovzqO5Jf6ArEC4uGYPoDYPLwBJXG02PGqevCyRz3wBOEk6eQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=C/CDZELtf1Qn+xgekwaFKQVKW6bjV3IQjze7b01pdHU=;
+	b=bTlYWpUfLuVnUrEqnmcmoUlFbZOKyISpqSvzSUCsS8DmEwjuSSl5zL5fm7BRJz3kM5Vb
+	 +iufR0XFveQDF3P2ImMiW+V5m+o6D5HGRBJ5doDugnwtaV750iiFnyxA0VaV97DNtGulh
+	 ehRvcYBhzzQbJShn+a3YPvFDgVqf9O9LWXEtMBMhhyv7TTVglMLqSs5Hcryw/sJ8xWDcd
+	 cbrqQog9MDXG6/xVtzJZF3aufYK1PPDYfaKSGqOMPsLQ/ZilvM+KM6CbZ8yt+82Unf+DK
+	 qr9+Zk1AZuYYtRW5Jd0uCtcicpLUwJD823xocfrkcrCFyd51TRtfSzr5xJBTA1oYwlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nnN5oYG1;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nXbqUnA3;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A00C606A685
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A00C606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68DD606A337
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68DD606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nnN5oYG1
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386ad819860so14564262eec.0
-        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nXbqUnA3
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so13776454eec.0
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318190; x=1796922990; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4vQdzmGlgA5hbN5vbGAblfqOXD2NLcajL9R/J4oZpFc=;
-        b=nnN5oYG1rt07mE7GUqGreQE+SfbX/popXlt4fTZrXnS5ZhW3GfkkNsAcdKpzyeOSA8
-         SYrSNazfoy3QIUcs285v//N31/KI5D+Ol/vktB7GwuvYWufWtzK9TQlsGYkHgsn8PzBT
-         wOZsolQE9Fw1tlmUBDXfIBKKT1fa90i1gfKtzPO7H0Qbn/QvZ+V52Xje+3yOkD/SWqkp
-         YMVkWz7Kglqi/8hYirAkRh5f5XjNjXBZHzzFPEiMZ2ISxqR/tLltIEkSUUTfE61cl/Xw
-         sD1SQV6m+RXEsy1Wb/eOJuzKiNcwgdWD0++FPyYHORQkTpky03yIr1Y11k1tipgcD6NK
-         rvqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318190; x=1796922990;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796318193; x=1796922993; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4vQdzmGlgA5hbN5vbGAblfqOXD2NLcajL9R/J4oZpFc=;
-        b=HBt52yiVDzL9L8/DBq2EqO7FrdW9udA9RY4RKLpVNXTldUbTpR5c1iTyXxvXvuul6C
-         O0Vqqkb6W/6J4j/BxorrM/2Mrtta4xmEOeerdUmE1YMOdviAb0wPda6VS0GsIUL1BWxr
-         3LBGOvrs4f/ibkl0W+3pCYIwAsFlqTgP7+5+9hNBuwSBzL/sSTGdSns72lTKbsWYdl4Z
-         6Wl+VcrNsZJ9/6yKvb+6NOlZC1S3xdzpZqVcj0t5AEcrvizQQMIju4tIOhBTV2OLn09/
-         T6RulmlhlyA1pHO1U/tEk4e/rHDc7AnTLJifphzrZiPlYYjpa9cGcTNg86jjYFn5vCEq
-         fLaQ==
-X-Forwarded-Encrypted: i=1; AL+hErFn2T6bfXOcV+rdm4ujefdnJGUSdBCMfTit6LetjdWZpiExm076zFLInsN8T7m2ojQNfbxu@lists.linux.dev
-X-Gm-Message-State: APuU4Z+RQ/OYW0MtM9hm14qyqyWSXCNdO4bhEfgTq7EJv2SGeGdE7w3n
-	lSlSILPWXkj7ftTv0RESuHXdvdsTdbpQiylxYPPkhvtq4MeC4DCkbvjl2g1z2m8XWyv+97x8UKv
-	L6wiqGfv2WQ==
-X-Received: from dyba22.prod.google.com ([2002:a05:693c:63d6:b0:385:6092:b1e0])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ce11:b0:384:fe97:8ccc
- with SMTP id 5a478bee46e88-3856fb58443mr47689428eec.29.1796318190213; Thu, 03
- Dec 2026 09:16:30 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:15:42 -0800
+        bh=C/CDZELtf1Qn+xgekwaFKQVKW6bjV3IQjze7b01pdHU=;
+        b=nXbqUnA3YWFoXnlVQFiUpKbTmSDy159NL3NTBGw1TNtGQFZYnyhm/QgeJNyz1HUMXd
+         uejcqxrlhhf3/Tx+bU+xn2dDAKpmtHkSKguLam1Ohs1ZwK13wOHIAYS3hFwigGw0CRd/
+         Ertj5I/UASJ3MVjYcVrq5hJHRBg46ZAvF8JVVLg4TmlxpFEEAMVgr/cTOg1uj8RYQBq+
+         oKX4Xo+7IZi1q8qnIZeC/S87+0Q7TV8Oge8CD5sGzhw5kNY2yl44XKs9fcIKjZCKKknn
+         v9SokNQ37JlO/bvRuI9P0q8ytWXde0mFxAh4mFVDq+K1ZIp6ch2kw/oF1Frc73CRJcXT
+         l2+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318193; x=1796922993;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C/CDZELtf1Qn+xgekwaFKQVKW6bjV3IQjze7b01pdHU=;
+        b=KAx0FJYA5Wu/v0EPgYAi8z0cM6yee5OzFcQoTv5GOqw+z0BJDMYo+A55Mbuv/XtDJb
+         IfATBdSkw/CIVzW26qpMxWK9YFhwez4eBmr4o2++9hM1Fl11dvNzOkP2Yc5wwTSa9gFl
+         IiFpyyVha9WfuR7sR4pLxkYm4mf+kozJcxJypq+fvOhZdo3mofofguG+tIX8XCpDZ3Jb
+         3yT1tp0Pq6l0Kq89opUhOECs3cf/LQJBcus2yR4V/Q7kUlm7E+S5PzmV4FxPIS5A9aV9
+         WzfFzVzbWChy0itm96J1FTdKlIyKJbsMcerbQclbXHsClipiukMLcnvJR0ISszrrmy49
+         KdMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDHzupfjYInw4XxRRwSgZxRAuexE41JMb2YEn//8Z4r13Nzf8vdZ6FOB7knmgrdQ5pDA2u@lists.linux.dev
+X-Gm-Message-State: APuU4Z+oyM2Yw4m6DwBHuAnlvysMS3zMqYBTjOrNbPyuEI1spvds7PCk
+	Qp6K2aHuFbkBxLhE05V+Xld5lyg35FIVF2cwa6Sk3xWXVc/Kw1yN8iS6UTiH49gnvOtXb0HaLra
+	jMEXtLHFQSw==
+X-Received: from dycf22.prod.google.com ([2002:a05:7300:50d6:b0:36a:1f25:64f4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:c01b:10b0:386:c3c2:a37b
+ with SMTP id 5a478bee46e88-386c3c2a444mr34336454eec.4.1796318192423; Thu, 03
+ Dec 2026 09:16:32 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:43 -0800
+In-Reply-To: <20261203171549.438355-1-irogers@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -76,50 +79,74 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <20261203171549.438355-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171549.438355-1-irogers@google.com>
-Subject: [PATCH 0/5] media: Set missing .owner = THIS_MODULE in V4L2 and D-PHY ops
+Message-ID: <20261203171549.438355-2-irogers@google.com>
+Subject: [PATCH 1/5] media: amlogic: c3-isp: Set .owner = THIS_MODULE in v4l2_file_operations
 From: Ian Rogers <irogers@google.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
 	Sakari Ailus <sakari.ailus@linux.intel.com>, 
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
+	Keke Li <keke.li@amlogic.com>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Five modular media drivers omit .owner = THIS_MODULE in their const
-struct v4l2_file_operations or struct phy_ops definitions, leaving the
-module owner NULL for chrdev_open() or phy_get() reference counting.
+video_register_device() passes vdev->fops->owner to
+__video_register_device(), which sets vdev->cdev->owner = owner so
+chrdev_open() pins the V4L2 driver module while the device node is open.
+When .owner is omitted in a const struct v4l2_file_operations,
+vdev->cdev->owner is NULL and the driver module is not reference counted
+on open().
 
-Split per driver to simplify review and stable backporting.
+Set .owner = THIS_MODULE in isp_cap_v4l2_fops, isp_params_v4l2_fops, and
+isp_stats_v4l2_fops, found with Clang's require_explicit_initialization
+attribute.
 
-Tooling note: Found using Clang's require_explicit_initialization
-attribute; an AI coding assistant helped audit call sites, verify Fixes
-commits, and draft the changelogs. All affected files were build-tested
-as modules (-DMODULE) with LLVM=1.
+Fixes: fb2e135208f3 ("media: platform: Add C3 ISP driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c | 1 +
+ drivers/media/platform/amlogic/c3/isp/c3-isp-params.c  | 1 +
+ drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c   | 1 +
+ 3 files changed, 3 insertions(+)
 
-Ian Rogers (5):
-  media: amlogic: c3-isp: Set .owner = THIS_MODULE in
-    v4l2_file_operations
-  media: rockchip: rkcif: Set .owner = THIS_MODULE in
-    v4l2_file_operations
-  media: rkisp1: Set .owner = THIS_MODULE in v4l2_file_operations
-  staging: media: ipu3: Set .owner = THIS_MODULE in v4l2_file_operations
-  media: sunxi: a83t-mipi-csi2: Set .owner = THIS_MODULE in phy_ops
-
- drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c         | 1 +
- drivers/media/platform/amlogic/c3/isp/c3-isp-params.c          | 1 +
- drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c           | 1 +
- drivers/media/platform/rockchip/rkcif/rkcif-stream.c           | 1 +
- drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c        | 1 +
- drivers/media/platform/rockchip/rkisp1/rkisp1-params.c         | 3 ++-
- drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c          | 3 ++-
- .../platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c      | 1 +
- drivers/staging/media/ipu3/ipu3-v4l2.c                         | 1 +
- 9 files changed, 11 insertions(+), 2 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c
+index 11d85f5342f0..da0506548d34 100644
+--- a/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c
++++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c
+@@ -502,6 +502,7 @@ static const struct v4l2_file_operations isp_cap_v4l2_fops = {
+ 	.poll = vb2_fop_poll,
+ 	.unlocked_ioctl = video_ioctl2,
+ 	.mmap = vb2_fop_mmap,
++	.owner = THIS_MODULE,
+ };
+ 
+ static int c3_isp_cap_link_validate(struct media_link *link)
+diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+index ae0777a20bda..686f22c99d69 100644
+--- a/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
++++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+@@ -764,6 +764,7 @@ static const struct v4l2_file_operations isp_params_v4l2_fops = {
+ 	.poll = vb2_fop_poll,
+ 	.unlocked_ioctl = video_ioctl2,
+ 	.mmap = vb2_fop_mmap,
++	.owner = THIS_MODULE,
+ };
+ 
+ static int c3_isp_params_vb2_queue_setup(struct vb2_queue *q,
+diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c
+index 8a5d7e1a30c9..888a4a6434e8 100644
+--- a/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c
++++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c
+@@ -140,6 +140,7 @@ static const struct v4l2_file_operations isp_stats_v4l2_fops = {
+ 	.poll = vb2_fop_poll,
+ 	.unlocked_ioctl = video_ioctl2,
+ 	.mmap = vb2_fop_mmap,
++	.owner = THIS_MODULE,
+ };
+ 
+ static int c3_isp_stats_vb2_queue_setup(struct vb2_queue *q,
 -- 
 2.56.1.839.g22a8290db9-goog
 
