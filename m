@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328682;
-	b=sXcEQjXhUmAqEVBF/J7eAqRuJKQZcWA1G/JfyE27MlNZqg/Xn2s1FlpWSRGK6LUAG3uh
-	 6fp0eil7ZCT5EU7MLLUlebwyrbyWGSTSHmVc9ntRBFZt/W9a25bFOD8eLL4QB4duKQkDt
-	 0OpOhcDeyozH7DkkdHgUqc7PLQTi0isFo3IcpXucrt46Enj4DosXpjK+AFuKDrDLsUuBi
-	 Y7wpTFcwOu64UolS3eO/3AGarYlofDzBDIz1BlDyKMmJ/KrBVdO6TSJNx+p/agl+4cPgF
-	 tH437WWKAU9396qHHfWAH5JOLRcCoo/IUf4mBFkBEPPFTq4z36AVDfdqjVUcFi2IA8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328682;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GmuhK5VICzMM4cABb7qPe2s40iqzkRk9d9Q/y8UuP8w=;
-	b=29kHXdmGeQ76B/aSX+yvJXMFS9Xa+fy0eK2+T0DbVgWqMAjjLK5afLm3sf6F27AhwWgW
-	 Yb/KO5GB9lqKNs3c12+u8svOJJ6EHME5QucgPZ7WYBW5DCn7KWzkh4uA5uRxcNeqA1/p9
-	 BFbAbayXevcr9YxZeZBWj6d8bvcCuKOEopyC2fIm187X9x6kIHo++YTVIh48flI/OTn5I
-	 En/to8lRpXf5Q3EWXS+5R70to1cKMllh10L3pCXu/NYhWWUWzd7Xsw+kx/zacQAIP8Qjl
-	 IVyPPDDbwDzVBjThs5ouBAr1NEbXf6JH5+nnk5fnaZ4ypOAZgHcstEhOsDdD3Wvp/hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyk9Ukrs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796337210;
+	b=zdurOeFYwMteeMuTI5g3m6v2odAIRLUrp1+Ptcz/uwYVGRXYTWfv2gOmfM3dW7kfx9Z2
+	 2m+Z54lxQd/KMn3fpI5qou30Y1wDC7yi5ACSeLQgPR9Fmzsn/XcYQ4/O3z//YlI7uulfQ
+	 089Ah90nSyziGiiStJXFfKN/Md6e4+S+dPKAynDAAtROKwohIBxAC79yXQzX9t9Fj0WQC
+	 xSW3bBXGpdL7+s9xpdb7g0lxbnhEIHaDiP1EGwphEwAP/4NucgediK/Al0ZmBlaZYZzcH
+	 8otAiAJDTo7dnwCz6+3Wlj1gGwZ4E3Wv8LH2Jq23iLd0DefJ8kf0llGkh2HbIccQzwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796337210;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
+	b=pWdb5CJzwL55nSzkkzteEsAcT6M13/Hru5ufctbSig+FB7iPiE0eXR9nQRzuZojZU41k
+	 TndTjTvgO+WBaPKXRBqYXX0XHB0KON5d32jrInOYtFpOTO9t9QywNQXZPzMkwmzGbBqCP
+	 aiyWPMrnafwqzTeXB0WLm4O4ZRLtA20bqFXJ2XCHgDIK9xzhZ6izZqO4e0EBy82KWXEwD
+	 7Ac0nzKIyFrMoyUy2FYuoTOzigLIrS629DmSd/HsMMmOZesNnshX1ro4gkuduvMByrKNu
+	 zmdcpMGLrhew/x3rHiI+qYzJX7lewsWEV5k+9ClrcX/Vw08f4jez16shnwAL7+aCkyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NYd9RUU8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB75606A322;
-	Thu,  3 Dec 2026 20:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46122606A322
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 22:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46122606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyk9Ukrs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDCD1F0092B;
-	Thu,  3 Dec 2026 20:11:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328682;
-	bh=GmuhK5VICzMM4cABb7qPe2s40iqzkRk9d9Q/y8UuP8w=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Iyk9Ukrsz3rQjnVeGBEm3mKazaEPhpVpY50ahrKNijVvcGyyg3tCkbZxApHp6WyOe
-	 v4tejWqIx/RYDwh5RrrV4ewkIPIJXwYHZ0Bq4Fk7r0aW4MTuB+hkCqi6oWg+q6Liv7
-	 XKt5eOlVQtrbXiCHoKBF9YADMrPa/y6FDfSBMlSCkNmprGM7RYFJNpevh9v281QlXU
-	 S9rJLBTY4E2HeDTZTmYikWY54rKyofJmkyqkpnSOfCj8BQZTbReKkjJyhsWyVAH4Do
-	 Frx/R1WvYd5b0adT41iYmG5Qo/RvzAavoz60N3w2SvPHRUL/4I44rq+qf3jtHaZvGO
-	 kwggf++y/3e3A==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Elkin Cruz <elkin@google.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-In-Reply-To: <20261125222536.1447211-1-elkin@google.com>
-References: <20261125222536.1447211-1-elkin@google.com>
-Subject: Re: [PATCH] ASoC: zl38060: use bounce-buffered spi_write_then_read
- in bus write
-Message-Id: <179631288224.72655.9829586750890031143.b4-ty@b4>
-Date: Thu, 03 Dec 2026 15:48:02 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NYd9RUU8
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f12565so29505c88.1
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 14:33:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796337209; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JWvUb9vBvRad7i2Vpv8ZGgwql7cHx4VV0oe/m1JRImDTZtmC5rPNVDQhLguvJrwPE7
+         H//8JHMnBdoFZMkfwF/OMC8BcJdBGCLGAecM1vym8rydM2GQgqCKpkQiMDZbICp5nw4A
+         AkiERWdEpmQUOmKyzbMdRjmQ2bXulBakjh2e3WQk75uWZtKAgOatRJ6lL1wbGQS0Wp90
+         TtK2TSKiuPRGFCi2SLOx52EPOrQCq9hEJCTVMWFt/t1l1rV+PQcb8xPhj2tbfN0CHHxh
+         MlLlmd+ziFwDcLhPht6jcAtaOJ4rAZYz+6gSGL5vp7TvnPfYTeoHZMjhTB5FwIzpLtuL
+         PyuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
+        fh=p17EJSEHuPPMSVtUMviGN9MVWA4Hx/k0mskvpra8K2c=;
+        b=GMLjY3IhAMnDYNNckm+DPiuKunb7DJzwXi1UJxMHkYhIiCiywxGG4jxFaACMUmJOh8
+         uGyjmJw/qLVNuj7WCqAWKtrMMRFhoI2zF46A3XIMSZdsSBlFJ/s6ROal83F85Jj2tp94
+         7fluQiII4svGQH2NA2BEKb0TKy2n0KLPCcSpMIFsNYmLx1mIoWILBdFgqf+HOOSxJiHv
+         XXcAJUs3ELFkR4HPye2GucbyXBi1//KIKZHz29co6MAlcAv5EaOqar0Z3wXDVKJ8s3uE
+         5GTNROLGSiI/607uGdgjmAlkYiuVM7cp+VWkJS7LUAaOVfnp9VGI8xthAdPPm5nKuJ1M
+         96pQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796337209; x=1796942009; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
+        b=NYd9RUU8DxyHK016sVC1rJyYwp4XawuD4NSUvu6jRln+GlKyJPUWfccs8SaYZIQoLd
+         NoW/vy6/cagDDnOU6QMhoxtRrZ+ABqgBliy1L+UpAcNCH3eSgqgU4FSh5H7UZ6Pc3a2v
+         kOpTV8X7Mla/0jbUEkpsL73Dr1bnv5yiCRdUE+Z1Foy2rQVEZJvbQ6fNAb8J8iu9XCxW
+         36T6Mq/0FKcq6/G0KD4KVvRYxB88WSkuI6TxLh4W5DtVQ0gWRemXilvTTXVZhYJ+XoHp
+         FlKJFyQHGHQ3hur9kt6kAKwMfEgcrT9mpqUfrAC3Fvy6X7CvXbx+mBb57SEtHdEjN7pH
+         a0/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796337209; x=1796942009;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
+        b=O4LyLmdMtcgW2aUbTiO+PRJQReKbJcCpZOTSi25nwj4bvCtZkYJglc9hNwHOfDpLfg
+         8ZkwB/aMM0YRZBHxT1NyqA5ub4F+5vYhERTbgtdSocckV5kbcfPS8+8aV5084gpxphY+
+         WlL7aR+1S4B/MjODnXGW8YfHzIrmdW7nZbJIxXvjqhC8Y27Y0+Qi6UBIWkWv2IVexW70
+         iojNrxg4z1ppZrxxglSIDXN6//7DV9buo1fXc715gm/u6YgkiX3yPnJVTne4AS33P+wI
+         O5fuU4dU+phtkZpYYoIRHOQrE+Q7AhOUWbCdzg4cGBioarIj0EEhvol056wYnkjrEP8X
+         B7/w==
+X-Forwarded-Encrypted: i=1; AL+hErEdGYTJsRR85q09OwXWgBwT2A9m9JMWKEoYcREnLhur1p25vMceTmLYTu9yRpNdtyLCMtR5@lists.linux.dev
+X-Gm-Message-State: APuU4Z+e/U6cQEL5XwkL9putN9qnfNVIWZQ2FakgmFnJO5FsP9Hv9xUv
+	nXQjx/5Ufg7LS/6NErXyNtRjXOdGVItmz4Ij52sL2jp9Wg5D0RykLl2BW43ulp+2YMxRRT0UNib
+	F3Lhyf+wyITdyfiMqAEUzI3EjJ2E/sYyCoSTq5JYl
+X-Gm-Gg: AZFdTZcaIrCy5qoJL9BrQuEblHNGfkU9sRciRTtzp479qbny0GirtEMBmnm5s10drEz
+	+3qTsAIGA0yO69ODVim+SrShl+Dk4r6juELQyfKTk1NmiP2PPyTozF5G7ulVIUcieqrM0YGBtN2
+	YpMwNgeUJV9xyCYToWJhy4Uvjdls7D+gYp1McfBG7YErwzSIMJJvigtNRm+m28NI7eifdgwblRt
+	+ZlmwentqGf3ddzd0x03eSCII7pNuw+QwPoP/MXjMUTKwdOz4MjBI/yYhWOciNWpz+mF8pLSp6w
+	RdNWQSditr9AEYQlfpKDe8CH2cAafEsdAs8tOekoh2UuF++LUIU29wUNzxmYAT+SuCC+SEZJWXK
+	D3awwgSmvvd3gVArwwMCfHdzkQiGyXOdBAJ8FCPEqQ4+w14EXSN3uUmJUr5krg223VhkUDoP02z
+	DY6p9J5Ke4vXRwu9UpHVqt4s7uzqR9BqRBkevzxop2dXJeNeMdqUFEyBD3kubyrsM5rZiApOiMi
+	1GwNfEH/Z1/Qs48brX/XvwQkwAMIIhA20lfgA==
+X-Received: by 2002:a05:7022:4189:b0:1b2:529c:5b6c with SMTP id
+ a92af1059eb24-1b5d71132ebmr402881c88.14.1796337208470; Thu, 03 Dec 2026
+ 14:33:28 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -60,46 +106,135 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1150; i=broonie@kernel.org;
- h=from:subject:message-id; bh=QmxxpJD6MVdpHyTlahYAGR4x5HMx5UGXMoZGEC1XwPY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFzzxhzFyx5HGte/mubmfZhVNj/qQfLtB2/Cyh63GM+
- 8LRKQkyHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIuSzD/2L2/5tEdPbeePF4
- j1v5CpaMhFUlOvYdVxu/1D27dZH3TzjD/yAJ/82vZVnbHb7qP37zyyI595adHmu88IUJOo9vZiR
- VsAMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+References: <20261201090907.718820-1-arnd@kernel.org>
+In-Reply-To: <20261201090907.718820-1-arnd@kernel.org>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Thu, 3 Dec 2026 14:33:12 -0800
+X-Gm-Features: Aa3M54presTPZnOD3-wlxWXpumbXXbnQvt29AhaWiNckC792hVLFDLMvxqX4Kko
+Message-ID: <CAKwvOdmryn156ps9+kES_DrASVEdNcLJrCSBVRM6yTYjzBXcfA@mail.gmail.com>
+Subject: Re: [PATCH] arm64: signal: reduce stack usage in rt_sigreturn
+To: Arnd Bergmann <arnd@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Mark Rutland <mark.rutland@arm.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Mark Brown <broonie@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 25 Nov 2026 22:25:36 +0000, Elkin Cruz wrote:
-> ASoC: zl38060: use bounce-buffered spi_write_then_read in bus write
+On Tue, Dec 1, 2026 at 1:09=E2=80=AFAM Arnd Bergmann <arnd@kernel.org> wrot=
+e:
+>
+> From: Arnd Bergmann <arnd@arndb.de>
+>
+> The floating point register state is rather large, and clang may end up
+> putting both the fpsimd and sve version on the same stack, which ends
+> up larger than most functions:
+>
+> arch/arm64/kernel/signal.c:1112:1: error: stack frame size (1376) exceeds=
+ limit (1280) in '__arm64_sys_rt_sigreturn' [-Werror,-Wframe-larger-than]
+>  1112 | SYSCALL_DEFINE0(rt_sigreturn)
+>       | ^
+>
+> Since only ever one of the two functions is called here, mark them
+> both noinline to ensure that the stack usage stays as low as possible.
+> There is no risk of actually overflowing the kernel stack here, but
+> addressing the warning helps find real bugs elsewhere if we can reduce
+> the warning limit.
+>
+> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 
-Applied to
+Ah! I've been poking at kernel stack usage issues in clang recently
+(old white whale I can't let go of), and I literally hit this exact
+case.  `__arm64_sys_rt_sigreturn` is the largest delta between GCC and
+clang for stack usage for ARCH=3Darm64.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+i.e. a `struct user_fpsimd_state` (528B) in `restore_fpsimd_context`
+which can be inlined into `restore_sve_fpsimd_context` which has it's
+own additional `struct user_fpsimd_state` .
 
-Thanks!
+This -Wdeclaration-after-statement style of gnu89 C programming is
+problematic IMO from a "I also claim to care about minimizing stack
+usage" perspective.  We ripped that out of the kernel when you moved
+us to C11, IIRC?
 
-[1/1] ASoC: zl38060: use bounce-buffered spi_write_then_read in bus write
-      https://git.kernel.org/broonie/sound/c/66bf63d2fbff
+Moving struct user_fpsimd_state fpsimd; in restore_sve_fpsimd_context
+below the if (fpsimd_only) return would let those two 528 B slots
+share stack space even when inlined.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+$ make LLVM=3D1 ARCH=3Darm64 defconfig arch/arm64/kernel/signal.o
+$ llvm-objdump -dr --disassemble-symbols=3D__arm64_sys_rt_sigreturn
+arch/arm64/kernel/signal.o | grep sub | grep sp
+      20: d11303ff     sub sp, sp, #0x4c0
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+```
+diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+index 6a06a4e352b1..916a8aa8bb64 100644
+--- a/arch/arm64/kernel/signal.c
++++ b/arch/arm64/kernel/signal.c
+@@ -431,7 +431,6 @@ static int restore_sve_fpsimd_context(struct
+user_ctxs *user)
+ {
+        int err =3D 0;
+        unsigned int vl, vq;
+-       struct user_fpsimd_state fpsimd;
+        u16 user_vl, flags;
+        bool fpsimd_only;
+        bool sm;
+@@ -516,6 +515,7 @@ static int restore_sve_fpsimd_context(struct
+user_ctxs *user)
+        if (err)
+                return -EFAULT;
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
++       struct user_fpsimd_state fpsimd;
+        err =3D read_fpsimd_context(&fpsimd, user);
+        if (err)
+                return err;
+```
+$ make LLVM=3D1 ARCH=3Darm64 defconfig arch/arm64/kernel/signal.o
+$ llvm-objdump -dr --disassemble-symbols=3D__arm64_sys_rt_sigreturn
+arch/arm64/kernel/signal.o | grep sub | grep sp
+      20: d10ac3ff     sub sp, sp, #0x2b0
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+(scripts/checkstack.pl is _so broken_ at this point, I honestly think
+we should delete it. It is totally useless for looking at actual stack
+usage. It's also written in perl...)
 
+> ---
+>  arch/arm64/kernel/signal.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+> index 80398ac83c3b..38774fcd0033 100644
+> --- a/arch/arm64/kernel/signal.c
+> +++ b/arch/arm64/kernel/signal.c
+> @@ -313,7 +313,7 @@ static int read_fpsimd_context(struct user_fpsimd_sta=
+te *fpsimd,
+>         return err ? -EFAULT : 0;
+>  }
+>
+> -static int restore_fpsimd_context(struct user_ctxs *user)
+> +static noinline_for_stack int restore_fpsimd_context(struct user_ctxs *u=
+ser)
+>  {
+>         struct user_fpsimd_state fpsimd;
+>         int err;
+> @@ -427,7 +427,7 @@ static int preserve_sve_context(struct sve_context __=
+user *ctx)
+>         return err ? -EFAULT : 0;
+>  }
+>
+> -static int restore_sve_fpsimd_context(struct user_ctxs *user)
+> +static noinline_for_stack int restore_sve_fpsimd_context(struct user_ctx=
+s *user)
+>  {
+>         int err =3D 0;
+>         unsigned int vl, vq;
+> --
+> 2.53.0
+>
+
+
+--=20
 Thanks,
-Mark
-
+~Nick Desaulniers
