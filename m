@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317291;
-	b=Jlq8Cxl+K2LxMdBKlkrfDfpBAfmosqrP9jPzH5DfpRHSXGoUtTkXIOzw5/4yi+GjOUDC
-	 YiAEDdqmu50zUnNKXr9A9RnnR/sKTexmzYHBN7QaDtuJElBJTj2faH8s/2X1Urc1CXC2B
-	 7zKdPIISqJ7jO102o0M5gkCb9GKHgz1oBQa2/yXgEFjzjq1EANSzGwatEl5McW+XnQJBB
-	 5/I8Y+AWDPTTMLx3j+P8ILcsLx7xPzaEgeGNmMs+uEMFpbZWWw+bHpzbGLkWBgpq03vVV
-	 3hTkLSAPmmy4Z7EfOy8ww5RX9fdDZ0yodpXyBnsLZyIjFNbsSVZLwLUXCBv6mXdM9gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317291;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796317792;
+	b=LlHY2XASWJUqS3HIhpNhEKT4VZ340WBx3feo+J18f8C9pC/Q/t+or4xvwkV8E2YoEebM
+	 fcMSmJqFuXYL+s3lCcGqQ+H1MMjnM1FXghlo+hCm4lMZM+e/n8B3iv63WMU3n7W1z8npS
+	 GUjTiOmGL7NFzZSOzMG4AEElwN3CxEtHSLZs1Sme7ywOIzC7Or7XS45ZZdp2wQo8rc8CG
+	 3pupWHdZrEADZB2xP7RInB2IEtQ1kDjyBbytcysOGTwsoX9R4lbcsaHV9HzQ7CQ2mQEAs
+	 hB4DA1z/aHewkTExFjgcf682dwAPb6s6ll5crM+BCen3C1P1FUELoI6iPjyXGXuR+cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
-	b=rMzQB8Y0nNU5xQhMYFZIsEiea1ckx1kCrZ5kqKgXknfU93WJFBWKZo8I7DpL3vJXBPiW
-	 3tvVWbW5DUDpLh8KM40NWkof+NEOflfJ8bqOW53qIKqTX5amVmdsmoca9mfx6cvqGLIGB
-	 3dPd++1Dn8wSXpeg/RNNlNfGxleKVvk8t/SBPsLbwVp2ik7STHut4fXPcFfftXFkiXc/B
-	 jP5x5ADBpO/Gu04U1iGNUQZRXrndFtUu5oS2+rJSRc9nOOOaRwt6PiDHLrk/2wKkixTYd
-	 bmInepKr/lmFTYsYS9oRS5hEs9dokRr1eQH/Svwez1uRE9ixi+H86eA0oJ7DnFPe3ow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+	b=R2mYe0ZgSy/lZmBaEYTKKssDjWaZ105dquXCRXAPIhD9KybgZEUKHk6OTHDs35ROWH/Q
+	 m5cFm41jofL1+syJIPdFkgpkU0EtnxzFXabytC2QR0gk4AkJ97edR25kAA8MLBR2uVH8L
+	 TZBeNPo5HP14Qgqcefw/I4AFkHBa7dDGZDIJDZBzFUCl9HUY0XmStMnPbI9eub6o+RGaA
+	 OT6mux+8br+YRnmtQIimD9Aec0XGjXGEi62pf15F0N/uAvzTWRaxQf8xtOlW6N6s2De0M
+	 IEAq3R8MrPGw/97g//rYWdOQIJhfRsPFRRGIM4J2A0/atPDi87TSYZeXSr75KGwsMdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PqHmKJL4;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HmRTrgmz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEA9606A322
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEA9606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BEE3606A32F
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:09:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BEE3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PqHmKJL4
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so13757066eec.0
-        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:01:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HmRTrgmz
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55c7445cf85so327481cf.1
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:09:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796317791; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Fih69a4eh1N09hme2zRc2Ht+n4QMnobG3N6QEvwBBixa5FzcX9VsrjFler9Y04Do9q
+         ZESqr15pUJcCmir0ExIb3AqtqPe77w/sb+PJQ76+lIcQGbZelNdBQusQ8IPnQw0sGId9
+         vFXV/4Kx1OFqRasUTxgmXduOMIVBfwveG6ZmN2vkSWQb7sDwNXMz7FD2IIqCGutoiKRK
+         8rlRHZ+CfDgarz1OMk/4LRUjwOwtWDXcG9iVLEoPwBdPnm4IWYUWLmG+PBoV5DxgNoMn
+         tSldzaEYeO9GKYD9w5yasFMp/L9s6t/ZzkNAHzu4CXl2a5Pr1837GLH2TSZBMh5wuaUi
+         f6wg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+        fh=0BlENYH00RU8hy87vjQz7caCRQYcIPH17Z4OYf7bZUE=;
+        b=sxKiiBCmvxiJD3EbV1mMDcToEHQqATXzJPyzGRjUMealAF8b7DRUBDjXloGT/iRR4F
+         9WFCOW7w0cbfJBaAiT6z8ZJfXo19CRw6WhCY8c8klkf0CwRsYytFylcFyxbOeMTiiuuo
+         yd2MZtgK0lQqi+WOQd1iOaZQ5g28HHAdQQzMmw6qoscgq1lrj1wcIA4pk2nFRsKVEWfT
+         qUHBXEwRI3q/pRHIv2RvAK9Rm+vUXsxfXSYN1t+qELubafZ2HCC2Ewe0a4qOLGMAZWiX
+         uinY23/7eK94lGIK8Us6Mo6D5fV8LM94c1agwrY5cV0WsvFr4edbGtoB5hUyca/hU7Km
+         Yh+g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796317290; x=1796922090; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
-        b=PqHmKJL4cvd8/bTZ2XVtWH7mx4otcBHLzzxDMP+BO0O1IruqgymBpNmmMQUB6pIMK1
-         xVKHHZMSrcmwuuxCubHb6J383DPc/iS8KJeh82HyGLEI/W1ATfp10luLK0Tb6Q9kTo5U
-         l+uYyqiFe8ct/+mHsWoFo8+J3nj0l3DobMy1IatKSUUB2kXeV71XERHBaSYXUDg0qbX/
-         ijeHktdU+7rWQDjWxNTqDRH1QzC9TA4YvmYhMmj17gOIQM/6uFPxxnbaRFdu3e96eDfX
-         MgoqOQHL4gfZoNYF4i8Cw14PKOwfPFnR2Gh1wWlJGafZJCKhLf5SXSBaCoohjXdLKzqU
-         QBvw==
+        d=google.com; s=20260707; t=1796317791; x=1796922591; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+        b=HmRTrgmzceNpT8MyB/5lLFmwuMJDwF2t6KT0H40PNSbbsLCgnrkR1zUTjZulKEt4gw
+         zaq2HAAqnU3Jrem9HeFo/CkP6N/Lj6hGN/Gj8/89hqVMZe36HADgvMT5J6MBMm9bFMhi
+         Xsjpbsz4Afyzj/U2KReOvKwzGoUk2KpcassoPyR8egllIjm6OgnbjhmH0cSTQ8zsa7th
+         BNiOrsnfUvKpyPpJy6zYDvzkoZHHA7XgpQonT71Jv5QfJKWP5bH9LlecS0Nk+oe0yEsN
+         ISf04U6gWZ2Qyg8zMwX54cxQhJ+HrM3bfhqtIibt/OXgtpYLEDBs2a/EjwlGQPy5odAK
+         NjPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317290; x=1796922090;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796317791; x=1796922591;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
-        b=vt9gu7qVoI4lyJ1L1Y50KzRkBPsNUZ0VgLiIn+Y6+59eZ3urvnAldN6fWGnPU8wgEq
-         4b0/73Dlrxd4Csonm07dKF7TJie40q/HdZCs+cEEIrIKCvdj2ig/YgqdcAXKa4ePIExO
-         n+gfq5N2yziII44zHWqkqVacRA4sk7H8HDIwrFMxhQDTlDHOU/JtWhHusDr2v2d50jEG
-         m4DvqWhea1rQNB/lrRkEi+dTqfbAKjewz+YxMfhfbCPi+svSCckJzXBRknM9c1FpRESV
-         GWFqFoxs9rQ0vmy09lvHaXKu7egNcbPzZA6cvjOWYfBmF/JFV1edH6NXD8Ks/1L1y3YG
-         1zxw==
-X-Forwarded-Encrypted: i=1; AL+hErEQjJR24EelWnorzP+eXFe/MNkJ0Phiw7ogJEP9k59hdq0P8hKZlBTmAUzUzecJG3u4mYE1@lists.linux.dev
-X-Gm-Message-State: APuU4Z9q+33FlEeAHFf5M6vwR5AlfJ1aY5tAkmAejl4GHz5IbPaVU6n9
-	qmBICWc7n4XwVvQRikV7rn+vo71TUl3sWw/iEwrD7jWkCZdkG9hw1VEQx/5YFYP9Er1VVitTlYk
-	CPdWgNvvtgg==
-X-Received: from dybpj8.prod.google.com ([2002:a05:7301:4248:b0:36c:a092:ca28])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:83cf:10b0:386:b526:24d1
- with SMTP id 5a478bee46e88-386b52638e1mr36191274eec.9.1796317289241; Thu, 03
- Dec 2026 09:01:29 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:01:26 -0800
+        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+        b=efIIZiLR5FlSwOyz01zT2lvlLG67Xkccj0juD2EAgswofUMEYr2JdzFwBzv7CS6nhL
+         0ipkj1kchAHVYdsp5Np9ySMPOp8A12kQqo7yusUzLs5yK1EWW02s/PucqOPgnr0nVKze
+         VHFYCPaSjd7m17WLWmVSqcEesrg9cRYuak5j0XNBmztivHcdsCDdRE6hM1g97MRZ/4qG
+         9AgGGvWZ9yXFl1vMFuD5aIU9xkTunRU+MC6PN5upqq/LpjyFYWHfAwr7NOse7L1ODwNF
+         hi1S5lg9Nx5Jr7x0MwwakfBj/4eHEOKTAJWiV+Y2AzCi5nbbCNanvJYK3SHUFK0BX3VD
+         1laA==
+X-Forwarded-Encrypted: i=1; AL+hErHkfz1HS23bShDJEeZU4GpvHEMcTZwNDsqYyDMqIlU9I0iYBCHzsxh/cN1zPNhkNIZxqVqd@lists.linux.dev
+X-Gm-Message-State: APuU4Z882x6IUPtMn1szEY4/j6Nv1iLn/YpHdF+j4xQpg/sJSi3HhUF+
+	W/TyltpZDidI3ZkzHEZVpbkPgUdVw9XDgGetJJiwX988UMxkk2HDF2e4WfpZibmf9BVGJz2OAsT
+	8JyZZ9j6I6Ft3BUryInC0ZesuB3f7TJl+/DXMFKMy
+X-Gm-Gg: AZFdTZfZdk1fZqrfkWQjZG6U8OpEIDNipWntzuZ9A9TaZjiNFWtl6/w+eCuma2VdG65
+	dSV05YLBiblwiTpPJX2ZwHENPl6b/nresaT4SXCM7kk5bxsGhKnbENWWqBMW5ZlYQxt3jUWRNtz
+	686w7qNXyBOwKHDiYB8hwO1hkNLURpsi2c3JWBBkPtSaPWl08cPXT46AwD8uX4hhCDYnTXfOakC
+	waUom0NZHQ0oLJMrQRS4onkg0EqzNYND5MoeRw46zQq4Z5MyKyogfA7DlKFZrzYS1Xmsub/VOGi
+	2hWDcAUEvWLb0W0z5UNnmV5Y9On0PSXFopujv6tQxqVp43us0V70wmdZ5RTxt+yfBV7M0QnSStf
+	Ei6Fn24rY+YQv4+Yg2ZxT17+dh/Dio+DWUJNNQQXC7A8lXo7QsfwAVLQ3Ib7U19kS3PTU/C4pn9
+	rzW3cXUeAUHg==
+X-Received: by 2002:a05:622a:1f94:b0:55b:ce7e:e65 with SMTP id
+ d75a77b69052e-55e29b9934dmr14678461cf.12.1796317790603; Thu, 03 Dec 2026
+ 09:09:50 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -75,93 +104,122 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203170126.408134-1-irogers@google.com>
-Subject: [PATCH net v2] eth: funeth: Include FEC stats in fun_free_stats_area()
- DMA free size
+MIME-Version: 1.0
+References: <20261130225340.96859-1-irogers@google.com> <20261130225340.96859-2-irogers@google.com>
+ <aw6Esz54Cx2dG5JE@hovoldconsulting.com> <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
+ <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
+In-Reply-To: <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
 From: Ian Rogers <irogers@google.com>
-To: Dimitris Michailidis <dmichail@fungible.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Daniel Machon <daniel.machon@microchip.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Date: Thu, 3 Dec 2026 09:09:36 -0800
+X-Gm-Features: Aa3M54oL5MAhaTS8WmoLRPM8ttSqmpCxkYAR-rtVqXjeCpS7wdcDREov1NTdUs4
+Message-ID: <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
+Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of class
+ and bus_type name
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Dave Ertman <david.m.ertman@intel.com>, Ira Weiny <iweiny@kernel.org>, 
+	Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-fun_init_stats_area() allocates coherent DMA memory for
-(PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
-64-bit counters (632 bytes), whereas fun_free_stats_area() omits
-PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
-triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
+On Thu, Dec 3, 2026 at 1:55=E2=80=AFAM Johan Hovold <johan@kernel.org> wrot=
+e:
+>
+> On Tue, Dec 01, 2026 at 08:36:26AM -0800, Ian Rogers wrote:
+> > On Tue, Dec 1, 2026 at 12:26=E2=80=AFAM Johan Hovold <johan@kernel.org>=
+ wrote:
+> > >
+> > > On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
+> > > > class_register() and bus_register() pass .name to kobject_set_name(=
+) to
+> > > > register the subsystem kset in sysfs, which fails with -ENOMEM if .=
+name
+> > > > is NULL.
+> > > >
+> > > > Annotate .name on struct class and struct bus_type with __must_init=
+ so
+> > > > missing names are caught at compile time.
+> > >
+> > > I don't see the point in doing this as any superficial testing
+> > > (i.e. registering the bus or class) will catch this.
+>
+> > You are right. The hope is to push a run time problem into a compile
+> > time failure. If we have good run time test coverage a compile time
+> > attribute won't catch anything new.
+> >
+> > For context, I gave this presentation at LPC:
+> > https://lpc.events/event/20/contributions/2392/
+> > And the series adding the attribute is here, with the first user being
+> > kobject::release:
+> > https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.co=
+m/
+>
+> Thanks for the pointers.
+>
+> > The patches here come from a desire to try to capture this __must_init
+> > behavior as much as possible. kobject::release showed issues with
+> > users not initializing kobjects properly, these changes did not. I
+> > think there are 3 things I can do:
+> >
+> > 1) try to adopt __must_init widely based on inspecting runtime code to
+> > try to make runtime problems compile time ones (the approach here),
+> > 2) adopt __must_init only when bugs were encountered and __must_init
+> > would have prevented them,
+> > 3) just avoiding __must_init altogether.
+> >
+> > For (2) it is also evidence that we can add runtime checks. For (3)
+> > the feedback from people like Kees and Greg was that the attributes
+> > were useful and we should add them.
+>
+> I can see it being useful for fields like .release and other callbacks
+> not used during registration/probe, but for the first two patches here
+> it really only helps a developer with recent clang before the very first
+> test run (e.g. in the theoretical case that they forget to name their
+> new bus or class).
+>
+> So maybe start with a variant of 1 by adding it to structs where there
+> is a potential benefit?
+>
+> > I feel this change doesn't introduce much noise. There are advantages
+> > in terms of documentation and for new users, so overall, I prefer the
+> > change (and approach 1 in general).
+>
+> It does add some newlines and clutter to the declarations, but I guess
+> that's not too much of an issue.
+>
+> > Do you feel the change is excessively noisy and creates churn, so you
+> > don't want to see it land or are you just kind of meh on the
+> > __must_init attribute idea?
+>
+> No, I'm fine with this. It was just seeing this applied to two instances
+> where the benefit is essentially zero that threw me off.
 
-Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
-to unsigned int to avoid cross-enum arithmetic) and use it in both
-fun_init_stats_area() and fun_free_stats_area().
+Hi Johan,
 
-Found with Clang's -Wenum-enum-conversion on an x86_64 allyesconfig
-build and confirmed by reading both functions; Gemini helped triage the
-warning and draft the patch and commit message. The issue was not
-triggered at runtime and the fix is compile-tested only (LLVM=1 W=1
--Werror and -Wenum-enum-conversion) because Fungible Ethernet hardware
-is not available.
+Thanks for the clear feedback =E2=80=94 that makes a lot of sense. Focusing
+__must_init on fields not exercised during basic registration/probe
+(such as .owner, .release, teardown/error-path callbacks like .remove
+/ detach_ioas, and flags/masks) matches where the attribute actually
+caught real bugs in-tree, whereas class/bus_type::name and
+auxiliary_driver did not.
 
-Fixes: ee6373ddf3a9 ("net/funeth: probing and netdev ops")
-Suggested-by: Daniel Machon <daniel.machon@microchip.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+Going forward I'll follow that "variant of 1" and prioritize structs
+with clear non-probe/teardown benefit (plus any registration-time
+fields subsystem maintainers specifically ask for - e.g. Guenter asked
+to mark both owner and start on watchdog_ops once __must_init reaches
+v7.5-rc1: https://lore.kernel.org/lkml/0cb20041-13a2-4b10-a019-facefe8d18ee=
+@roeck-us.net/).
 
-Notes:
-    v2:
-      - Replace the fun_stats_area_size() helper with a compile-time
-        FUN_PORT_NSTATS macro (Daniel Machon, Paolo Abeni).
-    
-    v1: https://lore.kernel.org/r/20261119170613.1519353-1-irogers@google.com
+For this 3-patch series, I'm happy either way if you/Greg/Danilo
+prefer to drop patches 1=E2=80=932 and only consider patch 3 (fw_upload_ops=
+,
+where cancel/poll_complete aren't necessarily exercised on basic
+probe), or take them as-is.
 
- .../net/ethernet/fungible/funeth/funeth_main.c  | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+Thanks,
+Ian
 
-diff --git a/drivers/net/ethernet/fungible/funeth/funeth_main.c b/drivers/net/ethernet/fungible/funeth/funeth_main.c
-index bad8276d26b0..39cfe4f694d2 100644
---- a/drivers/net/ethernet/fungible/funeth/funeth_main.c
-+++ b/drivers/net/ethernet/fungible/funeth/funeth_main.c
-@@ -1457,17 +1457,16 @@ void fun_set_ring_count(struct net_device *netdev, unsigned int ntx,
- 	}
- }
- 
-+#define FUN_PORT_NSTATS ((unsigned int)PORT_MAC_RX_STATS_MAX + \
-+			 PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
-+
- static int fun_init_stats_area(struct funeth_priv *fp)
- {
--	unsigned int nstats;
--
- 	if (!(fp->port_caps & FUN_PORT_CAP_STATS))
- 		return 0;
- 
--	nstats = PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX +
--		 PORT_MAC_FEC_STATS_MAX;
--
--	fp->stats = dma_alloc_coherent(&fp->pdev->dev, nstats * sizeof(u64),
-+	fp->stats = dma_alloc_coherent(&fp->pdev->dev,
-+				       FUN_PORT_NSTATS * sizeof(u64),
- 				       &fp->stats_dma_addr, GFP_KERNEL);
- 	if (!fp->stats)
- 		return -ENOMEM;
-@@ -1476,11 +1475,9 @@ static int fun_init_stats_area(struct funeth_priv *fp)
- 
- static void fun_free_stats_area(struct funeth_priv *fp)
- {
--	unsigned int nstats;
--
- 	if (fp->stats) {
--		nstats = PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX;
--		dma_free_coherent(&fp->pdev->dev, nstats * sizeof(u64),
-+		dma_free_coherent(&fp->pdev->dev,
-+				  FUN_PORT_NSTATS * sizeof(u64),
- 				  fp->stats, fp->stats_dma_addr);
- 		fp->stats = NULL;
- 	}
--- 
-2.56.1.911.g883d8bcb20-goog
-
+> Johan
