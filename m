@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291255;
-	b=MWp2jThmp0uarffY6yzZ44q7gDdxN2Jw4Mvq4i5ATR4HQ5bCVEuSu8hCjqK/1kmi2B/F
-	 KvJiR9UJGyXIS+Z2KMEAXs8GoU8u5dtmmyJh9mJ0NUHLC8tzwpOPVtTFz6503FHTpYrqa
-	 OfO8Mk+mJufFN8sFYyp9On+A2jj8V/dYgUUcn1xizOpsJkq3ppRcc3v9ZUIqfpMZz/eno
-	 5coF7kUuc2ZXSbb72gQQjKKqLgXy8MpmZ3tlAVxj0XGeIKmL7F69vCRA2DgGiFp+IhF/U
-	 e0DeZDlhp434dVF0HSn6+log6WEWa+FBHyHnuwsw6DAELoqJ5uJRR0FDIz23cueUnUA==
+	t=1796291736;
+	b=1clyXIHdVjkqTXlHjEBfMToAO69nZPrCAsirK4W4fvEQfwr1Gx0fc0f3rzwqv5soIBAx
+	 2yKNEyV/I+NqbkaiZGWiPuA79XGNYRhMpOD3UYNlhX5Cp7gpLauY81L6MpI4/4qWPL0qF
+	 5SJ9XpBg3rueIH/l+bLEEJFxYrQvCdDLroUr6IQfvLKs+WY4+8LzGqCliZadYU2H+tUpk
+	 S7Pt/YjCoD7HotzKr85sAYs3RiqNoe98I0XGUq3FG2NU6GhkvFMCvQXeMufkjs/iHhG99
+	 x1mHby1C1V/90iCflpzXYAVGW28bRMwA4myPKaAUNKeQS8IYp0VUzueAitZPx74jaxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291255;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TjPQGeYMD7K7c1jL0EG9v44huYleObNVjrYpbUzNnHQ=;
-	b=QURwl5MxkQ44+W9TGjcrRlit28+uqjrTA5TZplRGLPWX7O/7DRNI7Iy9/3/4WT65H9Cj
-	 g1CXo0QKHNd11DiOjpA8B5qOWCJtQlagTy6K91cEqOKl5SSAZBTKdOMJWF2dAIIEuX30i
-	 3cOjyqBVHnj7+eQ+/STMymStjVt4WcHMmqQ0hrPbauhb6valL/VrBRaqazRTTpeN5PoL/
-	 eEkXK3GHTVzu88Zcrt2o/A9VG70rR6fk4sOOCNzWwZfPpZjwRdYPs7tuCqnJ1mM9j+nUN
-	 o3ZJ4oJOuLIDI1IrzJc6ZI4j7tJ3tAl9c05v5y5LqpF5YV16L0vyTBX3lmQYGEr4IHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291736;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+2OS/zmq/phT08xeIno6p+ydcbdlph6hTREhq6U3+XU=;
+	b=X91HhgYPxnyERlOsWhAD1b3xf40J/1DdhseYC0RKcemzdJah1escnPRBppUK8S6SeD3c
+	 VOGsrVJEcNTAYp7Z+AdBazyeBfqPFV0X1gvRbL/zH2thf3Pzs0oyeeT6ypBkCEEmO/3Mj
+	 LAmu5sILmaDPafKnPcyDNCIAJDOoxGaMxAMSzBtHYudPgBslgmoLwr564jewKjPlGTxId
+	 sKSctYkLbLmjneANKiQJ3iO2K0OhLGSVFJ6DF/5csNHDLArC8XLJ7ArpOZmLy+g7p8mQf
+	 mojbpv3qJDvtSQHVjg7XCuzitqFrymaMHU+4LZnjaH4CJG3JaOwJ4PMkuW2o89f+q1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lb7Ibv6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZXOAtJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098C8606A322;
-	Thu,  3 Dec 2026 09:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FB0606A322;
+	Thu,  3 Dec 2026 09:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lb7Ibv6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A8141F00896;
-	Thu,  3 Dec 2026 09:47:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZXOAtJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D111F000C1;
+	Thu,  3 Dec 2026 09:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291254;
-	bh=TjPQGeYMD7K7c1jL0EG9v44huYleObNVjrYpbUzNnHQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lb7Ibv6d6aHIfJYywHWsS9DuCqZlo3dHVo4SpHHmMn3Q2GtIB+pEK7w6R9S6XwPPA
-	 YZndBodOhmfjq/qTlCTRmvR+x9Hs908T72PJHAmWzPAyThbeAW94qMCsxquRoZBqMz
-	 cxgepjExoLMOs8z8Y2k4XEaqOzWHndQ5KNSvo+8EE8cMkYGg913kcgSATsQUbWhTnK
-	 Gsys8VYFHTTni5oCzhlC4Xo7IT1EWBXdFgPAtsFuWyT13DHj38tGL44r7K/kVS8EEl
-	 yr9YOwZXo2Z8vUiTPi9WZ8o7RlRTYd7031jemRjmLNtoddDutEpxkAERgNmxhrADHj
-	 QSOEnFNAXtBwg==
-From: Sasha Levin <sashal@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Bill Wendling <morbo@google.com>,
-	Chuck Wolber <chuck@wolber.net>,
-	Justin Stitt <justinstitt@google.com>,
-	llvm@lists.linux.dev,
-	Marco Elver <elver@google.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Subject: Re: [PATCH v3 11/19] objtool: Point the remaining coverage accesses in noinstr code at a sink
-Date: Thu,  3 Dec 2026 04:47:31 -0500
-Message-ID: <20261203094731.3062999-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <aw_HdaWNvTi7Bn9M@jpoimboe>
-References: <20261125020603.3934222-1-sashal@kernel.org> <20261125020603.3934222-12-sashal@kernel.org> <aw_HdaWNvTi7Bn9M@jpoimboe>
+	s=k20260515; t=1796291736;
+	bh=+2OS/zmq/phT08xeIno6p+ydcbdlph6hTREhq6U3+XU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TPZXOAtJoS5m2RXZ8CcgKaeUXexTibYqqmOxIa/IN9BaI13jvbmxy7ge5kKftQ3lz
+	 OgLnK3qKrVdSkt/68OA+gFx2XX6mAUQ1y8QzuJ1vqvSgaxVy0umGQf1q/h1F+7CJAN
+	 Bs1nq40UV/asE9qDsaDW/lOFdVD3jy9/SWlZ3JYHj6gmze876i0WyoYci3mhZuQ3C2
+	 1CHKn1MUhthz2hC2ImX+hSt3WkILX5RKGrnTao7fiAk4iuclagr7zay8sPK2Q36lCa
+	 BGvrTqyyR0wRuOK7r2KopZFJW+t9csSvRsW2Y4iAUwWc7HjFl6BZtLg5XtJEfESS2E
+	 d9eFdfK0HtIXw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xZ3XJ-0000000511E-3Wm2;
+	Thu, 03 Dec 2026 10:55:33 +0100
+Date: Thu, 3 Dec 2026 10:55:33 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Dave Ertman <david.m.ertman@intel.com>,
+	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of
+ class and bus_type name
+Message-ID: <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
+References: <20261130225340.96859-1-irogers@google.com>
+ <20261130225340.96859-2-irogers@google.com>
+ <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
+ <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -67,32 +72,73 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 11:25:50PM -0800, Josh Poimboeuf wrote:
->I think patch 10 isn't necessary; the patch 11 approach could be used
->universally.  But also even patch 11 is overly complicated and I suspect
->something like the below would be sufficient:
+On Tue, Dec 01, 2026 at 08:36:26AM -0800, Ian Rogers wrote:
+> On Tue, Dec 1, 2026 at 12:26 AM Johan Hovold <johan@kernel.org> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
+> > > class_register() and bus_register() pass .name to kobject_set_name() to
+> > > register the subsystem kset in sysfs, which fails with -ENOMEM if .name
+> > > is NULL.
+> > >
+> > > Annotate .name on struct class and struct bus_type with __must_init so
+> > > missing names are caught at compile time.
+> >
+> > I don't see the point in doing this as any superficial testing
+> > (i.e. registering the bus or class) will catch this.
 
-I gave it a spin and it works :) On the three builds I test it catches exactly
-what 10 and 11 catch, with a lot less code.
+> You are right. The hope is to push a run time problem into a compile
+> time failure. If we have good run time test coverage a compile time
+> attribute won't catch anything new.
+> 
+> For context, I gave this presentation at LPC:
+> https://lpc.events/event/20/contributions/2392/
+> And the series adding the attribute is here, with the first user being
+> kobject::release:
+> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
 
-I did spot a few issues:
+Thanks for the pointers.
 
- - The stores are still there, so the sink can be watched. A write
-   breakpoint on it hangs my guest, like the one on the counter did.
-   With the NOPs, GCC had nothing left to watch.
+> The patches here come from a desire to try to capture this __must_init
+> behavior as much as possible. kobject::release showed issues with
+> users not initializing kobjects properly, these changes did not. I
+> think there are 3 things I can do:
+> 
+> 1) try to adopt __must_init widely based on inspecting runtime code to
+> try to make runtime problems compile time ones (the approach here),
+> 2) adopt __must_init only when bugs were encountered and __must_init
+> would have prevented them,
+> 3) just avoiding __must_init altogether.
+> 
+> For (2) it is also evidence that we can add runtime checks. For (3)
+> the feedback from people like Kees and Greg was that the attributes
+> were useful and we should add them.
 
- - The sink only has a section symbol, so there's no name to refuse in
-   hw_breakpoint if we ever want to. In vmlinux it shows up as
-   __gcov0.__memcpy_flushcache+0x70.
+I can see it being useful for fields like .release and other callbacks
+not used during registration/probe, but for the first two patches here
+it really only helps a developer with recent clang before the very first
+test run (e.g. in the theoretical case that they forget to name their
+new bus or class).
 
- - Every counter update in the entry code still runs, and they all hit
-   the same 8 bytes. With GCC, a getppid() loop is about 1.5x slower
-   than with the NOPs.
+So maybe start with a variant of 1 by adding it to structs where there
+is a potential benefit?
 
-If you're OK with those, I'm happy to switch to it for v4.
+> I feel this change doesn't introduce much noise. There are advantages
+> in terms of documentation and for new users, so overall, I prefer the
+> change (and approach 1 in general).
 
---
-Thanks,
-Sasha
+It does add some newlines and clutter to the declarations, but I guess
+that's not too much of an issue.
+
+> Do you feel the change is excessively noisy and creates churn, so you
+> don't want to see it land or are you just kind of meh on the
+> __must_init attribute idea?
+
+No, I'm fine with this. It was just seeing this applied to two instances
+where the benefit is essentially zero that threw me off.
+
+Johan
