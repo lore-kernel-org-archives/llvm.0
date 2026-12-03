@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295596;
-	b=LV7Pc0QPVTa2z5FoR5WWT32Yfudos5DuuuX7RltZRbNDUOj2dkFMFmbI1G7TGQ7IqiFE
-	 Zn41Zp4YnOD4XK9v9+kaf6J04ZTJINat/Ept5xIqjGeoJ6NCBRALIAjB0oUzT6UcXWeJi
-	 1ElekORpxK1BMwHOdHrrYtcMKn+mzzjcoWWH3EnQhZ7zx16uP/bXMYZYB5C+1bdu1RSK5
-	 IjofxWeJnuE+LjEYbZJPtE+SDyY7dsp9ztecpHv6LY83qmSjhkzzb55uPmUueYnr8dRZg
-	 wM7mxNAaBTj1fEqnL4dB0UI3zC5tIQOemiJEmY4J4Ok59TQjcCF7q58H/+Xnq5LcM7Q==
+	t=1796297325;
+	b=mKTYb5BWqbimeFwAHYH4crHt8+hTNoXn5VI6YcTl6p88Swho9/fOx0Sje+i+h0+afshj
+	 bqdzjC8UbKKLSIyrNPzsgRO0wJSiNSqnFWBOTeCGMxortoiYRv8l97e0bJvtuD6VXEZ3n
+	 /EWeUAqrGMPPldjeS20l4c1uYFkV53LSiB5Htc10EYkcUWqF1bb2EDEmWv0hD37e02m/j
+	 5FjfrLg9LXneh057gjRAgqfslwUuutmR6uWHkm3XuMzLHCad0KGxgLVhFMdzfeB0TODR9
+	 CY9QMXdJ88sLSa4v8LNQ+/007M1gdKIyN0iYPHOvK00qOultT0p14gxSG5E0JUbkfTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295596;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
-	b=glL1VUP0mP0VG2B8/8bzNDFdi3K9GGdX3JQt6c9uXxJ/MGhePGgzZGdfsdMXWdVWN75J
-	 QYaqdUaBL3OEL6igc0I9hehGaZ+o9jWRdCO1YaUwbgaT0B9SE5hsRTiG5KuGEh3sQ7/yN
-	 BicVnsLsctMbDkGB7ouC57mbG2gXYjxBUcxO3sf3IAYMK8nt/XekBsF3M3+nMl6ozrA3y
-	 0mnNn2FDsu8CnWxyRe/xHzDhlHAgaOO56jSFHFAXj3SDy/wFVKCy4mGmaldVBxGa2KcmJ
-	 VkvKHU6U7GFc1mYlk4sNe+J6H8QJYfw8WTSlmOwOKImfbIW8WnqyaqG8pHoBCHXjiWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gy0adwlkoJczzMZFHQgJQdO7yLRFt37m2lU09tLvYSw=;
+	b=xY3aiRR9AjXe3nayiGinjVYZj3P+HTDwOGdA0HYA+S8dTdQJH3p48oi9Z7h+jBApGoBH
+	 O9m2928nnd4Vlv7tAH3s5C++Dm2Niur4asOXRPy35CVEHIQI/zkDWxyFQVgu0dpEWC3oO
+	 1KJmII2ereK++mqJEmwf3IbokcWvvSYncrLbZWQkQBs2RxjxAyXpoXZSUa3pHsntfG0oJ
+	 74jEYd0rBwhY2aN5uWFse0oDFHywwDDQp3pf9DQ+wR9i3ScBTji0LZ47DV4ejeaQrlSiw
+	 48yre2BsdWoN6PvmnLnidYCMGRc2lGjZdKwVexJQehw/T4/2uQX5zk+g8nOMb+SeeUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZjGocvqZ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00154606A322;
-	Thu,  3 Dec 2026 10:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FE9606A322
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 11:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59FE9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCZuRtuT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA621F000C1;
-	Thu,  3 Dec 2026 10:59:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295595;
-	bh=R5I8ZkRLOlgFWs2eN1qF4b7E6/x4lAPJgl0DkB9LBgo=;
-	h=From:To:Cc:Subject:Date;
-	b=OCZuRtuT6pc+KvRImbOEyBXzExkWfytZEqbilrb3YEwuz1o+4rsjnb9baeVjReCHl
-	 XlWi7PnkhVt2XuXOgugDfVDQlzZ+6zSNcHwT9/p7gIJmakWFzMBozieA4QQCL+IOPL
-	 c2MSo0PCzpVpO9c6ebBAV3AsjUme+JiVwYAb8F2jRYh17SLJ8CIEM7xO9qRwn5cGBv
-	 kHF+0xeB/VjF0CcicpdEUoML06ngH1Y4LUmZYlYCDawm2XLfhxthljX26PLrpVqTNn
-	 AEeyhquYsuxt+AKuIoSHa4kTPLGpwJCe4s/aNPLqYWY7sb72IKgdo/fXUiCBtadHSO
-	 LKibyUMJ96eRw==
-From: Sasha Levin <sashal@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>
-Cc: Ajay KV <ajay.k.v@intel.com>,
-	Kiran K <kiran.k@intel.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-bluetooth@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
-Date: Thu,  3 Dec 2026 05:59:52 -0500
-Message-ID: <20261203105952.3324247-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZjGocvqZ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso12445882f8f.0
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 03:28:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796297323; x=1796902123; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gy0adwlkoJczzMZFHQgJQdO7yLRFt37m2lU09tLvYSw=;
+        b=ZjGocvqZQkZXG9fQxGNTpIBE6XmlzLd2Z6F1ESo/mEJ+n4gdE0Qb0SInx4oD990nBN
+         w+KTKAoLlNEC4ul15EjZkOJN4dU/sqkB6d/OwNE/WAY25toDL0BdpfeZsWzAiDZ/e7r0
+         jLtod3IA5sDgI8er99ZjrHJI4EQawBC2pIbKNjo8uumUt/Wwom2/3Z8ewQyQK+Dfppyc
+         vC9SOPFyqHayA9Z+jineMAFlKKOrWneG/Bvq0UzO+paHzv6XZgKeBK8uu+/Y0Bfm/Uds
+         dxx/CH0eHkbcenDwpQxsUrQuIl0Yh39TzPOLDjncooylrGpMAwPMFG92Vsz6YLTWoe9s
+         Pn5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796297323; x=1796902123;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gy0adwlkoJczzMZFHQgJQdO7yLRFt37m2lU09tLvYSw=;
+        b=AYCvwnDRwkBpMyBQZVq0KvtlxCLP2Tl62ngeIpaNWbcKviytC84IeM+6ERvNVcZ5r+
+         vrYEesdmWCOIrZBO0nAug+l0yyTx/b2QMa6+1HL4QimPia2UL6+0iw8jzqBxEVfbXJ5P
+         C0xSCG2as7rKElzdsQXC1ETAfgOBfYO6STHjlbO3G430+Om+9l8yariLlvhI6YldvLYN
+         4YdZqZNFDsD2O9pTj4UDVvRUwB+twTdAu+S13RRHno4C1c+wCEB6AeoS1Aj4cGFrnwH7
+         rKqickgaQgD4r0pL0hrkb6JFcREM67cg7s4XqNkT693HiJaM5UaJhpB4BKWqHPGZ5W9R
+         uAIg==
+X-Forwarded-Encrypted: i=1; AL+hErEXU52fvm0O5OCG+qo8vFQrkBk8xnWmGYsf9veQ7MiE1XtgvBtU6waxnbgmMiUo+5NCCA5w@lists.linux.dev
+X-Gm-Message-State: APuU4Z/eRxicX4FeDSrj7FdKghiO39fC4X3qvPaOrusEL31YYzNOF2HL
+	6F3+ead/EplZf0z4PP7ixM9hF4z8Zqv/K0lpnVEJTRINCXHi+TzPfr7N
+X-Gm-Gg: AZFdTZfaEOPpajMI3jCd0uVJMkirnlPjtLhBc6JwJwniLPvRYLM/v9A6/P6hmcjmdvd
+	kjF+/VyG7/GRyg2fWeBnzN3xm2Qyhcf+7CT32HeMCGSH8U/YclOLzksoIlhIOM2t20YCgoi4q35
+	2fOmjT3BeLza4fZ+mn+0R9JDerFyVq/bVpS7Kbo+flqBJyyfaxZUgwZgm9Da5GQafAYLtD38/5+
+	M+jbnnlAzuBr8pDKlwGcGC1c6KcKsUqEj+D0jhVuFhETDw/aDJuq6bgU5oyrzu7adKels0Da8k2
+	EKLi2Wn59ndjlbz4fNoW3yadzzJ6cXh3wSD8udGqjNChokejptJDGypSwrE8ONzTrtV/RWSgjoO
+	ri41YxXadoFfpoxbmj1zOPyf//Vk7LvNLq3D94sNZo2Ax4Ic34pMuff99iRBCM+1PAxgPzQefEL
+	WDMj4lklhXkhIA6zjDTT+AhCUSywQYszIuww8OwZSjGr2fOzxzQrrNjz5zA291HVOzfkDhtv8sS
+	6vZVx+26NdMXSypNKriVWHqohGlIg/yQxSsUGKFtqWCP2zhquggCc5aa44gDgd0lPYktTBQ5wuS
+	AaYDL2yrdvKq0tRXKQhUMuW6fMfGLkjKe0nPlENTkub/eKIpUew/9OZSs/9N2J/zwRwnP0eWTr+
+	Bbi/aRda7RBc=
+X-Received: by 2002:a05:600c:a09:b0:4a2:1a:a129 with SMTP id 5b1f17b1804b1-4bb88829115mr898409695e9.35.1796297323235;
+        Thu, 03 Dec 2026 03:28:43 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005543esm74525675e9.5.2026.12.03.03.28.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 03:28:42 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:28:41 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
+ Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
+ <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
+ Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261203112841.29d4d09b@pumpkin>
+In-Reply-To: <30fbd121-8ada-4619-bb61-08ded9af6268@kernel.org>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+	<20261202095747.0009eb79@pumpkin>
+	<2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+	<20261202175227.68aedaa6@pumpkin>
+	<30fbd121-8ada-4619-bb61-08ded9af6268@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,187 +115,129 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-With clang 23 and CONFIG_WARN_CONTEXT_ANALYSIS, which drivers/bluetooth
-is opted into, btintel_pcie_yoyo_send_hcmds() triggers two warnings, and
-with CONFIG_WERROR the build fails:
+On Thu, 3 Dec 2026 10:41:27 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-  btintel_pcie.c:981:2: error: mutex 'data->hdev->req_lock' is not
-    held on every path through here [-Werror,-Wthread-safety-analysis]
-  btintel_pcie.c:1049:3: error: releasing mutex 'data->hdev->req_lock'
-    that was not held [-Werror,-Wthread-safety-analysis]
+> Le 02/12/2026 =C3=A0 18:52, David Laight a =C3=A9crit=C2=A0:
+> > On Wed, 2 Dec 2026 11:13:24 +0100
+> > "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+> >  =20
+> >> Le 02/12/2026 =C3=A0 10:57, David Laight a =C3=A9crit=C2=A0: =20
+> >>> On Mon, 30 Nov 2026 18:58:11 +0100
+> >>> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+> >>>     =20
+> >>>> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no
+> >>>> direct hidden memory modification in the sequence. =20
+> >>>
+> >>> I found something horrid during testing:
+> >>> The compiler (gcc) will spill the value of a memory operand to stack.
+> >>> So:
+> >>> long f(long *p)
+> >>> {
+> >>>       register long x asm("r3");
+> >>>
+> >>>       asm( "opcode %[x],%[p]" : [x] "=3D&r" (x) : [p] "m" (*p));
+> >>>       return x;
+> >>> }
+> >>> compiles to:
+> >>> f:
+> >>>           ld 9,0(3)
+> >>>           std 9,-16(1)
+> >>>           ori 2,2,0
+> >>>           opcode 3,-16(1)
+> >>>           blr =20
+> >>
+> >> What 'opcode' is that ? Because powerpc is a RISC processor, there is =
+no
+> >> way ALU operation can operate on something else than registers. =20
+> >=20
+> > A memory read would do.
+> > I was playing around trying to get the compiler to generate addressing
+> > modes that lq doesn't support.
+> > The point is that the asm block isn't given a reference to the address
+> > it expects.
+> > It also means that the size of the variable has to be right.
+> > If it can do the same for an output then asm blocks that try to do
+> > atomic operations will do them on a copy.
+> >=20
+> > Or consider (with -mno-altivec) this:
+> > u128 f(int xx, u128 *p)
+> > {
+> >      register u128 x asm("r4");
+> >=20
+> >      asm( "lq %[x],%[p]" : [x] "=3D&r" (x) : [p] "m" (*p));
+> >      return x;
+> > }
+> > generates:
+> > f:
+> >          ld 9,0(4)
+> >          ld 10,8(4)
+> >          std 9,-16(1)
+> >          std 10,-8(1)
+> >          ori 2,2,0
+> >          lq 4,-16(1)
+> >          mr 3,4
+> >          mr 4,5
+> >          blr
+> >=20
+> > A little contrived and the byte order is wrong but it is failing to
+> > do the expected atomic read of the 128bit value. =20
+>=20
+> Looks like the "m" generates the copy.
+> When you use "+m" it doesn't.
 
-The function takes hdev->req_lock only when its caller does not hold it,
-and releases it at the end under the same condition. The analysis cannot
-match a conditional lock with a later conditional unlock in the same
-function.
+More likely 'it hasn't been seen to do so'.
+If it can spill an input memory argument to stack I suspect the
+logic is there to spill an output parameter as well.
+If you try really hard I bet you can get it to do the double copy
+for "+" as well.
 
-Move the part that runs under req_lock into
-btintel_pcie_yoyo_send_hcmds_locked(). Callers that hold the lock go
-straight to it, and the path that takes the lock releases it
-unconditionally. No functional change.
+> By the way you should use "+Q" instead of "+m" I think.
 
-Fixes: 738af1958d2e ("Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Based on bluetooth-next (738af1958d2e).
+For lq/stq you definitely need to use "Q".
+Both "Z" and "m" can generate 'reg + reg' which they don't support
+but gas doesn't actually reject but treats the one register number
+as an immediate offset - which only fails because it didn't use r16.
 
-The two mac_access_lock errors of the same kind, in
-btintel_pcie_apply_yoyo_config_sets(), are still there after this
-patch. Rosen Penev's patch fixes those:
+>=20
+> With:
+>=20
+> u128 f(int xx, u128 *p)
+> {
+>      register u128 x asm("r4");
+>=20
+>      asm volatile("lq %[x],%[mem]" : [x] "=3D&r" (x), [mem] "+Q" (*p));
+>=20
+>      return x;
+> }
+>=20
+> I get
+>=20
+> 0000000000005490 <f>:
+>      5490:       78 23 89 7c     mr      r9,r4
+>      5494:       00 00 89 e0     lq      r4,0(r9)
+>      5498:       78 23 83 7c     mr      r3,r4
+>      549c:       78 2b a4 7c     mr      r4,r5
+>      54a0:       20 00 80 4e     blr
 
-  https://lore.kernel.org/all/20261126000439.318058-1-rosenp@gmail.com/
+Indeed - I tried all sorts of combinations.
+But there isn't anything there that actually stops the value being
+spilled.
+So constrain the register allocation further and it might still
+spill the value.
 
-It needs "git am -3" on today's bluetooth-next, and can go in before or
-after this one. With both applied drivers/bluetooth builds on x86_64
-allmodconfig with clang 23.1.6.
+This also means that code that uses a 'fake' "m" argument to indicate
+that some specific memory is accessed by an asm block is fundamentally
+broken because that "m" argument can refer to a copy.
 
- drivers/bluetooth/btintel_pcie.c | 111 +++++++++++++++++--------------
- 1 file changed, 60 insertions(+), 51 deletions(-)
+If the asm is in a real function it is likely to have been checked once.
+But if inlined it will depend on the call site - and 99% could be ok.
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index ab24c3c75f1b0..a5bef0b24773f 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -923,65 +923,20 @@ static void btintel_pcie_release_mac_access(struct btintel_pcie_data *data)
- 	}
- }
- 
--/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
--static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
--					 enum btintel_pcie_dbg_timepoint tp,
--					 bool req_locked)
-+/* Send the HCI commands configured for @tp. The caller holds hdev->req_lock. */
-+static void btintel_pcie_yoyo_send_hcmds_locked(struct btintel_pcie_data *data,
-+						enum btintel_pcie_dbg_timepoint tp)
- {
- 	struct btintel_pcie_yoyo_hcmd *hcmd;
--	struct hci_dev *hdev;
- 	struct sk_buff *skb;
- 	u8 plen;
- 	u16 opcode;
- 
--	if (!data)
--		return;
--
--	hdev = data->hdev;
--	if (!hdev)
--		return;
--
--	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
--	 * the order setup established. Suspend and resume do not hold it, so
--	 * take it only when the timepoint has commands to send.
--	 */
--	if (!req_locked) {
--		bool found = false;
--
--		mutex_lock(&data->yoyo.lock);
--		if (data->yoyo.enabled) {
--			list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
--				if (hcmd->time_point == tp) {
--					found = true;
--					break;
--				}
--			}
--		}
--		mutex_unlock(&data->yoyo.lock);
--
--		if (!found)
--			return;
--
--		hci_req_sync_lock(hdev);
--
--		/* A closed device rejects the commands and a user channel
--		 * consumes their completion, so __hci_cmd_sync() would only
--		 * fail or time out into a controller reset.
--		 */
--		if (!test_bit(HCI_UP, &hdev->flags) ||
--		    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
--			bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
--				   tp);
--			hci_req_sync_unlock(hdev);
--			return;
--		}
--	}
--
- 	/* Held across __hci_cmd_sync() so cleanup cannot free entries in use */
- 	mutex_lock(&data->yoyo.lock);
- 	if (!data->yoyo.enabled) {
- 		mutex_unlock(&data->yoyo.lock);
--		goto unlock;
-+		return;
- 	}
- 
- 	list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-@@ -1044,9 +999,63 @@ static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
- 	}
- 
- 	mutex_unlock(&data->yoyo.lock);
--unlock:
--	if (!req_locked)
-+}
-+
-+/* btintel_pcie_yoyo_send_hcmds - Send all HCI commands configured for a timepoint */
-+static void btintel_pcie_yoyo_send_hcmds(struct btintel_pcie_data *data,
-+					 enum btintel_pcie_dbg_timepoint tp,
-+					 bool req_locked)
-+{
-+	struct btintel_pcie_yoyo_hcmd *hcmd;
-+	struct hci_dev *hdev;
-+	bool found = false;
-+
-+	if (!data)
-+		return;
-+
-+	hdev = data->hdev;
-+	if (!hdev)
-+		return;
-+
-+	if (req_locked) {
-+		btintel_pcie_yoyo_send_hcmds_locked(data, tp);
-+		return;
-+	}
-+
-+	/* __hci_cmd_sync() requires req_lock, taken before yoyo.lock to match
-+	 * the order setup established. Suspend and resume do not hold it, so
-+	 * take it only when the timepoint has commands to send.
-+	 */
-+	mutex_lock(&data->yoyo.lock);
-+	if (data->yoyo.enabled) {
-+		list_for_each_entry(hcmd, &data->yoyo.hcmd_list, list) {
-+			if (hcmd->time_point == tp) {
-+				found = true;
-+				break;
-+			}
-+		}
-+	}
-+	mutex_unlock(&data->yoyo.lock);
-+
-+	if (!found)
-+		return;
-+
-+	hci_req_sync_lock(hdev);
-+
-+	/* A closed device rejects the commands and a user channel
-+	 * consumes their completion, so __hci_cmd_sync() would only
-+	 * fail or time out into a controller reset.
-+	 */
-+	if (!test_bit(HCI_UP, &hdev->flags) ||
-+	    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
-+		bt_dev_dbg(hdev, "YoYo: hdev down or user channel, tp %u commands skipped",
-+			   tp);
- 		hci_req_sync_unlock(hdev);
-+		return;
-+	}
-+
-+	btintel_pcie_yoyo_send_hcmds_locked(data, tp);
-+	hci_req_sync_unlock(hdev);
- }
- 
- static void
+David
 
-base-commit: 738af1958d2e7205008ca818352199ae8e454509
--- 
-2.53.0
+>=20
+> Christophe
 
