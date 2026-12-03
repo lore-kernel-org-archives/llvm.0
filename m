@@ -1,85 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323016;
-	b=jHt95CjqQnZTHgTh6P+btoMBIrjvcHax5OXtbApKuEy9yGM5ffocZ6neq5Ax3PA3Ltb+
-	 N3WCzO+ES//EHggmarOJf41SdrZESRtI7g8QR7M6pMP15S4gGi65MSTk2GtBfo/WrL9Yl
-	 4wfrrFRI1/BS98Vj5E/UmkeZ8XuLOVnVZNCxznpKtnx8kGaqsjXX0yAs+KYWMLR0wHQA1
-	 tfvnD260znBegfwR2Jh3V9JqWSCd8JRo+gJ6huLG8YiQTZ9PLkrxbYr0tPcHeVrjlh2Xv
-	 Sdwo+QyKATKFFqh92LLnQUAg8EleV8OzzG8my11V5eRRBgAEyKOFfQgBktWo9JKJtrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323016;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5H1vu1Qb3wzxCvOT99f3QS6S2S21Phj5WsMbmI9K0CA=;
-	b=fbHT7EVkQTgdrlDc/Tfnh/0kvie5hTPk9WNjsGS/GNhOnDZuFRdlSKV93ETz3F/8pvTM
-	 6oduS/FoZqPbA/bN1DIhHV2MkHKHNZYn3dJS7BBBHH7IxPsdIRmUpwoJV0h6j4kD3C0Y7
-	 5bwsIOhfAvcJSgo7Q/QWs6I+hCB2l14BaHxzDZxbX9sC8FQqnYjJH6yclcmz8rVvNGc4p
-	 2o0f5wdwX4vxFw+e9zjkFJkhQv6TubT52W3JGSxKw3UGquP81NJGeFfW1XW+Y+ez/IASU
-	 9GbVMil4t+JO4aCQ1Bx5o/fPtz8nHoEQi91ur/JidwP+4t6QGyaGYCg28JAdBKwcg7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LubV5cpo;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796323972;
+	b=GeIKEovX5eNm9UwvQYu1O4c4ilmtAJExw8r9P8w9ZhVuSCnBaCIxh8y5hrfOJMVZ4Wf+
+	 ksYfbXnHuXWeixEMntGaKlOUFTX7CnX6e0I/zfmLbsIgHAO+CWPE/fZfom7x71Hb3j/J4
+	 9d1VYLmtR6c0D8JxwRvHkFBNyxeshR/16Bp0ATIwlXnvEZJzssodo8hx4GmPyfY27h682
+	 JPWIOKCytwfTTfec8Ga1JlblrqtxY4iQ+j1uTSbS3BCpexLo/kWDPMZYvMinBIKCjaAhy
+	 RckFq4lg1LRxDknJO3HnJzQzZoIa4IBjabj9GND/cn9qVgSjsOP+IYK8yqDd2PhpMCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323972;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ctTtO4Ct3d+sHmYsk5DX5SOoUaZLYUwVPIV+9pFOctQ=;
+	b=D74gzvoMj0JZgY7/E2AIc78dhufFKhMOCT3+iZpWQpkkF/2F5nKGfX3iG8+oD8Cwdr5f
+	 P33iQP8+I9KC3fh2R+IhowBEeywMOeDG8aFBlemACXnLsxpuDOFzn6Spkp2c7bE18vPrR
+	 RQ5w5L9J8pW7IGwOVfBjwFoOHucJ6l+8WY/sSorwHggx/AeH3VBmf/hrMou2PGq7hTtvh
+	 eGAiaxD0akLicW00witIeVG09jhFW8A1YRGDiTSFYIn6uXYgObbxu5ov00YBzw57H87BN
+	 KC7qBZ+i5C2hRwbSMpieg0Xii/vxGtFOC9K22e3JBhbobtOmtzFnh5Xwb8dG4a65bCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iki.fi;
+	spf=pass smtp.mailfrom=iki.fi;
+	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=qi9iJANB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
+Received: from lahtoruutu.iki.fi (lahtoruutu.iki.fi [185.185.170.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EF6606A339;
-	Thu,  3 Dec 2026 18:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12EF6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F422606A32D
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 18:52:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F422606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LubV5cpo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796323016; x=1827859016;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5H1vu1Qb3wzxCvOT99f3QS6S2S21Phj5WsMbmI9K0CA=;
-  b=LubV5cpoi9dPfHa/G68pXTL9g6T9UFcpR2FNa1yqhMDyux7V8EutpIYG
-   vdJH6N+FFoqB3sSQOKM7La0qo3lQp58uaHknwOhdDVFhBnCAyvRjDLzM/
-   mYiInO9S+0dk6zPuaTGoceY+BFy/ar0AByxZFzgw004jfr1ee1RfZ5iTP
-   Mw+b+LqsrlvM5oUvkK307WmD7ClgTxhIoRAjFli+Ju0SK2uC/FRCCJrow
-   olGoRELW49fK9cPq7XMk3cso/3PotIf2MVSeahMkhBC2hW3ArPewac8WZ
-   otBfhbzQ3xxRI1U2InqrH4vkLlk+UgLH7Qbf3a8+21f7boOc+ima4lbN0
-   Q==;
-X-CSE-ConnectionGUID: a2/5GchdSzqAbuOHSQxMrQ==
-X-CSE-MsgGUID: 6C1Hx43DRcCNI7oxZruzVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5214942"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5214942"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:36:54 -0800
-X-CSE-ConnectionGUID: XSmogpaCTy2kGFMrB0wqfw==
-X-CSE-MsgGUID: 3X0tov6AQ9+koNwmlNQnoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15641579"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 03 Dec 2026 10:36:51 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZBfl-00000001iQ7-1Gev;
-	Thu, 03 Dec 2026 18:36:49 +0000
-Date: Fri, 4 Dec 2026 02:36:13 +0800
-From: kernel test robot <lkp@intel.com>
-To: Heiko Carstens <hca@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH 04/17] s390/vmem: Use generic page table allocators for
- vmem page tables
-Message-ID: <20261204022410.JRnLDpP1-lkp@intel.com>
-References: <20261203103345.1206548-5-hca@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=qi9iJANB
+Received: from [192.168.1.195] (unknown [IPv6:2a03:1b20:1:e011::d301])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pav@iki.fi)
+	by lahtoruutu.iki.fi (Postfix) with ESMTPSA id 4jgNzX4g3Sz49PwG;
+	Thu, 03 Dec 2026 20:52:40 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=lahtoruutu;
+	t=1796323962;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=ctTtO4Ct3d+sHmYsk5DX5SOoUaZLYUwVPIV+9pFOctQ=;
+	b=qi9iJANBh5mSnskytK2NmGL3GItQzVTWPiJK/tYIQkwtK3Z2cLs8AAUBU+qELt7NSEElaP
+	yKVl4BShk1qjECRQMNv1Uqpoca8tSJosmbakii9xkUfeirrIJJIBK7riI6JOrW7DmvDJ4d
+	dzRbhmupHOWduPkqWO32iQIDNTZx5vrXqHHSN5yOiPRzDV99d2zjr3QW1A9lThT0XHNFOM
+	XuDJWVldYmTGgZp4voYTLAebVfuZROhxmTsA3yPuY8m/S/Chns2aUx2Bn1bTAsQ6pGUMsa
+	LRcS/tVYzUJobYqqN+4IOoby3S7dg5haxEeXzIfuOyxHPMnVhhA42hocWXgcZg==
+ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=lahtoruutu; cv=none; t=1796323962;
+	b=YKFU64jDd17Oiqw67841W8FAtoU6XLH7huZs8JBIco7AHwiTZGr92XAVz4FvxJUSudobq6
+	GiWneNuesNRbtiyTgx01gJye+6mg3VgM1+UcsvLBebkuwrtT1G4hfrnMnGwVsFvbYcIjgY
+	85rz5rFJqpZB5cNFGjuhXWdFBvpRskq9cHh3ZcRXRk0xzNgyMS6jqbmlpESlgAd5p0uHwq
+	l6irYKms9UdX465/pVDHBRPKK7hF8PbAQ+s2Ub02WZN5ttOfe1KRdc09I4Xzg19mCD+9PA
+	jg+ngKYZWVv6Tt8TCN49XgpXEY4R2Qd10p85GMmyI37LX7Ra3EV3JKDxt7HtsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
+	s=lahtoruutu; t=1796323962;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=ctTtO4Ct3d+sHmYsk5DX5SOoUaZLYUwVPIV+9pFOctQ=;
+	b=XlFqiAM824MYtvvFvSfb949k7oECEeUZrbnc/s0wWv6AEpSkvzcStjESvti2wycz0ZZl5b
+	CUIvIF/kpo4NQuQWjxEWoT/tYEiVAcMUXey7NVvR+33DtxeGrMPSG5HfQ/YC+RWt+/Wi+K
+	L9/vXY6/avOnU5N1e9zDvOmE9rImsx0sPcq29ctSRSn5b0LsaKtPMe6twacg5hDvnxSn73
+	XSepqBqWhybwcXbp5sCluNOXI+taZ2AWapBP88YJWhd11/nAteNZb68uaGcT/0T/fM4tMU
+	y4UkJvrECZ6bLWtRk3oNsYdh43JdEwTlfvYiqKSQwZEblPI1/Q5dqI5+nV8hzw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pav@iki.fi smtp.mailfrom=pav@iki.fi
+Message-ID: <acb768544cbba05a6e97134d3b70756e1a7f1719.camel@iki.fi>
+Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on
+ req_lock
+From: Pauli Virtanen <pav@iki.fi>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Sasha Levin
+	 <sashal@kernel.org>
+Cc: linux-bluetooth@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 20:52:38 +0200
+In-Reply-To: <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
+References: <20261203105952.3324247-1-sashal@kernel.org>
+	 <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
+	 <20261203175322.4123696-1-sashal@kernel.org>
+	 <CABBYNZJmLOs-kt8AfjwXisxGGnD89b0=p-DLNkKg=_eiuiGLjA@mail.gmail.com>
+Autocrypt: addr=pav@iki.fi; prefer-encrypt=mutual;
+ keydata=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
+ bzyGkKh2h8XdrYhtDjw9LmrprPQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -89,33 +132,37 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203103345.1206548-5-hca@linux.ibm.com>
 
-Hi Heiko,
+Hi Luiz,
 
-kernel test robot noticed the following build warnings:
+to, 2026-12-03 kello 13:01 -0500, Luiz Augusto von Dentz kirjoitti:
+> Hi Sasha,
+>=20
+> On Thu, Dec 3, 2026 at 12:53=E2=80=AFPM Sasha Levin <sashal@kernel.org> w=
+rote:
+> >=20
+> > On Thu, Dec 03, 2026 at 11:16:40AM -0500, Luiz Augusto von Dentz wrote:
+> > > Can you give some more context so I can try enabling it in our CI to
+> > > avoid committing new code with this problem. (No need to respin just
+> > > want a lead to enable this sort of errors in our CI).
+> >=20
+> > It just needs clang 23 or newer. CONFIG_WARN_CONTEXT_ANALYSIS depends o=
+n
+> > that and defaults to y, and drivers/bluetooth and net/bluetooth already
+> > have CONTEXT_ANALYSIS :=3D y in their Makefiles. They're warnings unles=
+s
+> > CONFIG_WERROR is set.
+>=20
+> By clang 23 you mean LLVM=3D1 as well? There is a ton of other errors if
+> I enable CONFIG_WERROR so I assume this is just checking for new
+> errors in which case we need some sort of history to compare to.
 
-[auto build test WARNING on 799dd936553182df5770dde7f38d94c8337df75a]
+There is LLVM build test (CheckKernelLLVM) with context analysis +
+Werror enabled in the bluez CI.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Heiko-Carstens/s390-boot-Initialize-asce_limit-for-init_mm-properly/20261203-113329
-base:   799dd936553182df5770dde7f38d94c8337df75a
-patch link:    https://lore.kernel.org/r/20261203103345.1206548-5-hca%40linux.ibm.com
-patch subject: [PATCH 04/17] s390/vmem: Use generic page table allocators for vmem page tables
-config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261204/20261204022410.JRnLDpP1-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 63b30c97f6082ebf34b31bdd81bb50df7672b67b)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204022410.JRnLDpP1-lkp@intel.com/reproduce)
+CONFIG_BT_INTEL_PCIE=3Dy seems missing from bluez/doc/ci.config that the
+kernel CI build tests use, so the build tests are probably not running
+for this driver.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204022410.JRnLDpP1-lkp@intel.com/
-
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
-
->> WARNING: modpost: vmlinux: section mismatch in reference: vmem_pte_free+0x4a (section: .text) -> memblock_free (section: .init.text)
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--=20
+Pauli Virtanen
