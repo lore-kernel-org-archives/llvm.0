@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307959;
-	b=4m4r0Rbma8M7B1qKRV+unoa2G7uFjQJw/4CRy4KgaOeKRnTdk5g6d7Uh7dK+iDxOdes+
-	 C0Z6Tlj1xQPLHjx2fwgrQGAn/p8cBeGfIgGwYcw0rwURHiph292wIFupbRK+CbCSaRnan
-	 buFugmDXdx9ObBSyd3+LaNd7l4DFkEYJoi8KVdC5uaxUF7Qbni9KchNMZYb7T0VbXLtGB
-	 THJREohp/FfQbbUlLWAQkI5xjV1bepgFeVmXD/wNWwcPiE1hGxJaUGFEuMVNWHjP3i4EJ
-	 Cb7RWZ3n6eATJI33vnpPmRjft4OcGsA/a6l0tbOzxIblUx1hFrB1WNHSjil5IrHOPIg==
+	t=1796310006;
+	b=BfeuAubnm1s647ZkAhEXYcUrCCWtRHN6/A8PZtvv6Itdbsvix63mmBIENw161Z9smjk9
+	 AE+MgL8G3s3eb1Bd8gIrtN6aKrN+YIrMq3sOdhWs8QfYVq02SugRXfyLOmK/Z4LK0Vk1N
+	 qq8Xv2H98smE2DrqDlyNpBkDvPDUeMa7YZWMvUsuyd8NE+zA3jNOTrtLTxr7i40Xviqit
+	 FeVd7ob7TeCuVTD+oAzG/8gXkzcfbDm0CVxT3D8IDHA6Chiw0QZxL7tBLRFLmCHzO4Lc2
+	 YbNxyKJb6lbS6XnG3JxPQi/GCkIM5JKf5gZXCCqR46Jfi9Dp5oTV8AiFYOY/Ekb23OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307959;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
-	b=S8FCV6cyEMaagRTlzhSOBUnhviPsHJbdEub0fNORzgTDh1ZN5g6BrU+9bXRLfT6ROw/L
-	 movCh1VlSpfRAetarJLG1/kbmzXTEsM/2jzccZnfSDA1rcr2TgES0BOU2BBBeuQydaiCT
-	 3NROlHwXbnoh0PW5YgiAYDGplws0m8K0WtX4IPdMQ0TxN7hIzlolp+lDY3j794raTgRdE
-	 Up3ntMfxV+wMEBML9dG1jRqZHAOOADyr8btDRBasYselGeO+/Y5T5DD+SDJndEJtOCTQn
-	 0Kq/9QI+zI4vMG3kHQ2QF34eqvmsoiPeZUN3vpAtWbV2vpEiAJvLR5w6g0cJtJB+S/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310006;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=A5yKQXWMwht1oU54NaFnAA+e2o/fnmLyLfGpM9SVLII=;
+	b=pxqI4bg0HLknqoTdcr73fgZBOtWS5CPXToWB6wKnzixmYdmVUnjBO973H6LAPRsLDm5N
+	 fEjilQu8hO0chgBYedmp5i1FesQH/Hl0YdVuJ8BMhQ8Qnremt8XwFqRchV5EN4nbHvCXe
+	 NN5ZGtXb6AP7EDVTbs6OeGDl3ZDk0JD6AUEZRcM8wj6p0Jt5nynDbJUVX78O7w87pLSfe
+	 RV+o+jbMqzphM2YK0laSIESPwDUIP5uzqGoaPMwJxoAh40N6fGL8E1Cng0EHs3kGK4h1X
+	 7WYcPYpkiVD2q5v+J8moXj0ruT0kblGuYAE4W7KkshjiTAs5zMYL4iCBekiMQvRe+EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJTzPVlC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C0C606A32D
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 14:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C0C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814446070AAF;
+	Thu,  3 Dec 2026 15:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j;
-	Thu,  3 Dec 2026 14:25:56 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796307956;
-	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=o66O9JSs8/pvGChhQclnOqP/j0tEZenzrvb0iKRMFHX2yIcRBJFCERXR1cJjt98jd
-	 pw1pNeTgP97e2DuEMULr/WvDlmHHoqkNCKINwQBhAzwBPmGtcyu4PQYrKG9pByeI0/
-	 uF1y8XxRq2wgzNvABvHlX6YwO7dKkGrv7Nd13mog=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa~txJGD4BY12761327613eucas1p2E;
-	Thu,  3 Dec 2026 14:25:55 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261203142553eusmtip29d5c347e7eb1409f08b4c9cce401b1f5~txJEIx-Wb3180631806eusmtip2h;
-	Thu,  3 Dec 2026 14:25:53 +0000 (GMT)
-Message-ID: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
-Date: Thu, 3 Dec 2026 15:25:53 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJTzPVlC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B5251F00931;
+	Thu,  3 Dec 2026 15:00:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310006;
+	bh=A5yKQXWMwht1oU54NaFnAA+e2o/fnmLyLfGpM9SVLII=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mJTzPVlCVkopKFKE7tZu7n2xlwONKy9DGOVWJqpdX4owhi7FmVJdN+MQ4FeQLmvUf
+	 CxOB3x9AuZ5weLirv2gB/eFgrc2gSvTkUIDAW5+nDdwpM6ibA5wvy1no4jP0xH314m
+	 gdF4qEB/+wzNXb5Dv9kic92jV9oEEZeRR65L/QfI89S1gUPZjBTVFUHRAbJRqPrj9N
+	 kn2yNia4twS/edxqFBC9mH3ZYenU5dUuJOVZ46ef3lbQIaxlyV05OYameikPjpcBTf
+	 1+yo7A/FLReotR8MiAHWZ05Ux2LzndQ2Pq150MiXyZjgQkiGXTEgQIm0/fFJFzUkMl
+	 74URz3MyufckQ==
+From: Mike Rapoport <rppt@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Yao Zi <me@ziyao.cc>,
+	Han Gao <gaohan@iscas.ac.cn>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Han Gao <rabenda.cn@gmail.com>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	kexec@lists.infradead.org
+Subject: Re: (subset) [PATCH 0/5] riscv: kexec: fix kexec_file with CMA-backed segments
+Date: Thu,  3 Dec 2026 16:59:53 +0200
+Message-ID: <179630992111.2072530.6357324258898333104.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
+References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -64,89 +76,34 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
- 9
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axDTLreo7yRoRPrp@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
-	<axDTLreo7yRoRPrp@google.com>
+Content-Transfer-Encoding: 8bit
 
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-
-On 12/3/26 03:26, Sergey Senozhatsky wrote:
-> On (26/12/02 18:32), Michal Wilczynski wrote:
-> [..]
->> +++ b/drivers/block/zram/backend_lz4hc.c
->> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
->>  		 */
->>  		pr_err("invalid compression level %d\n", params->level);
->>  		return -EINVAL;
->> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
->> +		/*
->> +		 * These levels select LZ4's optimal parser, which on a page
->> +		 * compresses 2-5 times slower than level 9 for well under
->> +		 * 1% smaller output.  It suits data compressed once and
->> +		 * read many times, not swap.
->> +		 */
->> +		pr_info("level %d compresses as level %d\n", params->level,
->> +			LZ4HC_OPT_MIN_CLEVEL - 1);
->> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
->>  	}
+On Fri, 23 Oct 2026 15:33:13 +0800, Han Gao wrote:
+> I ran into these while doing kexec_file reboots in a loop on a Zhihe
+> A210 board. Things mostly worked, but every few rounds the next kernel
+> would hang or purgatory would spin, depending on where the segments and
+> the DTB happened to land. Most of it goes back to segments now being
+> allocated from CMA, which exposed a few assumptions that no longer hold.
+> They are separate bugs, so each one gets its own patch.
 > 
-> My preference would be to just return an error.  We should not correct
-> "bad" user input.
-> 
+> [...]
 
-Levels 10 - 12 aren't bad input today. Zram accepts them and they compress
-within 0.05% of level 9. With the vendored lz4 they select the optimal
-parser, which on 4K pages makes the output at most ~0.25% smaller
-while compressing 2-4x slower.
+I'm taking kexec fixes via the kexec tree, they are relevant for !riscv too.
 
-The clamp is there to keep existing settings as fast as they are now.
--EINVAL would instead break them on a kernel update.
+Applied to kexec-7.5 branch of liveupdate/linux.git tree, thanks!
 
-If you're fine with that, I'll return -EINVAL in v4.  Or I can drop the
-patch and pass the levels through unchanged.
+[3/5] kexec_file: Honor the segment alignment for CMA allocations
+      commit: 36a58e95fd36c4cf6b052210df5c7c20cb045b8f
+[4/5] kexec_core: Clear the unused part of CMA segments
+      commit: f37797b0fc77d9813bf935495bd5d9c025f54b9f
 
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
+branch: kexec-7.5
+
+--
+Sincerely yours,
+Mike.
+
