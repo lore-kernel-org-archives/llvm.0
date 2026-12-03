@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265532;
-	b=uUrZgywsvE+bFf6/iXCPs9ob4W5KDr5roUcXl6Z+W13gCotBTy8di/wMX90lOD9+feKL
-	 ckiaAXqwLkD0D7fBRd1i8V/dX7pQidTI3WWE5XwzFiy3fpqLw4MEhG2BD/PXFhlBzA764
-	 A6sJeYobagzH5oUxZ8ijd/dDcAp5VC9U/aqV28qOzywegaTvFTFl+CeAZgswI0HO7E5Vu
-	 fpRMVm6ZkCOkDJ66kobTf4SqTDfrH2zFgVxc+0f1oVYQkvBfhmkeAHqldcXhthXy2UHu1
-	 LWpNtjTkQBbL/c7LCPeuiYLuC10iyVGi6l5Ysix3KmuwbxM58KegSI5W1kRGmP3Nmlg==
+	t=1796265535;
+	b=LBHt1X8lOns55+nEkCwiNq/s0kDvTrmoHdMYd3lb2aR4ivsfliC7JeE+h0KDjHvjlseu
+	 wxYM9NRoL58kHb5VZWccPHUFB72VIcq4nzwObBkdbnFj9VLXD3nG4W6aJOm0C6QQ4gga7
+	 oF9BNoTN+fV+2ClRAvOeJA2mBeryFGgUF9hc7lkAVo+GPhWbswslzekEr0H/zg/mzl/gj
+	 j1B9i+V7T5LKVJG78gMp8pb91hw6D1qkY9IiYTwWh/dqECuWn4wiW5aAeiP2VQpy5GiMJ
+	 QEBA25QgGvyXP62ru4hKcMWXyXf6/Eh8tom6AygE+/QGWP7zt5ruxs1Lw1DnQGjvHMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265535;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=lSPirTdsEjIUyZ+SqKo1AYCcE5bHexq8FnCTs8tzjnk=;
-	b=Y6sFT+CcQZPt5GOIqFIFwY0wqh0LZxlvmWbb2LEbpZDyC88caMEqE6JuQIQ9jCpNLa41
-	 uTQh7cJwiil5hqAkKG5ty+/33qL92hyuTxFndUitZpSpsMV9H37THummZeJt+pE5PPo7N
-	 V4ZXGyjXGplMJ2dcphSU2mW52MEQlmoy1U8rQ85CdklTnmAMSWijH3+DcYaYoZXAvi1RD
-	 2DqNbhqwxFwo5Gh1Aek7q2xG0f7JN7B+5quWNClktpaRIazcoJFwnkgcfZBpC1ztUr3lp
-	 nqvDUU2y3yJonn/1XOb8j3AUjkQQdupwOT4UiIBoj6uhg/q94uX4n028lK3loak3ctg==
+	bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
+	b=hOu8MJijN6CZNtGCn/KoWC4mBM+0iunEdDGvkiV3o/QwGtmktZ5dyFctl6gpijNuKZHc
+	 KDpWEhUbEGpyNnphzbQW29X2xuQ0tkPugxPrsliG9t5lPXxVrz4r/c3IdTK7CALEtjQ73
+	 rY+c34B8+1qTDVPJarbmI8YEFHj5BlW/glYF1qARh/kV9c9s2J9seFtNZ3pZytRyNq9SY
+	 UUCXOMvRdU4T9L8p5mfCjTeqig+dSDLvn77wtndlmK5WpQMwPV+hUMR0Of+ZMF0hw3J4Q
+	 9X/q1ooyQjDVYNIzSBdGi2IDl3zIWDo8bWI1mWzdgigT6lDAo2HPBWlUnAUY5wAa72w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YafeZsfu;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0724606A322;
-	Thu,  3 Dec 2026 02:38:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0724606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89895606A332;
+	Thu,  3 Dec 2026 02:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89895606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YafeZsfu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796265532; x=1827801532;
+  t=1796265535; x=1827801535;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=lSPirTdsEjIUyZ+SqKo1AYCcE5bHexq8FnCTs8tzjnk=;
-  b=YafeZsfu3scksvVW+ShfY3LtpiswYOQ7NCBro8sj3bS3fm2xRt+TBxk7
-   yzaLXjU4NbdEwkpoJVe8VULTYwo70aq9ii+swk2gAsY264Dw8kBGqvVLI
-   QmfL7oKld9cVNOXW6tJIT3ufy9m2wuZcxnD/GWYsmTgLXGwiwi0CAr/3w
-   O9xA865qY+RyIOp1LGa+qjwX6QrafCouViiR08LyYMG+6h5j23yy2ZJNE
-   DF5mZLOaXEMzUBTxs7uMUSXNRVa0jtDpRzfF1M/Jt8KkjVvWVWs2qEhg3
-   dfqftkJLpDH8b7y6f4mFRtpYZWxLIZKS0CumO2YboEKvN37AkNv6PSzZ7
-   A==;
-X-CSE-ConnectionGUID: LF7YY8r9St2I0DKzGTXtgw==
-X-CSE-MsgGUID: Th8HbgYQSTagR1DYcmzFxw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5216530"
+  bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
+  b=ausCtpRaRzvfL23lbLVO3IOe89IBm3faattTqT5rByTuyUsm41ZRoXke
+   KoCQRdN+M7924+f8GOSsVUs+Xq1kpZ9cMg56H1LWtFjRkYoQ+2ruHfPXH
+   oAjamIoMvg7o0jXb82SCdX4n7Y/d/BatLNIxrec5P2vFQn1GFAedG2g64
+   dvuGfq8AvSSa9myB3gflUZ2aLgP1aQS46tkSOS5dOXkQjno4HNk/mfD6E
+   KUcC70AWoCa5M+nwX22v8kXTjk5xpHyLvloTaOEYseW9ksg8g2v6TKE5A
+   ZGrkRbc5As1PyaRykmYufjQQ6crGq8KnJivHf5zA+9u06iBz73GPTgkQY
+   w==;
+X-CSE-ConnectionGUID: 6RgJ+6QZRxmsJBQuRgKV2A==
+X-CSE-MsgGUID: 5gVsIs3cRoKR2dzk0SwWog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5127728"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5216530"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:38:52 -0800
-X-CSE-ConnectionGUID: q2kGvon+TGiz3zAem8QY6w==
-X-CSE-MsgGUID: ta0iXOp2S4OlbMSRjIwP/Q==
+   d="scan'208";a="5127728"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:38:54 -0800
+X-CSE-ConnectionGUID: RxJ6o7OfSpKiSP3zNCYfOg==
+X-CSE-MsgGUID: TTI9Lk2WTyCRENuOOCDRpw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13622935"
+   d="scan'208";a="15427293"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 02 Dec 2026 18:38:49 -0800
+  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 18:38:48 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYwib-00000001gjl-41r5;
+	id 1xYwib-00000001gjn-4AnP;
 	Thu, 03 Dec 2026 02:38:45 +0000
-Date: Thu, 3 Dec 2026 10:38:38 +0800
+Date: Thu, 3 Dec 2026 10:38:36 +0800
 From: kernel test robot <lkp@intel.com>
-To: han.junyang@zte.com.cn, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	horms@kernel.org
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+	hyc.lee@gmail.com, liubaolin12138@163.com
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	han.junyang@zte.com.cn, ran.ming@zte.com.cn,
-	han.chengfei@zte.com.cn, zhang.yanze@zte.com.cn
-Subject: Re: [PATCH net-next v7 1/2] dinghai: add MSI-X interrupt pools
-Message-ID: <20261203103413.0xeXNirh-lkp@intel.com>
-References: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>, stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v6 2/6] ntfs: roll back the size update when the
+ attribute lookup fails
+Message-ID: <20261203102615.WgRQ2XEm-lkp@intel.com>
+References: <20261202054112.1138977-3-zenghongling@kylinos.cn>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,205 +88,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
+In-Reply-To: <20261202054112.1138977-3-zenghongling@kylinos.cn>
 
-Hi,
+Hi Hongling,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on net-next/main]
+[auto build test ERROR on next-20261130]
+[also build test ERROR on v7.4-rc5]
+[cannot apply to brauner-vfs/vfs.all linus/master v7.4-rc5 v7.4-rc4 v7.4-rc3]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/han-junyang-zte-com-cn/dinghai-add-MSI-X-interrupt-pools/20261202-232629
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261202232629423IClgIi_V1HMg3FsUgAUla%40zte.com.cn
-patch subject: [PATCH net-next v7 1/2] dinghai: add MSI-X interrupt pools
-config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261203/20261203103413.0xeXNirh-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203103413.0xeXNirh-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongling-Zeng/ntfs-roll-back-the-size-update-when-the-attribute-lookup-fails/20261202-134108
+base:   next-20261130
+patch link:    https://lore.kernel.org/r/20261202054112.1138977-3-zenghongling%40kylinos.cn
+patch subject: [PATCH v6 2/6] ntfs: roll back the size update when the attribute lookup fails
+config: s390-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203103413.0xeXNirh-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203102615.WgRQ2XEm-lkp@intel.com/
 
-All error/warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
->> drivers/net/ethernet/zte/dinghai/en_pf.c:507:10: error: use of undeclared identifier 'ZXDH_VF_ASYNC_CHANNELS_NUM'
-     507 |                 return ZXDH_VF_ASYNC_CHANNELS_NUM;
-         |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/ethernet/zte/dinghai/en_pf.c:509:9: error: use of undeclared identifier 'ZXDH_ASYNC_CHANNELS_NUM'
-     509 |         return ZXDH_ASYNC_CHANNELS_NUM;
-         |                ^~~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/ethernet/zte/dinghai/en_pf.c:514:53: error: no member named 'irq_table' in 'struct zxdh_core_dev'
-     514 |         struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-         |                                                  ~~~~~~~~  ^
->> drivers/net/ethernet/zte/dinghai/en_pf.c:517:9: error: call to undeclared function 'zxdh_irq_pool_alloc'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     517 |         pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-         |                ^
->> drivers/net/ethernet/zte/dinghai/en_pf.c:517:7: error: incompatible integer to pointer conversion assigning to 'struct zxdh_irq_pool *' from 'int' [-Wint-conversion]
-     517 |         pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-         |              ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     518 |                                    "zxdh_pf_async", ZXDH_PF_ASYNC_IRQ_MIN_COMP,
-         |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     519 |                                    ZXDH_PF_ASYNC_IRQ_MAX_COMP);
-         |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/ethernet/zte/dinghai/en_pf.c:531:3: error: call to undeclared function 'zxdh_irq_pool_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     531 |                 zxdh_irq_pool_free(pf_irq_table->async_pool);
-         |                 ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:536:44: error: no member named 'irq_table' in 'struct zxdh_core_dev'
-     536 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                                         ~~~~~~~~  ^
->> drivers/net/ethernet/zte/dinghai/en_pf.c:544:7: error: incomplete definition of type 'struct zxdh_irq_table'
-     544 |         table->priv = priv;
-         |         ~~~~~^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:536:9: note: forward declaration of 'struct zxdh_irq_table'
-     536 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                ^
->> drivers/net/ethernet/zte/dinghai/en_pf.c:547:15: error: use of undeclared identifier 'ZXDH_VF_VQS_CHANNELS_NUM'
-     547 |                 total_vec = ZXDH_VF_VQS_CHANNELS_NUM +
-         |                             ^~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:548:8: error: use of undeclared identifier 'ZXDH_VF_ASYNC_CHANNELS_NUM'
-     548 |                             ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/ethernet/zte/dinghai/en_pf.c:548:37: error: use of undeclared identifier 'ZXDH_RDMA_CHANNELS_NUM'
-     548 |                             ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-         |                                                          ^~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/ethernet/zte/dinghai/en_pf.c:550:15: error: use of undeclared identifier 'ZXDH_VQS_CHANNELS_NUM'
-     550 |                 total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-         |                             ^~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:550:39: error: use of undeclared identifier 'ZXDH_ASYNC_CHANNELS_NUM'
-     550 |                 total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-         |                                                     ^~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:551:8: error: use of undeclared identifier 'ZXDH_RDMA_CHANNELS_NUM'
-     551 |                             ZXDH_RDMA_CHANNELS_NUM;
-         |                             ^~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/ethernet/zte/dinghai/en_pf.c:534:5: warning: no previous prototype for function 'zxdh_pf_irq_table_init' [-Wmissing-prototypes]
-     534 | int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
-         |     ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:534:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     534 | int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
-         | ^
-         | static 
-   drivers/net/ethernet/zte/dinghai/en_pf.c:574:44: error: no member named 'irq_table' in 'struct zxdh_core_dev'
-     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                                         ~~~~~~~~  ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:576:11: error: incomplete definition of type 'struct zxdh_irq_table'
-     576 |         if (table->priv)
-         |             ~~~~~^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:574:9: note: forward declaration of 'struct zxdh_irq_table'
-     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:577:34: error: incomplete definition of type 'struct zxdh_irq_table'
-     577 |                 zxdh_pf_irq_pools_destroy(table->priv);
-         |                                           ~~~~~^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:574:9: note: forward declaration of 'struct zxdh_irq_table'
-     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:578:14: error: incomplete definition of type 'struct zxdh_irq_table'
-     578 |         kvfree(table->priv);
-         |                ~~~~~^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:574:9: note: forward declaration of 'struct zxdh_irq_table'
-     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:579:7: error: incomplete definition of type 'struct zxdh_irq_table'
-     579 |         table->priv = NULL;
-         |         ~~~~~^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:574:9: note: forward declaration of 'struct zxdh_irq_table'
-     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                ^
->> drivers/net/ethernet/zte/dinghai/en_pf.c:572:6: warning: no previous prototype for function 'zxdh_pf_irq_table_destroy' [-Wmissing-prototypes]
-     572 | void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-         |      ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c:572:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     572 | void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-         | ^
-         | static 
-   fatal error: too many errors emitted, stopping now [-ferror-limit=]
-   2 warnings and 20 errors generated.
+>> fs/ntfs/inode.c:4173:19: error: call to undeclared function 'ntfs_attr_set_data_size'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    4173 |                         rollback_err = ntfs_attr_set_data_size(ni,
+         |                                        ^
+   1 error generated.
 
 
-vim +/ZXDH_VF_ASYNC_CHANNELS_NUM +507 drivers/net/ethernet/zte/dinghai/en_pf.c
+vim +/ntfs_attr_set_data_size +4173 fs/ntfs/inode.c
 
-   503	
-   504	static int zxdh_pf_async_channels(struct zxdh_core_dev *zxdh_dev)
-   505	{
-   506		if (zxdh_pf_is_vf(zxdh_dev))
- > 507			return ZXDH_VF_ASYNC_CHANNELS_NUM;
-   508	
- > 509		return ZXDH_ASYNC_CHANNELS_NUM;
-   510	}
-   511	
-   512	static int zxdh_pf_irq_pools_init(struct zxdh_core_dev *zxdh_dev)
-   513	{
- > 514		struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-   515		struct zxdh_irq_pool *pool;
-   516	
- > 517		pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-   518					   "zxdh_pf_async", ZXDH_PF_ASYNC_IRQ_MIN_COMP,
-   519					   ZXDH_PF_ASYNC_IRQ_MAX_COMP);
-   520		if (IS_ERR(pool))
-   521			return PTR_ERR(pool);
-   522	
-   523		pf_irq_table->async_pool = pool;
-   524	
-   525		return 0;
-   526	}
-   527	
-   528	static void zxdh_pf_irq_pools_destroy(struct zxdh_pf_irq_table *pf_irq_table)
-   529	{
-   530		if (pf_irq_table->async_pool)
- > 531			zxdh_irq_pool_free(pf_irq_table->async_pool);
-   532	}
-   533	
- > 534	int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
-   535	{
-   536		struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-   537		struct zxdh_pf_irq_table *priv;
-   538		int vec_count;
-   539		int total_vec;
-   540	
-   541		priv = kvzalloc_obj(*priv, GFP_KERNEL);
-   542		if (!priv)
-   543			return -ENOMEM;
- > 544		table->priv = priv;
-   545	
-   546		if (zxdh_pf_is_vf(zxdh_dev))
- > 547			total_vec = ZXDH_VF_VQS_CHANNELS_NUM +
- > 548				    ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-   549		else
- > 550			total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-   551				    ZXDH_RDMA_CHANNELS_NUM;
-   552	
-   553		vec_count = pci_msix_vec_count(zxdh_dev->pdev);
-   554		if (vec_count < total_vec) {
-   555			dev_err(zxdh_dev->device,
-   556				"device provides %d MSI-X vectors, %d required\n",
-   557				vec_count, total_vec);
-   558			return vec_count < 0 ? vec_count : -ENOSPC;
-   559		}
-   560	
-   561		total_vec = pci_alloc_irq_vectors(zxdh_dev->pdev, total_vec, total_vec,
-   562						  PCI_IRQ_MSIX);
-   563		if (total_vec < 0) {
-   564			dev_err(zxdh_dev->device, "pci_alloc_irq_vectors failed: %d\n",
-   565				total_vec);
-   566			return total_vec;
-   567		}
-   568	
-   569		return zxdh_pf_irq_pools_init(zxdh_dev);
-   570	}
-   571	
- > 572	void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-   573	{
-   574		struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-   575	
-   576		if (table->priv)
-   577			zxdh_pf_irq_pools_destroy(table->priv);
-   578		kvfree(table->priv);
-   579		table->priv = NULL;
-   580		pci_free_irq_vectors(zxdh_dev->pdev);
-   581	}
-   582	
+  4146	
+  4147	/* Undo the deferred size update like ntfs_write_rollback() does. */
+  4148	static void ntfs_inode_rollback_enlarge(struct inode *vi,
+  4149			struct ntfs_inode *mrec_ni, s64 new_data_size,
+  4150			s64 old_data_size, s64 old_alloc_size)
+  4151	{
+  4152		struct ntfs_inode *ni = NTFS_I(vi);
+  4153		bool stream = ntfs_inode_is_named_stream(ni);
+  4154		unsigned long flags;
+  4155		s64 current_data_size;
+  4156		int rollback_err = 0;
+  4157	
+  4158		if (stream)
+  4159			truncate_setsize(vi, old_data_size);
+  4160	
+  4161		mutex_lock(&mrec_ni->mrec_lock);
+  4162		read_lock_irqsave(&ni->size_lock, flags);
+  4163		current_data_size = ni->data_size;
+  4164		read_unlock_irqrestore(&ni->size_lock, flags);
+  4165		if (current_data_size == new_data_size) {
+  4166			/* Free only what the write allocated. */
+  4167			s64 keep = max(old_data_size, old_alloc_size);
+  4168	
+  4169			if (ni->allocated_size > keep)
+  4170				rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
+  4171						keep);
+  4172			if (!rollback_err && ni->data_size != old_data_size)
+> 4173				rollback_err = ntfs_attr_set_data_size(ni,
+  4174						old_data_size);
+  4175		}
+  4176		mutex_unlock(&mrec_ni->mrec_lock);
+  4177		if (rollback_err) {
+  4178			/* The sizes may be inconsistent now. */
+  4179			read_lock_irqsave(&ni->size_lock, flags);
+  4180			current_data_size = ni->data_size;
+  4181			read_unlock_irqrestore(&ni->size_lock, flags);
+  4182			i_size_write(vi, current_data_size);
+  4183			NVolSetErrors(ni->vol);
+  4184			ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
+  4185					rollback_err);
+  4186		} else if (current_data_size != new_data_size) {
+  4187			/* A concurrent write took over the extension. */
+  4188			i_size_write(vi, current_data_size);
+  4189		} else if (!stream) {
+  4190			/* No folio was dropped. */
+  4191			i_size_write(vi, old_data_size);
+  4192		}
+  4193	}
+  4194	
 
 -- 
 0-DAY CI Kernel Test Service
