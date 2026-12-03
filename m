@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277122;
-	b=LT/eaad1MEM99me5j3z2uHKQ5wEBT9IZAopnJxRw5nccxxeRVg8ZSce+5443PJ8Gi+0p
-	 jxmnfdqaBEtvN1LIZflvUoyrvQs7I1E91OawJztaw16YmEBHtNczqSWzwQ2pFmnsWJrag
-	 N67mkGz7BuQlL+zid2lDXgKp+J0yptO/iVPx9oIs4qw1ZT08vFPuW7REwLmjHxnyETcLY
-	 jRhH5hvmJlQMkX0PpzjGNtXCZ+x0jFal+zuSxGh/k48ff+m5tOo6hJX+D7NsfCgAksIY8
-	 0zCqPO1TttXWRDWBfwZvJHCv0ZcKfanE502/CzvibcnGVla1Zo3FkRiu3F0kKIO33xg==
+	t=1796277863;
+	b=phXqUVISkAbQ1J7ja8pjFnt50bcg1VFjl6gabfPxpiy4rYg6mw8+tjkmdalg3Zh8XfZ6
+	 5o1H13fQqNgmOEgTN2gT2a+dfv63i5pPmEp/rTRtClnwALyuKiYaV9PTRL2BfSzxxP/Hd
+	 0mBDv9InJE3XV/3TpGtkH+vOzXERCpSpOUFLo0tgjgmoP/UjfKgd+O2feRpjgtHnxNxRQ
+	 qgqqRFxRetRNkgllPpr7D1kfyEoI3TRAEOPTTk7oTQriNncIPMdxGDRjVtAJ48ha7jaCQ
+	 u+Ias0cqGyaUws6BAl6Tj8GK9VVFqNcFcScSEnIXz3j0Icpp4A4Yoecyre7RlywWUFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277122;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
-	b=tZoXplFfRO9Vrut6N2JATsLZ2tW/VjBV8ZbQf9iL0p6ncauMlQ1oiWV3736j/+lxjxcS
-	 J75jPzDy5QuOg0lxAc+zPmSqBAko/SU8qwunUXs+QXAYZMhBc7ryRTeX4UjdTfd/Lk2sA
-	 PRg04GWUfQmqwY8ms7XckOqpXTI6QfKPlMTmIjFfpMaQeF7g3UoZaq/oqhvGWvXeF77HF
-	 SsAvKL+ZAG2lwN059F50ctT7j7Iwqe/75HzgSruXvivUKj8bf0+gHKwS2ggjqLjTS5pHC
-	 Qxl+aZA18/i+p8hNJjKH6QvCN4G4PxZVbtqKNwRGt7WMSRZGsrepoGFO4jZZuL2C77g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277863;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JRQeo2fAnVKdgy4mq9CFsx+mJy+QLFPYXJdMY12tn1Q=;
+	b=rTGYJ04htU1kwamACrFjHPRoewvmbLxxx1Q88FmLcvMY7cnSBoLpyr3hssbS2HmA7hjj
+	 ZxeVHvXbci9S9EQJGqaGgycFjwf0bEjQU1oooFGHWtdJ03SMopdhLdILCDrzr4cxYY9Co
+	 LUiOG4vYeM+obI5bSvIpOW8AY7X3XuHxtsaKx0dIgBlxoMexw/yOFEEc0K0QTl9gS1FdP
+	 w3Cnyx2tIbxe7DrGW5IoYOIv3EndDQQyYl7C8gdyBWPu0sWQigx8qxHrrQtCQwbrcOqQX
+	 NKGvgn+gZKFhA2lOOBZfiRU9SE7/Bh7Uigrx2llved1s8BOQlgr0FY3XNqXZiWl3gZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRh0lTOt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4EA606A32C;
-	Thu,  3 Dec 2026 05:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4EA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79AC5606A32C
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796277122; x=1827813122;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
-  b=P3tnIBDmS64LpiwOsr+E1TPyyLq16qenvPNCWWdwBuGcjY7ym7H2qmep
-   ajUhr7n9OqWXvJZ09+zqxqzrsx0NnLGbXhxyv3VYG90X8veCuEqNxTDas
-   +1KYBX66B5kKE/7vtTvPg92S/KfoAsfO49kob6+C+QFD1+Epb/YWrXfnC
-   uD46XeeFB90ozh/xKZlx4n5OQ41AICjNl4VSgQ72Kbk5HPa1D0BN4ri11
-   RxuDEa5sARNbJpcZ/YAyb0sgqynM+cOg55AfIXAkqHp4QUI2LbSVMumMT
-   xbklQCxUUG9036Ym6dVxJjiffYCGoyjphqw+i1FqJQ6x1PYw1FPmsGlIz
-   A==;
-X-CSE-ConnectionGUID: HiqucBYvTPOpq5VJ6xLsaQ==
-X-CSE-MsgGUID: 2ENiNLEyTfSLQ1vKr5+8RA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5126281"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5126281"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:51:57 -0800
-X-CSE-ConnectionGUID: JJ/tFzfRRayavg3o64vK1g==
-X-CSE-MsgGUID: Og8FnRNITseTdAo1xT60Ug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13704351"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 21:51:53 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYzjR-00000001h0d-3LC2;
-	Thu, 03 Dec 2026 05:51:49 +0000
-Date: Thu, 3 Dec 2026 13:51:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Shivang Upadhyay <shivangu@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-	jpoimboe@kernel.org, peterz@infradead.org, shivangu@linux.ibm.com,
-	ardb@kernel.org, will@kernel.org, sv@linux.ibm.com,
-	joe.lawrence@redhat.com, song@kernel.org, mingo@kernel.org,
-	mbenes@suse.cz
-Subject: Re: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
-Message-ID: <20261203134446.vzB3KVC8-lkp@intel.com>
-References: <20261202074059.899491-11-shivangu@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRh0lTOt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB6B1F00919
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 06:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796277863;
+	bh=JRQeo2fAnVKdgy4mq9CFsx+mJy+QLFPYXJdMY12tn1Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LRh0lTOtQIwgfczyNwec+xht6cby8+b0ri2oB38airt4MtqeX/MgUeC3NJPEFCpEx
+	 0yoxjD+HY431AYYEEweQ8HDOhmV7gdm/0A29qJTkbLG9+j95YKb0XjuzixXRRM2nE0
+	 YAzht0VHYhsksuXWfco50th+mbVLO9EihglYLzqOVv5c60pXWspBvrLWgooYqx0aRS
+	 uOgPRj/sWqgZJXn8jGP5qAmfmL9rIVhY12s5MSlRmZsc7fg6BeQjqiVz0b0E8iFAlQ
+	 IyHcttSvTRBxSRoN+ZXudHt11dYJh5o4N+zAkDb8vllemrxzkH7yuz6ngadG19NMMQ
+	 i5618HvHyukng==
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94999a08973so1265961885a.0
+        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 22:04:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHxs9DYGD0dZ35HjXA3iwdp0F22lIcH/RAlD3EugVeOLFaGoQ6YfVbJ+FRWVGCEsFTfFVVF@lists.linux.dev
+X-Gm-Message-State: APuU4Z8R0Rqra+yQl89eJOr3Av13k+JQZKuZlz3zTUYrP+v3yG2cXOcq
+	m0xRPRPFtu+SBpITpF/QIsEtqexVNbtoDq1IiluX1E8xV3H8UJMSLuMEh9K1W6/nLEg6O7PUbGl
+	DKg9Dec0S50VmIJXTyob1YZu7ij6+t08=
+X-Received: by 2002:a05:6214:84cf:b0:91c:74be:97ad with SMTP id
+ 6a1803df08f44-92134aa5b46mr712046166d6.44.1796277862448; Wed, 02 Dec 2026
+ 22:04:22 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,43 +59,38 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202074059.899491-11-shivangu@linux.ibm.com>
+References: <20261202200056.3555477-1-elkin@google.com>
+In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 3 Dec 2026 14:04:10 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4ykOo5KK0zHffUrRgXryOk3an3R8rA_ZKque4yqOOjs4Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rkGnrSQeI0ka5_mrah6n6NYs5rNbi3sTpLjlthcSHgJeXNFanOKQvPr9Y
+Message-ID: <CAGsJ_4ykOo5KK0zHffUrRgXryOk3an3R8rA_ZKque4yqOOjs4Q@mail.gmail.com>
+Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
+ and insert_pud()
+To: Elkin Cruz <elkin@google.com>
+Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Shivang,
+On Thu, Dec 3, 2026 at 4:01=E2=80=AFAM Elkin Cruz <elkin@google.com> wrote:
+>
+> insert_pmd() and insert_pud() currently check only that addr lies within
+> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+> mapping fits below vma->vm_end.
+>
+> All current in-tree callers already validate VMA end alignment/bounds,
+> so no existing user triggers this. Harden both helpers defensively by
+> requiring addr + HPAGE_PMD_SIZE <=3D vma->vm_end in insert_pmd() and
+> addr + HPAGE_PUD_SIZE <=3D vma->vm_end in insert_pud().
+>
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
 
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on powerpc/next]
-[also build test ERROR on powerpc/fixes linus/master v7.4-rc5 next-20261202]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Shivang-Upadhyay/objtool-Make-symbol-offsets-section-relative-in-linked-objects/20261202-131048
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/powerpc/linux.git next
-patch link:    https://lore.kernel.org/r/20261202074059.899491-11-shivangu%40linux.ibm.com
-patch subject: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
-config: powerpc64-randconfig-1001-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203134446.vzB3KVC8-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
->> make[4]: *** [arch/powerpc/Makefile.postlink:48: vmlinux.unstripped] Error 255 shuffle=359930169
---
->> vmlinux.unstripped: error: objtool: _etext(): can't find starting instruction
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Reviewed-by: Barry Song <baohua@kernel.org>
