@@ -1,75 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318885;
-	b=rYAySH6QsjZe5j9ruGZmzTaYJpWZlNh/zSKdrwP5eow+HQ3BdFjLfv6pM5uqZ8erpc09
-	 TqBhCDYGg+UXs6fXdJJrQ9iM5MV4/sAVc5x87S8od9heoslwU1cLSNfccytEM6UxF4+RG
-	 tzXiVxqtRyAbMnht/OAogq4hc9fhTIgs5bLGe1eHdiTZCmS2E1JSaoAFdIm5rWGgv6uv5
-	 vU1NLGx+NwtDFqjpqTQh6Fjry+Iv8Th5nUwU86J1tqzAdIUyEYTlfkKvT0XFX14SQYM4j
-	 pFlxeGPbTEqBewchwiSXxXvt7AgYFw12LY5Oxs8NwwPnCPpimKlGoMLa9Q0UybBMjBA==
+	t=1796320405;
+	b=tal92qrXxmgyVX8ymOpZRFzPQrj9JY+QxZwBGzfc7beANS8EdWX6Qa4mt//avoheVDE0
+	 sojzW6HvUlMyVHDzWvzmfOy25xPSIkLdp7v6GShorCKbbNeSsor2Zf9LUnn6NRUtndHGj
+	 HGnF7K1h2RatcUvYPnpGZj/q2/Crxoc1NHdr2RIujapqihBSwqT7WQQW6RvD6Ey2Fvx8w
+	 phcalbVk5siPD5NcxeR3+FyEjhGUIU9GVvRt95JP3RnsvbIXw8c7cTR+6HG8TAbSFCSQu
+	 Ey7EAb68QKtpTtna+2h2QR305d0zzIi7C7J6ww92ssjEOy5UQ5bw9DcKIgnHcWT8VzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=DhsKLmn7JIRmSZGErPbt64SdVu8HMEFq1iyVK7RR6wo=;
-	b=rApmaS0NVZfCkj5F21+053Bi7sIDi7EClfEwAtZ0UgeG9b093ShX6D3t4XHyLNhjelRd
-	 FeVV3fUvLnj9aQVuktpGT3l8UZb4JJCrjs8AGCKD5vbjqylsezncpIdYFdjQiE+svSvfZ
-	 tWF6yzuay897XMnWNSyj9L8EIJts0hh5dRHnB7U2VbQbLgPJsX2O7P3sWuiLI9h1HD6dU
-	 +cTz9qb5VRpHRm+qlv48FrND5/Pyb0ZWf5Pyp2IOZDTj8B+cPZdQyPjM6FX0X4aEqc9dw
-	 7NRoZJyni0VyNQuwrxNVyf4SofOURZXjp9UwVbreXgFtc3YETOhw3+pfsbNQQ3YbEMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320405;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d6IqKym1Ik/5pz/PcZkotcf/Gf5NT8I/j0rRCtCVRSM=;
+	b=A6RvXLjPhZnSP7RCB9vf5jOWGb5qD0Mkzxm1IPVmh0/b9LUTnhdpnY2uBbeF/ZYoAbEj
+	 2xh2iW44SXcM7vcfNrBmlIMZ7tuLIrH5MhBz2aIYMuvtL0uOJjX9Jjj4uWCksI5Faz+/c
+	 Rzq3Ja1NiSasarkmlv040DSB+VeSgLxZNc9Ry87MxatFEa3JKqem3BfH/NaOq9kZtTipK
+	 RdFF9vUTn01k3tzYNT5Ygv0IiWq1HIWTBYNWm258UZYej+99BDJaBZXdK+u8+OpXFtJUs
+	 ZyTLXwSOD8PdevGBeEmeO/iSw6ZB2pOkXcenqL06k0K+QF4p3UwgAd1mywjwGwmmQJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m4pZ6iHT;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp7xoX8r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C0A606A322
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C0A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E052606A32C;
+	Thu,  3 Dec 2026 17:53:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m4pZ6iHT
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869865a304so20060287eec.0
-        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:28:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318884; x=1796923684; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DhsKLmn7JIRmSZGErPbt64SdVu8HMEFq1iyVK7RR6wo=;
-        b=m4pZ6iHTRf6zbhJWqkUKgkoaMICkmeHe/GaSUxcDbGJWbiyav+KprpGY9vNy11lSRS
-         Ed4sFxGuP18v232CqVhXTRUrc29df1mQztNcu3kR1f3AakrE4ujtNTABCf/tAGOHrNxO
-         wPYU9NJ32/Hx5tNLetV13BEbvQ6NuYfW1VU9zDWazZsYMyflfveLpgqJZGF++G6BvvAq
-         fkjH7ST2T9fygK3sU1SZEtII3rH0GGvBdlhj+8HENhXeMHdIiKqQia7cj/TutkEF6P2s
-         gvmielkZIgbGw31ATDKKhG0UiRfTXoOuG4iTwsQNQcYbKFfTuCf7VbMqvgWyDNZvG7DG
-         uRNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318884; x=1796923684;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DhsKLmn7JIRmSZGErPbt64SdVu8HMEFq1iyVK7RR6wo=;
-        b=N/UjN1dApA1C02CagAzNWTNKMYzanclsH2YwDvSlxpVArVH5U+7HrnCL47seX6BejB
-         CDN70KuWN9e8o+OgpZo8Qajb01nqYlYC7NG62gug6KTiArdX/FHikuEs8RE7cQ4r4ogQ
-         juhLnFFZKE2CxrBo60QPENMqReK26yyX2z//oWQLVUFtOOu7l7NlP0qDdM4/N7D+hOD2
-         QHeNhCEUDFmbSV1amCjzqYH9QcYOznLrhqPMsWqhiYx9s1d0Tj34PoTVAel5/1Ow0f/Q
-         xAC/vHyqfeHG8x9cNhRLjzRhp5EgFxtJcq8MCGKFrKdqhN2EU+JK8lyDsX7qd//GYec3
-         ELaQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2tNbtztujV710DBzgJ4FeZGnTb0S+b2u36oxtItb3ha15V2u9ooStTfkFmysXj9KoOyTf@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Xk2u6m0w7MajChhg/9YE1yoIh3jTCNmZjjSMdDfxXbBrAUPNF
-	rtKCFbKW+vKlUFmFAoSH/RA5C8IkfJzOY7A5EltUfT1hIBfMhVd2581GPYBWktSK+QAeaYFhRyP
-	7VenHuGLEjw==
-X-Received: from dybme3.prod.google.com ([2002:a05:7301:1883:b0:381:fb4c:34e1])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d941:b0:381:3a24:1be2
- with SMTP id 5a478bee46e88-3856fd5d566mr45504725eec.13.1796318875089; Thu, 03
- Dec 2026 09:27:55 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:27:41 -0800
-In-Reply-To: <20261203172742.470932-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lp7xoX8r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5F01F00893;
+	Thu,  3 Dec 2026 17:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796320405;
+	bh=d6IqKym1Ik/5pz/PcZkotcf/Gf5NT8I/j0rRCtCVRSM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Lp7xoX8rLZeYvTXOAeFQByNfh5FEXC325stGxHw+0WFRAgN725/P96HX076I63+C6
+	 Ly524YCBRjgUt6ho99WQzwNEq2w/hG5U474N7PwcJjPfCIzFBm8YcZEe86ii1cRdm+
+	 GJAuh0Clo5omfVIurXlcBukuRXrWaIMo156lRXcva78bvq+yUH1o5VjG6kFbUZ1Ta8
+	 Dal4HUyp1ah+CmeyWhgGHUQIScafkuqJBQcJ3qr1eotZ7C2x3XG1MGvl83lZnNQTGN
+	 th9Kl/yfOPByIpkn18q1QTlDbNOMtTD/WWVMCrlIVKcrI34xo9Sa6YIx4H+Zx8Q/w6
+	 bTDO+ZhmJTZeg==
+From: Sasha Levin <sashal@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Ajay KV <ajay.k.v@intel.com>,
+	Kiran K <kiran.k@intel.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-bluetooth@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
+Date: Thu,  3 Dec 2026 12:53:22 -0500
+Message-ID: <20261203175322.4123696-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
+References: <20261203105952.3324247-1-sashal@kernel.org> <CABBYNZKQc-YzY+q+dhT4+PuN-bbFtCKObwnB=SHD0SD0dy3KhA@mail.gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,63 +67,20 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203172742.470932-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203172742.470932-3-irogers@google.com>
-Subject: [PATCH v2 2/3] drm/nouveau: Fix error cleanup in nouveau_connector_create()
- default case
-From: Ian Rogers <irogers@google.com>
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Lyude Paul <lyude.paul@maintainer.cc>, dri-devel@lists.freedesktop.org, 
-	nouveau@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-In nouveau_connector_create(), the default branch of the connector-type
-switch returns NULL without destroying nv_connector->conn or freeing
-nv_connector. Both callers (nv50_display_create() and
-nv04_display_create()) only check IS_ERR(connector) and immediately
-dereference connector on a NULL return.
+On Thu, Dec 03, 2026 at 11:16:40AM -0500, Luiz Augusto von Dentz wrote:
+>Can you give some more context so I can try enabling it in our CI to
+>avoid committing new code with this problem. (No need to respin just
+>want a lead to enable this sort of errors in our CI).
 
-Clean up nv_connector->conn and free nv_connector before returning
-ERR_PTR(-EINVAL).
+It just needs clang 23 or newer. CONFIG_WARN_CONTEXT_ANALYSIS depends on
+that and defaults to y, and drivers/bluetooth and net/bluetooth already
+have CONTEXT_ANALYSIS := y in their Makefiles. They're warnings unless
+CONFIG_WERROR is set.
 
-Found by code inspection while reviewing Clang's -Wswitch-enum warning
-in nouveau_connector_create(); Gemini helped draft the patch and commit
-message. Compile-tested on nouveau_connector.o with LLVM=1 W=1
-(-Werror); not runtime-tested on NVIDIA GPU hardware.
-
-Fixes: 8b7d92cad953 ("drm/nouveau/kms/nv50-: create connectors based on nvkm info")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-
-Notes:
-    v2:
-      - Split out from v1 patch 1/2 (Lyude Paul).
-    
-    v1: https://lore.kernel.org/r/f0db7ca640d19d1021b4031b08be426532425095.1795106937.git.irogers@google.com
-
- drivers/gpu/drm/nouveau/nouveau_connector.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
-index d71a920f0a3d..1e2ce2b46ad4 100644
---- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-@@ -1404,7 +1404,9 @@ nouveau_connector_create(struct drm_device *dev, int index)
- 		case NVIF_CONN_HDMI     : type = DCB_CONNECTOR_HDMI_0; break;
- 		default:
- 			WARN_ON(1);
--			return NULL;
-+			nvif_conn_dtor(&nv_connector->conn);
-+			kfree(nv_connector);
-+			return ERR_PTR(-EINVAL);
- 		}
- 
- 		nv_connector->type = type;
--- 
-2.56.1.911.g883d8bcb20-goog
-
+--
+Thanks,
+Sasha
