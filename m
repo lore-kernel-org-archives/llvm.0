@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318250;
-	b=v+qdMekfnNGhmuMymIrKSwjbnY7dspZVtKdccN74uL03fjjoPrqA51xoG8nF5SYd9sEq
-	 VVy4fniwnV+bK5muyHo/+QL/eaL3se3gnfEJJqe35nPZbt8A3UE1tbLboGSL6rs1UkKOw
-	 lmpCD+9V66Q3GsWU8OXXwanRLXY1EmHUuRdfRbiBSfftyNiQOD9CD4m60aqOzY56/twE8
-	 t9k9dSe21Iu/ctaLnqW3e4uQvb0RxYCnM0ATGqxW43ygPpblLhERYhkfNNeyKFYo8rX8a
-	 JZxF+MZMXzBZZffpLy0XHfKynQ9U1jX9opLfJ5MD6iT1uFuEttMaGV3yU4YdtiB/wyw==
+	t=1796318299;
+	b=rzLbfisZ9UX9YWNpkhG3+56syQm2OgGnGSC5ez2aLa1TOREneqHOyuZd0jXcOluQzZgE
+	 Rhdbw00g/7Fj5SF7m6mqakwjKzFkq3s0tKH19B2AZb82UnHVa/MjKUwWfkKlqGpFp7pJO
+	 wFxNJv7JrVMRcrYpHeQvwTH7wM2w2wDGrGa9WalMUGBw7vKWgln9oZGnvZ2X9go7AbVPV
+	 Vt7trI+DHwmFysIm0z0jOqtE4kW/QQvpKm0KyooXyuMdse6VpBBQypBeHPj8xfuJdZvN7
+	 ZN2RUfU1GmHlvKLNHu8NQTZQd7JHA0XeBaAxSsj8/p7fw67Q29nggyi+I8WU8EjMTgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318299;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
-	b=p21ZYjK2Hv1oig5BgEvrFKGrwrHicGHNEPq2/xOhKNKsWsYLdKizSlPStgKtwLWCfdjn
-	 zQpFLqukwHf28qy/PJ3sYlDlDLariusth380iGbZ/txWGNsct221jdjrZYQRIYHtdQ0p8
-	 n42Ks0OllN/M2WIz4vjYjf9LEghykTP8xyWR3Sai7fgywwqm3VZ3LmdepzkpuGoNB/LDF
-	 bvflY4u66BlO7M5oSEPaUikfaM3aX4ByrBvlgXbCvXnzEZAhUAMzPRPtWya4l8cHIwe3k
-	 fR525GbpDNj6GCvwjmbR9BfBNWKvs9epUufEHVn2nAwqNJBC6UyYAM/Vm1XPrLZKPgg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=5jiY+7w60m+nGldehBo4g96lLI9D0jR7Z2fa4eOnF7k=;
+	b=EfWfG1QpQnVuy0jMG5Utok6jU4ktZlN/fsC4D6MeNfnY5cB4Q/iF86WQyAP3+/OtP03u
+	 9khiqxa04v9NQCgfLWgyxnMcfBWhNTSxbK8/hibkr7CKkyR98545udZWEslnKNKcSi+TS
+	 VArfPvEixvFVUBBKo4esC36Eka/Tl4Nja7ep/7HjH4PTipHi37AnDH/SDSFajtTFvFFEj
+	 Biq5sVPmt7NMIhvrEkzRZTXGpEwXY3zX+gkmy9hX9reQH2BqxIDWPI8h3bKcgNKVMnmjP
+	 Fq97u2rJjoidxTAmbEyLQw75AvQzBZ4kDpw8mZF4biSTxRp0ZxEywt6Y6rh/xy79wAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="e3NQgXa/";
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CKGFZhpA;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56ED1606A686
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56ED1606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5576606A337
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5576606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e3NQgXa/
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71ad7f06ab4so14472355eaf.1
-        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:17:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CKGFZhpA
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f27b91so3725c88.1
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:18:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318249; x=1796923049; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
-        b=e3NQgXa/zlx7DZKKsPQo7qfENWct2BUanRjKdzj7J8EYsqtPSIxaWotQWUZaTVXEwU
-         sG1WwTBGhQCMi6kl1Dm0kTsrc30xG6TpjcPEroiOIA4Y0PiMBo24wO/uvHojTjGW8OJm
-         86Yd9Ci6quSow5eHlgg7/DDW/wwKxFA17CRCClmhxftDLq2FkLi3yk2lbGVa6/dtZhDs
-         9NcSl4RJGX9n03PEmF9GqEg6HgVKdAdDq/3nkgYZuYxsCjfhtgPe9D2/E0/ti937k5OV
-         QvRwFIZr8XGmhU58TWurELVbY+o4NJ6B/o8gK/RUKrjG+2Yq0WCdy//i9hOFHHYxbCoq
-         t7TQ==
+        d=google.com; s=20260707; t=1796318297; x=1796923097; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5jiY+7w60m+nGldehBo4g96lLI9D0jR7Z2fa4eOnF7k=;
+        b=CKGFZhpAYSd8VUOkRoYmVAVUKfjiVnlp4eNDGS9wNLyZ5nUb4vnrAqqVc5TmbNyloU
+         XNjrF/qXT+vhVzdZmmb+yVZHbi210kJm/ITaTs808oCUl8DAiRlEXCZO06PVBtJyziZU
+         sCdfKxhFJQuG7J0+vc05AgU8rvMRe1HaEZ5qjXn5jW6R50se4S1g2pMfmpuy6jqnJxA9
+         pvclVX6SnQA3eVAcSO7cOr6o85G4RkrmUUPsqm0rJy9u83JRaY0mFbYjx0lThTFg24Zl
+         Ap4udGxnTgd4u2AYV2W4QLUu62SMdJvZWc2j0TEswu6vn+P39AqW/We6V7eDztIKXSqx
+         zSHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318249; x=1796923049;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
-        b=aRwKs8uSJI9xBViXmrSRSVUrAQNO8EIPALNaLHiyOREElFUP4CG6MXvY2g3bAmU2hf
-         iMkrVmzXKoVWxFHQMudKHObpu10OfJ3zIgeMN0QW9y4A2GXYrzw+Nwl38ndQrMy3YjRy
-         2c94lmG0PB85zeKKPwTtfKzf499myixDsTNp/xL8PwJGJ+Wf4AMeUAnWlTQ1I4idn4E5
-         YHMIw6RWi0JcIfl/EBUtOgdf4EALxNYZAAxs42lk2fJhVlwRtvJh9aWufEfHRhpH8tXz
-         tMXWd+KUgpMB/8vgY+azHyyaTtY+6FzovSWtT2brIKUZQiT+gRHfU2CwGGa2khCDwVQ9
-         yOLw==
-X-Forwarded-Encrypted: i=1; AL+hErHrBbXg/UJd8v3rBbJaTV+698f2ZxPkeXF0vDUayepvmY3nw94oUmvOf/y26Yy36gZW+sHy@lists.linux.dev
-X-Gm-Message-State: APuU4Z/TDHKSjMWOzJ/euW0abuIoSU6SnWNqVr0VczEmVOT60GMC5RJS
-	wf1nV5CZYYHLr3B5J2T67O5C68EkHHKIGxcdeV1L/MCV6+nqLKo0Rrv/hMiAlQKIHC1kzlxWqN6
-	jIAMA8nxTvw==
-X-Received: from otbek7.prod.google.com ([2002:a05:6830:7107:b0:826:a87e:af1b])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:441a:b0:71a:f498:3048
- with SMTP id 006d021491bc7-71b394384c4mr34060941eaf.25.1796318249042; Thu, 03
- Dec 2026 09:17:29 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:16:41 -0800
-In-Reply-To: <20261203171642.440891-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796318297; x=1796923097;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5jiY+7w60m+nGldehBo4g96lLI9D0jR7Z2fa4eOnF7k=;
+        b=X6HmUfvfv3XKLq8JLZsAm3c3bEFRphkeiUJIgMcVio2AEVXa1qsu9EtZ3h9FJP1o8U
+         8AEmSnfvqK/RmQcbkJO39KHWYuoyTia7ulEuoCibvxVMB46aZ9DU9ctr3xwT6Xzjpees
+         hrzpCi/68DYguwWenLVP/g/rGsXT00L4rQtr43bSCbYvGQAhtg/0mMT8rndtemQrNeRI
+         VCUx78veBtYpP86nheZQvY7BOGMTtFVBvzgIMUdSmAQQuvHFDQZJld2GVso5GwboTPQk
+         p5CWoZs1HhtAZSnR8EUS/kRtlnx3J8vEZQnmW5L3JAfgLOhxTBFsge11st2TJ+ETwofm
+         +kzw==
+X-Forwarded-Encrypted: i=1; AL+hErFrM0d+E6uneGts6GpxRSdf0L6+db1y1wdYV4QE2uC0HmdWqcwZWaO6cpYw1FNhEBQUQMAl@lists.linux.dev
+X-Gm-Message-State: APuU4Z9uh3UGmS55UeFHS9tIFQSTKMLgh68kbts8gswv7Km5dRAVROo8
+	emH8Dgp44vua1hxtwfMueDK99iRXw+e+R6EWGbdhT+xeoZUyrQr0vxLrf0Y2oaFmCWCcbWIGx5P
+	mDF1oU+7B9Q==
+X-Received: from dldz8-n2.prod.google.com ([2002:a05:701b:4188:20b0:19b:2ad6:6374])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:e80a:b0:1b5:4b48:b9fb
+ with SMTP id a92af1059eb24-1b5567c0ea6mr44789602c88.5.1796318295800; Thu, 03
+ Dec 2026 09:18:15 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:17:29 -0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,101 +76,63 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261203171642.440891-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171642.440891-3-irogers@google.com>
-Subject: [PATCH 2/2] PCI: endpoint: Set .owner = THIS_MODULE in remaining pci_epc_ops
+Message-ID: <20261203171729.442393-1-irogers@google.com>
+Subject: [PATCH] tty: sysrq: Fix missing SYSRQ_ENABLE_DUMP mask on 'q' and 'd' keys
 From: Ian Rogers <irogers@google.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	"=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=" <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: Rob Herring <robh@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-pci@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, Jingoo Han <jingoohan1@gmail.com>, 
-	Marek Vasut <marek.vasut+renesas@mailbox.org>, 
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-pcie-designware-ep, pcie-rcar-ep, and pcie-rockchip-ep are currently
-bool Kconfig options (where THIS_MODULE is NULL), so omitting .owner in
-their struct pci_epc_ops definitions does not affect runtime module
-reference counting today.
+Both sysrq_show_timers_op ('q', show-all-timers) and sysrq_showlocks_op
+('d', show-all-locks) are diagnostic dump operations, just like 'l',
+'p', 't', 'w', 'm', and 'z', which all set SYSRQ_ENABLE_DUMP (0x8).
 
-Initialize .owner = THIS_MODULE in all three for consistency across all
-struct pci_epc_ops definitions and to prepare for annotating
-pci_epc_ops::owner with Clang's require_explicit_initialization
-attribute.
+Because .enable_mask was omitted in sysrq_show_timers_op and
+sysrq_showlocks_op, it defaulted to 0. When /proc/sys/kernel/sysrq is
+configured with a bitmask (> 1) such as 0x8 (SYSRQ_ENABLE_DUMP),
+sysrq_on_mask(0) evaluates (sysrq_enabled & 0) == 0, preventing 'q' and
+'d' from working via SysRq key combinations unless all SysRq functions
+are unconditionally enabled (sysrq == 1).
 
+Found with Clang's require_explicit_initialization attribute on
+struct sysrq_key_op.
+
+Fixes: 88ad0bf68905 ("[PATCH] Add SysRq-Q to print timer_list debug info")
+Fixes: de5097c2e73f ("[PATCH] mutex subsystem, more debugging code")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/pci/controller/dwc/pcie-designware-ep.c | 2 ++
- drivers/pci/controller/pcie-rcar-ep.c           | 2 ++
- drivers/pci/controller/pcie-rockchip-ep.c       | 2 ++
- 3 files changed, 6 insertions(+)
+Note: Found using Clang's require_explicit_initialization attribute;
+an AI coding assistant helped audit call sites, verify Fixes commits,
+and draft the changelog.
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
-index e6060bb0bbbd..d5223597b5c9 100644
---- a/drivers/pci/controller/dwc/pcie-designware-ep.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-ep.c
-@@ -8,6 +8,7 @@
- 
- #include <linux/align.h>
- #include <linux/bitfield.h>
-+#include <linux/module.h>
- #include <linux/of.h>
- #include <linux/overflow.h>
- #include <linux/platform_device.h>
-@@ -949,6 +950,7 @@ static const struct pci_epc_ops epc_ops = {
- 	.get_features		= dw_pcie_ep_get_features,
- 	.get_aux_resources_count	= dw_pcie_ep_get_aux_resources_count,
- 	.get_aux_resources	= dw_pcie_ep_get_aux_resources,
-+	.owner			= THIS_MODULE,
+ drivers/tty/sysrq.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+index f4571d05b496..068fea418af5 100644
+--- a/drivers/tty/sysrq.c
++++ b/drivers/tty/sysrq.c
+@@ -195,6 +195,7 @@ static const struct sysrq_key_op sysrq_show_timers_op = {
+ 	.handler	= sysrq_handle_show_timers,
+ 	.help_msg	= "show-all-timers(q)",
+ 	.action_msg	= "Show clockevent devices & pending hrtimers (no others)",
++	.enable_mask	= SYSRQ_ENABLE_DUMP,
  };
  
- /**
-diff --git a/drivers/pci/controller/pcie-rcar-ep.c b/drivers/pci/controller/pcie-rcar-ep.c
-index e33c66caa1a6..b9df4699178c 100644
---- a/drivers/pci/controller/pcie-rcar-ep.c
-+++ b/drivers/pci/controller/pcie-rcar-ep.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/delay.h>
-+#include <linux/module.h>
- #include <linux/of_address.h>
- #include <linux/of_platform.h>
- #include <linux/pci.h>
-@@ -463,6 +464,7 @@ static const struct pci_epc_ops rcar_pcie_epc_ops = {
- 	.start		= rcar_pcie_ep_start,
- 	.stop		= rcar_pcie_ep_stop,
- 	.get_features	= rcar_pcie_ep_get_features,
-+	.owner		= THIS_MODULE,
+ static void sysrq_handle_mountro(u8 key)
+@@ -218,6 +219,7 @@ static const struct sysrq_key_op sysrq_showlocks_op = {
+ 	.handler	= sysrq_handle_showlocks,
+ 	.help_msg	= "show-all-locks(d)",
+ 	.action_msg	= "Show Locks Held",
++	.enable_mask	= SYSRQ_ENABLE_DUMP,
  };
- 
- static const struct of_device_id rcar_pcie_ep_of_match[] = {
-diff --git a/drivers/pci/controller/pcie-rockchip-ep.c b/drivers/pci/controller/pcie-rockchip-ep.c
-index a20536d50c9c..4a6c9dfeab83 100644
---- a/drivers/pci/controller/pcie-rockchip-ep.c
-+++ b/drivers/pci/controller/pcie-rockchip-ep.c
-@@ -14,6 +14,7 @@
- #include <linux/iopoll.h>
- #include <linux/kernel.h>
- #include <linux/irq.h>
-+#include <linux/module.h>
- #include <linux/of.h>
- #include <linux/pci-epc.h>
- #include <linux/platform_device.h>
-@@ -704,6 +705,7 @@ static const struct pci_epc_ops rockchip_pcie_epc_ops = {
- 	.start		= rockchip_pcie_ep_start,
- 	.stop		= rockchip_pcie_ep_stop,
- 	.get_features	= rockchip_pcie_ep_get_features,
-+	.owner		= THIS_MODULE,
- };
- 
- static int rockchip_pcie_ep_get_resources(struct rockchip_pcie *rockchip,
+ #else
+ #define sysrq_showlocks_op (*(const struct sysrq_key_op *)NULL)
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.56.1.839.g22a8290db9-goog
 
