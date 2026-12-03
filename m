@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318105;
-	b=ceTDPP4eGJG2yrISm7HQbNjEXh0kjcS8D8y3izHDNf595eApw70VEP5rYMWI/RXIzXtU
-	 szWRc/9IEYsUzhTO/VHPvG0IEJd+bGyOabKn7EssStAZm4FoKdUhKy8RGlQ/jUaLjGwk3
-	 DULvuNVzDAutDrO1hQi3PdpptToA0Gm1DQXUX7XvAJ9Mn/tKsizroevbX4uuiUDT81dV2
-	 R2L1mgwgkzEyDuESeDtgI1l3nyWPQbvHW48LzIhiMO6DCbOSZuCxrOiVUlXglzuljnGMH
-	 Rgth8zzukBz44BWYNN3BS+0S8DBjO2wlY4O32qggf7I+AXAtVh9uoqCEgDsvYIA9EtQ==
+	t=1796318149;
+	b=c1VoHsWz96cKqe+R9LsJRWcuBbag+n6+Rr4wBpIruKRD70RnnmH6EOnPFsgOJLAb+9X2
+	 NsaQ/XPPj9FpOiQxJ5lZQ74Hd8oKMbaSZHb1G4HsSaZf9C4iPwnZEj4LztG1mPvB7dZWU
+	 S69//q6tWpTSakQRgyxXCWmsiLgfyhlaiWDnbpquLGpHkg+SRZKctjHCbOpQOCBa7shyn
+	 iS9VmFZ1/mj2QL/Ols7XO80E/zAiRQta7iTAmMiiD8Z+oP8vY02Xw3ViDniiCFV4c6kjK
+	 JYR6PA/8fF/6ULJ1kn5nl3c1ZzeuwkO1F/1m05Z6MJ/IzbvgIl70lQigDzr7aIt7RvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318149;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
-	b=yXtCXFknJ8E3QeyfeJC/kk1kI86D3trnqCeA38vKCZT3Ab4350o26xqe3jGC2aJ1TRHM
-	 XdceO63vIMPgPPX3+/rgPgzofEoFmGzboS1aLZpf/JXHOYnMsxuItx4PUIX3KpaL6CgU/
-	 yfKvsLZkeRtPWQaDWLeyntFAlaKd2SnH0TPXgNKlb03hLynMy/YimJEsW4jK0Vbg0WLXd
-	 6oziDoVqNUkvbViVack8baiC+pTSpojdAD59vWPSg46uLwB3vRivfq6DxW/UcTjL4bzVF
-	 Al6dPCS64yEpEuKWXbqlTi+AylDGp/mNK581oRfgb3JflB63+v8qqP9VddECWZb/6nQ==
+	bh=w45c5m7XJ9W4DMhvMTlc/pibphl4+SBryw8cOxtMD5w=;
+	b=saee3teK2txtUdL8hl9Hd2lqFY7X1n2dA/FKUfsP3VNHFOVC2erFRvDkEFHXes0GS0JA
+	 dLPi/52GHAUle7k6LFfIdXaBA2l3WbSmOCG7SCO2zSxtHVu8LpSj7nQ5kql8sFoMzpOnX
+	 uw7AKQqLVkMW+F/doGLV6UTxtcPoR1Gm4uQVdsK9mFH7+NIQzIwG38+k5FZKq1dFZKZW7
+	 +YPdBn3SzCRvR9CMMDRBlKiaOrjPQcRxmPV72PJ0NJs7ydmq5F8vCsQbc40b5PbCFJhcp
+	 j7IH7qR7wC0W9nwdkbep5vfSy8YsjMqsI7M49zLVvZ7j6Tg59mtKTyNUhqxJ6LPTgWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eo3CgFBg;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JrnM3Kkd;
 	arc=none smtp.remote-ip=74.125.82.197
 Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96823606A32C
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96823606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2EA606A32C
+	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 17:15:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2EA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eo3CgFBg
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so21785430eec.1
-        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:15:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JrnM3Kkd
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386c3309469so13048185eec.0
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 09:15:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318104; x=1796922904; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796318147; x=1796922947; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
-        b=eo3CgFBgiIfbsSAlI0Hw72DMwCxq9zm2YN7d/IQK6ncWye+H1x9mAsB+uFz8rBMzNK
-         rWP9qaCut+zHUFlDmNT5K0W3hMSgZMPj043wwmsxtP8rWduY9ub1bcNlzJQ+U0OQn53H
-         pq9K+IoFZIGBk9f27HsR71mRu+zYUN4EKpxBtfPyO72n3CzKIqGTJrd3qkyzx8SMM5rM
-         eRs1PEZD1Qt7iMjL1yhcE+gngBnmylx2rvVJn9v6q9Yt2f0Eh7uTulMBLuPg2A6I8vkZ
-         AHNa7j9KL8ItkcoA7XqP6Y9/XINXczq8pO7BqJ5xc1jWAuGGDdRkHRmFT84IJsb6riKE
-         JNiw==
+        bh=w45c5m7XJ9W4DMhvMTlc/pibphl4+SBryw8cOxtMD5w=;
+        b=JrnM3KkdRmcsX7AL+wtkVXtKGDqD/cTY2OmheKLfRAFph1pmKgqBm7HSwCbB8lN8m4
+         +fWKq7Yhq/rUoyYb9Ncv8mIg+V4VnkLrzb6FV01qxnyIg4525uE7OXpxJS16ekLaQjgY
+         qGFzTS1TlMX/elNKfyaqoPmM2cZRUm8EstsMWzr71mMfEGf1epLMsg8OblCIMtcGqwFf
+         3h0DeME9v/rQQxIvUh2YyzHQo8uhQJnUupt4SXaekclLlHM2rpnLdPxA/b40x3WXdhHu
+         uDDh34Kzs5MMSEQ8xrruvjGlPymA5SOgl7K1sWIlb7aDcl+ItbjF9oyqv0lSOepYTSAU
+         GpFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318104; x=1796922904;
+        d=1e100.net; s=20260707; t=1796318147; x=1796922947;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
-        b=YmGg9Vd6xtk2OAm5WZXmn1hqb2uLGbKfXAI4tY+BkAVIM0wQ4eqmJS3DXImu6JXuHA
-         cmmc7tb4If3juXxTk0lgr7DADl8Gs4UNyErakt1W8ri3s3ukui/rVX1h6SV3+lFQ6dR3
-         ZhFZ/HOuJNoK402Mu/G6VFEXSvv6TCeP57rtsEFTdwVDpn6M9tnu+p15vo4wv2flb/n+
-         lXJhYnAgdVhMbIfQbj3671GVzMy/aRC2PMe2fxaTOH8ZbvnKWc90o/8BNCwairpgHB4/
-         kbi6BLC/KIq7xEfyGmFLZWLCqtHacG1feuyqZD95/5PqQ4BoJHv05oNpngfY1ujyMWKx
-         PJog==
-X-Forwarded-Encrypted: i=1; AL+hErFNg2wZQWM1Cgl2hRHLjGUaIQ1lx+VDmvETP8OoNImYRQj580a5boldt3yC4a6kMRGGiEAX@lists.linux.dev
-X-Gm-Message-State: APuU4Z+UcBbXfEFujkMtT07vxIVrtVwl82QL77wS2x+pp4Zn8bUudp2O
-	0CTaMw6/L46B5/IOwMCtq5k7LqoGc6uaBUTdjIUQxBwg3hTLP7/yO0dwjSnpXYzrCMDc6lZp4qU
-	6CrvN9FdbqA==
-X-Received: from dlgw19-n1.prod.google.com ([2002:a05:701a:cc93:10b0:1b5:7477:ff02])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2214:b0:1b5:cae0:473c
- with SMTP id a92af1059eb24-1b5cae047bfmr3375472c88.33.1796318103441; Thu, 03
- Dec 2026 09:15:03 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:14:04 -0800
+        bh=w45c5m7XJ9W4DMhvMTlc/pibphl4+SBryw8cOxtMD5w=;
+        b=DzuQ34LG8WC0zDS89hE0YvXh7iKolE/BvMNMD8byNwADaA+nDCj6zOYO4NICzfdJZN
+         I+ErLEMo6x9WFdHr3xzppwxqZ81N01bQfXvTbY/oiScrOURqXD9gh+zZS+sOkwM3SqPf
+         CB1u0ZNaRVFajyOl0NbFcW0Xh+EmhGGLs8NNDxdM0XpOW+OYbKvG71/mCWYkoVMifjYF
+         b56A+lohJuV0ta7RvIMhvCj8re05YDjp4g+jCuuQoAFhTvTSiNa9lov0csi27asLsu9S
+         szUiSMDrFU6LfEQVK5XGpokXuIk0wRTe2bNWXkdlsc3L4dKCuCoaDldkybheZ3dy92L/
+         x4XQ==
+X-Forwarded-Encrypted: i=1; AL+hErHnsVPQDnK6ZloUgjpKtRTLqUPN8QBtj81CYrJX5jbDYhqylzDiEKKEw+exlAC5gEoRi5VM@lists.linux.dev
+X-Gm-Message-State: APuU4Z+W6M/8CsM/4BWTdQAYVOWI/lREpp9kc5bYcq7tP0R2OQ6Vjqxa
+	gXvAfPVYhVboDZiIYuLgrmK30gYBTUy6/J9FKcBNTUmoyqleMPaELRk15pMl+vndvsZAi2z/+zD
+	YEr0GXt/9QQ==
+X-Received: from dycnr11-n2.prod.google.com ([2002:a05:7300:e9cb:20b0:387:46b7:3e71])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6908:b0:382:f0d4:1e77
+ with SMTP id 5a478bee46e88-38571219f03mr43062138eec.36.1796318147079; Thu, 03
+ Dec 2026 09:15:47 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:03 -0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,46 +77,50 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171404.435213-1-irogers@google.com>
-Subject: [PATCH] swim3: Set .owner = THIS_MODULE in floppy_fops
+Message-ID: <20261203171504.437153-1-irogers@google.com>
+Subject: [PATCH] drm/rockchip: dsi: Set .owner = THIS_MODULE in dw_mipi_dsi_dphy_ops
 From: Ian Rogers <irogers@google.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Finn Thain <fthain@linux-m68k.org>, Nathan Chancellor <nathan@kernel.org>, linux-block@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+To: Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Nathan Chancellor <nathan@kernel.org>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-bdev_open() calls try_module_get(disk->fops->owner) and bdev_release()
-calls module_put(disk->fops->owner). swim3 can be built as a module
-(CONFIG_MAC_FLOPPY), though it currently lacks a module_exit() handler.
+phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+the PHY provider module while the PHY is in use, and of_phy_put() calls
+module_put(phy->ops->owner). When CONFIG_DRM_ROCKCHIP=m and
+CONFIG_ROCKCHIP_DW_MIPI_DSI=y, dw-mipi-dsi-rockchip.o is linked into
+rockchipdrm.ko, so omitting .owner leaves phy->ops->owner NULL and does
+not pin the module when used as a standalone D-PHY provider.
 
-Set .owner = THIS_MODULE in floppy_fops for consistency with other
-block_device_operations definitions and to prepare for annotating
-struct block_device_operations::owner with Clang's
+Set .owner = THIS_MODULE in dw_mipi_dsi_dphy_ops, found with Clang's
 require_explicit_initialization attribute.
 
+Fixes: 71f68fe7f121 ("drm/rockchip: dsi: add ability to work as a phy instead of full dsi")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Note: Found using Clang's require_explicit_initialization attribute;
 an AI coding assistant helped audit call sites, verify Fixes commits,
 and draft the changelog.
 
- drivers/block/swim3.c | 1 +
+ drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/block/swim3.c b/drivers/block/swim3.c
-index a03de4c4d35f..898a5e642c80 100644
---- a/drivers/block/swim3.c
-+++ b/drivers/block/swim3.c
-@@ -1068,6 +1068,7 @@ static int floppy_revalidate(struct gendisk *disk)
- }
- 
- static const struct block_device_operations floppy_fops = {
+diff --git a/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c b/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c
+index 30d6f83cd5da..d0e2c8338d87 100644
+--- a/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw-mipi-dsi-rockchip.c
+@@ -1366,6 +1366,7 @@ static const struct phy_ops dw_mipi_dsi_dphy_ops = {
+ 	.power_off	= dw_mipi_dsi_dphy_power_off,
+ 	.init		= dw_mipi_dsi_dphy_init,
+ 	.exit		= dw_mipi_dsi_dphy_exit,
 +	.owner		= THIS_MODULE,
- 	.open		= floppy_unlocked_open,
- 	.release	= floppy_release,
- 	.ioctl		= floppy_ioctl,
+ };
+ 
+ static int __maybe_unused dw_mipi_dsi_rockchip_resume(struct device *dev)
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
