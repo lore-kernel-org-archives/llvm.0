@@ -1,82 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265535;
-	b=LBHt1X8lOns55+nEkCwiNq/s0kDvTrmoHdMYd3lb2aR4ivsfliC7JeE+h0KDjHvjlseu
-	 wxYM9NRoL58kHb5VZWccPHUFB72VIcq4nzwObBkdbnFj9VLXD3nG4W6aJOm0C6QQ4gga7
-	 oF9BNoTN+fV+2ClRAvOeJA2mBeryFGgUF9hc7lkAVo+GPhWbswslzekEr0H/zg/mzl/gj
-	 j1B9i+V7T5LKVJG78gMp8pb91hw6D1qkY9IiYTwWh/dqECuWn4wiW5aAeiP2VQpy5GiMJ
-	 QEBA25QgGvyXP62ru4hKcMWXyXf6/Eh8tom6AygE+/QGWP7zt5ruxs1Lw1DnQGjvHMg==
+	t=1796265669;
+	b=TMVd40+KeqKxIF+f+q/AlkFed+N414CQ5fpfH2pWPC3eC1eszJ6Pzi+YakHcTJ8w5IGz
+	 KPRHtkQ7S1zPqQzLpoTe0hqFfQNOUKVBfqFADmEPHnhdhYvwDbj8FkvTp1gHfFHsBtdhd
+	 aqX4F/1ZWEaRIWIgy/tTiTd/m17bW9oZvta9tv84qIMfj8mSWCC9TLJCep3kVuI3QqxzR
+	 a8KHhTtX5L50HYayEDatlbsBgQXYS+mK1NcXv26jZy3EsIvAW7Jgy9EW8D+96pwhYRoBV
+	 n2PXT6Dz3tjvMbA8OUzGogLgEDHuoITxnIjTDKb3o0rG5bi18yHb0zQXQV0nGNeNFnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265669;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
-	b=hOu8MJijN6CZNtGCn/KoWC4mBM+0iunEdDGvkiV3o/QwGtmktZ5dyFctl6gpijNuKZHc
-	 KDpWEhUbEGpyNnphzbQW29X2xuQ0tkPugxPrsliG9t5lPXxVrz4r/c3IdTK7CALEtjQ73
-	 rY+c34B8+1qTDVPJarbmI8YEFHj5BlW/glYF1qARh/kV9c9s2J9seFtNZ3pZytRyNq9SY
-	 UUCXOMvRdU4T9L8p5mfCjTeqig+dSDLvn77wtndlmK5WpQMwPV+hUMR0Of+ZMF0hw3J4Q
-	 9X/q1ooyQjDVYNIzSBdGi2IDl3zIWDo8bWI1mWzdgigT6lDAo2HPBWlUnAUY5wAa72w==
+	bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
+	b=JjILjDgM0sIea5YX/Ngr6e0j/4iwIm5U1RM+25PGBpneQ+qc7lbVMN8HJ8sJVrpc7ObK
+	 5fmxc3IP1a41RU46ZTcJutyKRJ2CWKw/+y9LRdpBBnRVtyHVebSY4HUPLsaPEQ41+1ifB
+	 NYtun2tlnFNq/N7lfXCuiUsnz0YfviTYN8yb/miy3+9e/f7gAy256iNrOkXkGXSHD7aHb
+	 1Mu8xlfsc0uzfx+RRHPOqt6pJA4QlAsQ+wcXoN5L4fhrlSDgCw/XxzVzII2HigT0cJAEI
+	 LOyl5jNQ+rKMn8uoFXEL6+YOycDiB4UUV09GOFNArKgwfinIuh4HxIFyjyijYAsXGcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkaV5uhn;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89895606A332;
-	Thu,  3 Dec 2026 02:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89895606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8735606A32C;
+	Thu,  3 Dec 2026 02:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8735606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ausCtpRa
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkaV5uhn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796265535; x=1827801535;
+  t=1796265668; x=1827801668;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=6KPaFzsox2Pp3ln3O6EyhVeEFz4O9JlwcuzBMSHMJ0c=;
-  b=ausCtpRaRzvfL23lbLVO3IOe89IBm3faattTqT5rByTuyUsm41ZRoXke
-   KoCQRdN+M7924+f8GOSsVUs+Xq1kpZ9cMg56H1LWtFjRkYoQ+2ruHfPXH
-   oAjamIoMvg7o0jXb82SCdX4n7Y/d/BatLNIxrec5P2vFQn1GFAedG2g64
-   dvuGfq8AvSSa9myB3gflUZ2aLgP1aQS46tkSOS5dOXkQjno4HNk/mfD6E
-   KUcC70AWoCa5M+nwX22v8kXTjk5xpHyLvloTaOEYseW9ksg8g2v6TKE5A
-   ZGrkRbc5As1PyaRykmYufjQQ6crGq8KnJivHf5zA+9u06iBz73GPTgkQY
-   w==;
-X-CSE-ConnectionGUID: 6RgJ+6QZRxmsJBQuRgKV2A==
-X-CSE-MsgGUID: 5gVsIs3cRoKR2dzk0SwWog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5127728"
+  bh=LAliKIqrfFC1wyTp/8YEn1PZ0A1ZkBPr1FVAzPaVjLo=;
+  b=dkaV5uhnDvQKLNeubjX+lVtDw1aSNc4hqrg6n7JN1+sMMw4mP6fBfgqm
+   XxQJqLDlaZXPt6ZwN42Vy8LbFf3RAG2IcDCG5vslXtitSK5XiQlhLwuuV
+   T94owZlhFuO7NxpMI6s1cBR4Mq02nppi9MQUhRNwSeueUHYGZkFCFPsMv
+   RZlwDpQKI8IiiYcVr2PX7wtbzcJcDIiz9uKX55TxJc6qzF+naWDXGvLJv
+   Hj8NFksv9n9xO/nGKUVPT/kwv1wGgFI95ql5N+ZcvW6gQt4F6OJTgyFU2
+   1ax2aalMiBl6UNRx8qknQSR0VayV60abp10A9utpV2QCUyvpvi37xD/nM
+   Q==;
+X-CSE-ConnectionGUID: KEDiyxHzSy2Z8AM6ZzCcLw==
+X-CSE-MsgGUID: nvCdQAweSoCzNN43w/19DA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5058522"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5127728"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:38:54 -0800
-X-CSE-ConnectionGUID: RxJ6o7OfSpKiSP3zNCYfOg==
-X-CSE-MsgGUID: TTI9Lk2WTyCRENuOOCDRpw==
+   d="scan'208";a="5058522"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:41:07 -0800
+X-CSE-ConnectionGUID: NKOox1LwQQK9nV1F48eGdA==
+X-CSE-MsgGUID: WIUQRO72Qj2SPqphQkF6Tg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="15427293"
+   d="scan'208";a="13511327"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 02 Dec 2026 18:38:48 -0800
+  by orviesa004.jf.intel.com with ESMTP; 02 Dec 2026 18:41:04 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYwib-00000001gjn-4AnP;
-	Thu, 03 Dec 2026 02:38:45 +0000
-Date: Thu, 3 Dec 2026 10:38:36 +0800
+	id 1xYwkn-00000001gkz-3Bmz;
+	Thu, 03 Dec 2026 02:41:01 +0000
+Date: Thu, 3 Dec 2026 10:40:51 +0800
 From: kernel test robot <lkp@intel.com>
-To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
-	hyc.lee@gmail.com, liubaolin12138@163.com
+To: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>, stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v6 2/6] ntfs: roll back the size update when the
- attribute lookup fails
-Message-ID: <20261203102615.WgRQ2XEm-lkp@intel.com>
-References: <20261202054112.1138977-3-zenghongling@kylinos.cn>
+	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+	quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+	jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+	Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: Re: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on
+ WCN6750/6855/7850/QCC2072
+Message-ID: <20261203103436.SmEVip6z-lkp@intel.com>
+References: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,91 +93,158 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202054112.1138977-3-zenghongling@kylinos.cn>
+In-Reply-To: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
 
-Hi Hongling,
+Hi Shuai,
 
 kernel test robot noticed the following build errors:
 
-[auto build test ERROR on next-20261130]
-[also build test ERROR on v7.4-rc5]
-[cannot apply to brauner-vfs/vfs.all linus/master v7.4-rc5 v7.4-rc4 v7.4-rc3]
+[auto build test ERROR on bluetooth/master]
+[also build test ERROR on bluetooth-next/master linus/master v7.4-rc5 next-20261202]
+[cannot apply to linux-review/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-190933]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongling-Zeng/ntfs-roll-back-the-size-update-when-the-attribute-lookup-fails/20261202-134108
-base:   next-20261130
-patch link:    https://lore.kernel.org/r/20261202054112.1138977-3-zenghongling%40kylinos.cn
-patch subject: [PATCH v6 2/6] ntfs: roll back the size update when the attribute lookup fails
-config: s390-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203102615.WgRQ2XEm-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Shuai-Zhang/Bluetooth-hci_qca-Wait-for-baudrate-change-event-on-WCN6750-6855-7850-QCC2072/20261202-211436
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git master
+patch link:    https://lore.kernel.org/r/20261202131436.3448000-1-shuai.zhang%40oss.qualcomm.com
+patch subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
+config: i386-randconfig-1000-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203103436.SmEVip6z-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203102615.WgRQ2XEm-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203103436.SmEVip6z-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> fs/ntfs/inode.c:4173:19: error: call to undeclared function 'ntfs_attr_set_data_size'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    4173 |                         rollback_err = ntfs_attr_set_data_size(ni,
-         |                                        ^
-   1 error generated.
+>> drivers/bluetooth/hci_qca.c:1540:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
+    1540 |                 case QCA_QCC2072:
+         |                      ^~~~~~~~~~~
+         |                      QCA_QCA2066
+   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
+     156 |         QCA_QCA2066,
+         |         ^
+   drivers/bluetooth/hci_qca.c:1580:8: error: use of undeclared identifier 'QCA_QCC2072'; did you mean 'QCA_QCA2066'?
+    1580 |                 case QCA_QCC2072:
+         |                      ^~~~~~~~~~~
+         |                      QCA_QCA2066
+   drivers/bluetooth/btqca.h:156:2: note: 'QCA_QCA2066' declared here
+     156 |         QCA_QCA2066,
+         |         ^
+   2 errors generated.
 
 
-vim +/ntfs_attr_set_data_size +4173 fs/ntfs/inode.c
+vim +1540 drivers/bluetooth/hci_qca.c
 
-  4146	
-  4147	/* Undo the deferred size update like ntfs_write_rollback() does. */
-  4148	static void ntfs_inode_rollback_enlarge(struct inode *vi,
-  4149			struct ntfs_inode *mrec_ni, s64 new_data_size,
-  4150			s64 old_data_size, s64 old_alloc_size)
-  4151	{
-  4152		struct ntfs_inode *ni = NTFS_I(vi);
-  4153		bool stream = ntfs_inode_is_named_stream(ni);
-  4154		unsigned long flags;
-  4155		s64 current_data_size;
-  4156		int rollback_err = 0;
-  4157	
-  4158		if (stream)
-  4159			truncate_setsize(vi, old_data_size);
-  4160	
-  4161		mutex_lock(&mrec_ni->mrec_lock);
-  4162		read_lock_irqsave(&ni->size_lock, flags);
-  4163		current_data_size = ni->data_size;
-  4164		read_unlock_irqrestore(&ni->size_lock, flags);
-  4165		if (current_data_size == new_data_size) {
-  4166			/* Free only what the write allocated. */
-  4167			s64 keep = max(old_data_size, old_alloc_size);
-  4168	
-  4169			if (ni->allocated_size > keep)
-  4170				rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
-  4171						keep);
-  4172			if (!rollback_err && ni->data_size != old_data_size)
-> 4173				rollback_err = ntfs_attr_set_data_size(ni,
-  4174						old_data_size);
-  4175		}
-  4176		mutex_unlock(&mrec_ni->mrec_lock);
-  4177		if (rollback_err) {
-  4178			/* The sizes may be inconsistent now. */
-  4179			read_lock_irqsave(&ni->size_lock, flags);
-  4180			current_data_size = ni->data_size;
-  4181			read_unlock_irqrestore(&ni->size_lock, flags);
-  4182			i_size_write(vi, current_data_size);
-  4183			NVolSetErrors(ni->vol);
-  4184			ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-  4185					rollback_err);
-  4186		} else if (current_data_size != new_data_size) {
-  4187			/* A concurrent write took over the extension. */
-  4188			i_size_write(vi, current_data_size);
-  4189		} else if (!stream) {
-  4190			/* No folio was dropped. */
-  4191			i_size_write(vi, old_data_size);
-  4192		}
-  4193	}
-  4194	
+  1497	
+  1498	static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+  1499	{
+  1500		unsigned int speed, qca_baudrate;
+  1501		struct qca_data *qca = hu->priv;
+  1502		int ret = 0;
+  1503	
+  1504		if (speed_type == QCA_INIT_SPEED) {
+  1505			speed = qca_get_speed(hu, QCA_INIT_SPEED);
+  1506			if (speed)
+  1507				host_set_baudrate(hu, speed);
+  1508		} else {
+  1509			enum qca_btsoc_type soc_type = qca_soc_type(hu);
+  1510	
+  1511			speed = qca_get_speed(hu, QCA_OPER_SPEED);
+  1512			if (!speed)
+  1513				return 0;
+  1514	
+  1515			/* Disable flow control for wcn3990 to deassert RTS while
+  1516			 * changing the baudrate of chip and host.
+  1517			 */
+  1518			switch (soc_type) {
+  1519			case QCA_WCN3950:
+  1520			case QCA_WCN3988:
+  1521			case QCA_WCN3990:
+  1522			case QCA_WCN3991:
+  1523			case QCA_WCN3998:
+  1524			case QCA_WCN6750:
+  1525			case QCA_QCA2066:
+  1526			case QCA_WCN6855:
+  1527			case QCA_WCN7850:
+  1528				hci_uart_set_flow_control(hu, true);
+  1529				break;
+  1530	
+  1531			default:
+  1532				break;
+  1533			}
+  1534	
+  1535			switch (soc_type) {
+  1536			case QCA_WCN3990:
+  1537			case QCA_WCN6750:
+  1538			case QCA_WCN6855:
+  1539			case QCA_WCN7850:
+> 1540			case QCA_QCC2072:
+  1541				reinit_completion(&qca->drop_ev_comp);
+  1542				set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+  1543				break;
+  1544	
+  1545			default:
+  1546				break;
+  1547			}
+  1548	
+  1549			qca_baudrate = qca_get_baudrate_value(speed);
+  1550			bt_dev_dbg(hu->hdev, "Set UART speed to %d", speed);
+  1551			ret = qca_set_baudrate(hu->hdev, qca_baudrate);
+  1552			if (ret)
+  1553				goto error;
+  1554	
+  1555			host_set_baudrate(hu, speed);
+  1556	
+  1557	error:
+  1558			switch (soc_type) {
+  1559			case QCA_WCN3950:
+  1560			case QCA_WCN3988:
+  1561			case QCA_WCN3990:
+  1562			case QCA_WCN3991:
+  1563			case QCA_WCN3998:
+  1564			case QCA_WCN6750:
+  1565			case QCA_QCA2066:
+  1566			case QCA_WCN6855:
+  1567			case QCA_WCN7850:
+  1568				hci_uart_set_flow_control(hu, false);
+  1569				break;
+  1570	
+  1571			default:
+  1572				break;
+  1573			}
+  1574	
+  1575			switch (soc_type) {
+  1576			case QCA_WCN3990:
+  1577			case QCA_WCN6750:
+  1578			case QCA_WCN6855:
+  1579			case QCA_WCN7850:
+  1580			case QCA_QCC2072:
+  1581				/* Wait for the controller to send the vendor event
+  1582				 * for the baudrate change command.
+  1583				 */
+  1584				if (!wait_for_completion_timeout(&qca->drop_ev_comp,
+  1585							 msecs_to_jiffies(100))) {
+  1586					bt_dev_err(hu->hdev,
+  1587						   "Failed to change controller baudrate\n");
+  1588					ret = -ETIMEDOUT;
+  1589				}
+  1590	
+  1591				clear_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+  1592				break;
+  1593	
+  1594			default:
+  1595				break;
+  1596			}
+  1597		}
+  1598	
+  1599		return ret;
+  1600	}
+  1601	
 
 -- 
 0-DAY CI Kernel Test Service
