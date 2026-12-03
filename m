@@ -1,114 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265679;
-	b=nLFdXSdbouw2PIkijvafAvitP3NpG2uYW8HPpBPuov3o0sAAgsfP0txt/ZUVogfJG746
-	 khGLID+pF3TbEK9LiOny9HUVbYpAkgPJAwZAyZHjjvnhqXIwDj4xFRMHd/6OfMXhg4+d/
-	 +oV7wDy6eM21wPL2Uu1ySK2P7BpLvmIoG/KMmnbCbG5X2mrJAY7BmZGKlkq9UGQrlp+rw
-	 xXWJxCAq1V9wKnUhZzxbBdOlLPa1H56PlsR2tYVquQ1xt3rbFQWybxLuTIKKzWvZq5bdf
-	 /c5QdFao42eKa4uadmKTunH/7NwPhZ2fThHFTq3Npcg2tCvpOiQfSwsa8kDDjXVCmTw==
+	t=1796277122;
+	b=LT/eaad1MEM99me5j3z2uHKQ5wEBT9IZAopnJxRw5nccxxeRVg8ZSce+5443PJ8Gi+0p
+	 jxmnfdqaBEtvN1LIZflvUoyrvQs7I1E91OawJztaw16YmEBHtNczqSWzwQ2pFmnsWJrag
+	 N67mkGz7BuQlL+zid2lDXgKp+J0yptO/iVPx9oIs4qw1ZT08vFPuW7REwLmjHxnyETcLY
+	 jRhH5hvmJlQMkX0PpzjGNtXCZ+x0jFal+zuSxGh/k48ff+m5tOo6hJX+D7NsfCgAksIY8
+	 0zCqPO1TttXWRDWBfwZvJHCv0ZcKfanE502/CzvibcnGVla1Zo3FkRiu3F0kKIO33xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265679;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
-	b=rb2L1IsqCAWrQ8+t0jb8dAAtB3sFHhvDpad3Tp991zxyQ9vg0Gq3xSxI9JOqHukg+XXg
-	 /WxU8O/eQ72QaSYF0SunawtHfNjcgzeJjsxy0LZEj9eh4iz/SFcPwLv1CfCWnSS4UfvtA
-	 3Xz6U2PcPTPOWYLe6W7qdUsbv9h1WEy4njulK48Nt087CarnRtjkP0ecZydrCxeeS7K1P
-	 1bTpFzE+0+/jEkpaEBfs3zEvXxRl7o56vCdJtWv2sbgxvrBSWswEvZKXgnBcye04/jHpM
-	 Cjspet0Tb9VgoN5ulXZO8svj4KK0OCNp69rF6akWc/5FMo4NSYCC35YXub5T2l5nWfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277122;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
+	b=tZoXplFfRO9Vrut6N2JATsLZ2tW/VjBV8ZbQf9iL0p6ncauMlQ1oiWV3736j/+lxjxcS
+	 J75jPzDy5QuOg0lxAc+zPmSqBAko/SU8qwunUXs+QXAYZMhBc7ryRTeX4UjdTfd/Lk2sA
+	 PRg04GWUfQmqwY8ms7XckOqpXTI6QfKPlMTmIjFfpMaQeF7g3UoZaq/oqhvGWvXeF77HF
+	 SsAvKL+ZAG2lwN059F50ctT7j7Iwqe/75HzgSruXvivUKj8bf0+gHKwS2ggjqLjTS5pHC
+	 Qxl+aZA18/i+p8hNJjKH6QvCN4G4PxZVbtqKNwRGt7WMSRZGsrepoGFO4jZZuL2C77g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JKWOhF4Y;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0F6606A332
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 02:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA0F6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4EA606A32C;
+	Thu,  3 Dec 2026 05:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4EA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=JKWOhF4Y
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so18783526eec.1
-        for <llvm@lists.linux.dev>; Wed, 02 Dec 2026 18:41:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796265678; x=1796870478; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
-        b=JKWOhF4YTfQHSsgzypXnEX28GT/4H9BUaUcohMleAixZsW5WUbNdMgow2VrqqvnGYZ
-         1yFXNyTt6UYc4o8FFeN02bfSraNPgPerXk+cyuOrmQvZEVE31hU+yljf55cUPHSo87ln
-         26ZlP9LLlnbFBkq3D1j035nmDXxtKumV0RxQk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265678; x=1796870478;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
-        b=F4Gl5cxtgdVX5Qp9K/TZk1EZaEJSz+URVYCm6M9W3tnr/iuZZ5TYaKhg3mBKOV3WNr
-         i07OsTlYAzydsC8AB/mC5r3fFSvwvFZHSXk+6W+3ZXHYY66Ea6SJF6QZegLtvMFfx0zI
-         Qy7CxJSfyoZ59+HxvWMX5Oof1h8CgJ1WIJKUW9THP+PkRFBGGzKLTOeGhd8T+cou5NZB
-         jApLDqVJbSBC2312DGjy+TRQ+xJWb+e+dldp4puPODwbWoMkVLHdSnPsecG4eUPA5dQj
-         xdItiv17w3Xxxr6lcxLT7m0x620xlmkCzT/ZGwyI96tw5g9pl/hNSHz0tgx/niULrXr1
-         fgoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFk5GI/+IgqJchhD6JCBuhWo6gifQASA5KsSlAacV8iWpfLcapdLxSTwextYunmNAUsRRpM@lists.linux.dev
-X-Gm-Message-State: APuU4Z/TRi8PNL+ubPD3aYq55I5/pVMtzvhQDbHs3u1yaQhyglyu1OGG
-	BKCt5erLHhfnOd6Uapdmfr1pKEBWpIgqXl9X6Z85LwtuNvF3uDqjy7i2h3FsUTcLDw==
-X-Gm-Gg: AZFdTZcq2X1oHDsytACJFGbbo2EdUu23T5XcP85db2OWSw+SzNq/efNJeK6l+fsuKjJ
-	/JKYgR3GJQJrHow39HO7WpWEl5QLMdwU6BjlKDIBVLX6mkuJ7j+H/yobHAlIvjLIziWZBrZucdV
-	vmsmg4Se9a22nhyXZd6b+7u9n2Uk8sDkBIrUGaeCtNN/Afai2vM3VnR6NtN5U3Ji30U7rCupkWx
-	FWqJb84oZvcUn6nCa6sWDcXlK+o924b7kwz0G0UjSneA/b4V+zoY67q9BS/dvox1GWExchR4PQ7
-	SD0HR67VOpZWa8cPOLEIt/3CocaHiXFrVpTdo2zvARYwPlvZNlzMlTtZ2djq36qUTaQ3hb/AWS/
-	AwHroh5p8grWj0NVSw7qjq0Up6lUpEMjNam8HeaZeESg5BKfO0Y6MfSr8S+07dryqMxNpaYnGEM
-	OZdpW/Yxbs8A9OV2Ph81qEWPWDnhXiWAjbEQDJW1LFQp1JPFrQNVGUjat4IIAIEpOY+EVS0I7C6
-	/hA3Ajj81tgG2hRvZA8r3uVm2qSGOiV96tIG7RxWEtbm/f8W6OrPWWoXyaLEpFvWmOw2PgXrWVW
-	3RUwKBCPgvdo3Amuy/dEdcBcRHUoEDSYl1YHTJpXMQbrfDi2aairGKWWA5yVLQ8O3SMRt4HpRVA
-	/5/vpQh6SoiAUCw==
-X-Received: by 2002:a05:693c:65c5:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-386b5ce496bmr29584568eec.30.1796265677994;
-        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm89953363eec.9.2026.12.02.18.41.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:41:08 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
-	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Subject: Re: [PATCH v3 04/18] zram: lz4/lz4hc: size the streams by the
- library's constants
-Message-ID: <axDWqh9eKrEwPl26@google.com>
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173352eucas1p2d976742de8a458d459de6650e3771c89@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796277122; x=1827813122;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
+  b=P3tnIBDmS64LpiwOsr+E1TPyyLq16qenvPNCWWdwBuGcjY7ym7H2qmep
+   ajUhr7n9OqWXvJZ09+zqxqzrsx0NnLGbXhxyv3VYG90X8veCuEqNxTDas
+   +1KYBX66B5kKE/7vtTvPg92S/KfoAsfO49kob6+C+QFD1+Epb/YWrXfnC
+   uD46XeeFB90ozh/xKZlx4n5OQ41AICjNl4VSgQ72Kbk5HPa1D0BN4ri11
+   RxuDEa5sARNbJpcZ/YAyb0sgqynM+cOg55AfIXAkqHp4QUI2LbSVMumMT
+   xbklQCxUUG9036Ym6dVxJjiffYCGoyjphqw+i1FqJQ6x1PYw1FPmsGlIz
+   A==;
+X-CSE-ConnectionGUID: HiqucBYvTPOpq5VJ6xLsaQ==
+X-CSE-MsgGUID: 2ENiNLEyTfSLQ1vKr5+8RA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5126281"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5126281"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:51:57 -0800
+X-CSE-ConnectionGUID: JJ/tFzfRRayavg3o64vK1g==
+X-CSE-MsgGUID: Og8FnRNITseTdAo1xT60Ug==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13704351"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 21:51:53 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYzjR-00000001h0d-3LC2;
+	Thu, 03 Dec 2026 05:51:49 +0000
+Date: Thu, 3 Dec 2026 13:51:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Shivang Upadhyay <shivangu@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+	jpoimboe@kernel.org, peterz@infradead.org, shivangu@linux.ibm.com,
+	ardb@kernel.org, will@kernel.org, sv@linux.ibm.com,
+	joe.lawrence@redhat.com, song@kernel.org, mingo@kernel.org,
+	mbenes@suse.cz
+Subject: Re: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
+Message-ID: <20261203134446.vzB3KVC8-lkp@intel.com>
+References: <20261202074059.899491-11-shivangu@linux.ibm.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -120,25 +90,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
+In-Reply-To: <20261202074059.899491-11-shivangu@linux.ibm.com>
 
-On (26/12/02 18:32), Michal Wilczynski wrote:
-> <linux/lz4.h> gives the size of a compression stream as
-> LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
-> lz4hc_create() allocate by them. The dictionary streams and the per-page
-> memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
-> 
-> Use the constants throughout. The vendored library that replaces the
-> fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
-> incomplete types, as upstream does, so sizeof() stops compiling; the
-> library asserts the constants against upstream's layout at build time
-> instead.
-> 
-> lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
-> the vendored library, levels 10 and up need a workspace after the state.
-> The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
-> alone, since the workspace holds nothing between calls.
-> 
-> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+Hi Shivang,
 
-Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on powerpc/next]
+[also build test ERROR on powerpc/fixes linus/master v7.4-rc5 next-20261202]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Shivang-Upadhyay/objtool-Make-symbol-offsets-section-relative-in-linked-objects/20261202-131048
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/powerpc/linux.git next
+patch link:    https://lore.kernel.org/r/20261202074059.899491-11-shivangu%40linux.ibm.com
+patch subject: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
+config: powerpc64-randconfig-1001-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203134446.vzB3KVC8-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
+>> make[4]: *** [arch/powerpc/Makefile.postlink:48: vmlinux.unstripped] Error 255 shuffle=359930169
+--
+>> vmlinux.unstripped: error: objtool: _etext(): can't find starting instruction
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
