@@ -1,49 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400609;
-	b=XAmMHIvZ4tdUpQygXxGW+RuYjruq0cISXb8Enfe/4aDCPCtifc7A0OvIvOjpd8nlKG5l
-	 ZlFtpfEGlj8JJ0G4iQygLR/fVziJzIfFa2y5XwedC7jwTD1l7n8z34XDaeQbhIMEzL4aA
-	 QwCFbTvncuc3T5NamTAuwSbgXWJM5y9DaruUn7hapgcpf/py6Qrh3dReTZ6yo5AUn73Tp
-	 bvT1Ph6CWMXvTsNZ7XuCpsp5YLXQiwNZQQE0ilxu0+V+HzDtG1pCSDYX7xStiJNDruav0
-	 gdULLhMxap5BpZys+22g6HUGP/jA8f/CqGCauXgTmPsmQB+U0Ocmc9A5+04uoKxqcrg==
+	t=1796401956;
+	b=Dic68PIlKEYboYKwlm7o0/unAAMK2nGbdkpmlxzAXyJJZvukL90dfepWtVB5dtN2nIOM
+	 z8h2mckInxhfg8X71QmOd4ztAdb5Z9cQz8rXWLsRzSyAG2RHaS6WmBOrB/UUXJ/FPntPt
+	 NHsLBm9OzCNp6GnV5L1A8WTmFxBa3ASAZRe2F8ErZ0kQVDuEnce6OoiGut9TdXv5c5PII
+	 dzEMP0YOVS8JPnmUM6CHUlWdXGUGQojWQaj2Q+R8Y7VXy5XK59EKZmX8+dn+JUn1J/w/n
+	 UOiVobLilh2quUmA78d6Pe5ETTsMWT6weposTL+WLUurXxMtnUUOSk+J49zuoBs4wnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400609;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=RXuoYDjHiZn9O3uvA98nPlqAkpm/RmVcWwctzIX7pQI=;
-	b=AHqQYzOAXjXVw3+KveICaSXB0Ur2/koFCTquRs+qiKdJ0eU5EPtfnseRv2jmgZG4fouG
-	 aPX+MLnLagX5A0q+JfNNoOgBqKEMIOSPSrNy0u3zm2ock5GEjPmj1joGfy3I6W87y5FSv
-	 zWyY/DBA3oah2fMirh6Jbigi99sfkNTLcouJaCMoLtazPNUTemQ0vqzPj3iJQz0dSt5Tf
-	 oSmconPxlGNf2T5r19uaTGqXvv1qMxtg/jOV19/zRVYIdnYtFneKuO1b/IEXiRh15wb/D
-	 9/Kl6YbRv7kImmBAHrLPegfCL9KDR55COz6zXaBJXKZtrNuzljjFkZf0YuSVJKqQVHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401956;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tHHXOl8C9ryVB41BeAM+Bjk3ahx4ZEVg49m1/9Fvt8Y=;
+	b=x21BRmpEMfHfr8XDBQTTkEJ3MeHjnX06CVgZs37E3oOuxKr8d4nNDFpaLv793biSLu21
+	 tFRWQ2q+wyixSKixR7dE6xtcJVnNFrSeTE/JqElph/H36Q2D5TDb0yPj2Ow7EW4vp7eBo
+	 fZviEDPoMJYl278EXpXt/5n1QzRh5999hgzqgYtQv+8LEF65kmkGVVoptGOX2+W6LoY9A
+	 RZ/tEiHGAn1j/NeA4BoeXMiiOuF250gj+aMjiKnQ7iypZqA4PbsPkO5BJei/vsUeFEFFC
+	 o9trfad/xgKZarPZzsmYQuV83y/fC9SfwlrgGnC2dkkE7AQdCSSjIYbr6yg38SmpxDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sklz7fUE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF59zZx6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C1C606A32D;
-	Fri,  4 Dec 2026 16:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B7F0F606A32C;
+	Fri,  4 Dec 2026 16:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sklz7fUE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7C61F00897;
-	Fri,  4 Dec 2026 16:10:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF59zZx6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C1A181F000C2;
+	Fri,  4 Dec 2026 16:32:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400608;
-	bh=RXuoYDjHiZn9O3uvA98nPlqAkpm/RmVcWwctzIX7pQI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Sklz7fUEuHmjdQR4bB8hyy/yNBBKPoDLPLuHCgRLEB3M2wOJZjyB44J1nngvNPUSl
-	 CQFFHT4QwyVJv+iJVVu7DN5ow5M8+yONSKuzv+/Sq5J2+GqAU54kHZhoBQ+DK0OVzJ
-	 gZlI3S2tJqj8dUTGzV3n+355Fr3kSh2k7aLiuVJ7FreyIqdGppYBRXp78hF5Hip8zb
-	 LDEFvxPR7XWoxLt2cSR6MXGClbLsqAUQ1TjCFYDmMvqYeL0J2PETUGZ23sOqKlcHCi
-	 T4HzA+zpOSLq/muLw0hVwcjgGAltK64qUJQLMdlgnkwWbribWD0QG1ApFgJXALd6ud
-	 P8rhAJejepfSg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C833808236;
-	Fri,  4 Dec 2026 16:10:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796401956;
+	bh=tHHXOl8C9ryVB41BeAM+Bjk3ahx4ZEVg49m1/9Fvt8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CF59zZx6P1qA9e1N2ZLAI+kmlmyg0oNv4m+NTqhbpL7GkEN9y9zsaKHrmSwbcEWDa
+	 Q+XNORs0E4OMIfoduDrLUS/mRP71iPNvOpKu/Gbw7yGWZ3Y4UkiDQgHdCNK+mWtySx
+	 XkbYRrGn/7GzcqMxkGxfFGmECnnOKNGNaGEsQoCMWbmyXbphuJzbS6Y8MPUXXb+yxx
+	 ac6nQ4KXUHQ21GRrZWVvMwPunrO/fA0SYNLWCrTF1KYNWeJwZNq7yaf+BGWg87OlMq
+	 5RCWi6pjr/3DTPzXJn5F2KnWiHSPZI1NEh3LY6uo6JFRg5KrNlj5X4v/h6Y8LluMVX
+	 wEiRbPMwzCHjQ==
+Date: Fri, 4 Dec 2026 17:29:24 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Erkan Erdem <hexvalid@gmail.com>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+Subject: Re: [PATCH v2] kconfig: preserve the final answer when input has no
+ newline
+Message-ID: <axLqZHHfY-xYv2y_@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Erkan Erdem <hexvalid@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+References: <20260907103739.23212-2-hexvalid@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -53,46 +70,86 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] Bluetooth: btintel_pcie: Fix context analysis errors on
- req_lock
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179640060715.1250723.2148150903362749738.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 16:10:07 +0000
-References: <20261203105952.3324247-1-sashal@kernel.org>
-In-Reply-To: <20261203105952.3324247-1-sashal@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: luiz.dentz@gmail.com, marcel@holtmann.org, ajay.k.v@intel.com,
- kiran.k@intel.com, rosenp@gmail.com, nathan@kernel.org,
- ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
- linux-bluetooth@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260907103739.23212-2-hexvalid@gmail.com>
 
-Hello:
-
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
-
-On Thu,  3 Dec 2026 05:59:52 -0500 you wrote:
-> With clang 23 and CONFIG_WARN_CONTEXT_ANALYSIS, which drivers/bluetooth
-> is opted into, btintel_pcie_yoyo_send_hcmds() triggers two warnings, and
-> with CONFIG_WERROR the build fails:
+On Mon, Sep 07, 2026 at 01:37:38PM +0300, Erkan Erdem wrote:
+> conf_string() unconditionally removes the last character returned by
+> fgets(), assuming that it is a newline. When redirected input ends
+> without a newline, the last character is part of the answer instead.
+> For example, feeding 42 to an integer prompt stores 4, and feeding
+> 0xff to a hexadecimal prompt stores 0xf. Both commands succeed despite
+> silently changing the supplied value.
 > 
->   btintel_pcie.c:981:2: error: mutex 'data->hdev->req_lock' is not
->     held on every path through here [-Werror,-Wthread-safety-analysis]
->   btintel_pcie.c:1049:3: error: releasing mutex 'data->hdev->req_lock'
->     that was not held [-Werror,-Wthread-safety-analysis]
+> Strip the newline with strcspn() so that a complete answer at EOF is
+> preserved. Keep the existing handling of newline-terminated and empty
+> answers unchanged.
 > 
-> [...]
+> Add regression tests for string, int and hex answers, with and without
+> a final newline, in oldaskconfig and oldconfig.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Assisted-by: LLM
+> Signed-off-by: Erkan Erdem <hexvalid@gmail.com>
+> ---
+> 
+> Changes in v2, addressing Julian Braha's review:
+> - Add an in-tree regression test under scripts/kconfig/tests for string,
+>   int and hex answers, with and without a final newline, in oldconfig
+>   and oldaskconfig. The shared test harness is unchanged.
+> - Submit this fix independently of the checkkconfigsymbols.py change.
+> - Refresh Cc from scripts/get_maintainer.pl, including the LLVM contacts.
+> 
+> v1: https://lore.kernel.org/all/20260905123237.40670-1-hexvalid@gmail.com/
+> 
+> An AI coding assistant found the issue, prepared the fix and changelog,
+> and ran the original verification. The assistant also prepared the new
+> regression test and this v2 revision.
+> 
+> Validation:
+> - Built original and fixed conf with Clang on macOS and GCC in an
+>   x86_64 Linux container, using -Wall -Wmissing-prototypes
+>   -Wstrict-prototypes -Werror.
+> - On both platforms, the original conf fails all six unterminated-input
+>   cases and passes all six newline-terminated controls.
+> - The fixed conf passes the complete 33-test Kconfig suite on both
+>   platforms, including all 12 new cases.
+> - This tests the host configuration tool; a complete kernel was not built.
+> 
+>  scripts/kconfig/conf.c                        |  2 +-
+>  .../kconfig/tests/conf_no_newline/__init__.py | 32 +++++++++++++++++++
+>  2 files changed, 33 insertions(+), 1 deletion(-)
+>  create mode 100644 scripts/kconfig/tests/conf_no_newline/__init__.py
+> 
+> diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
+> index fe8ba09b0..46c9ca646 100644
+> --- a/scripts/kconfig/conf.c
+> +++ b/scripts/kconfig/conf.c
+> @@ -343,7 +343,7 @@ static int conf_string(struct menu *menu)
+>  			}
+>  			/* fall through */
+>  		default:
+> -			line[strlen(line)-1] = 0;
+> +			line[strcspn(line, "\n")] = 0;
 
-Here is the summary with links:
-  - Bluetooth: btintel_pcie: Fix context analysis errors on req_lock
-    https://git.kernel.org/bluetooth/bluetooth-next/c/6e838bd6bae4
+What about this instead of the "complex" strcspn():
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+size_t len = strlen(line);
+if (line[len-1] == '\n')
+	line[len-1] = 0;
 
+>  			def = line;
+>  		}
+>  		if (def && sym_set_string_value(sym, def))
+> diff --git a/scripts/kconfig/tests/conf_no_newline/__init__.py b/scripts/kconfig/tests/conf_no_newline/__init__.py
+> new file mode 100644
+> index 000000000..0fca696d2
+> --- /dev/null
+> +++ b/scripts/kconfig/tests/conf_no_newline/__init__.py
+
+Did you see Julians feedback?  Or did I miss v3?
+
+Kind regards,
+Nicolas
 
