@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412264;
-	b=rMkYvbYAx4fAsWuVwcnf6xbHIORcwYb5bdzIYHJc8c7QOTbLTAeRGnPcqUdqmpqnCavk
-	 k9oQMNWee7NJxLxL1tpfNojCTbLRyza5KxPJFKlk/4bgL4L21GXZxE2kaxRoMjTknwN5d
-	 sbdwsWJTp6X8g8Q08NsWk050ub0n3pKrLFMbHvUm327jC5mpwm9PtP6w8axTgzSLFtmtE
-	 7Bdoefq3t5LiPdqsb0PCCVTq+adUn0mX5NqAnpSPEVcCu9sM9pmT9UzGRWJ545ftM2UeJ
-	 +RQA4raI7fbDUgdR27H9kkB9pkFg07uytWDTbE2ZJ8fRCfGPtYR++ox9Av3J6PUiagw==
+	t=1796412365;
+	b=3aapENT6PpQTMhmqy3203OxH0MN0mRvzFanYicEY2HdE1BgNGjaf6O+n7uAiw3iXORDO
+	 XJN2NDjDv5LQzGblmRWMIl0euQCyOaP5kVFUQmrtjESwuGAnTJJXMSKuWH3rxbOdrs7ci
+	 LzYzTaQqPJxiaT/tARA+u0Lpj0Hmj4HimNcpzkPYA7GsMloVt5GR7DaK/X0hMvezm6yTA
+	 gufusVWDhxB7KLhKiDjT1Uktezyg/U2IOL/ST0vKjVZjg9xMA+4JygJG/7yG6crssdAmT
+	 vZwO+5gvMYM+XFOENstERuMaWPfcDbBKrBBgAdTf3/KayoPPySvTqhwOuRXYJ9Y9n0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412365;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=p1Zlo06uylO24ibcDs+ylc+YPQkL+V0Mpwu5t7O/fVo=;
-	b=XPTJ5ARKvulhJlrZVFk6iG6wd7BByEa3KAzQCE3nP8sn1tzUzvm2b1Nl9YH0JrgozKQs
-	 DhkMirh4P/kQosRl84NANfKnBfunIuIGt4KVx19qAF7I1wPNCMZ8lDKdb42WlwqH7Vo74
-	 u2hyx/DJ2UujhL+T6mVqwrqRrbkgybVBhIucUE7Fg8yKpAQb5cpcNd343jwWT5K+pa+DH
-	 nRW1wp7zQWkJu5Plz3UGg/69CQHzS2VBfxmFAXflezRHXts2a9i7wZzGLwtX+gQeiM2yR
-	 cWwjOeuEdveXFfdnKX4esi65JCTatWG1xc0xA22b2Ju8Slx0GyEA5O4OD0zcLIgCcEA==
+	bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
+	b=YJb5TuFeMTKxDCLDH9Z8kP4/XbcderB/Lwcc7psgAJBBK8mpx6fpWm3eQRc4qQSy2Huw
+	 jIZXTlpILwv0rH08W7BgTTHl0lxJKKbnKmfqob0y5WFDiFkz0zQKh01Cbs2ApY9+B7F5g
+	 ApUXtyhhkAmROS6osR9AWXGVT+NQ98vBQnnqO/evlnU9pGXZF/TGamtBd8lJWDlLow8in
+	 AqU2X53oXtmaz7pFaaeTj1tXrjlGAHcnzV9r/cI3/ykR7Wa8SrKxYNprEVzTVd7G17KWv
+	 4SnFYILydGGXFDDgc+RTnVMWXPNvetm3PGItK7EhtmTh/icoL6EHdyEP9cgwp2NC28Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QbsbpU8A;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RzV6z54N;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D41606A330
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 19:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D41606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD4D606A32F
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 19:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD4D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QbsbpU8A
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-469debb526fso1133117fac.0
-        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 11:24:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RzV6z54N
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-847e2926d94so2282441a34.0
+        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 11:26:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796412263; x=1797017063; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796412364; x=1797017164; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p1Zlo06uylO24ibcDs+ylc+YPQkL+V0Mpwu5t7O/fVo=;
-        b=QbsbpU8A/Plsa5kgpCIXJck28ZzaoM01726sqT8jbx86kqDfrJz6mGrQY1KUnypqRZ
-         H2MICxrZEvS23Y7WL7pcDD1Z7ZJOdbo4Ue0uMdnkh2Cdvvty+RFS6sX/Pi5FwNw28rKw
-         MjNhkU88kKIzE65DxciHr+9FJDGrSFnOJ8ZQQi0mLZs0Ocx2CInrSf1P9thH6vhnIyGg
-         FWWHHTl4InRSA2o2B6k7EV2YLsYlY08UJC/AeuMQI2n6v7CJS7Bo3uSHq7W1+N7+dD0k
-         kt/mmi4hTXHW+FayiqEX6aSd3629K43ivjpQxjtrvycr/uBD76CMzQEg4cjE+xFRRZQn
-         scBQ==
+        bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
+        b=RzV6z54NbEhQK6o43KiZxezKuqi0qrXFPUdn3boOwN0R1FN5xcTYxThVw8Zhq9M2BZ
+         QOYgdbIhKwB5u82g37eoL5XuzWluhaMkLt4pajCmRDTGKbc1v3lCTX1E/Ps34G7hbsgt
+         xOJMmNSNuEJ3jo2uTMgRjhtP86BBhxTlkqUv6vVEh+Yhp750ic99ffI2lLwv0NloT08A
+         XrpUaEaIG3lxJZLnrKeBrDNPjjge3T9v5sGtmbfZeMHM61Tlpj92FlQssdzmUrOKcaYp
+         fFAETOJqWH86gqm9uCKxURQn4Y812IbJUL8+Z+QshAKxKjnpzvqYWM3uVveCtSBwWPvT
+         fsNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796412263; x=1797017063;
+        d=1e100.net; s=20260707; t=1796412364; x=1797017164;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p1Zlo06uylO24ibcDs+ylc+YPQkL+V0Mpwu5t7O/fVo=;
-        b=PEyq+hVcVEbQe7j5VfCLxA1vReJrktCmG+uV9JdVAmCNerdLtFEdlqA3itIPVDXn7c
-         mgA4XK8TwrTXLzn1n2+4GUob+X7NSNI6FwNdySuZpqsqgPCCh3K4CeEDXNk0Ty+x0cA8
-         Oz7rMTRgV8ha31YDlcxYbjV2AGkdOEMH0Kr7cM0ArYnmO/eoyMVndh+6DFTVJt8dJoDd
-         eOcs/bB5h2g/4Le60fvlWtRFY+S9459/3HI8gX1wG5VxQ0FiW65iJ1GCVSsGWjhxJK9G
-         o4E1POoJkZvo5JHUDWJk7FCuAW1qmy1/jRFJnhp+Xfnoes+duikaeYZupE+NarAjIN5a
-         yERg==
-X-Forwarded-Encrypted: i=1; AL+hErF/8s7uJKTTUa/q/6HL/mGSe3463MkXC9Kbb0C0NdCY2OQHIRl9CjKUCYnE6dN0zZsEEU1i@lists.linux.dev
-X-Gm-Message-State: APuU4Z+CKGf03nmVsiaRzPUPzin5GugfqRBotyXAfgXWrG9Jk/LHv61v
-	eNIP0ZbH/Mb0vEX0A4a+SwpOYWtBcE1HP/shYSQqo0e2QLeil/9B68HUays+0dIkPjSg529uJes
-	itDb/0sapPtiwN88+9KE7GvNwjg==
-X-Received: from iocou4-n2.prod.google.com ([2002:a05:6602:c304:20b0:9d3:b408:7991])
+        bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
+        b=XtAh/IU2CVQmXW2Pp8awz4AxuAnBWSep6bocjxiLwg+0biXoDglGcnRVEnkrtsdB82
+         B4BK93sn+ZumzqMQ2sT+hc3PwKKQaR6NRoGyRZi6rG/MbYz2yj7uRfTNm2/JrwAf61di
+         MspieJZoPATHKrps74xpALM5/F71gusLvwlFsWnhMzlKyuiubz3xdfLlpHXNnfUwsWlh
+         vLDbU0TpXl6wFUHo5PKHpJ/AsvXLq+X3bfqFKhDtSIju+8rv+ktAg2Y37B6GFadqqS8I
+         lbVh6nJBQf1cMGv2KSv4qkg4RKme+/SJ8M58DnUXTcG2YyTj2o7oLKCj7wSVNYGBK6VL
+         IbrA==
+X-Forwarded-Encrypted: i=1; AL+hErEGTqYwOuRQztGveP4x6DyNKF/1F4wZn9Xq3P0plBldhDxSskLqgeKxRCYDb+a+HLW1vEKq@lists.linux.dev
+X-Gm-Message-State: APuU4Z8ZHa1scf2sM0JfrzaPOcCV2GdklAjVNBpnGHdKhgRpnzqqNvf6
+	3IBkhSuEGYtw8PQHRGUbhvZyBrdYaE5H24DBGDGGWFUxxAbAS+41iIpVF7pkC2+C/f9Uug8NFyZ
+	npjQdsAH0emi+hI4VbhqrJ8rfpw==
+X-Received: from iobhd10.prod.google.com ([2002:a05:6602:680a:b0:9ea:3fb0:262])
  (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1c90:b0:71a:e0bd:ad03 with SMTP id 006d021491bc7-71bf1ad6f59mr2959818eaf.9.1796412262645;
- Fri, 04 Dec 2026 11:24:22 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:24:22 -0800
-In-Reply-To: <20261203-clk-onecell-count-order-v1-3-2b0e4e8d9ea6@cressey.dev>
+ 2002:a05:6820:c446:10b0:71a:e74b:f97e with SMTP id 006d021491bc7-71bf203aa78mr1896235eaf.23.1796412363659;
+ Fri, 04 Dec 2026 11:26:03 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:26:03 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,9 +78,9 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-3-2b0e4e8d9ea6@cressey.dev>
-Message-ID: <axMTWTx49TXzbjG3@google.com>
-Subject: Re: [PATCH 03/11] clk: mmp: audio: Assign .num before accessing .hws
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMTwh59WGgZs4wo@google.com>
+Subject: Re: [PATCH 04/11] clk: sifive: prci: Assign .num before accessing .hws
 From: Justin Stitt <justinstitt@google.com>
 To: Ben Cressey <ben@cressey.dev>
 Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
@@ -99,11 +99,11 @@ Content-Type: text/plain; charset="us-ascii"
 
 Hi,
 
-On Thu, Dec 03, 2026 at 04:15:41PM -0800, Ben Cressey wrote:
-> hws[] is annotated with __counted_by(num), but register_clocks() fills
-> it before it sets num. The count is still zero with Clang 20 and 21,
-> where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
-> use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+On Thu, Dec 03, 2026 at 04:15:42PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but __prci_register_clocks()
+> fills it before it sets num. The count is still zero with Clang 20 and
+> 21, where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3,
+> which use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
 > reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
 > during probe.
 > 
@@ -115,29 +115,31 @@ On Thu, Dec 03, 2026 at 04:15:41PM -0800, Ben Cressey wrote:
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Ben Cressey <ben@cressey.dev>
 > ---
->  drivers/clk/mmp/clk-audio.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/clk/sifive/sifive-prci.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/clk/mmp/clk-audio.c b/drivers/clk/mmp/clk-audio.c
-> index 19233684fbf9b..6b74aaed64b41 100644
-> --- a/drivers/clk/mmp/clk-audio.c
-> +++ b/drivers/clk/mmp/clk-audio.c
-> @@ -340,7 +340,6 @@ static int register_clocks(struct mmp2_audio_clk *priv, struct device *dev)
->  	priv->clk_data.hws[MMP2_CLK_AUDIO_SYSCLK] = &priv->sysclk_gate.hw;
->  	priv->clk_data.hws[MMP2_CLK_AUDIO_SSPA0] = &priv->sspa0_gate.hw;
->  	priv->clk_data.hws[MMP2_CLK_AUDIO_SSPA1] = &priv->sspa1_gate.hw;
-> -	priv->clk_data.num = CLK_AUDIO_NR_CLKS;
+> diff --git a/drivers/clk/sifive/sifive-prci.c b/drivers/clk/sifive/sifive-prci.c
+> index 402b905d010ed..b4544d024dd88 100644
+> --- a/drivers/clk/sifive/sifive-prci.c
+> +++ b/drivers/clk/sifive/sifive-prci.c
+> @@ -540,8 +540,6 @@ static int __prci_register_clocks(struct device *dev, struct __prci_data *pd,
+>  		pd->hw_clks.hws[i] = &pic->hw;
+>  	}
 >  
->  	return of_clk_add_hw_provider(dev->of_node, of_clk_hw_onecell_get,
->  				      &priv->clk_data);
-> @@ -356,6 +355,7 @@ static int mmp2_audio_clk_probe(struct platform_device *pdev)
->  	if (!priv)
+> -	pd->hw_clks.num = i;
+> -
+>  	r = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+>  					&pd->hw_clks);
+>  	if (r) {
+> @@ -571,6 +569,8 @@ static int sifive_prci_probe(struct platform_device *pdev)
+>  	if (!pd)
 >  		return -ENOMEM;
 >  
-> +	priv->clk_data.num = CLK_AUDIO_NR_CLKS;
->  	spin_lock_init(&priv->lock);
->  	platform_set_drvdata(pdev, priv);
->  
+> +	pd->hw_clks.num = desc->num_clks;
+> +
+>  	pd->va = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(pd->va))
+>  		return PTR_ERR(pd->va);
 > 
 > -- 
 > 2.56.0
