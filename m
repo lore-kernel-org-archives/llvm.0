@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343488;
-	b=xWu2e87dmGm9/T4e1WBaOlCWZ87yvqbMJ+6HK84tCWfTyYuuJMtrSSJ4W3d1mMk0pq6M
-	 00cJAK2fObEzqLe75Lnn3YbKy0cBVsQRDJu1g1quYwRUBypgC085ZMPvKP+RX8ytFIcyC
-	 PKPp3t28EAye2gaA5tg4wJM0eBg+Fp5PBHeprRGOo78p1R+Geu+535/n+86mF0Zh+mHO1
-	 kBg2ubfuO9IFgAmp9rK/2d1bZjsqbqIuHhTrGIhGP7dml/4QQywrn4cGUwgJcpKV2Seo3
-	 zAFgHY58wTZu584RvL7cwa2NCLh4wfK73u9Qr+kvMXqiwNe6kNNAwjcJkHushjB3AMw==
+	t=1796347890;
+	b=avNyOv1JOSJAo6Jp50pHVbN/1Qi9qceKeg+/WWq+1UyALzJmPlzViGfFbiTmoagJ0Kiz
+	 xiPI0taTvM4UdbdD4+oDz0AnDjo7kLUJlrhCSbxtjt3VYYwBbZ08SOkJPsgCLnWMJcWjF
+	 Kh2eRV4rgsQxa3YEhb3ND4TihrGbCwofLVpoMFi2o22cV6Zw6azRHhfDf3ZJ1aOsDB5/3
+	 UbQfynrqLDMRh8GW+ouS3FRDOlDQaQIJ4r3iLYulPUuCTuPdapLseT1lV3Jsc9fJvVFHF
+	 Cax4CnZk6r7stxvfV/pm7OUY6qEKb2P6ROreMY2PsG3wLf/YOOH/0VoNR/IjuP73qIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343488;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id:
-	 In-Reply-To:References;
-	bh=IN5oX0cDWCH3S7V5E3zkoJXEGmhbTbd+IaJ1IZew/AY=;
-	b=XJMDaQRbKBC3UjQFpYTPi6n7CZNaKmYOgLxESFMhK2/NzcIJM0OqYludyaNihz2gbOpm
-	 4CEjEYdNk9X5KnefB1LwjAjX+eokdrhn78RswNJ29myywIqCQsfgXZnsQqOUOtqBSt7E0
-	 He6PHnjaWzoDEKbhgUi67xYkRsQiLIjB41Jq/uQeGp4aDeYVeI4lPpTVLGmW979X5hQ18
-	 ohCI9rcu9DKsyUsj7oWSOqHHN5PbAIi+AbJDwmD7wse4JvrGL4BXQ+7HB+lQUNL1WdXrW
-	 JBerveBPo8RAHeNIykJDI1fNSfkZOpCPR0/fsASix64rGeUE2ZuilIvGxNUK1tRgLBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+	b=HmL1zqV4vsu8YR3LyWZZSNW7i8dJdF932LM9zVfui+LXV0o4Yn08At5rqjMrUlRulSPl
+	 8Fv+zaFVgO8pLvkcfGeGTEgMo9A7pVVC2edujAmEeIngxEKzHmNFtg7nKbNmVQCB11jXs
+	 XkrcaxI0ewslcrgrD16R6P6DaUi0pw4pi5q0LQIH52G0WHNYBqzn+bWT5jiCanGYG8tlW
+	 h5B8YSJNrC6xc7p14DiesJqmXs411rsEtFgOtDW05Cde918S+5v3t/EoNYk0ZcsLL6AfB
+	 3dWH/J57CVtIUd/HewQCxjjC0Hhn7JkTZ121mg1moJJnM+eRtDoU3Y2cBT2ysLPF/vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=lVXjk2qt;
-	arc=none smtp.remote-ip=91.218.175.25
-Received: from mta0.migadu.com (out-25.mta0.migadu.com [91.218.175.25])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ho5Jwl2u;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E58606A32D
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 00:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5E58606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE16606A32C
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 01:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCE16606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=lVXjk2qt
-X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=4nnbaKxQaTLgvYoCPNe6XbdCFGSlfEhNBKtagRMP1ls=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343485; v=1; x=1796948285;
- b=lVXjk2qtw4oIW/0hmhzMXcL1EDW7hUIuf3IrQ7xlj/uEjns24LTszFqquHsXEQWhWDSrzuXB
- iDFsssnyVsBtFF5UkgAohWfESMSc0x5cTADj6Rw6J17JepdKNqZ/YrB58KOwBCkNB9GP2H9dzq9
- aGep8UyEPX0vazY0feHUnS165hzpdDdEKA3HGrqzUysHQKVz7sAq/pEloaXjMnal9yHlLpoeCul
- vY/sEEfJ/JeX4qKO7cxxvACo8zKrSBGDZ88aFrghrVWH++NPn778ua7HSQ0JcOIQ2oiU2FltxZu
- hZG2wLWRRvRF0Wcz4u3DHQFqwAvMJCJtwS+BEGguBh//w==
-X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b78d2cd71d4e1bf4;
-	Fri, 04 Dec 2026 00:18:05 +0000
-X-Mizu-Trace-ID: b78d2cd71d4e1bf4
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 11/11] clk: zynqmp: Assign .num before accessing .hws
-To: Junhui Liu <junhui.liu@pigmoral.tech>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ho5Jwl2u
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f0e191so581140c88.0
+        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 17:31:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796347889; x=1796952689; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+        b=Ho5Jwl2ugfI4qBY2WjHOqp+1f/U28m2oRjf2AFg5trbEGlEaL3c1umMKJTPnYYASH0
+         KliUQEmGDuXRaYbGwXVlX6r5yD8anDd22QjVk8R9uJosS6GRDBFR3FdOkxOnpncq5kcF
+         AzyXnzWCSU52CUmhL1vrW/67I5p6wazPXHq3QnCeuXDRrPrCAmGai5AK16/+DgGG7vy6
+         /nctwtEbwVwP9u+VJI9Gb/uSYrai+nf+Xt16n/SlM7UBwYcpqqFVn5W4J8fUrkSM8v0U
+         Rdd7NbcRK0Gnd6XlcYWR2HLnrTIPfFOig99YtJxVe8+NRuuqT8dR1vHvTHl3ixVPoH0H
+         nyXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796347889; x=1796952689;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z8aYbXMvRi4uiPrl6KLvfVPaC6f7tqFLtURbZngmzRg=;
+        b=0vlVdIzidOshcHlZYBMm1ls0MhOgNeFw0PfOVntqP8va+yjLO+B+sYaSEo9Ic9B6oB
+         ctZT6Q4P2F8YntXs7jdTm4Sq06spW0qD8HWK1gG2auab6nGSIVWR0uplarD0tBGvLABY
+         YOoUogmw9xpGUwZIZ9hotCpCrDw6p/cP+iHZ6c7XPnA+g4etXfSX+OmKF3TbX61Adaf1
+         RR0/LkrEK3LXC6R47ZlYYGqcJws6Q9rBfzvn9/81thOQBa2M7lB774wnK1CfjrgYIbSs
+         ckkw1PZ2Jo8pE5N6v8Err90DCkE2D6g0tSUIrGY7IUZIA0mzM/QDmSwP7fuH2AFU8hJT
+         tdjA==
+X-Forwarded-Encrypted: i=1; AL+hErFWs2SYkAl1h0A4O8OW0JIbs7yDeZdZk1WeXLb9hhT5707uqzg69jeuXlq51VprU4/FrfU3@lists.linux.dev
+X-Gm-Message-State: APuU4Z+xNM7uYH08NVslPNp1kqPwx/emfgfrT6e6RvAmwAsMAZvO0u/V
+	Hxkk4AmZrrBa8YdVtuHLAQ99dZW4VKLwc5s8WGylASlYBJSHoiqwxHmG6sxiJe0rMGse41BxbUX
+	Lnw==
+X-Received: from dldz1-n1.prod.google.com ([2002:a05:701b:4181:10b0:19b:2ad6:6374])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:171c:b0:144:fdf0:9d91
+ with SMTP id a92af1059eb24-1b5d712e2fbmr436764c88.24.1796347888617; Thu, 03
+ Dec 2026 17:31:28 -0800 (PST)
+Date: Fri,  4 Dec 2026 01:31:26 +0000
+In-Reply-To: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,53 +78,38 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:49 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-11-2b0e4e8d9ea6@cressey.dev>
-In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
+Mime-Version: 1.0
+References: <c2f060a9-d437-481e-b910-8f188a436359@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204013127.888382-1-elkin@google.com>
+Subject: Re: [PATCH] mm/migrate_device: use locked folio in migrate_device_{range,pfns}()
+From: Elkin Cruz <elkin@google.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, linux-mm@kvack.org, 
+	Lorenzo Stoakes <ljs@kernel.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	irogers@google.com, stable@vger.kernel.org, Hui Su <sh_def@163.com>, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-hws[] is annotated with __counted_by(num), but zynqmp_register_clocks()
-fills it before zynqmp_clk_setup() sets num. The count is still zero
-with Clang 20 and 21, where kzalloc_flex() does not set it, and on v6.6
-to v6.19, which use kzalloc(). With __counted_by enabled,
-CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
-first one trap during probe.
+On 2026-11-26, David Hildenbrand (Arm) wrote:
+> My memory came back, I asked for this exact change and we ended up with:
+>
+> https://lore.kernel.org/linux-mm/20260924041210.13d04b8be24495fc593665283d2e4453d449502f@163.com/
+>
+> Can you review that one? it does more refactoring, but I think it covers this
+> change as well.
 
-Set num right after the allocation.
+Hi David,
 
-Found by an LLM-assisted check of __counted_by users.
+Yes, Hui Su's v4 looks cleaner to me and covers my change, so if you want
+it to land, Hui's is nicer :). The only problem is that the patch is now a
+bit outdated, it needs to be rebased.
 
-Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
- drivers/clk/zynqmp/clkc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks,
+Elkin
 
-diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-index d62f1901d0ab5..88d1281c284b8 100644
---- a/drivers/clk/zynqmp/clkc.c
-+++ b/drivers/clk/zynqmp/clkc.c
-@@ -762,6 +762,7 @@ static int zynqmp_clk_setup(struct device_node *np)
- 	zynqmp_data = kzalloc_flex(*zynqmp_data, hws, clock_max_idx);
- 	if (!zynqmp_data)
- 		return -ENOMEM;
-+	zynqmp_data->num = clock_max_idx;
- 
- 	clock = kzalloc_objs(*clock, clock_max_idx);
- 	if (!clock) {
-@@ -772,7 +773,6 @@ static int zynqmp_clk_setup(struct device_node *np)
- 	zynqmp_get_clock_info();
- 	zynqmp_register_clocks(np);
- 
--	zynqmp_data->num = clock_max_idx;
- 	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, zynqmp_data);
- }
- 
-
--- 
-2.56.0
-
+PS: I have to get better at keeping up with the email. Sorry for keeping
+this in my inbox for two weeks :(
