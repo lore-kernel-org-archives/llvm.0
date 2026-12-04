@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408489;
-	b=VDoYpzCpwaj+vXJQMOhFBcGYPxDx7KPzvcPGPji5jytLNZCrw+DKfjnrmRZIyYmPnMN/
-	 b8xg4VUkayVGIPUpgkYiBCDpy9jvsSXtgSGlQlPkPI61VLTFvR6bMQ5LG9pp/qeviV49b
-	 oR51VZxCs9jUjOqkhdOt5TDR5ExdTbiIEHAknIp4GI0475NUbOkZLKQxPC/y8Ycr+F7Jh
-	 ANNQGunFXS3QbIXr/ReLGMIM1S1iL67G6cIXHFGGgI7PdOL1lg7d/Q30IEChPa3c6hhx3
-	 YvzOmXKBd8UFtA/V0EwkGuwhC22dfYCRZwN+ydOJ0/th0KLYwuAVfY7Q4oNoUWwk3/A==
+	t=1796409866;
+	b=nA9ukIpKyIWCJYSexKTTOXdixuMtABXJ70C7qDQpIx143zEApd1EBXXTKE8l/hj2R/8j
+	 ItVweBr45yq4hZzdqMlg1U458xtwWoWGAs9kc6jUr4V3eOqztutuXawku6AfiONf1Fpnn
+	 z+UKI3V5ozIx84BBNZi45m25zytEl3RvnXgdHfJ1Y+eVNzCf8dMQH5Z5nSUm4JdulL8K9
+	 hqYhLhWVYA5vWqKXPVBGkKMCmLn0Z3pbD5G72a+EpgjR1kVC683gkmGyXrJc/lyR7i1f2
+	 dW8euuys2813SGrRmk9YjKUjRhqYaibnHivjcGE5T6ONrcQbcteHgP9Cw3bJLcLx9Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
-	b=Z/sV7KzsbXaiIA1tK3Cztvm+8aDXAgId0vrYkPhk28dNAGXJ5aJhEpIMxiTQF5iScxp4
-	 nCFxsM7Bm5dLnZsSt1ogxKiI8ScKd6eH6mn65Viv4GLnJzrP+RFDJlh0HkBAt9CffQrtb
-	 F9zyxjlyYL4EsnUU5ziZjtN/489Q/yulnUCaZSfclRn6zlmH8x5nMl0EgxATyvBHH7U0A
-	 j2LoEp3ae/vGQWCcCc2Xcz4xjcNV4muG1G0djW+1aA21BkhoZ4gGPjP2AJBfPdhIc4fjA
-	 SmIn6aI07rI8bBqnaOr86gZW8O6e6wPqBmNwH3Bn41J9M+IC8vwY3A7fd+J1NKbLtIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409866;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Jjk4plu0/Z8Xm6+uY7FP+yoUXUpVT3+YplvJgt+0AaA=;
+	b=M05Nw+z6dk8g5OnlH6jFHF9Nsw/TriwPpyE/em8gl+w26YsTxrsguE3ddHiVM+6Medzr
+	 RvTd3ivkZc+9oE+fnJzwd5W5w+0a832H7uOkJjYnuHqDuejfLrJP5MmjD+QmV6QRxm11A
+	 snofCmMjFlOALQnW20JUa+Qxz3WpyRgVHiNKMJEYikitveRqp8HbMRYHBaMC2/jDhMUFu
+	 ZulPxysOLF7/fNT5IGAzdL/BQK98mp+z6cZnRyFFjWmIcn5XlAEgkH7QtWINzYP/m3rTx
+	 4NV5UBYca3XoaseAaor30RRS2aTZx50RAdmLkUCupWtyk9JTKf9tVqU9mgsM7HwjWyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ntuXwwPg;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BEsDGbJo;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DE2606A682
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 18:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DE2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E45D606A335
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 18:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E45D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ntuXwwPg
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so2208519eec.0
-        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 10:21:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796408487; x=1797013287; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
-        b=ntuXwwPgWxw/beyxz64tOb0hHkJe8y+79c1aEQoHSEvfJ/9nc58oaCtXdMLkgb8/sN
-         4f+8DJzxQwrj3n9+7l18aA4JX5c9ohZ639dRwyqeAz6uTMITdY0V3QdcGOPdAye41ALo
-         zcxJm7qh0xvMATBibj0ECsXPzSL2a7Qj1vSZMzdxipedQaRXJvh/Khg8LvRatpPcLWP4
-         5JDbBcQIg7GS+FUx5QE/6nCVtozvGdck99lGnSvDjxnWZO6kdMjc7vzWHj+4hD7+dgPV
-         ns3ZRcr5huTVqWMRdgl41+t9NSHXOts+4szqUsvJ4m0eR6WPxx9NQbdMy6OgnkEBWv8f
-         a8jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796408487; x=1797013287;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=99bMO03GtasZyLXyTPQvzrhILrxOFqtDTanSJXYa9sY=;
-        b=vlPue/0STnTE6lOrqJZpQ8ApycOwjA+52M8m2OAUSjII7SzazAlFu1FQU+wllVXvS0
-         8DnirJdvFtl50z9XiKcKbDI45NVG2ugq7HwcnSB4JBZ/7qa63MdJMlZQlLC/t4K8Zmmv
-         YdLKBmw1WdMYT73EOi2XWI4vuRWJGhhWPr9JR1UQd1vD/3PZMpuk7LBR86voeWW07d2R
-         hTdXKFBwB0m4KvzY6yCgBjZmdOLpktfiVcCRVmqOp3iThBShcf0fQ9Y3lVjdmvtPqtLo
-         B4ombV8I7fXBj0IFWVFPGLLi1awl/LNjicDh7yOTViJ745ZS6J7jg434aDa5q65Lx2Bm
-         nPbA==
-X-Forwarded-Encrypted: i=1; AL+hErH5rc5l56TXYQXoU+xHm4uvLs6D5TuZylV8Cy0vIE0/KupM0poYzw6FGEMVMldrAq4XaAhV@lists.linux.dev
-X-Gm-Message-State: AB4q+uGOEpgiSKNYwiD9Oj8qmha9P83n9XosgoC8SQweTAN+g5TtRT6p
-	B44VWPc4xhYJHPvZMHAbtTkhyD2d65vIKJl7sl7kS6U1sX1wAyGfHxPXKM8YCZHFZW/dpXLIkct
-	IrQ==
-X-Received: from dycrt20.prod.google.com ([2002:a05:693c:2d94:b0:387:4e93:f418])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:106:b0:384:d59d:199c
- with SMTP id 5a478bee46e88-38751fc30d4mr2559300eec.1.1796408486922; Fri, 04
- Dec 2026 10:21:26 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:20:35 +0000
-In-Reply-To: <20261204182035.364657-1-elkin@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BEsDGbJo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796409867; x=1827945867;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=SoxaeLv8HzcnQjsLLtCqvYj0wFktkFhf2kERq1W0wYs=;
+  b=BEsDGbJoT8l0F6xqo4AROK8s9Of14Waefc3INajsiE2s7/k5cZ6C42Gz
+   DNMm9OzfiJQZ/Bq3KCR2+Q+btjGpIPfC7NBr1FcGvUprjy/vB6UFplP/q
+   RGBKfg7HxU34SRHlvgzlBFBXxU+ajRkeNE+DtIzZFCX+uD5oo1+Y6CLtn
+   6Bm1SZlCHpjHl9nKT7CXf6FnwB1yEDcDPQcAyrbIP5pBUzYuiwwg2V7ks
+   7OTvTMQUq9EaPeEDP8pKH934JfwXLzb+jd46sdCcyEVUd68pk48YeLQGl
+   v9Yv8s1DwMAEvj7yPNhjaaop+lbT8+f17j4LgsBiw19zdgzWOv1e88oTU
+   Q==;
+X-CSE-ConnectionGUID: apZ8uar3Qb6Eo5RQPfaXfQ==
+X-CSE-MsgGUID: HUcS2Hu+Roy/9F5bnuOEig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="19866"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="19866"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:26 -0800
+X-CSE-ConnectionGUID: l0aXt3eTRZOZzCNRd3gYGA==
+X-CSE-MsgGUID: 0SI2ZwOXReq2CHBHxdzhjQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14011260"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:23 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, 
+ Xi Pardee <xi.pardee@linux.intel.com>, Hans de Goede <hansg@kernel.org>, 
+ Ian Rogers <irogers@google.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
+In-Reply-To: <20261119171033.1535923-1-irogers@google.com>
+References: <20261119171033.1535923-1-irogers@google.com>
+Subject: Re: [PATCH] platform/x86/intel/pmc: Fix mode check in
+ pmc_core_lpm_latch_mode_write()
+Message-Id: <179640985753.24655.13985389687649388632.b4-ty@b4>
+Date: Fri, 04 Dec 2026 20:44:17 +0200
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,58 +81,36 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204182035.364657-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204182035.364657-3-elkin@google.com>
-Subject: [PATCH net v2 2/2] nfp: fix use-after-free in nfp_ccm_mbox_skb_return()
-From: Elkin Cruz <elkin@google.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-nfp_ccm_mbox_skb_return() casts skb->cb to struct nfp_ccm_mbox_cmsg_cb,
-frees skb via dev_kfree_skb_any() when cb->err is non-zero, and then
-reads cb->err from the freed skb to return it.
+On Thu, 19 Nov 2026 09:10:33 -0800, Ian Rogers wrote:
 
-Read cb->err into a local variable before freeing skb.
+> In pmc_core_lpm_latch_mode_write(), when pmc->num_lpm_modes is 0 (all
+> S0ix substates disabled), pmc_for_each_mode(m, pmc) terminates without
+> assigning m. The subsequent 'if (mode != m || mode < 0)' check then
+> reads uninitialized stack memory for m; under zero stack
+> initialization (m == 0), writing "S0i2.0" (mode == 0) evaluates
+> '0 != 0' as false and latches a disabled substate.
+> 
+> [...]
 
-This issue was found while trying out new Clang static analysis checks for
-kernel bug classes. The finding was triaged and fixed, and this commit
-description was drafted with the help of AI, then verified by code
-inspection and compile-tested against linux-next (not reproduced and not
-runtime-tested on hardware).
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Fixes: d3e4dfe060cc ("nfp: add support for sending control messages via mailbox")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-diff --git a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-index 86d2569ff176..a6e20606b1b1 100644
---- a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-+++ b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
-@@ -420,10 +420,11 @@ static void nfp_ccm_mbox_run_queue_unlock(struct nfp_net *nn)
- static int nfp_ccm_mbox_skb_return(struct sk_buff *skb)
- {
- 	struct nfp_ccm_mbox_cmsg_cb *cb = (void *)skb->cb;
-+	int err = cb->err;
- 
--	if (cb->err)
-+	if (err)
- 		dev_kfree_skb_any(skb);
--	return cb->err;
-+	return err;
- }
- 
- /* If wait timed out but the command is already in progress we have
--- 
-2.56.1.987.g2ec0ab4260-goog
+The list of commits applied:
+[1/1] platform/x86/intel/pmc: Fix mode check in pmc_core_lpm_latch_mode_write()
+      commit: 6af355b5a0125871f0ede905c303b80bfae34d7e
+
+--
+ i.
 
