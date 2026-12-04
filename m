@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796337210;
-	b=zdurOeFYwMteeMuTI5g3m6v2odAIRLUrp1+Ptcz/uwYVGRXYTWfv2gOmfM3dW7kfx9Z2
-	 2m+Z54lxQd/KMn3fpI5qou30Y1wDC7yi5ACSeLQgPR9Fmzsn/XcYQ4/O3z//YlI7uulfQ
-	 089Ah90nSyziGiiStJXFfKN/Md6e4+S+dPKAynDAAtROKwohIBxAC79yXQzX9t9Fj0WQC
-	 xSW3bBXGpdL7+s9xpdb7g0lxbnhEIHaDiP1EGwphEwAP/4NucgediK/Al0ZmBlaZYZzcH
-	 8otAiAJDTo7dnwCz6+3Wlj1gGwZ4E3Wv8LH2Jq23iLd0DefJ8kf0llGkh2HbIccQzwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337210;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
-	b=pWdb5CJzwL55nSzkkzteEsAcT6M13/Hru5ufctbSig+FB7iPiE0eXR9nQRzuZojZU41k
-	 TndTjTvgO+WBaPKXRBqYXX0XHB0KON5d32jrInOYtFpOTO9t9QywNQXZPzMkwmzGbBqCP
-	 aiyWPMrnafwqzTeXB0WLm4O4ZRLtA20bqFXJ2XCHgDIK9xzhZ6izZqO4e0EBy82KWXEwD
-	 7Ac0nzKIyFrMoyUy2FYuoTOzigLIrS629DmSd/HsMMmOZesNnshX1ro4gkuduvMByrKNu
-	 zmdcpMGLrhew/x3rHiI+qYzJX7lewsWEV5k+9ClrcX/Vw08f4jez16shnwAL7+aCkyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NYd9RUU8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796342431;
+	b=pvRrlP7lfIaHSx64A49C2X2yY+6DMg82KpdbJHNOfleEOEQxKJXe6RtkoFFHFsmtE5QC
+	 UHSXzUr8m2FndESGa1QqV637ik2jcCsvOvcWeT16eopLIe/PpjZ/CQ2oddxbLVAIQm2bG
+	 xOq6Gas5FuAlLD74UzGX/9Ohf7FXL3p3vfVC6zmVRl2l9bJagnI0KOmlSbStKZ0IItk3a
+	 v9qBmn2S1bUnj6RCf+6ZyMBTWmTtXL3z0356Fg147fbM0EnLsWUaxcjIDeV7upumXPO+Y
+	 8a0X8R/Ets9tfn9TLEHsqrzwd/4lojzUMM2cxV2VuTlAcpL1bs3CpzPlsrzTvRTj7ow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342431;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SnyPI8s3LaSNPkDyB0P1kuElGDCWTOCTb23k5NKDVOI=;
+	b=tA+wg3Bcq1gXZcTGGqPLfm9nD8zi2drPFPqjTMfWdRci4/QBQnOPaMnCTHrrH1miDa2k
+	 HFURiGxiRqFIEVu4N+NFzuAA7n8qQqPSFSBy56Wk2g8KQl6iMozV2pbmcTgiNoy25U83n
+	 f/b5xVR7tim0u+DWFcipFdLOKbzAwCRN7EZWQljJxXe1in3Lm1mrVGSJiYqs464tnIvV9
+	 M/7omtofnVKMzLMaRAOfPc+2k+pW59Tn4iAW+6leU7q0of3eVK7hZm70BjgSp2mtzzz0/
+	 VULqDFKv6S4PI6u5DRAhyznhhCk1+bT5yYSa6MX59EawF/mHcVBNKIn3yvKwvJR4FyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dshU+CC1;
+	arc=none smtp.remote-ip=91.218.175.43
+Received: from mta0.migadu.com (out-43.mta0.migadu.com [91.218.175.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46122606A322
-	for <llvm@lists.linux.dev>; Thu,  3 Dec 2026 22:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46122606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD621606A682
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 00:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD621606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NYd9RUU8
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f12565so29505c88.1
-        for <llvm@lists.linux.dev>; Thu, 03 Dec 2026 14:33:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796337209; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JWvUb9vBvRad7i2Vpv8ZGgwql7cHx4VV0oe/m1JRImDTZtmC5rPNVDQhLguvJrwPE7
-         H//8JHMnBdoFZMkfwF/OMC8BcJdBGCLGAecM1vym8rydM2GQgqCKpkQiMDZbICp5nw4A
-         AkiERWdEpmQUOmKyzbMdRjmQ2bXulBakjh2e3WQk75uWZtKAgOatRJ6lL1wbGQS0Wp90
-         TtK2TSKiuPRGFCi2SLOx52EPOrQCq9hEJCTVMWFt/t1l1rV+PQcb8xPhj2tbfN0CHHxh
-         MlLlmd+ziFwDcLhPht6jcAtaOJ4rAZYz+6gSGL5vp7TvnPfYTeoHZMjhTB5FwIzpLtuL
-         PyuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
-        fh=p17EJSEHuPPMSVtUMviGN9MVWA4Hx/k0mskvpra8K2c=;
-        b=GMLjY3IhAMnDYNNckm+DPiuKunb7DJzwXi1UJxMHkYhIiCiywxGG4jxFaACMUmJOh8
-         uGyjmJw/qLVNuj7WCqAWKtrMMRFhoI2zF46A3XIMSZdsSBlFJ/s6ROal83F85Jj2tp94
-         7fluQiII4svGQH2NA2BEKb0TKy2n0KLPCcSpMIFsNYmLx1mIoWILBdFgqf+HOOSxJiHv
-         XXcAJUs3ELFkR4HPye2GucbyXBi1//KIKZHz29co6MAlcAv5EaOqar0Z3wXDVKJ8s3uE
-         5GTNROLGSiI/607uGdgjmAlkYiuVM7cp+VWkJS7LUAaOVfnp9VGI8xthAdPPm5nKuJ1M
-         96pQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796337209; x=1796942009; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
-        b=NYd9RUU8DxyHK016sVC1rJyYwp4XawuD4NSUvu6jRln+GlKyJPUWfccs8SaYZIQoLd
-         NoW/vy6/cagDDnOU6QMhoxtRrZ+ABqgBliy1L+UpAcNCH3eSgqgU4FSh5H7UZ6Pc3a2v
-         kOpTV8X7Mla/0jbUEkpsL73Dr1bnv5yiCRdUE+Z1Foy2rQVEZJvbQ6fNAb8J8iu9XCxW
-         36T6Mq/0FKcq6/G0KD4KVvRYxB88WSkuI6TxLh4W5DtVQ0gWRemXilvTTXVZhYJ+XoHp
-         FlKJFyQHGHQ3hur9kt6kAKwMfEgcrT9mpqUfrAC3Fvy6X7CvXbx+mBb57SEtHdEjN7pH
-         a0/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796337209; x=1796942009;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NPa7pMeJAcJzH0Iha9p8V92+q06xMqPqvrv6roUfEQ8=;
-        b=O4LyLmdMtcgW2aUbTiO+PRJQReKbJcCpZOTSi25nwj4bvCtZkYJglc9hNwHOfDpLfg
-         8ZkwB/aMM0YRZBHxT1NyqA5ub4F+5vYhERTbgtdSocckV5kbcfPS8+8aV5084gpxphY+
-         WlL7aR+1S4B/MjODnXGW8YfHzIrmdW7nZbJIxXvjqhC8Y27Y0+Qi6UBIWkWv2IVexW70
-         iojNrxg4z1ppZrxxglSIDXN6//7DV9buo1fXc715gm/u6YgkiX3yPnJVTne4AS33P+wI
-         O5fuU4dU+phtkZpYYoIRHOQrE+Q7AhOUWbCdzg4cGBioarIj0EEhvol056wYnkjrEP8X
-         B7/w==
-X-Forwarded-Encrypted: i=1; AL+hErEdGYTJsRR85q09OwXWgBwT2A9m9JMWKEoYcREnLhur1p25vMceTmLYTu9yRpNdtyLCMtR5@lists.linux.dev
-X-Gm-Message-State: APuU4Z+e/U6cQEL5XwkL9putN9qnfNVIWZQ2FakgmFnJO5FsP9Hv9xUv
-	nXQjx/5Ufg7LS/6NErXyNtRjXOdGVItmz4Ij52sL2jp9Wg5D0RykLl2BW43ulp+2YMxRRT0UNib
-	F3Lhyf+wyITdyfiMqAEUzI3EjJ2E/sYyCoSTq5JYl
-X-Gm-Gg: AZFdTZcaIrCy5qoJL9BrQuEblHNGfkU9sRciRTtzp479qbny0GirtEMBmnm5s10drEz
-	+3qTsAIGA0yO69ODVim+SrShl+Dk4r6juELQyfKTk1NmiP2PPyTozF5G7ulVIUcieqrM0YGBtN2
-	YpMwNgeUJV9xyCYToWJhy4Uvjdls7D+gYp1McfBG7YErwzSIMJJvigtNRm+m28NI7eifdgwblRt
-	+ZlmwentqGf3ddzd0x03eSCII7pNuw+QwPoP/MXjMUTKwdOz4MjBI/yYhWOciNWpz+mF8pLSp6w
-	RdNWQSditr9AEYQlfpKDe8CH2cAafEsdAs8tOekoh2UuF++LUIU29wUNzxmYAT+SuCC+SEZJWXK
-	D3awwgSmvvd3gVArwwMCfHdzkQiGyXOdBAJ8FCPEqQ4+w14EXSN3uUmJUr5krg223VhkUDoP02z
-	DY6p9J5Ke4vXRwu9UpHVqt4s7uzqR9BqRBkevzxop2dXJeNeMdqUFEyBD3kubyrsM5rZiApOiMi
-	1GwNfEH/Z1/Qs48brX/XvwQkwAMIIhA20lfgA==
-X-Received: by 2002:a05:7022:4189:b0:1b2:529c:5b6c with SMTP id
- a92af1059eb24-1b5d71132ebmr402881c88.14.1796337208470; Thu, 03 Dec 2026
- 14:33:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dshU+CC1
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=9NGnF5mMRmmI0InvEsdJDOmTwv8WRfqqUyZn0zh3FpA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796342428; v=1; x=1796947228;
+ b=dshU+CC1Q7mVeMH85j+CqiDWFFAA7bt06VPTBW2Q5R2HkqY6c0REmxaqW/KTpCpSyH26nTlF
+ FAoqizfhCKAHKj2mdKuSUNbQ2EKgfoA5X0a7Tt+u2hInm5oF4sl3mE+UGFFnSseHvSN4PG5Shrx
+ JvazPr7hFhTg2gZ5Lwo+S+ds=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 15894db2aa4be1e2;
+	Fri, 04 Dec 2026 00:00:22 +0000
+X-Mizu-Trace-ID: 15894db2aa4be1e2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+Date: Thu, 3 Dec 2026 17:00:17 -0700
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,135 +58,103 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201090907.718820-1-arnd@kernel.org>
-In-Reply-To: <20261201090907.718820-1-arnd@kernel.org>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Thu, 3 Dec 2026 14:33:12 -0800
-X-Gm-Features: Aa3M54presTPZnOD3-wlxWXpumbXXbnQvt29AhaWiNckC792hVLFDLMvxqX4Kko
-Message-ID: <CAKwvOdmryn156ps9+kES_DrASVEdNcLJrCSBVRM6yTYjzBXcfA@mail.gmail.com>
-Subject: Re: [PATCH] arm64: signal: reduce stack usage in rt_sigreturn
-To: Arnd Bergmann <arnd@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Mark Rutland <mark.rutland@arm.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Mark Brown <broonie@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, Dec 1, 2026 at 1:09=E2=80=AFAM Arnd Bergmann <arnd@kernel.org> wrot=
-e:
->
-> From: Arnd Bergmann <arnd@arndb.de>
->
-> The floating point register state is rather large, and clang may end up
-> putting both the fpsimd and sve version on the same stack, which ends
-> up larger than most functions:
->
-> arch/arm64/kernel/signal.c:1112:1: error: stack frame size (1376) exceeds=
- limit (1280) in '__arm64_sys_rt_sigreturn' [-Werror,-Wframe-larger-than]
->  1112 | SYSCALL_DEFINE0(rt_sigreturn)
->       | ^
->
-> Since only ever one of the two functions is called here, mark them
-> both noinline to ensure that the stack usage stays as low as possible.
-> There is no risk of actually overflowing the kernel stack here, but
-> addressing the warning helps find real bugs elsewhere if we can reduce
-> the warning limit.
->
-> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-
-Ah! I've been poking at kernel stack usage issues in clang recently
-(old white whale I can't let go of), and I literally hit this exact
-case.  `__arm64_sys_rt_sigreturn` is the largest delta between GCC and
-clang for stack usage for ARCH=3Darm64.
-
-i.e. a `struct user_fpsimd_state` (528B) in `restore_fpsimd_context`
-which can be inlined into `restore_sve_fpsimd_context` which has it's
-own additional `struct user_fpsimd_state` .
-
-This -Wdeclaration-after-statement style of gnu89 C programming is
-problematic IMO from a "I also claim to care about minimizing stack
-usage" perspective.  We ripped that out of the kernel when you moved
-us to C11, IIRC?
-
-Moving struct user_fpsimd_state fpsimd; in restore_sve_fpsimd_context
-below the if (fpsimd_only) return would let those two 528 B slots
-share stack space even when inlined.
-
-$ make LLVM=3D1 ARCH=3Darm64 defconfig arch/arm64/kernel/signal.o
-$ llvm-objdump -dr --disassemble-symbols=3D__arm64_sys_rt_sigreturn
-arch/arm64/kernel/signal.o | grep sub | grep sp
-      20: d11303ff     sub sp, sp, #0x4c0
-
-```
-diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
-index 6a06a4e352b1..916a8aa8bb64 100644
---- a/arch/arm64/kernel/signal.c
-+++ b/arch/arm64/kernel/signal.c
-@@ -431,7 +431,6 @@ static int restore_sve_fpsimd_context(struct
-user_ctxs *user)
- {
-        int err =3D 0;
-        unsigned int vl, vq;
--       struct user_fpsimd_state fpsimd;
-        u16 user_vl, flags;
-        bool fpsimd_only;
-        bool sm;
-@@ -516,6 +515,7 @@ static int restore_sve_fpsimd_context(struct
-user_ctxs *user)
-        if (err)
-                return -EFAULT;
-
-+       struct user_fpsimd_state fpsimd;
-        err =3D read_fpsimd_context(&fpsimd, user);
-        if (err)
-                return err;
-```
-$ make LLVM=3D1 ARCH=3Darm64 defconfig arch/arm64/kernel/signal.o
-$ llvm-objdump -dr --disassemble-symbols=3D__arm64_sys_rt_sigreturn
-arch/arm64/kernel/signal.o | grep sub | grep sp
-      20: d10ac3ff     sub sp, sp, #0x2b0
-
-(scripts/checkstack.pl is _so broken_ at this point, I honestly think
-we should delete it. It is totally useless for looking at actual stack
-usage. It's also written in perl...)
-
-> ---
->  arch/arm64/kernel/signal.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
-> index 80398ac83c3b..38774fcd0033 100644
-> --- a/arch/arm64/kernel/signal.c
-> +++ b/arch/arm64/kernel/signal.c
-> @@ -313,7 +313,7 @@ static int read_fpsimd_context(struct user_fpsimd_sta=
-te *fpsimd,
->         return err ? -EFAULT : 0;
->  }
->
-> -static int restore_fpsimd_context(struct user_ctxs *user)
-> +static noinline_for_stack int restore_fpsimd_context(struct user_ctxs *u=
-ser)
->  {
->         struct user_fpsimd_state fpsimd;
->         int err;
-> @@ -427,7 +427,7 @@ static int preserve_sve_context(struct sve_context __=
-user *ctx)
->         return err ? -EFAULT : 0;
->  }
->
-> -static int restore_sve_fpsimd_context(struct user_ctxs *user)
-> +static noinline_for_stack int restore_sve_fpsimd_context(struct user_ctx=
-s *user)
->  {
->         int err =3D 0;
->         unsigned int vl, vq;
-> --
-> 2.53.0
->
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, chris@chrisdown.name,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+ andrii@kernel.org, daniel@iogearbox.net, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
+ justinstitt@google.com, llvm@lists.linux.dev
+References: <20261117220824.609017-1-vineet.gupta@linux.dev>
+ <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org>
+ <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com>
+ <71419c88-4411-4962-946e-d01968e44cfe@linux.dev>
+ <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com>
+Content-Language: en-US
+From: Vineet Gupta <vineet.gupta@linux.dev>
+In-Reply-To: <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
---=20
-Thanks,
-~Nick Desaulniers
+
+On 12/2/26 6:35 PM, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 12:04 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>>> It's really GCC behavior. clang does fine as-is.
+>> Because clang ignores the construct GCC warns about.
+> For the variable, yes.
+> But clang keeps the tag in the type of &var.
+> this_cpu_ptr(&var) gives PTR -> TYPE_TAG 'percpu' -> T.
+> So this commit will remove 140 such valid tags?
+> Doesn't seem fair to clang.
+> I'm probably missing something.
+
+TL;DR: those tags are worthless: nothing can reach them.
+
+No variable, struct member or function parameter has that type, so no 
+BTF record points at them.
+The verifier would not use them anyway. It finds a per-cpu variable 
+through the .data..percpu DATASEC, not through a tag, and it reads the 
+percpu tag only on attach function arguments and struct members.
+
+They come from typecasts: the accessor macros cast to the type of &var 
+in __verify_pcpu_ptr():
+
+     const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
+
+clang records the type of each explicit cast in DWARF (GCC does not), 
+and pahole turns it into BTF with nothing pointing at it.
+
+A simplified example:
+
+     #define __tag __attribute__((btf_type_tag("percpu")))
+     struct S { int a; };
+     extern __tag __typeof__(struct S) v;    /* before: tag on the 
+declaration */
+     extern __typeof__(struct S) w;        /* after: no tag */
+     int f(void)
+     {
+         return (__typeof__((&v) + 0))0 != 0;    /* cast only */
+     }
+     int g(void)
+     {
+         return (__typeof__((&w) + 0))0 != 0;
+     }
+
+     $ clang -g -O2 -c t.c -o t.o && pahole -J t.o && bpftool btf dump 
+file t.o format raw
+     [1] TYPE_TAG 'percpu' type_id=3
+     [2] PTR '(anon)' type_id=1
+     [3] STRUCT 'S' size=4 vlen=1
+         'a' type_id=4 bits_offset=0
+     [4] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+     [5] PTR '(anon)' type_id=3
+     [6] FUNC_PROTO '(anon)' ret_type_id=4 vlen=0
+     [7] FUNC 'f' type_id=6 linkage=static
+     [8] FUNC 'g' type_id=6 linkage=static
+
+[2] -> [1] is the cast in f(), and nothing refers to [2]. With this 
+patch the kernel looks like g(): its cast is the plain [5], which the 
+kernel needs anyway.
+
+> if not should we push/pop -Wno-attributes around that one construct?
+
+This might be moot given above. Still it would be hard since there is no 
+one place to put it.
+The pragmas cannot go inside DECLARE_PER_CPU()/DEFINE_PER_CPU(), because 
+the caller writes "static" before them and "= init;" after them, so the 
+pop lands in the middle of the declaration, and GCC rejects that:
+
+     error: expected '=', ',', ';', 'asm' or '__attribute__' before 
+'#pragma'
+
+So it would have to wrap each per-cpu declaration of a struct or union 
+type, about 650 of them, at which point we might as well do 
+-Wno-attributes for the whole kernel.
+
+Thx,
+-Vineet
