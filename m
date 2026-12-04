@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409866;
-	b=nA9ukIpKyIWCJYSexKTTOXdixuMtABXJ70C7qDQpIx143zEApd1EBXXTKE8l/hj2R/8j
-	 ItVweBr45yq4hZzdqMlg1U458xtwWoWGAs9kc6jUr4V3eOqztutuXawku6AfiONf1Fpnn
-	 z+UKI3V5ozIx84BBNZi45m25zytEl3RvnXgdHfJ1Y+eVNzCf8dMQH5Z5nSUm4JdulL8K9
-	 hqYhLhWVYA5vWqKXPVBGkKMCmLn0Z3pbD5G72a+EpgjR1kVC683gkmGyXrJc/lyR7i1f2
-	 dW8euuys2813SGrRmk9YjKUjRhqYaibnHivjcGE5T6ONrcQbcteHgP9Cw3bJLcLx9Rw==
+	t=1796411838;
+	b=UnmX8Nqq98RPnKwoOc3i1itvqibqjmCG9DLWHfPxVczeIgGV4omBEGbAfu7coqQFDn07
+	 6ERPR9w0j29UvqRATDSXxkJrdOCLKyHICJgh8GGkwN/9MvL/5f6RQux4EJafd7Uorb7Rk
+	 JBBkM6B54OolVXzaWt62p+JSDDZfOXgf9go7MMjFDuZY8fnKeI0igXzn89bL2fTasVUKS
+	 DZZP+pNxeXw0zQHaAZ9TmXU4JXYMwrXoc2j1QRBWkhqnbyp3b3/MLCsZeiZyOrb2VVKws
+	 +/k3H/oNeig8X9QGTezsxSRA30/skhg/pTXuAu5OFhCDNALIdzO+jJL7SyhLBybDxVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409866;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Jjk4plu0/Z8Xm6+uY7FP+yoUXUpVT3+YplvJgt+0AaA=;
-	b=M05Nw+z6dk8g5OnlH6jFHF9Nsw/TriwPpyE/em8gl+w26YsTxrsguE3ddHiVM+6Medzr
-	 RvTd3ivkZc+9oE+fnJzwd5W5w+0a832H7uOkJjYnuHqDuejfLrJP5MmjD+QmV6QRxm11A
-	 snofCmMjFlOALQnW20JUa+Qxz3WpyRgVHiNKMJEYikitveRqp8HbMRYHBaMC2/jDhMUFu
-	 ZulPxysOLF7/fNT5IGAzdL/BQK98mp+z6cZnRyFFjWmIcn5XlAEgkH7QtWINzYP/m3rTx
-	 4NV5UBYca3XoaseAaor30RRS2aTZx50RAdmLkUCupWtyk9JTKf9tVqU9mgsM7HwjWyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=AldPDQfblQd4VsoJTYFMr/jjf/yS1xd+pL5zt7re9ao=;
+	b=A0fYampaDdfBHTQMWt8Hlcrq/fNDgvA9odLh/qVFq0qzQFBI4STU/45WyfXyUew6bGeg
+	 29+TKHS9eQ+uMBtxcLSQn3Q6QK0HL/m+/i6P0ypyVLkVah0ZpawwAizv1UL3KSJJDFsZY
+	 yb7dTfxvdG8gl3pCLKeF/NCWeDqZ9bJQmprrPr7f/4hh4jE0RjLrzqZF+SegA78m+jJ8W
+	 +l9SU+GpYhJafC3C+869ISTWfNf8uC0FzUo73ZOlOJqi6TiCWnRPiUhNAjMswoQIWaYVs
+	 d/oWmr1wrI9FH4+BwwcP/5EUiMDoVwUP4GcdaGxLbZLUV8ER2GRZOgXU2e0Tz44fvSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BEsDGbJo;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QkoixVlR;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E45D606A335
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 18:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E45D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A841D606A322
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 19:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A841D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BEsDGbJo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796409867; x=1827945867;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=SoxaeLv8HzcnQjsLLtCqvYj0wFktkFhf2kERq1W0wYs=;
-  b=BEsDGbJoT8l0F6xqo4AROK8s9Of14Waefc3INajsiE2s7/k5cZ6C42Gz
-   DNMm9OzfiJQZ/Bq3KCR2+Q+btjGpIPfC7NBr1FcGvUprjy/vB6UFplP/q
-   RGBKfg7HxU34SRHlvgzlBFBXxU+ajRkeNE+DtIzZFCX+uD5oo1+Y6CLtn
-   6Bm1SZlCHpjHl9nKT7CXf6FnwB1yEDcDPQcAyrbIP5pBUzYuiwwg2V7ks
-   7OTvTMQUq9EaPeEDP8pKH934JfwXLzb+jd46sdCcyEVUd68pk48YeLQGl
-   v9Yv8s1DwMAEvj7yPNhjaaop+lbT8+f17j4LgsBiw19zdgzWOv1e88oTU
-   Q==;
-X-CSE-ConnectionGUID: apZ8uar3Qb6Eo5RQPfaXfQ==
-X-CSE-MsgGUID: HUcS2Hu+Roy/9F5bnuOEig==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="19866"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="19866"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:26 -0800
-X-CSE-ConnectionGUID: l0aXt3eTRZOZzCNRd3gYGA==
-X-CSE-MsgGUID: 0SI2ZwOXReq2CHBHxdzhjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14011260"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:23 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, 
- Xi Pardee <xi.pardee@linux.intel.com>, Hans de Goede <hansg@kernel.org>, 
- Ian Rogers <irogers@google.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-In-Reply-To: <20261119171033.1535923-1-irogers@google.com>
-References: <20261119171033.1535923-1-irogers@google.com>
-Subject: Re: [PATCH] platform/x86/intel/pmc: Fix mode check in
- pmc_core_lpm_latch_mode_write()
-Message-Id: <179640985753.24655.13985389687649388632.b4-ty@b4>
-Date: Fri, 04 Dec 2026 20:44:17 +0200
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QkoixVlR
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-7044b48537dso1167398eaf.2
+        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 11:17:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796411836; x=1797016636; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AldPDQfblQd4VsoJTYFMr/jjf/yS1xd+pL5zt7re9ao=;
+        b=QkoixVlRXsYeKqLsZ96yKsiqNkSDJeHUg0N2CK//XWHVBBEMniJWBcl4nJZxTPubic
+         xuYlzfTdaUBwmDtm6SuB1WwLkXAVCP6T3j2ptcuS5RjCpol0yZhVEMMzYPo9s0in+Huz
+         QqyR/2AjsV2ON/zI9j3e3UUWnPXPcsfz191CZi1+qRZT02gZP8khBFdue2fFTfRzP5A4
+         hUCN2voiz0MPcYqeXc2FHA82wBqzvSUc93dl7O+10RzuZGGg1nN7Pt1DgBIBTklcgbC3
+         fQ3SqsFYk25tZXZlP63PLYsJZt+2oMTrEqjtjjOilV7aaaThzJ0T7skXI4WeiFxHjPBu
+         Zf2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796411836; x=1797016636;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AldPDQfblQd4VsoJTYFMr/jjf/yS1xd+pL5zt7re9ao=;
+        b=QMY3DeH+02YLzNhaiv3RXMpCOp+e+NY4I/6oreMRn0+Cu8ZCQpKDDxmwvjU6iM4qZv
+         jT0GW7kgRJZx0JSxpAUfrKqebYdPdkKvphwg25bpspGmzsJxvArtM7m6SCfQ6kvPBMrT
+         zKdqio1xlyaVMUgMWpdC6jqeELMQXzULiYFZ3UXVmFeJk6yoa+2tXDYMBcgunoxib7uP
+         2U2rxcRGpb1fz2nxwolwPe83yvgx9xgm1zSv1zCV0e60o5sVNrb3OjEYmbM6zBRq33b3
+         p8Xl033uE4H9DxDCQ27REybinccFDBbQwPR4WQQdHin0FgrlhHl94i6cc911kWTLjn2l
+         si5Q==
+X-Forwarded-Encrypted: i=1; AL+hErEkr1EYp1txram98VTOOeSUsfwYQRV+JbuXoSyFQ9Dx3rgwqA2TFq96Hd6a2yIl/qwi39ZN@lists.linux.dev
+X-Gm-Message-State: APuU4Z8nZRIHMG3SskxKrwXiO7XBtmLoon6icWcl1yANapnPE3x4aXJF
+	LsRRAe77mlawikiZDUqA44cIPWUGy+xnpmFmMAQNPfva/R7QR9o4y4e8EoQhd1dl1V9mNkp4Txd
+	f42RwAW8rSlyV3dUp7LzJwNAUhA==
+X-Received: from jabdy34.prod.google.com ([2002:a05:6638:1d62:b0:61c:b9e6:7e1d])
+ (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:1c85:b0:71b:8a74:fc20 with SMTP id 006d021491bc7-71bf2063655mr2902120eaf.39.1796411836320;
+ Fri, 04 Dec 2026 11:17:16 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:17:15 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-1-2b0e4e8d9ea6@cressey.dev>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -81,36 +77,72 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Mime-Version: 1.0
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-1-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMRndsHnLlBs-le@google.com>
+Subject: Re: [PATCH 01/11] clk: anlogic: Assign .num before accessing .hws
+From: Justin Stitt <justinstitt@google.com>
+To: Ben Cressey <ben@cressey.dev>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+	Changhuang Liang <changhuang.liang@starfivetech.com>
+Content-Type: text/plain; charset="us-ascii"
 
-On Thu, 19 Nov 2026 09:10:33 -0800, Ian Rogers wrote:
+Hi,
 
-> In pmc_core_lpm_latch_mode_write(), when pmc->num_lpm_modes is 0 (all
-> S0ix substates disabled), pmc_for_each_mode(m, pmc) terminates without
-> assigning m. The subsequent 'if (mode != m || mode < 0)' check then
-> reads uninitialized stack memory for m; under zero stack
-> initialization (m == 0), writing "S0i2.0" (mode == 0) evaluates
-> '0 != 0' as false and latches a disabled substate.
+On Thu, Dec 03, 2026 at 04:15:39PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but dr1_cru_clk_register()
+> fills it before it sets num. With Clang 20 and 21, devm_kzalloc_flex()
+> leaves num at zero. CONFIG_UBSAN_BOUNDS then reports the accesses and
+> CONFIG_UBSAN_TRAP makes the first one trap during probe.
 > 
-> [...]
+> Set num right after the allocation.
+> 
+> Found by an LLM-assisted check of __counted_by users.
+> 
+> Fixes: c4e2f5e69ba4 ("clk: anlogic: add cru support for Anlogic DR1V90 SoC")
+> Signed-off-by: Ben Cressey <ben@cressey.dev>
+> ---
+>  drivers/clk/anlogic/cru_dr1.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/clk/anlogic/cru_dr1.c b/drivers/clk/anlogic/cru_dr1.c
+> index 478a52d5fa36c..b4ab385455e8b 100644
+> --- a/drivers/clk/anlogic/cru_dr1.c
+> +++ b/drivers/clk/anlogic/cru_dr1.c
+> @@ -187,6 +187,8 @@ int dr1_cru_clk_register(struct device *dev, void __iomem *base,
+>  	if (!priv)
+>  		return -ENOMEM;
+>  
+> +	priv->num = nr_clks;
+> +
+>  	for (i = 0; i < nr_clks; i++) {
+>  		const struct cru_clk *clk = &clks[i];
+>  
+> @@ -200,8 +202,6 @@ int dr1_cru_clk_register(struct device *dev, void __iomem *base,
+>  		priv->hws[i] = clk->hw;
+>  	}
+>  
+> -	priv->num = nr_clks;
+> -
+>  	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, priv);
+>  	if (ret)
+>  		dev_err(dev, "failed to add clock hardware provider\n");
+> 
+> -- 
+> 2.56.0
+> 
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+Reviewed-by: Justin Stitt <justinstitt@google.com>
 
-The list of commits applied:
-[1/1] platform/x86/intel/pmc: Fix mode check in pmc_core_lpm_latch_mode_write()
-      commit: 6af355b5a0125871f0ede905c303b80bfae34d7e
-
---
- i.
-
+Justin
