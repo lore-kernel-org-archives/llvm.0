@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374885;
-	b=Vz/8X9GjbHoyl+Qztng7vvCBnoIEjAizy0uqf9CukfImlM1GlOdt8i5W/mi2MgxZIyRP
-	 5q/EG0Wtosx9oi31Y/BSltQlHJfTgBQ+dmN4RrYideQCxrmNifZUcZvlxgMwREtPIgc4c
-	 Y//08eU+l0vBDxpd/QRxBms1ABEnZ6BH0RRC5tBTqDBf7F6TO1mpo0GbYexuS7rSkt4Zc
-	 R70kQK/WaUFNx1+9zdOSGeQFSIyeToY+5l8qvS+bZ4ijGlRH+GRXTzo2s6vNuPNumnlz9
-	 Oh8sVnhzQfpR1r3B7DP86pBNEWspIn5QSNO8sxQwV0If87xt+Y67fV1HLAbEyGfA1BQ==
+	t=1796374902;
+	b=0409GIdUYAnp2srVD1kYFhMec9yGnXeiear0khgGQdk68Z0ELomX1ikjR3V90MQrULom
+	 fbAv17AbKOb5sga1EvyauOKK1FRBIm4XIk+MbLDO+z5X/W/HURKma456YsMytX4QU6qIe
+	 7SBtKGPjyEh9n5DaKa/GMQJN3ExPr8g9mShPh6Mx4xKn4EuxOP9COIRYhdSYee3ICpc9Q
+	 8CB0d44/9u521qRiiexjrjA2X6DbvdE5Uv86pCEOmL7zCSJppcYrAQbSPPA32zeIDe/ML
+	 revf243Htf4QnqtGtbZmITg+EPeWsgnL86+wY+IsNCbPUFNTH+vvPOz4T+MOpqNe5pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fEb+xMVhVq+FIRKfm9SWNHgiBLvi+Y7RakpYtaqIDLg=;
-	b=VvRChC+xEGqczBDRD38kJ9oBKxMlanoSP9PuVFzUfL1y2XnZZmI81Yy17PUpuc/NB18V
-	 pHeE59LnBtPin2Aycn7OcjHx1++c8DvftomFx6FILlsBRMlWStw3dYrR6y+GsyF7gaVRs
-	 oRaS97P/FsAjFKOobfEvyvFWDzCmvf9xGGGauVM8rt7XEchGhC3eo/82q8/VYmSSqo+/x
-	 JkrSujjgMyeaVOjGsZmrzItdqyhQiYoDIvRBPxIyWrieR3eNZpPvg1mt3Xshxekc3rA4g
-	 c/1AHuBKUaP30I+wa4w1EnnEX+fJr5alFA/g7gzB77WT0tmUdQEoesVI0ONAvlsz4qg==
+	bh=bB2yNYc3jNAvu/+j3C3eO6i4GKmXt7bVp+ROcxAV+Lo=;
+	b=dAxXARJOWflzkFiB/LKLQrmtH66RQzjHZXQ6ogyR0stM/DUUkq38472A8zvdbQw4bs2T
+	 HAY4OI/YWC5idx0MQbQcmbdp/BopUhM8p074c9x51LjdJ05b2iLcgGCVjRWJKxH5k0ePu
+	 8yaMRp6qB6VD1x9IcNtRJOiOfRo4ttDbpmkIeisdRSUMe0uMelcClaYnIJDUJW9xuf1aD
+	 AAuNqA/bnfFEAhRqVq6Hou+cM/ago1Xob1Fw6Ugycs8JBROunaLDzJURQHjNwRTeJJ+VI
+	 l271B1xmGNIq8HXlgkUufo1jKv07K1eiIkRRAMpOsk1vTbx1P091TuHMtYFACdaLFLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WGYKUeyt;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NUte+4xI;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63747606A683
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 09:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63747606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8C8606A32D
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 09:01:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8C8606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WGYKUeyt
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f03f3631b2so4977585ad.2
-        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 01:01:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NUte+4xI
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so491082a91.1
+        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 01:01:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796374885; x=1796979685; darn=lists.linux.dev;
+        d=bytedance.com; s=google; t=1796374901; x=1796979701; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=fEb+xMVhVq+FIRKfm9SWNHgiBLvi+Y7RakpYtaqIDLg=;
-        b=WGYKUeytz1bnMpZTs/FISBhATbWVpkP93ybcbvbgNpfaakoeEDLqk5ozpqdjDOA2ve
-         OrNdk/u7/sCWvOkFBYQkVTPv9SYzykblsFWzbgn2RTFdC+lcLIPa/C1pk/046d8/Ck0o
-         wSYn7jfnCLFBE6ATlIDh4A3ZqeDJ5CJlyl6Rhs4YkriCCCL/S6VbRJmaWDJSyD7swYoR
-         1Sdny3q3cs1mXhpog+NzwrhIOPrUBpuVOw4qLBc4bQJMd8TUflN6jMabCBk3pa/ReMlO
-         PNWTLMw19A1IFn+V2Uy7Nq65SN6SUw9USf86/By+HZf8H1jyLf6rPVL4rmOBmZ68a9NS
-         IjuQ==
+        bh=bB2yNYc3jNAvu/+j3C3eO6i4GKmXt7bVp+ROcxAV+Lo=;
+        b=NUte+4xIuNy3uOPZ9W6axNr46mVzoQ+T5LWNNO71YupZlSH0175NlXOp2B8wjH8sN3
+         LqOV1EaI0dr+XEJp1Qk8Z6kXiTwUCGYb8hyt9j4ix2n9ovI90jY8e8NK8g2MlYle5mPA
+         EGhAFZWeQ0+r0Wuc07BTTjPlgTx53nMtSGzKGsbqvClrX6ukENqQ221rpTiNIvi1e7sC
+         dbfSgv2jUKidhdCZlOs8GOW7Nql9iO7tHphlE0VZq2wOjJk9dS1mvnTAICTvDNg4ErGi
+         cyylls87IZKejlR2p608IME9ULfzirLpOreGaKiRrabcYMRf85uigqPkFMtP+lgeBCJ0
+         7ZMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374885; x=1796979685;
+        d=1e100.net; s=20260707; t=1796374901; x=1796979701;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=fEb+xMVhVq+FIRKfm9SWNHgiBLvi+Y7RakpYtaqIDLg=;
-        b=FCbk2wP4vUyx5PgBjI/XHLKuW+X6RrUu1zVUwdDPYT0XjV3CIlCNsJ6qTxDJgnYxj9
-         AfmQsdogvHayAtZzd4vFRwZhQx/F5IP7nJb2xCFU76AWkbiukEVrlx1b1ZeAPP8DZ5QA
-         eVd6HBlYXqho4Stj6p1f1GN1lnUw6B36zDnGXaX0BRnzikgu0jAqlpoA6zDX8p6pk6+k
-         O4oiiKWcw3fqKGyHqJMz/YA0YDvSEvOJYtpQ2paRNxH4wLnb6V3u3aaaC/9KxGMMXQZo
-         2GX4BhG2MFNG89+nqUbUJ5P3/Ev7xqAIhV+8QlU7CMgn1z6qgb8g3ytfE505yBv1Xwov
-         mZkg==
-X-Forwarded-Encrypted: i=1; AL+hErHoyfmzX4Q9llmmmibVnsL7DRWT9IA5+W94hzef/VRCF/nEJzqthSsqnT7WFDF3aqkjn2oT@lists.linux.dev
-X-Gm-Message-State: APuU4Z+NoGQjf997FibicezIpPzvEVcMbWsWjUywq1EbjkVoxgWEo/Wi
-	dsiYKs23yiT9/TOzmkRHNL9Z/0zR6CgwRD2mwA5Bih8FPC2t1X0I2ofekMC3ObS6slY=
-X-Gm-Gg: AZFdTZdaudvN02YwLEdmmaGIQ9G5U1B8ceKRSQikAqKh2b+FjOHRRfbu25rf2QEryg8
-	zLjNiMvSG2OK5eMMXfKNeJ7WKMPyLRmqhAAUWhpm6QGFgOmjd1kdWa1EF9CD7/6PncXDgc1ytru
-	P7ZuGlhXzZhq9HjR/ykI6eD0g/j4vKwX/7jraMkX9y4SbGFsZludBnBZb7pBkp2RziCmCkRz6ei
-	Go7ve04P7LOlu3oX1co5thqRoMlz5zvGGAgUJrlB6asBqx1IYRbSEA/jjeMhlDeW2MWpXS/Bd16
-	bsjE8G6xCfdTvBQpGyvs/fQGENAI4kYI+h5ea4aZgep9rb5ioGUJ7McJGHTxxoRa5eLcPb00fbh
-	F3bS886asfL+MNC43JSCUF/C57YrrQQuP+qDzOsv286H4GkeRFVkC7QsL2j/9VK4ijhJN8waTve
-	mL3mltu9HLr5Kbi/H8uMMPrB1NLJ8Q3gWIZHW8iQOk9Zjns8VSf+hnoFaQAOd6b45tL+8jD9HUc
-	59ixe3nuIQK4Ls7ufChNSGKzHkZ7xIV2Z5rdKfWZYPQmevPSUgjOKK4HNcaJ2CC0MJsu5bDTtR2
-	ocyGmBJYseOQNUuvDDANKqbkeUdr9xONSgTY2znGvsbQNh5h8iCk7SFxM0lxEdZdTNg=
-X-Received: by 2002:a17:90a:d885:b0:3b4:d6a6:e5b with SMTP id 98e67ed59e1d1-3b5e0622a5cmr985866a91.33.1796374884308;
-        Fri, 04 Dec 2026 01:01:24 -0800 (PST)
+        bh=bB2yNYc3jNAvu/+j3C3eO6i4GKmXt7bVp+ROcxAV+Lo=;
+        b=aUNzT2GyOXWBdkUQP1xU3elfxrINRvcA7ZHFzABpy5gRibYtw4XaadV4eQBfonSJtu
+         5aXukn/ETRgXB8Bd1fgeWPmtNrP7FlRE5z1XqK9ZvbvO0E4br7XRzCvIYfmSxi4nwtOB
+         RpPnOkqVa5PIlYDM0M7IpkxAV/t8+qfDDJYTDdePzyMbiVf5KEkaAMNzXRIrDEK06CTD
+         b3GkApqH6nww2CSB2c0AT34W1L8pOlOemVIqri3KZfemZSVmaLIxlNP8Wji6C7eIvMzV
+         /5pmSp9dBBTGWscugx51nwSndWtkKOBpgcruvUrtBGj5WyvClIXQHMTWcYixBFLTdtiP
+         YE9g==
+X-Forwarded-Encrypted: i=1; AL+hErGWElMTjma7/jyZClD40+0uxuTT0/Dox3eaOF6PDr6fXwvunBn7oQk+7tSStf7ndRRtyllB@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Bee2X9PZ3PZlobnB644eizv2ZtAC3pZmWopnvG2WH99ldRGBq
+	BvcF4pJlcCZbOaQvQk5OhW0DwDXzXbnG8gEPTEood7XOccWWozmprOHXT692u7CJS5w=
+X-Gm-Gg: AZFdTZelFG7LP3Bf/f+qU6kBR0qczwAmLFkUcT+AKss2BiunOsAAtwtlmQz0Ev6Ecwq
+	zs05h8cobCqVAXImArAMquR4wLRTezFOT6YiqiDPr9DfOA8yUZtzn1Zgojn5CUKZCg80TK27U/9
+	bA1kc3rSTgcr5oDyjVPVAB6upioD9fGQ+ctUyaKXw7bsF/nnl3itaVPydYckI7LO6FuxiGC2E3n
+	q6n29/0EcMd9UHHVgP57v+tEzFAP15HhDjwLXvFAN+fBDI7MUrmSYqlqeSApa2SO7ediOXaCj5V
+	IpvdAkuNVvjCMOINs/zfuGvefIltcYzoRhdRjlZx/vsKQ74xboZ1DbPIB4wzOZDg9L2ZfCHHwHP
+	/ZH29figkShT4zUB5nvLIZFXqLiSzFQH7BdryLCGQtpUESBLt5M4y2pFR2ELsnnEtP0w1Ulft/x
+	0zW+o1LnT3URl6foVtMeHdR/h08T0+q3ec5QYqBKHAwt6u9/jr+uBRsJqT/vua89uPC4L5G8KJ9
+	bh7LJQW+j1XpX3Okha8buIeIbFiZux+p/VyetxmttS9iNYd8c1zw5GlcfItkwV+CaLvj/8N8vha
+	dydlQglpXGDTrw0r84uzWw2qwvMUSHjm8RVhG85xEiA9EwB5cQvV2hwKiGZMPNTl/AqW
+X-Received: by 2002:a17:90b:3d8d:b0:3b4:e19:e127 with SMTP id 98e67ed59e1d1-3b5e06be122mr1250230a91.63.1796374901041;
+        Fri, 04 Dec 2026 01:01:41 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.01.07
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.01.24
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 01:01:23 -0800 (PST)
+        Fri, 04 Dec 2026 01:01:40 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -134,9 +134,9 @@ To: pjw@kernel.org,
 	bpf@vger.kernel.org,
 	linux-arch@vger.kernel.org,
 	llvm@lists.linux.dev
-Subject: [PATCH v12 06/10] riscv: implement preemptible this_cpu add_return operations
-Date: Fri,  4 Dec 2026 16:58:54 +0800
-Message-Id: <20261204085859.42277-7-cuiyunhui@bytedance.com>
+Subject: [PATCH v12 07/10] riscv: implement preemptible this_cpu xchg operations
+Date: Fri,  4 Dec 2026 16:58:55 +0800
+Message-Id: <20261204085859.42277-8-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261204085859.42277-1-cuiyunhui@bytedance.com>
 References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
@@ -151,37 +151,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Apply the recoverable per-CPU address handling to add-return operations.
-Use the common add helpers and value-returning wrapper so void and
-add-return operations share the same atomic implementation.
+Apply the recoverable per-CPU address handling to exchange operations.
+Use the shared AMO implementation for native-width and Zabha exchanges
+to avoid generic interrupt masking. Provide an LR/SC fallback for subword
+exchanges when Zabha is unavailable.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- arch/riscv/include/asm/percpu.h | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/riscv/include/asm/percpu.h | 70 +++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
 
 diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index 6d0a11b49563f..f67dc601287eb 100644
+index f67dc601287eb..a6eb16cf2849c 100644
 --- a/arch/riscv/include/asm/percpu.h
 +++ b/arch/riscv/include/asm/percpu.h
-@@ -281,6 +281,17 @@ __PERCPU_8_16_OP_CASE(or, 16, .h, |)
- #define this_cpu_or_8(pcp, val)		_pcp_wrap(__percpu_or_amo_case_64, pcp, val)
+@@ -240,6 +240,63 @@ __PERCPU_8_16_OP_CASE(and, 16, .h, &)
+ __PERCPU_8_16_OP_CASE(or, 8, .b, |)
+ __PERCPU_8_16_OP_CASE(or, 16, .h, |)
+ 
++#define __PERCPU_XCHG_AMO_CASE(sfx, sz)					\
++static __always_inline unsigned long					\
++__percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
++{									\
++	u##sz ret;							\
++									\
++	__PERCPU_AMO("amoswap" #sfx, "a", ret, pcp, (u##sz)val);	\
++	return ret;							\
++}
++
++__PERCPU_XCHG_AMO_CASE(.w, 32)
++#ifdef CONFIG_64BIT
++__PERCPU_XCHG_AMO_CASE(.d, 64)
++#endif
++
++#define __PERCPU_8_16_XCHG_CASE(sz, sfx)				\
++static __always_inline unsigned long					\
++__percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
++{									\
++	u##sz ret;							\
++									\
++	if (IS_ENABLED(CONFIG_RISCV_ISA_ZABHA) &&			\
++	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA)) {	\
++		__PERCPU_AMO("amoswap" #sfx, "zabha", ret, pcp,		\
++			     (u##sz)val);				\
++		return ret;						\
++	}								\
++									\
++	__PCPU_OP_CONTEXT();						\
++	const u32 field_mask = PERCPU_8_16_GET_MASK(sz);		\
++	const unsigned long shift = PERCPU_8_16_GET_SHIFT(pcp);		\
++	const u32 mask = field_mask << shift;				\
++	const u32 new_field = (val & field_mask) << shift;		\
++	void __percpu *pcp32 = PERCPU_8_16_GET_PCP32(pcp);		\
++	u32 old, new, rc;						\
++									\
++	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)	\
++		"0: lr.w %[old], 0(%[addr])\n"				\
++		"and %[new], %[old], %[inv_mask]\n"			\
++		"or %[new], %[new], %[new_field]\n"			\
++		"sc.w %[rc], %[new], 0(%[addr])\n"			\
++		"bnez %[rc], 0b\n"					\
++		__PCPU_GPRS_END(gprs)					\
++		: [gprs] "=m" (__ti->pcpu_gprs),			\
++		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
++		  [old] "=&r" (old), [new] "=&r" (new), [rc] "=&r" (rc)	\
++		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
++		  [pcp] "r" (pcp32), [inv_mask] "r" (~mask),		\
++		  [new_field] "r" (new_field)				\
++		: "memory");						\
++									\
++	return (old & mask) >> shift;					\
++}
++
++__PERCPU_8_16_XCHG_CASE(8, .b)
++__PERCPU_8_16_XCHG_CASE(16, .h)
++
+ #define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
+ #define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
+ #define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
+@@ -292,12 +349,25 @@ __PERCPU_8_16_OP_CASE(or, 16, .h, |)
+ 	_pcp_wrap_return(__percpu_add_amo_case_64, pcp, val)
  #endif
  
-+#define this_cpu_add_return_1(pcp, val)					\
-+	_pcp_wrap_return(__percpu_add_amo_case_8, pcp, val)
-+#define this_cpu_add_return_2(pcp, val)					\
-+	_pcp_wrap_return(__percpu_add_amo_case_16, pcp, val)
-+#define this_cpu_add_return_4(pcp, val)					\
-+	_pcp_wrap_return(__percpu_add_amo_case_32, pcp, val)
++#define this_cpu_xchg_1(pcp, val)					\
++	_pcp_wrap_return(__percpu_xchg_case_8, pcp, (__force unsigned long)(val))
++#define this_cpu_xchg_2(pcp, val)					\
++	_pcp_wrap_return(__percpu_xchg_case_16, pcp, (__force unsigned long)(val))
++#define this_cpu_xchg_4(pcp, val)					\
++	_pcp_wrap_return(__percpu_xchg_case_32, pcp, (__force unsigned long)(val))
 +#ifdef CONFIG_64BIT
-+#define this_cpu_add_return_8(pcp, val)					\
-+	_pcp_wrap_return(__percpu_add_amo_case_64, pcp, val)
++#define this_cpu_xchg_8(pcp, val)					\
++	_pcp_wrap_return(__percpu_xchg_case_64, pcp, (__force unsigned long)(val))
 +#endif
 +
  #undef __PERCPU_AMO
  #undef PERCPU_RW_OPS
  #undef __PERCPU_AMO_OP_CASE
+ #undef __PCPU_AMO_OPTION
+ #undef __PCPU_AMO_OPTION_END
+ #undef __PERCPU_8_16_OP_CASE
++#undef __PERCPU_XCHG_AMO_CASE
++#undef __PERCPU_8_16_XCHG_CASE
+ #undef PERCPU_8_16_GET_SHIFT
+ #undef PERCPU_8_16_GET_MASK
+ #undef PERCPU_8_16_GET_PCP32
 -- 
 2.39.5
 
