@@ -1,74 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413208;
-	b=1fKNLY0B5SApmGxU7LB/yxYAS4BIEjYAtV9Mqh6PHdvzQkxrPJy9Y2ht8+ZZ6Oj+wduz
-	 LlZ9mnRIH9/WdT8YgwgdIgDSTvC+ccDSEXVGw6BO/HlEskBATj6tDR5Bn5I+hBi6Wn1Qq
-	 asS1VdKzqTdxG0tXw+oAAbj4kvEvJpEAjYe/ychk9zgjFf+DFC1im2xGCU7M+97ML/o3G
-	 lhFcIUevgJ7rmsZHUPBuVJeNf+fKKQ9Ogby0OP3ej9jFAgBTMABg2X78jgwl51do/hiZZ
-	 UwBvj6crvrC6hWoeaWwO2lq+6QP0b1XAf7lla80iEzhJgbAFfFmXXSUTkKWppWfnyXA==
+	t=1796413242;
+	b=ae4gZ6rIc3xwdYs8/QIoralb0XLl7tKeVl/I0YokZX+eGM8sGk1m8S+nsWCB0SMzuiDO
+	 AeGqeT3Mg9c5k8XMoRusVyALtRgwMUnX7sxseCT6h5LsENo1TAPT/fnXDSm3x7PKtZrUY
+	 RNRPhSyLX5km9n8iZfX8Nezu0MQJI7KBLxtb7H8tLXlepFXsbsJCr4t/U7cFElf36f9OV
+	 SlY6OOGNF4QcJkvWAEvP3J5VSMmJr6z9HedMgmsdfu/RSxbzNgrkY+YP8vu5ceEWD5OVA
+	 ZM7wzbCmD9PXiiy1NVk/up5HdABeLD3ohv3cyhfuwNbtNL0o5M9zOCW02SC1YG0yY+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=2qJHEybOfUDmEAavus/SRlCLHdMXub/Udw0V4rff2Z8=;
-	b=OKCCb7/+ak9uQWuj1tysdKJBUfOwJptjXH3FgAM0Kwa7gW8xisXlUVlH43kEMuuz/wVD
-	 XavpYZITHFYyjGNYr+R7AxyGIOBlG1BeAhM7AG4sobjxOWFeMHBWkd8Et99zxXZn3BRqq
-	 N7xo/T1CSlwDZJ1WHu/MsoMWNzH/5PkxxEKCbkKJTACJKBfUO7L2T0L3RYJ0crxBTCRi3
-	 cPPNJbbvCVzDYqFTgesanqe8WAeS/DZdzEsIAqWU5jRq403khdDxzdS54sFXTcpNI/qCR
-	 lzcbbiv4DB02UIShqxgWy9RBcbDfCv0REYx5C9s4ukg5g+aqEInzvX/fs7pbzo1cnyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
+	b=wWLLkkm+dv9LzaeM2I/9wi0wo3VUn6l6icONHfbEVpbvslanvjNiGBUHUfBIdonylcq6
+	 RlQskcKdORjv4mURmV89HUylEJfcfF5htwIXFoOtaBReBmx8rWJqqYpwY9QViBftcLQaS
+	 a7qIEuTwGKDAvxRt4BcrP0cuMXkA6IJORAy48qQ4XTZPDGcF4w09ppn8iRZRMHuXcA0np
+	 +qKfnaKDbT6Ch7pFRREmCtYGUjvlkbjzlgG6WoKaoswwoplEjD7p1YdKx11+8XiBComWO
+	 m6u3/nUJ/SOTVapQcp8oCr6rEaWskMS98zIxJ6FL/LkYCAExibv5xLKtoe0IdX3ZnMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lM9ckxoh;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0893D606A690
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 19:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0893D606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A9606A681;
+	Fri,  4 Dec 2026 19:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lM9ckxoh
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-863475627f7so1530035a34.0
-        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 11:40:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796413207; x=1797018007; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2qJHEybOfUDmEAavus/SRlCLHdMXub/Udw0V4rff2Z8=;
-        b=lM9ckxohjAVAX1oU4x1dEeUWVIakbdw8kFwRaFptJHX/NVcFlubGjRqhu2bxkUUU9p
-         IKWF8zeTdEGTeZLfnSv/VDOaFRVA6Cx8sQmFilyq89Iz1JF4GDzKfOPshaJWFOlx9ORG
-         mJaf2ORjO2bpNWYcLZA9l4xELQi+xE2z+AgtAeJtfClF2a2teVfc35Y7vknRJaoRkmkg
-         NwQVpU4Lkl63lSKhb/YyNZ79qIsuqSVPCvOIBBa9uIpOVI4mQcWE0AVwVSA67eVs6uww
-         XXJkZJ08FotdzO0kbX9O5U2IokY/wiKSC7AVwAOtFVNYfNl7qmLmdVvX4P9w/S8ghh6v
-         LsBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796413207; x=1797018007;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2qJHEybOfUDmEAavus/SRlCLHdMXub/Udw0V4rff2Z8=;
-        b=opxOJdjcseBVKAUmD0B5wR54F9/JKk6f+1mmix2HnZ1pXObWw6QMZ1aPFmxaUzis0l
-         DtDSclJAwjKAPpVLNCEIvnshcj3S8kTHUQZyrcfQU2MUGmRn9yq0dn0dFjxV84nRxCSY
-         tIFWfvjkl8vmJCg6hpz4vDpMTkSFNZmewyQ4uT0XluC3GfpY1cnTZJAaaoIgUulbPI8m
-         iTxb3uXi8Ftzj1VEWwNBpPdech9QMz+JjW3S1/HMYyqAZ4yov0JUSlqc5bPJB//iB0Qi
-         r7gpAcie6x27q9EDgevCyBia2+quArD2AUyztNTQLoTonXVF6KlbOwaZqLpM6oeck/ZN
-         Fl1w==
-X-Forwarded-Encrypted: i=1; AL+hErFzUJy/E4PP88okly+mVc7HZVzLW+VBB3yl7i005762meY9p4CNa/4DHUArWGLQ4C0ZBm0h@lists.linux.dev
-X-Gm-Message-State: APuU4Z/FQ0m69NiCsZwhtKjKh2QMGW8q+c9qXAXVZ+jCp/bMeyJ2Opdx
-	vbjaHYzmv3JCobqRCuTthfNec3wkFcaS6Yc5X747U3BWv/x2D3v/+7eVIMfFRD8wnAEwJO4QKw1
-	k3athFBDWcCs1BJ6ip0nLN6hlYg==
-X-Received: from iofl6-n1.prod.google.com ([2002:a05:6602:8386:10b0:9e8:9d0f:5a50])
- (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c7ca:b0:717:163:aeac with SMTP id 006d021491bc7-71bf21b18edmr2298554eaf.68.1796413206774;
- Fri, 04 Dec 2026 11:40:06 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:40:06 -0800
-In-Reply-To: <20261203-clk-onecell-count-order-v1-11-2b0e4e8d9ea6@cressey.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984B31F0093B;
+	Fri,  4 Dec 2026 19:40:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796413242;
+	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YfQ7zo1I687+SIC32v5F0/Tgb4aAfO8gnKEeIwMQCFieaJAI+swvvUUR9+2B88tEj
+	 53r7RNGXerkA0i77hpeQ/PGrlDpaaGi1Byrwxj5EcG/ZgiX3a3qfQ0U02D10mF6SuE
+	 vSfdqm+JmjU10JckxkZbiLnPgL0OoMPdOprj1LT9NRNYQyiZcKAnTsIrgpat0C9LSX
+	 /oQnkQEdD9icW4UL15Ws8TD98OAuOQewKO47LLs0ZiNgLR/4oM9uTqSFEhY2JI3OkZ
+	 UMChYNMXY5Fg060O5ulj5PWX/skWGdv8IXfgcslTWnp1E7bPN4qcvSdCz5g7Gd+Wjr
+	 Qz15nU0K0Owjw==
+Date: Fri, 4 Dec 2026 19:40:31 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Nicolas Schier <n.schier@fritz.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Kees Cook <kees@kernel.org>
+Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
+Message-ID: <axMXEU_VJ09KEgLx@gremlin>
+References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
+ <axLT1tUkIwtwx4W7@monoceros>
+ <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,72 +72,55 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-11-2b0e4e8d9ea6@cressey.dev>
-Message-ID: <axMXB0l1jXi6Ng0r@google.com>
-Subject: Re: [PATCH 11/11] clk: zynqmp: Assign .num before accessing .hws
-From: Justin Stitt <justinstitt@google.com>
-To: Ben Cressey <ben@cressey.dev>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
-	Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
-	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
-	Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 
-Hi,
+On Fri, Dec 04, 2026 at 05:02:47PM +0100, Nicolas Schier wrote:
+> On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-König wrote:
+> > On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > A typical kernel build consists of a frustratingly large amount of time
+> > > spent stuck in single-threaded bottlenecks.
+> > >
+> > > It turns out that there's a lot we can do about this and doing so
+> > > significantly impacts kernel build times.
+> > >
+> > > This series makes allmodconfig builds up to 36% faster, incremental builds
+> > > up to ~70% faster, and noop builds up to ~90% faster.
+> >
+> > On top of next-20261130 a build test with ARCH=m68k of mine experienced:
+> >
+> > 	cp vmlinux vmlinux.tmp
+> > 	m68k-linux-gnu-strip vmlinux.tmp
+> > 	gzip -9c vmlinux.tmp >vmlinux.gz
+> > 	cp vmlinux vmlinux.tmp
+> > 	gzip: vmlinux.tmp: file size changed while zipping
+> > 	rm vmlinux.tmp
+> > 	m68k-linux-gnu-strip vmlinux.tmp
+> > 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
+> > 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
+> > 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Error 1
+> >
+> > It built fine on retrying (which I guess isn't a big surprise).
+> >
+> > I didn't try to bisect, but it seems to fit the other errors reported
+> > here, so I just throw in my error, too.
+>
+> Thanks for the report.  This is actually a long-standing issue that
+> shows up now.  'make -j2 ARCH=m68k vmlinux.gz vmlinux.bz2' was able to
+> trigger that before.  A fix is proposed at
+> https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com
 
-On Thu, Dec 03, 2026 at 04:15:49PM -0800, Ben Cressey wrote:
-> hws[] is annotated with __counted_by(num), but zynqmp_register_clocks()
-> fills it before zynqmp_clk_setup() sets num. The count is still zero
-> with Clang 20 and 21, where kzalloc_flex() does not set it, and on v6.6
-> to v6.19, which use kzalloc(). With __counted_by enabled,
-> CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
-> first one trap during probe.
-> 
-> Set num right after the allocation.
-> 
-> Found by an LLM-assisted check of __counted_by users.
-> 
-> Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ben Cressey <ben@cressey.dev>
-> ---
->  drivers/clk/zynqmp/clkc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-> index d62f1901d0ab5..88d1281c284b8 100644
-> --- a/drivers/clk/zynqmp/clkc.c
-> +++ b/drivers/clk/zynqmp/clkc.c
-> @@ -762,6 +762,7 @@ static int zynqmp_clk_setup(struct device_node *np)
->  	zynqmp_data = kzalloc_flex(*zynqmp_data, hws, clock_max_idx);
->  	if (!zynqmp_data)
->  		return -ENOMEM;
-> +	zynqmp_data->num = clock_max_idx;
->  
->  	clock = kzalloc_objs(*clock, clock_max_idx);
->  	if (!clock) {
-> @@ -772,7 +773,6 @@ static int zynqmp_clk_setup(struct device_node *np)
->  	zynqmp_get_clock_info();
->  	zynqmp_register_clocks(np);
->  
-> -	zynqmp_data->num = clock_max_idx;
->  	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, zynqmp_data);
->  }
->  
-> 
-> -- 
-> 2.56.0
-> 
+Ah nice, glad that this is being looked at and obv. that this one wasn't me
+:P
 
-Reviewed-by: Justin Stitt <justinstitt@google.com>
+(Am sending out a respin in a second anyway)
 
-Justin
+>
+> --
+> Nicolas
+
+--
+Cheers, Lorenzo
