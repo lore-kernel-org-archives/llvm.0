@@ -1,75 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417522;
-	b=zowQG5VnG2R5t3s5T7YAUte0tc7N9MdE7soaNZsCj0RPwx2t7bnrvoQdtFuIugAfqMlR
-	 JXEWrNnO9OtBpKRqDE3u4x2dM6VRVsfAfxU1q60dZqYKUOb7aa1wszFHp0W7zwIbfIV9y
-	 8Sel85XZuDE25zh+xN+MqJR1hNfFyb3e13/tFfid80UpktN5I2vZGIwB/krXuseVTcF93
-	 7ChF3yVjvvJ6k/3nPM9tsbz+KTFZZDcGPKJ2INFXF6T4VzaxcrGE5+DDt4qDhb3xZPiqF
-	 fZikoeaRj5eQeTrZwrc1diF+ywsn8T88xwWds2hJxNeRH7WoQy2ToDaRCJSQQO0iRhg==
+	t=1796418470;
+	b=D8VCuCzwLPYwAeJF6syyRTgKK2ot2JhUljIEg/WYh8VtEeAuhefNn8p7DDJlqHFU7rO3
+	 MQ7U7lokx7YP0SxAmsvlT2zVXWDZk0RoE1afupipNOtUcp3QCvxSApJAOn4jvWplsxb0h
+	 7bQf1rVbvH2g+Jmh0jb/h+Z64kEFpSS1rc1O2kVZj3zRqtIPHtNDQGorjIkeNJLQFvR4K
+	 51AWbsViMwdH41s0yzIT4DOhiA+jfyAdwI/rpgIanWVqqaPRdtQeuTrb7lVSFly7AZ7KV
+	 stqoAw/BLZcyTFym7SaXHWMbuJDXhFNevWG94uMSaQenlTL0Nq+8/kQu0kA9Aom+WIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-	b=uDoSv4rhp8Kf2x7hO5Tk2JDPEnqrxt9cFzfMJKDNWNHjoglu+IRkx7lbAjVo5zFMBaiP
-	 c5hcJyM1H/XK1IqEa43oJgtjaLtV9z8lrtUzYr31JCuwvRdW1pJU/NCnpbPRoYsODtUH8
-	 lHZpkJoYcHfLaPey/sFLEma8eG97IISACYNTyphk+j+VVK9hyZ8276SompbBcuNwaWGUo
-	 0lKOX98tmjcjoD7+8Ajke+KaZKiqy87m4bjfwbfUO0Ws3iCujfxPnBDLc0H6OLLw4aSkN
-	 AnwoMvzDK97FlbtddLbSuvU0CYKClfQm9TyklCLcsAec328FEtuZbse1jFTGFDRq5SA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+	b=GfFnZQclu9x3wyE3EVT1hWzI39Ik/DdaEQfbIe8ZhWSGX5S9OamAFyGbKtVM78S06UOX
+	 qF09Zet5xrw8WxEruiqF8tUSOayPCz3ve4FYY6DE78a5dzhrUBp/nIUNC8nMlZvYhaAZm
+	 dXePfX3WgBFhefZi/QNe/JaK6v38KQHRndW3uTPZOdxtdXuO8KilIYfXyifeOtLkOb4DH
+	 FNEeZXRwyc7EO7scmFXZXQliDGE4Dn2lp8+XADChhfYStiDiE0jw0GTPEpU+H3gQJQDUc
+	 FwW6ApX7vBaILRF7Wq3txKIStCjLdMG+sWcw9oDHBq76wyIegHIGz2Mi4vqDVyTWcwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="E52idZX/";
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfN50KEK;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021C4606A690
-	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 20:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 021C4606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0889B606A32D
+	for <llvm@lists.linux.dev>; Fri,  4 Dec 2026 21:07:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0889B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E52idZX/
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso2395024eec.0
-        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 12:52:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfN50KEK
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so762797a91.0
+        for <llvm@lists.linux.dev>; Fri, 04 Dec 2026 13:07:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417521; x=1797022321; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-        b=E52idZX/wXqbkazKSU6kneIOKOGnT43O4RgsTJZZJ+D44BgZ7NZAD/0cF5MqkF7XpX
-         bNhtVCXChIXSc+7CVLjUROAfmRRmPQ232ac8zqTV/3HanzCHOoFwVn332q/qO+CP/Gvz
-         KOEjEAQZCuFuiHUjzvO5ctM3Y+G1Un5SdKUbl75Xacu9sl+SI4fSAw9MlMfI8VPmJT8h
-         JFMLOYFTbM5cBkNMzvg8h2kZIH53d4wp7de4sQaPqGJVi463VdmVUTMgeUNeyI4ibR6c
-         NwovE6+OII64W3NwhK5IhY9WTf71L3Q7NzCSh7if6zKgajPN0Yy05gYagdlg0Ikp8MrN
-         BkXA==
+        d=gmail.com; s=20260707; t=1796418469; x=1797023269; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+        b=vfN50KEKP2pNLuR2ZwwFg08mZO4vba1SgeiTSmbcgmfzYKk5pDyZh1ITBL7yk1KE08
+         b/UxQPc/Y/Mj/aLeniIs3uqF8fMDHW3srg0YNx9K6WAb4QbdrZb1wGyust2LTPAX50WN
+         tYa8y2PYCg6ywfjDD8XllD29SECD1V6nMZVFpgALojZEIb9ztbbZDAQ1Rg2nzSdaM/QF
+         L59EyZ0xqR9x7Pfm8pAyOTRVk+m5DBajlaazIm+6Cftz9zC+NTw+hjsKysm3dkLWjMk5
+         7mEi79FX2jIuiHbGQkS6KF0xyIazpmIQTTGFYpBxt0W+4Pn268yXUA3aho+pYfLD5zyy
+         T3nA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417521; x=1797022321;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
-        b=qnQQ9f9Ume71XaepgZ3jD0M5zBX6FqDrZBYZmNEdWTqVIj4CtxjHz/1lEIvCT2KW64
-         F5YurmHZHpn0KbvF4UqtKWskasnqdMsij0/s1VbYdgsjAdA0NXSm6ZL/pRzFFFY4JYZI
-         vL7N3t6CX7RXGmmXFCAOQI9M63IG85Iyf1HrsAoTQp3JuadQ2W+mrXcHmcCZpGXrH/Ip
-         g0PMZV5UVjfrFopZgc1/PNmFTjaE9ijbcuAx8tAHkgK5VQRKirZ5ejqTsJvsDGWBtfIo
-         mrEnlFjfSK6zrG+1KYydJFhiNnMMWE4jkcEpP5D7HeRE4Du/cB+cpEMCL5g9VWCsr+Ev
-         4GLA==
-X-Forwarded-Encrypted: i=1; AL+hErG+GV3XPxrOdAq7w+G8IWCbkknGsNqb2F1PSQVhhCMZZpJ+pDgTENVaI2/SGnlR4W2LRxhw@lists.linux.dev
-X-Gm-Message-State: AB4q+uHIzqvFvmcrOlOS1r/VRSOZA9ivpM5QZcl8n8Ep9j0+eRRPDSug
-	KKlexKdVwFMlyBrS2u90fBUu7NqzrCXu1jQfscpy/6sbV1CarFxkcMGqOpsnjQQfpIjRotsLn+a
-	QwA==
-X-Received: from dybnj2.prod.google.com ([2002:a05:7300:d082:b0:386:a9a2:8073])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f797:b0:386:636f:c25e
- with SMTP id 5a478bee46e88-3875215507bmr2909874eec.12.1796417520791; Fri, 04
- Dec 2026 12:52:00 -0800 (PST)
-Date: Fri,  4 Dec 2026 20:51:38 +0000
-In-Reply-To: <20261204205138.874599-1-elkin@google.com>
+        d=1e100.net; s=20260707; t=1796418469; x=1797023269;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+        b=1lj0w+yqIf65GwlynZ4cSd+HWu1FLSkQppf7S6Lz8CSbmwN1b8/CKBk/mgaNl102H3
+         CGTJO0f18PpZHUXmiZ61CyBjpbDuJreFLChvJi9cvQ3YfJyT+OjCxYkrPDOEgObZ561r
+         pBpPHL8gotiQNkWJcur+bdWLkS24FyHphcRs2+XeTsVrQtG3aL1R93W0Se66FxmACB8C
+         lmEmLE2qCFetkkIo10Y/aI7uO9oUQSxjlSeTRKnIlv8Azlk4o99HwXOozmw4QJTHPYXH
+         Z6Jmlnpf80ihaLHHNga/VRUUMHBXkJPaPzdtL3Hv8NFlsAFcqzYmMDwYG4+2lzN3xdbH
+         E1tg==
+X-Forwarded-Encrypted: i=1; AL+hErHQpa2PEu5vSNB4F+anTPFBksaiJsyXV90oo77U3iLX7dusgqKRFYoo1YMJCJ4COyojSZfJ@lists.linux.dev
+X-Gm-Message-State: AB4q+uGrE3SxA8b0NcSzw83cRz8xTFPKLOyYiSXBdDHOdsbRjKsw2hgB
+	OBCiblwTVYPOvaTaAhE+4Ov8O4n40KQckDSVBknPyoYxqXn7ozZn1u0b
+X-Gm-Gg: AZFdTZfETZDiIEiSn1NSd3FJWT4mVNXskwTW9al0KhtRNQg6CQrIwhXQzJcPQx9UhVb
+	kON+DV8oljCSzhJ4RcvU7TSAi8zGt+ThT/2IYh8mRo6dQ9yJ5eToZa/+UPRx6tgzc19nCBVl6Lj
+	rMe9sd23JTLSlVx/RYUByhmX3Jnug6G5eqg3nZ8+COZ+ksOvoQSLLDg38G+a2lawUssQT9Ie2k8
+	nMs1HptrxRFQyuOLvOn2PJXxiGGZzBmdtKx8XcAY6P/qtbTTIsGvcLGnN8LwAxFomjUDUs9m41o
+	cZcl3EYWOwMyvijChHPhBb+Nn7GrjtEceahOjSZY7V8I3+VPRtSHeEO6lMLhT66ZDnEfEJ82c48
+	pbNkbTOUNXYaJ7/Bj8u/iNnTQqbv5m96rfY8/AsENhPSkhjSBmkyLqiuRN13WBtHyGqr0ZiKBpH
+	ATS3moATzwvIfJxsW3s9nngeMAelBiWtXSyDb/q4W9GUMTMeqavjlRiexIiEcgA3SrTkyZl/+PU
+	0oWjCxm/9+zO5jAEOsj3rvJXNBRKHNpZXtpJYHTzu4bMlbCoFVWV60/1p3rUbMEnG6OizsPobvI
+	EjOwqmIPSb0b1ucsPpz1laJxJhwH5IfOqx7BPSU8ZNeZcc6LHN/S3IZtmRtG3AUT0tkjvxJ2Gk0
+	b3+lqE1I0PHe4qbobF+Bdj7QQ0wmiWfy4cRA=
+X-Received: by 2002:a17:90b:3d4d:b0:3b4:1aec:3a43 with SMTP id 98e67ed59e1d1-3b5e06628e7mr2672453a91.25.1796418469228;
+        Fri, 04 Dec 2026 13:07:49 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm2267834b3a.48.2026.12.04.13.07.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 13:07:48 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:07:48 +0000
+Message-Id: <DNC977G2R8GY.14RSSH4WFQYS6@gmail.com>
+Cc: <dennis@kernel.org>, <tj@kernel.org>, <cl@gentwo.org>,
+ <chris@chrisdown.name>, <linux-mm@kvack.org>,
+ <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
+ <daniel@iogearbox.net>, <acme@kernel.org>, <yonghong.song@linux.dev>,
+ <eddyz87@gmail.com>, <martin.lau@linux.dev>, <nathan@kernel.org>,
+ <ndesaulniers@google.com>, <morbo@google.com>, <justinstitt@google.com>,
+ <llvm@lists.linux.dev>
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Vineet Gupta" <vineet.gupta@linux.dev>, "Andrew Morton"
+ <akpm@linux-foundation.org>
+In-Reply-To: <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev> <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org> <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com> <71419c88-4411-4962-946e-d01968e44cfe@linux.dev> <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com> <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,67 +106,27 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204205138.874599-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204205138.874599-3-elkin@google.com>
-Subject: [PATCH v2 2/2] usb: misc: usbio: validate endpoint maxpacket sizes in usbio_probe()
-From: Elkin Cruz <elkin@google.com>
-To: Hans de Goede <hansg@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
-USB descriptor maxpacket sizes without verifying that each buffer can
-hold its packet header. A malformed USB descriptor with a smaller
-maxpacket size causes unsigned underflow in length checks and buffer
-overflows in usbio_ctrl_msg() and usbio_bulk_msg().
+On Thu, Dec 03, 2026 at 04:00 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+> The verifier would not use them anyway. It finds a per-cpu variable
+> through the .data..percpu DATASEC, not through a tag, and it reads the
+> percpu tag only on attach function arguments and struct members.
+>
+> They come from typecasts: the accessor macros cast to the type of &var
+> in __verify_pcpu_ptr():
+>
+>      const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
 
-Reject devices with -EIO when control or bulk endpoint maxpacket sizes
-are smaller than sizeof(struct usbio_ctrl_packet) or
-sizeof(struct usbio_bulk_packet), respectively.
+I see.
+Pls explain that bit in commit log.
 
-Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/usb/misc/usbio.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+> So it would have to wrap each per-cpu declaration of a struct or union
+> type, about 650 of them, at which point we might as well do
+> -Wno-attributes for the whole kernel.
 
-diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-index 6142a32c18a9..0d08d75139de 100644
---- a/drivers/usb/misc/usbio.c
-+++ b/drivers/usb/misc/usbio.c
-@@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 
- 	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
- 	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
-+	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
-+		return -EIO;
- 	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
- 	if (!usbio->ctrlbuf)
- 		return -ENOMEM;
-@@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 		usbio->txbuf_len = 63;
- 	else
- 		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
-+	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
-+		return -EIO;
- 
- 	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
- 	if (!usbio->txbuf)
-@@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
- 		usbio->rxbuf_len = 63;
- 	else
- 		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
-+	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
-+		return -EIO;
- 
- 	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
- 	if (!usbio->rxbuf)
--- 
-2.56.1.987.g2ec0ab4260-goog
+fair. No pragmas then.
 
+Pls respin as [PATCH bpf-next v3] and cc build folks.
+
+pw-bot: cr
