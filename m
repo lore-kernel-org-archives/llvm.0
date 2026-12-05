@@ -1,81 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464566;
-	b=TKuIjuOTa0S5FNIXOsXNCk1kP7cwAt4MrN3Rnts4qUfS+OzxdrmMkm9H4yYoDjOd7aBc
-	 FJEzUfCLvcEqQUddWjF4wNVoReO0O/Pi84CiYyw2KWoOhN3iEY6yX18dvw4RKuwrXZqur
-	 +m3UD58V2owcVnXSWRZkvMDjo79D3W6+xS00k54E1nCq8y9ANN9rNkgAFztii+wRUTneG
-	 astFo4S/S8vY5WNu1oma6ErWyDBaDWSk0+CnkERVJ0lB+xhL4FNZbKnfNq/zw0Gu5oI3Y
-	 O1uwFP02PdViAQdiE6LTfUvxeO0wZwacKJ+bU8r3cY7U+mZLiHtBasLb88Y8wC1pC5w==
+	b=yijrp8kjZoi2KfEC5tpUgNl9AYzWd3ihjSazJ7JfgTSwBebKVUV9Vh6McHYcaCSW1q+i
+	 gAQTFg3BkRiTvJB+4dx1RXAiygZ9WbwwpT8TeD+fGWtzbpZ+EnW0aA2sF1/5igikBV6qY
+	 VG8eW7AhL0wi5wpA4h0UvOnanmFXygQR51QLxsKekw91HW4z6iGZgFpt4NFoz42BmZdMN
+	 PVkLoWRqZ+t1Ofhw3VmKPOb0gAxqJKqP66QDmHDsy++HueSkr2taA70rlcwNO3aW2ALNs
+	 o638Hi1Luzfvwu+rQSC5+mIiJKhN9IxeJSOWHnQqWEzTlhQUqHyY2GVGTWGDVKVvpNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464566;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nU/Dkswk/JhW6PgVXpwl2rHTNozfJWJYMJLhHVoDizY=;
-	b=uAHB5z9H6ND4JJjU3AGiTTERqp45PiQ0AbnKrkTKNBREXZjOPbdQ9Lz5uPknuMW58xIN
-	 xA9Y/gSPosAK8nFe0lFe227V0o6n1yZkn+jYtgyBWlBdyFzYPabCCGuvmM1xus5/MpFbm
-	 JAG9JiMdozWzX0OOA6BDmqUOemFzjjk9ITAGfYR616weZ5lKH4DJeEbV/NiilgeyWSBTi
-	 aBJJTJ0MEpgAK31t1bVdZbVzDFQvtzJkiikdeDAQgcvY0FZnLBMcVrmGaA6FiBOmJKh/V
-	 SisT3OMT6hmZtM51c2J8k/Iddifliwm+e5XAYJ+Cfz3FPOSLKWtoX/d5WosMNydmOzQ==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=ni/RN7fNobeT4ExO3QFUrRHyaLJ2yOODcOWAadB+vf4=;
+	b=MfmhhdxXK6klR9RsChk4vhEI4oj2l5GRumia1SiSH6OPBwTS51S/uPPzpkUP7OXEeUXc
+	 8nFTUOE/JuElAgt2yTGfTkiUEOFyKG3pU7q0F4ziM8WuoCehyhQ8bwK0iBQnXhotLLbHz
+	 YzcpDET2FooM4M7Fyu6cVVrvfzVTcMm50hvBhyF2VoGuxvKKqjPMaxEjPY/8vuNCOUg7p
+	 CypSpJJoTWbHD0hUiqfo7JnRRQxcyeYSjdNLsbhDcFYwNp/rg6yeb4yoGIRGR8zJ3I6N7
+	 qRt6IeR130Nl2VR/w+61V2ZH7SNCDQh9RGBi5ARIFmBWxJN1n0+AYXAiRo8tZpXxIpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXvSAfUm;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="MN/mqRyv";
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E50060A3804;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802B360A2624;
 	Sat,  5 Dec 2026 09:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E50060A3804
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802B360A2624
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXvSAfUm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MN/mqRyv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464567; x=1828000567;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nU/Dkswk/JhW6PgVXpwl2rHTNozfJWJYMJLhHVoDizY=;
-  b=YXvSAfUmWN84FNeosZhzLCW6Kp5ng795Zq4+Piaksl2JjNB+YEXe1olO
-   MVrtaRijlb3XPZk/AeAXWgh4jYAf5PL4bew1xJzJVHWH6PN5nXpUZGXJp
-   ksEFyHQ4h8n49X7gkr53jawRqLXctbhmvl5CRIPkyXUB2N94KZ/7eTfi0
-   31BxOcJ6ovsnBfDs5Qio0D6W6pgR972z8cANHviod8tecxlp4112TRuJQ
-   jDBV9iDdSdpXv1OfSYHHkGt3i3haePan6F3V70TEG6geZyoNSK8pwvXi2
-   DWtkl1WuujtSYTTFOnxflLSIFALQrRV1nlB4/7nstSBEHwmZO/IhuHv97
-   Q==;
-X-CSE-ConnectionGUID: g/D8exB+S7y9gm5YHsUVhQ==
-X-CSE-MsgGUID: +ir6s2vnQI6ZPag9tf+jPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442085"
+  h=date:from:to:cc:subject:message-id;
+  bh=ni/RN7fNobeT4ExO3QFUrRHyaLJ2yOODcOWAadB+vf4=;
+  b=MN/mqRyvpsbG7Hotekxoraddirdm8UGOYp1jeKRmx8kpYRyGDap2aG7d
+   T4P5JFQruGoSWacjmIxUfqG+nH/ExQWTnSVfUOAYm16fBYybmoVQEZHG8
+   vdF1o2NEznXgjDRXc1YFeNJ8dzgwkT0N7QmLCPp3ZtqANwfY5rmgVZWKL
+   S3Kn8caVwaKvs3egFiUM2/3PUtKLDd2clsmyHDqflvJA9hNGK4rJWJ1lI
+   fIE9Bo0D3Oy/2KIpKe5cpaHtS5e5pYjFgtDggJS7shBoUEIXWwc5Hd7UF
+   +cpruXto3NwFOFmZACsjImoiHXpYLcN8z30H0eG3s0rt7L0jHazdBUcmj
+   w==;
+X-CSE-ConnectionGUID: /lLaqZZeSdSK3I++4QbYHA==
+X-CSE-MsgGUID: L57f4AD4S1yAdbPh8SszBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442089"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5442085"
+   d="scan'208";a="5442089"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
-X-CSE-ConnectionGUID: BfUEEOXASW+sbGR3+x3rYg==
-X-CSE-MsgGUID: 00ISyHL+SKCJ8Ow4IIpgKA==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:02 -0800
+X-CSE-ConnectionGUID: 3B1j5AFwRtmw9jAdjMJ20Q==
+X-CSE-MsgGUID: te3VaZsBSjKbgIh1mzuh0Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14292155"
+   d="scan'208";a="14292253"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:55:59 -0800
+  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmUm-00000001m1X-3NmJ;
-	Sat, 05 Dec 2026 09:55:56 +0000
-Date: Sat, 5 Dec 2026 17:55:10 +0800
+	id 1xZmUn-00000001m3I-2eWf;
+	Sat, 05 Dec 2026 09:55:57 +0000
+Date: Sat, 05 Dec 2026 17:55:06 +0800
 From: kernel test robot <lkp@intel.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
+To: Joerg Roedel <joerg.roedel@amd.com>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	derekjohn.clark@gmail.com, i@rong.moe, hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 09/13] platform/x86: lenovo: tlmi: Add authentication
- sysfs entries
-Message-ID: <20261205003244.J2YIJH3E-lkp@intel.com>
-References: <20261204022032.3074618-10-mpearson-lenovo@squebb.ca>
+ David Woodhouse <dwmw@amazon.co.uk>
+Subject: [dwmw2:vsm3z/planes-uapi 14/124]
+ arch/riscv/kvm/vcpu_vector.c:102:19: error: incompatible pointer types
+ initializing 'struct kvm_vcpu *' with an expression of type 'typeof_unqual
+ (*(kvm_get_running_vcpus()))' (aka 'struct kvm_vcpu_common *')
+Message-ID: <20261204230444.rLwm2f1l-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -84,152 +82,53 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204022032.3074618-10-mpearson-lenovo@squebb.ca>
 
-Hi Mark,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc5 next-20261203]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Mark-Pearson/platform-x86-lenovo-think-lmi-Convert-name-arrays-to-pointers/20261203-212010
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261204022032.3074618-10-mpearson-lenovo%40squebb.ca
-patch subject: [PATCH 09/13] platform/x86: lenovo: tlmi: Add authentication sysfs entries
-config: i386-randconfig-1006-20261204 (https://download.01.org/0day-ci/archive/20261205/20261205003244.J2YIJH3E-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205003244.J2YIJH3E-lkp@intel.com/reproduce)
+tree:   git://git.infradead.org/users/dwmw2/linux vsm3z/planes-uapi
+head:   c1d870e2f2c1526554e3536b8ce6a1b4ca069634
+commit: 4d6d4f0dc8d8306bb28f1f05ad6cfa56d4749430 [14/124] kvm: Make kvm_running_vcpus point to struct kvm_vcpu_common
+config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261204/20261204230444.rLwm2f1l-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 63b30c97f6082ebf34b31bdd81bb50df7672b67b)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204230444.rLwm2f1l-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261205003244.J2YIJH3E-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204230444.rLwm2f1l-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
->> drivers/platform/x86/lenovo/tlmi-auth.c:144:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     144 |         if (!capable(CAP_SYS_ADMIN))
-         |              ^
->> drivers/platform/x86/lenovo/tlmi-auth.c:144:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
-     144 |         if (!capable(CAP_SYS_ADMIN))
-         |                      ^~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/tlmi-auth.c:409:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     409 |         if (!capable(CAP_SYS_ADMIN))
-         |              ^
-   drivers/platform/x86/lenovo/tlmi-auth.c:409:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
-     409 |         if (!capable(CAP_SYS_ADMIN))
-         |                      ^~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/tlmi-auth.c:476:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     476 |         if (!capable(CAP_SYS_ADMIN))
-         |              ^
-   drivers/platform/x86/lenovo/tlmi-auth.c:476:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
-     476 |         if (!capable(CAP_SYS_ADMIN))
-         |                      ^~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/tlmi-auth.c:585:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     585 |         if (!capable(CAP_SYS_ADMIN))
-         |              ^
-   drivers/platform/x86/lenovo/tlmi-auth.c:585:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
-     585 |         if (!capable(CAP_SYS_ADMIN))
-         |                      ^~~~~~~~~~~~~
-   drivers/platform/x86/lenovo/tlmi-auth.c:612:7: error: call to undeclared function 'capable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     612 |         if (!capable(CAP_SYS_ADMIN))
-         |              ^
-   drivers/platform/x86/lenovo/tlmi-auth.c:612:15: error: use of undeclared identifier 'CAP_SYS_ADMIN'
-     612 |         if (!capable(CAP_SYS_ADMIN))
-         |                      ^~~~~~~~~~~~~
-   10 errors generated.
+>> arch/riscv/kvm/vcpu_vector.c:102:19: error: incompatible pointer types initializing 'struct kvm_vcpu *' with an expression of type 'typeof_unqual (*(kvm_get_running_vcpus()))' (aka 'struct kvm_vcpu_common *') [-Wincompatible-pointer-types]
+     102 |         struct kvm_vcpu *vcpu = *this_cpu_ptr(kvm_get_running_vcpus());
+         |                          ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 error generated.
 
 
-vim +/capable +144 drivers/platform/x86/lenovo/tlmi-auth.c
+vim +102 arch/riscv/kvm/vcpu_vector.c
 
-   130	
-   131	static ssize_t new_password_store(struct kobject *kobj,
-   132					  struct kobj_attribute *attr,
-   133					  const char *buf, size_t count)
-   134	{
-   135		struct tlmi_pwd_setting *setting = to_tlmi_pwd_setting(kobj);
-   136		struct think_lmi *td = dev_get_drvdata(&setting->wdev->dev);
-   137		enum pwd_type_v2 pwd_type;
-   138		size_t pwdlen, cur_pwdlen;
-   139		struct wmi_buffer wmibuf;
-   140		char *start;
-   141		int ix = 0;
-   142		int ret;
-   143	
- > 144		if (!capable(CAP_SYS_ADMIN))
-   145			return -EPERM;
-   146	
-   147		guard(mutex)(&td->tlmi_auth_lock);
-   148	
-   149		/* Authorisation needs to be done first */
-   150		ret = tlmi_auth_authenticate_user(td);
-   151		/* Ignore most errors. We might be in deployment mode */
-   152		if (ret == -ENOMEM)
-   153			return ret;
-   154	
-   155		/* Strip out CR if one is present, setting password won't work if it is present */
-   156		char *new_pwd __free(kfree_sensitive) = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
-   157		if (!new_pwd)
-   158			return -ENOMEM;
-   159	
-   160		pwdlen = strlen(new_pwd);
-   161		/* pwdlen == 0 is allowed to clear the password */
-   162		if (pwdlen && (pwdlen < setting->minlen || pwdlen > setting->maxlen))
-   163			return -EINVAL;
-   164	
-   165		cur_pwdlen = struct_size_t(struct wmi_string, chars, strlen(setting->password) + 1);
-   166		pwdlen = struct_size_t(struct wmi_string, chars, strlen(new_pwd) + 1);
-   167		wmibuf.length = 2 + cur_pwdlen + pwdlen;
-   168		char *wmidata __free(kfree_sensitive) = kzalloc(wmibuf.length, GFP_KERNEL);
-   169		if (!wmidata)
-   170			return -ENOMEM;
-   171		wmibuf.data = wmidata;
-   172	
-   173		if (setting == td->pwd_admin) {
-   174			pwd_type = SVP;
-   175		} else if (setting == td->pwd_power) {
-   176			pwd_type = POP;
-   177		} else if (setting == td->pwd_system) {
-   178			pwd_type = SMP;
-   179		} else if (setting == td->pwd_hdd) {
-   180			if (setting->level == TLMI_LEVEL_MASTER)
-   181				pwd_type = MASTERHDD;
-   182			else
-   183				pwd_type = HDD;
-   184			pwd_type += setting->index - 1;
-   185		} else if (setting == td->pwd_nvme) {
-   186			if (setting->level == TLMI_LEVEL_MASTER)
-   187				pwd_type = MASTERNVME;
-   188			else
-   189				pwd_type = NVME;
-   190			pwd_type += setting->index - 1;
-   191		} else {
-   192			return -EOPNOTSUPP;
-   193		}
-   194	
-   195		start = wmibuf.data;
-   196		start[0] = pwd_type;
-   197		start += 2;
-   198	
-   199		ix = tlmi_populate_string_buffer(start, cur_pwdlen, setting->password);
-   200		if (ix < 0)
-   201			return ix;
-   202		start += ix;
-   203		ix = tlmi_populate_string_buffer(start, pwdlen, new_pwd);
-   204		if (ix < 0)
-   205			return ix;
-   206	
-   207		ret = tlmi_request(td->auth_wdev, 0, SET_PASSWORD, &wmibuf);
-   208		return ret ?: count;
-   209	}
-   210	
+b5060a4aa33d7d7 Andy Chiu 2026-08-03   99  
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  100  void kvm_riscv_vcpu_flush_vector(void)
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  101  {
+b5060a4aa33d7d7 Andy Chiu 2026-08-03 @102  	struct kvm_vcpu *vcpu = *this_cpu_ptr(kvm_get_running_vcpus());
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  103  
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  104  	/*
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  105  	 * Only reached from __riscv_flush_vector_context() when RISCV_V_VCPU_CTX is set, which
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  106  	 * always have kvm_get_running_vcpus non-NULL.
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  107  	 */
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  108  	if (WARN_ON_ONCE(!vcpu))
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  109  		return;
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  110  
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  111  	kvm_riscv_vcpu_guest_vector_save(&vcpu->arch.guest_context, vcpu->arch.isa);
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  112  
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  113  	if ((vcpu->arch.guest_context.sstatus & SR_VS) != SR_VS_OFF)
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  114  		riscv_v_flags_set(riscv_v_flags() | RISCV_V_VCPU_NEED_RESTORE);
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  115  }
+b5060a4aa33d7d7 Andy Chiu 2026-08-03  116  
+
+:::::: The code at line 102 was first introduced by commit
+:::::: b5060a4aa33d7d78a8c1837ab08ef0c81ea96650 RISC-V: KVM: fix vcpu vector context handling for kernel-mode vector
+
+:::::: TO: Andy Chiu <tchiu@tenstorrent.com>
+:::::: CC: Anup Patel <anup@brainfault.org>
 
 -- 
 0-DAY CI Kernel Test Service
