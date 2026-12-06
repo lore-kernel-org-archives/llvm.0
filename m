@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534835;
-	b=yCrn8y0nw/SW5pxgYMVnLzYAAPgr+9Y9/u2omhs0gUjMpHU0Zyw9511KHHE6umC+damE
-	 EU0pTB5okQgD8MVWsPg9LcO3Xzm3Kl/TH7AslOzQh1JXJgwKIN2zL01PlrqV+8b/GKhAP
-	 UD3grbP5EqTpqYBkXwddbOTF9HGXBBocHyIjVmGHDyoyy1my1++YbF2QFpubTtNXIQrM7
-	 8pKZDRWlELBZd/dmmQQ+tsZczwhGyxwuJ1UALOsWzzAUJGRVbWe1MSJw09bxkHJuDqmSE
-	 dLp/1WTqJfkzhIomWsEblnnw8/H4/SPTjmUDCzoiVHlnNxhGBiB8txt5NpnhfZBgLvQ==
+	t=1796556478;
+	b=fEfEY0W5pRrwn4fWZuuM0iY9FKJSBea3uspKNKZ6Kl+21/9sxhTkc3xDHqhHwgZynY5W
+	 qwwxZQRLzVdsw7vwUaRQZI/sCaG/bImSCGzCv8TtzuLWw5f5q0Ouhw9u3DODqt/GTMzli
+	 VFuA49wx9FjY61AtZWMzgdRuJMc1mZK1Ygxss2MQ+jiVtbUS6vTyW0ofoWQyLbZtrRq4m
+	 Y6230Q78Z8MZA4+2t1cn7dUd7mGRAPJYdmfCohrzLlLF4/A29sojMbJRBsFVBQ9mOdkCp
+	 kfsTpKT87+pjh0H8jtbbT0bRbJEG1fifQqyQ7ixryEA7De8nUozVUdyznyElzskuPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556478;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=HQjeQczrv3AjHCN6OO96W6UgZghvkK5Q29hNSv2VpHw=;
-	b=R0XNMoTX9gg1JHHk8ygLlAx/LLz+Ue7KlFyv6Gd9cuvfqpQiL5NJ/a1HZXQEATqQAB3F
-	 3CuRypfearC13RoFEiHYzSNraS5IsVqZNl5bNsVElxwvcJrsv/Lbf0D4qrClEAgo9tTkL
-	 jQ8WWZD0Qbx1uwb5a4M6Y2K47eBSkpdgLiz8GFcRkxwIpNSFdV8jAenmZ9Dv5IM4hYDc9
-	 Q2zuqVaNgnx1k+baVBpB/nWaZ0dBUaTyOHZ6u6+yvi3kFdppMMx47uunpTsh4vfcCkgX0
-	 uv7rMXvTQ7dz5E6OIatHEw1TC84GNmlzMTM0zXMvFiGMqDrerSv+ksCsYtpGEnvmvbw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=xiNzXwylq6dRDGoCPg6jpVJY4s/zBkcBq9KpYegPAJs=;
+	b=ZO4DQbn7eNXno2dG/ZZzpIpZr6e4XW+GwL4r/jpaM6f7Ll6g7Myg4i9pL9Jw20Ze0v0a
+	 lDkBAC2LdwW6MbDIu3eHsZq6wv7Sl2gGbJbEtx1Iv5cdAdFYsOU8uA32kQrE6pNGI1k7/
+	 Z2Y3twtnmC17gDEAJQSI6nVPOXiOBOgoEbqTAn33jpXWfbr176dNNz41MXS2LIcuXGScX
+	 X5xs08tT8hKxekHDv0zYPp1yZZY/vfgn+7QqCkszmkFk0RLkavIOkamtlbNaiakH7f8wM
+	 qD7bCgQ0ZBTymT17qk8zY2o4l7r8qdHEaUN5cr4SkrK31nLwOr1BMk2u3TNVNAqfSrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BlY+zjKB;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m3lm0Sft;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628E6606A31F;
-	Sun,  6 Dec 2026 05:27:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628E6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EC3606A6AA;
+	Sun,  6 Dec 2026 11:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EC3606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BlY+zjKB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m3lm0Sft
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796534835; x=1828070835;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=HQjeQczrv3AjHCN6OO96W6UgZghvkK5Q29hNSv2VpHw=;
-  b=BlY+zjKBM2sNBPbFnRm8hX+vyBo4XJzbnigq26pJWttWSUOOYQXkuTK5
-   iUfWMKXAQdCRGq5brfMJhSIgOoFeYM04EVO7WjxbIhvE+kgknDS8Datrn
-   pQxFPf4Eq3ReWcaXfyjp/DKMKuxHEPT8RGwIWwTVEMOktpESNkK7/nESi
-   no17RllrOhM9sCS7q5CFu3Vjiz8vg4w5sHEu6xU9B96HQejbxCNjTwcN6
-   rV9FXzEwb6tGi3q03qahFwuWlIXWZlJnih7yQd7LUBCfL7kdg+n8oAAo7
-   sT6X9H0Lt3AoZfRYA7cowN/m17nBXKyjJytkXbGdpZETD3yWVzqznFiQp
-   w==;
-X-CSE-ConnectionGUID: CuHNBmBMSLGa5hUNmRCtpg==
-X-CSE-MsgGUID: fPuDrg2RSU+LMt/plizlZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5570930"
+  t=1796556478; x=1828092478;
+  h=date:from:to:cc:subject:message-id;
+  bh=xiNzXwylq6dRDGoCPg6jpVJY4s/zBkcBq9KpYegPAJs=;
+  b=m3lm0SftzV3nIhTVDUUCZ7tymw5ik3+glQdwuGzx9OTt8xUe9u7I2nis
+   48kz2d4aXWRx1/DqYaW1/kCpwQIC9uHyZSAJCZcSt7o2vmFrrFsOvXCJr
+   pCRW7N3B6XGd1tYpG7/I+uasEgeeZUXi9Ni40pfQZHiChfJK+v7uYsEXL
+   lyXawBPTkBnymQ0lPew5frNdGAsL4jjLW5LrnleYZ/pkCxeQ3mpmIXMor
+   k+Uw+DDwZMrAzHF3SNyJnh10xgt3AEhm7SB3oos7DR+ZUe5rDAZW76Z86
+   mSYISNxUi7PPrPCZF95aZTVd7UH0feqvDafLNrxNbkW9sOrQdZVeLwHqo
+   Q==;
+X-CSE-ConnectionGUID: pTq1oESXQ3Gt1yXYCowoOg==
+X-CSE-MsgGUID: ALP5fcfkT6GR6XqNJQtW8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5384254"
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5570930"
+   d="scan'208";a="5384254"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 21:27:14 -0800
-X-CSE-ConnectionGUID: srbkOQ1bQbO5tyvB0OU56w==
-X-CSE-MsgGUID: QEu1WW5mRmCraTGDHxxQKg==
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 03:27:54 -0800
+X-CSE-ConnectionGUID: FnYOGQWeTqeaAnXBYfmhEg==
+X-CSE-MsgGUID: 9YcIu1TKTkqI88QIk9yS0Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14430689"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 21:27:08 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+   d="scan'208";a="14498760"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 03:27:52 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xa4m9-00000001nSH-1FVH;
-	Sun, 06 Dec 2026 05:27:05 +0000
-Date: Sun, 6 Dec 2026 13:26:27 +0800
+	id 1xaAPG-000000004tC-2GYs;
+	Sun, 06 Dec 2026 11:27:50 +0000
+Date: Sun, 06 Dec 2026 12:27:20 +0100
 From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, willy@infradead.org,
-	mathieu.desnoyers@efficios.com,
-	David Laight <david.laight.linux@gmail.com>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	akpm@linux-foundation.org, Yafang Shao <laoar.shao@gmail.com>,
-	andrii.nakryiko@gmail.com, arnaldo.melo@gmail.com,
-	Petr Mladek <pmladek@suse.com>
+To: Tejas Upadhyay <tejas.upadhyay@intel.com>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	LKML <linux-kernel@vger.kernel.org>, kernel-dev@igalia.com,
-	linux-mm@kvack.org, linux-api@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Andr=E9?= Almeida <andrealmeid@igalia.com>
-Subject: Re: [PATCH v9 6/7] prctl: Add support for long user thread names
-Message-ID: <20261206132123.M3PJzQtF-lkp@intel.com>
-References: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
+ intel-xe@lists.freedesktop.org, Arvind Yadav <arvind.yadav@intel.com>
+Subject: [drm-xe:drm-xe-next 1/3]
+ drivers/gpu/drm/xe/xe_configfs.c:1223:10: error: result of comparison of
+ constant 46116860184273879 with expression of type 'u32' (aka 'unsigned int')
+ is always false
+Message-ID: <20261204092810.25U3Dy0o-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -96,160 +82,53 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205-tonyk-long_name-v9-6-98244983d8b3@igalia.com>
 
-Hi André,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 1f9c740f15dae336d5dea23faf51e451e7e9f55b]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Andr-Almeida/treewide-Get-rid-of-get_task_comm/20261205-223915
-base:   1f9c740f15dae336d5dea23faf51e451e7e9f55b
-patch link:    https://lore.kernel.org/r/20261205-tonyk-long_name-v9-6-98244983d8b3%40igalia.com
-patch subject: [PATCH v9 6/7] prctl: Add support for long user thread names
-config: arm64-randconfig-1000-20261206 (https://download.01.org/0day-ci/archive/20261206/20261206132123.M3PJzQtF-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6848dd71890aaccc282832edd53a6091230d6bb3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206132123.M3PJzQtF-lkp@intel.com/reproduce)
+tree:   https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
+head:   d7746fe25405987f3ff9e28c17474edd8ce662b6
+commit: 13c06626da71b9c87587ca4af60aba9937832241 [1/3] drm/xe/vram: add decay-based reinstatement of soft-offlined VRAM pages
+config: x86_64-randconfig-2001-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204092810.25U3Dy0o-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204092810.25U3Dy0o-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206132123.M3PJzQtF-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204092810.25U3Dy0o-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   In file included from arch/arm64/kernel/asm-offsets.c:11:
-   In file included from include/linux/arm_sdei.h:8:
-   In file included from include/acpi/ghes.h:5:
-   In file included from include/acpi/apei.h:9:
-   In file included from include/linux/acpi.h:14:
-   In file included from include/linux/resource_ext.h:11:
-   In file included from include/linux/slab.h:17:
-   In file included from include/linux/gfp.h:7:
-   In file included from include/linux/mmzone.h:22:
-   In file included from include/linux/mm_types.h:11:
-   In file included from include/linux/rbtree.h:24:
-   In file included from include/linux/rcupdate.h:27:
->> include/linux/sched.h:326:2: error: expected identifier
-     326 |         TASK_COMM_EXT_LEN = 64,
-         |         ^
-   include/uapi/linux/prctl.h:62:27: note: expanded from macro 'TASK_COMM_EXT_LEN'
-      62 | #define TASK_COMM_EXT_LEN 64
-         |                           ^
-   In file included from arch/arm64/kernel/asm-offsets.c:11:
-   In file included from include/linux/arm_sdei.h:8:
-   In file included from include/acpi/ghes.h:5:
-   In file included from include/acpi/apei.h:9:
-   In file included from include/linux/acpi.h:15:
-   In file included from include/linux/device.h:32:
-   In file included from include/linux/device/driver.h:21:
-   In file included from include/linux/module.h:20:
-   In file included from include/linux/elf.h:6:
-   In file included from arch/arm64/include/asm/elf.h:133:
-   In file included from include/linux/fs.h:5:
-   In file included from include/linux/fs/super.h:5:
-   In file included from include/linux/fs/super_types.h:13:
-   In file included from include/linux/percpu-rwsem.h:7:
-   In file included from include/linux/rcuwait.h:6:
-   In file included from include/linux/sched/signal.h:7:
-   include/linux/signal.h:98:11: warning: array index 3 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
-      98 |                 return (set->sig[3] | set->sig[2] |
-         |                         ^        ~
-   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
-      62 |         unsigned long sig[_NSIG_WORDS];
-         |         ^
-   In file included from arch/arm64/kernel/asm-offsets.c:11:
-   In file included from include/linux/arm_sdei.h:8:
-   In file included from include/acpi/ghes.h:5:
-   In file included from include/acpi/apei.h:9:
-   In file included from include/linux/acpi.h:15:
-   In file included from include/linux/device.h:32:
-   In file included from include/linux/device/driver.h:21:
-   In file included from include/linux/module.h:20:
-   In file included from include/linux/elf.h:6:
-   In file included from arch/arm64/include/asm/elf.h:133:
-   In file included from include/linux/fs.h:5:
-   In file included from include/linux/fs/super.h:5:
-   In file included from include/linux/fs/super_types.h:13:
-   In file included from include/linux/percpu-rwsem.h:7:
-   In file included from include/linux/rcuwait.h:6:
-   In file included from include/linux/sched/signal.h:7:
-   include/linux/signal.h:98:25: warning: array index 2 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
-      98 |                 return (set->sig[3] | set->sig[2] |
-         |                                       ^        ~
-   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
-      62 |         unsigned long sig[_NSIG_WORDS];
-         |         ^
-   In file included from arch/arm64/kernel/asm-offsets.c:11:
-   In file included from include/linux/arm_sdei.h:8:
-   In file included from include/acpi/ghes.h:5:
-   In file included from include/acpi/apei.h:9:
-   In file included from include/linux/acpi.h:15:
-   In file included from include/linux/device.h:32:
-   In file included from include/linux/device/driver.h:21:
-   In file included from include/linux/module.h:20:
-   In file included from include/linux/elf.h:6:
-   In file included from arch/arm64/include/asm/elf.h:133:
-   In file included from include/linux/fs.h:5:
-   In file included from include/linux/fs/super.h:5:
-   In file included from include/linux/fs/super_types.h:13:
-   In file included from include/linux/percpu-rwsem.h:7:
-   In file included from include/linux/rcuwait.h:6:
-   In file included from include/linux/sched/signal.h:7:
-   include/linux/signal.h:99:4: warning: array index 1 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
-      99 |                         set->sig[1] | set->sig[0]) == 0;
-         |                         ^        ~
-   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
-      62 |         unsigned long sig[_NSIG_WORDS];
-         |         ^
-   In file included from arch/arm64/kernel/asm-offsets.c:11:
-   In file included from include/linux/arm_sdei.h:8:
-   In file included from include/acpi/ghes.h:5:
-   In file included from include/acpi/apei.h:9:
-   In file included from include/linux/acpi.h:15:
-   In file included from include/linux/device.h:32:
-   In file included from include/linux/device/driver.h:21:
-   In file included from include/linux/module.h:20:
-   In file included from include/linux/elf.h:6:
-   In file included from arch/arm64/include/asm/elf.h:133:
-   In file included from include/linux/fs.h:5:
-   In file included from include/linux/fs/super.h:5:
-   In file included from include/linux/fs/super_types.h:13:
-   In file included from include/linux/percpu-rwsem.h:7:
-   In file included from include/linux/rcuwait.h:6:
-   In file included from include/linux/sched/signal.h:7:
-   include/linux/signal.h:101:11: warning: array index 1 is past the end of the array (that has type 'unsigned long[1]') [-Warray-bounds]
-     101 |                 return (set->sig[1] | set->sig[0]) == 0;
-         |                         ^        ~
-   include/uapi/asm-generic/signal.h:62:2: note: array 'sig' declared here
-      62 |         unsigned long sig[_NSIG_WORDS];
-         |         ^
-   In file included from arch/arm64/kernel/asm-offsets.c:11:
-   In file included from include/linux/arm_sdei.h:8:
-   In file included from include/acpi/ghes.h:5:
-   In file included from include/acpi/apei.h:9:
-   In file included from include/linux/acpi.h:15:
-   In file included from include/linux/device.h:32:
-   In file included from include/linux/device/driver.h:21:
+>> drivers/gpu/drm/xe/xe_configfs.c:1223:10: error: result of comparison of constant 46116860184273879 with expression of type 'u32' (aka 'unsigned int') is always false [-Werror,-Wtautological-constant-out-of-range-compare]
+    1223 |         if (val > MAX_JIFFY_OFFSET / HZ)
+         |             ~~~ ^ ~~~~~~~~~~~~~~~~~~~~~
+   1 error generated.
 
 
-vim +326 include/linux/sched.h
+vim +1223 drivers/gpu/drm/xe/xe_configfs.c
 
-d6c23bb3a2ad2f Peter Zijlstra 2021-06-11  319  
-3087c61ed2c485 Yafang Shao    2022-01-19  320  /*
-3087c61ed2c485 Yafang Shao    2022-01-19  321   * Define the task command name length as enum, then it can be visible to
-3087c61ed2c485 Yafang Shao    2022-01-19  322   * BPF programs.
-3087c61ed2c485 Yafang Shao    2022-01-19  323   */
-3087c61ed2c485 Yafang Shao    2022-01-19  324  enum {
-3087c61ed2c485 Yafang Shao    2022-01-19  325  	TASK_COMM_LEN = 16,
-bd37df8d916310 André Almeida  2026-12-05 @326  	TASK_COMM_EXT_LEN = 64,
-3087c61ed2c485 Yafang Shao    2022-01-19  327  };
-^1da177e4c3f41 Linus Torvalds 2005-04-16  328  
+  1211	
+  1212	static ssize_t bad_page_decay_secs_store(struct config_item *item,
+  1213						 const char *page, size_t len)
+  1214	{
+  1215		struct xe_config_group_device *dev = to_xe_config_group_device(item);
+  1216		u32 val;
+  1217		int ret;
+  1218	
+  1219		ret = kstrtou32(page, 0, &val);
+  1220		if (ret)
+  1221			return ret;
+  1222	
+> 1223		if (val > MAX_JIFFY_OFFSET / HZ)
+  1224			return -EINVAL;
+  1225	
+  1226		guard(mutex)(&dev->lock);
+  1227		if (is_bound(dev))
+  1228			return -EBUSY;
+  1229	
+  1230		dev->config.bad_page_decay_secs = val;
+  1231	
+  1232		return len;
+  1233	}
+  1234	
 
 -- 
 0-DAY CI Kernel Test Service
