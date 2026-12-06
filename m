@@ -1,84 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565120;
-	b=zLd71+NmPyLsBrt4be/TnPXGPAR3Gu8uCMZgv+tMrt+R5ULRBMZcPewfCc6I9W5b1gK6
-	 L2CL77b955nKJkNeqqvnWClFev2mvKW/wGvSIjzcqWzy+QJNbrrrT9Wd4dqG/YHaO65Kh
-	 XwHmeO2/4Z4JiC2wwyine+1Z/1VIHOGrif5CpIFcmI28+EhWnyb16D98056N5Mx7oNY7I
-	 jMNbSLEUPPMBG9f2YpnTuSMHZyOvOgK8jgd2xANDkEqJa+F6JmczbYVAwzpYaSvzjYCea
-	 9+Eu2/lPfXrlCavqR5FhUir3b7D4uY2FT0Vc5cm0vJfNQvXHKU+bpP475xXnK/tudjw==
+	t=1796569643;
+	b=APAc7mb0r7CrUd4WxLBzXGtO0EGg+JB0Kn9LnKS3WRjlUwULisBQKZRY0jlVn8RG3g9K
+	 F+Q4DQVfnH6+O1GzHZ5aZwkGlCIcPotOj2KIVReKAvf6BLhMn8MqGtSu6TEGgGOBJClZS
+	 naO/LtQIc8J3ijtnWat2ZTo4xB+P6KmGe33LE7Vzq6VBdZt758E0/OOtb6VRpahbJPeCk
+	 BmsMd3+ABL21juNSYsehck2LWknhA7UkQmEkQxFM605HGeqvodF0QyLofXNGm5Elcl5W8
+	 nW7aqKJ8blnEu55BA0Ic6gVVakJ527diGpOuoU7CWPIkjkoBOgtfPFtQqK8bOaZT5AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565120;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nX0XMR058o1QEbOLSbUKW0yl8yl48SkFQEywyZnVy5Q=;
-	b=h4N7DAbPuvpu23B/WWJJ3ik6o3Z6sMFXq7wSt9z3nimPiLr78PT7i+j5XUjQBVn4IrKC
-	 +qUScvJu0BiUTKUcs2C9DwPS1x5/D//9beQ4T/TsxzqDgUJh1oX16t49cboG0Hi38hP1F
-	 00rKyju4IyGU+zzpqQZHN1L3rwXjDqnSUvy2QOKLMRSpUqVYtsU8eICYMhrij6V+DFifg
-	 cRS06QXuGC2outRE1nTy2kDQoQs16kxD74XZCZWPzY24CBTC38Ej9Swkv6/eOZZiQ2MaN
-	 NoIwgHoDJPQQa/97mkV1MdIMv1ek6ndkppY4/zSOHVXjG/999wrzIOaV5LOhcFH7Mtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569643;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ioTUW/LOYjJGCJTEMn6z7aPoZ9ESpyETrzgPDqPrpYQ=;
+	b=N/KD+TFrftyAxNlD5XlPHCFv2XPvI7Lx9e6uTFNsOye2PtWVUGChqFNJWyX4D+1RbADQ
+	 oUI8O2dkpNulLNtD4d9JjUAiDthDRg3DFR7+BGfridkDB6dlI9a2qWNG8y1ob2ZEBExYU
+	 dATDby0elXlyF99n8yDvdWpHdOuvH0paydFNxq2Io8F8CPMEkgNtl7VJvc6kntfqPNEH0
+	 sm5hVfaXcYvo/5iJQR3LVHl9U3sI+Hd/1OSRO09+gkXT3P6D3fcn3QrlpJw8GACoIOiNW
+	 APUeHcq1cbLonv4mkhqHljMAOBba/oVMAfRdhsCJ5ZIq6afGcyJD7ItqfHEbOtT0wvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ItpKUxnJ;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0PtjuYN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E010606A321;
-	Sun,  6 Dec 2026 13:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E010606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB25D606A31F;
+	Sun,  6 Dec 2026 15:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ItpKUxnJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796565119; x=1828101119;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nX0XMR058o1QEbOLSbUKW0yl8yl48SkFQEywyZnVy5Q=;
-  b=ItpKUxnJZzukF02O7Emtw6HkRMAE3W1vITz9YVLoo3teeMSN+j2dAyos
-   qKqmf0a4xOD5dmc13ukUEteQVaP8lVDq3/oJwhXK0Lg6p3wQh2sSTqP18
-   76oMBSfvGFlJaM5Z4t6/E0TRpzdr79Hw2onKKJKbOLokjJVX2CBbbdJja
-   tXaBfsKPybXnXXMA4lRENLqD0gErEk7pCAS9mNmfG9i8z1xusEy0GElDY
-   +xixVCatFT6hxqF1jwGwXfiE/sUIAB6givO6DWudBxf8HKC0djkxRzI+G
-   EUQVcm4yqNMOdnlkE6G6SCRXR1UUZsAWMcr68bT2M2tUZuyDQsvH2MJ58
-   w==;
-X-CSE-ConnectionGUID: pLxg2HlfSXuJS4uY5UdaFQ==
-X-CSE-MsgGUID: 3vtSx2ZKSpyMb4jc28LyyQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5494040"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5494040"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 05:51:58 -0800
-X-CSE-ConnectionGUID: WblgEKFBSqGsWPw9+dkZ2Q==
-X-CSE-MsgGUID: tfeoAzIAQOuN8+wrINWm/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14943283"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 06 Dec 2026 05:51:56 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaCef-00000001nun-3eb6;
-	Sun, 06 Dec 2026 13:51:53 +0000
-Date: Sun, 6 Dec 2026 21:51:12 +0800
-From: kernel test robot <lkp@intel.com>
-To: David Yang <mmyangfl@gmail.com>, netdev@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	David Yang <mmyangfl@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net-next v5 7/7] net: dsa: motorcomm: Recompute redirect
- rules on bridge changes
-Message-ID: <20261206214303.3mqK1s6q-lkp@intel.com>
-References: <20261206022040.4020726-8-mmyangfl@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0PtjuYN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 580111F0093B;
+	Sun,  6 Dec 2026 15:07:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796569643;
+	bh=ioTUW/LOYjJGCJTEMn6z7aPoZ9ESpyETrzgPDqPrpYQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=e0PtjuYNzPZSQ4vMb3NDewD7S/eHdhD+VHl3P/Hrfzn9Dk6UhhWtCKtTpHJ1BZ/9O
+	 vKkxiqratyw0cutm9MrETvkLR7x8kNUi1EXHYScsrXM+OlHfhLT+r+KA7uMgGiI+zm
+	 QFsjRrXCKOVpbYwpgMABGzRAxrYizc1nsc92nf2irXDoKZ/CIq/rNrWqqzIYZhiGZr
+	 EhZrdBWJ/EYWttQLdNWp02VK2g07WApLvpaUuuXwordhXVYEED+21IJS50shZtUC91
+	 ZmLgLlZfdhVE4hH34Oxd2PpNiGEf2qzLwoFVCItHATXqZJl14X/1JzzViQX6vJwy11
+	 z6/NvBSp4M88A==
+Message-ID: <64652885-d73c-4e9f-b0d9-fbe0399f9d51@kernel.org>
+Date: Sun, 6 Dec 2026 16:07:15 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,67 +51,118 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206022040.4020726-8-mmyangfl@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] mm/migrate_device: consolidate compound folio handling
+To: Elkin Cruz <elkin@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com,
+ Hui Su <sh_def@163.com>, rppt@kernel.org, vbabka@kernel.org,
+ Balbir Singh <balbirs@nvidia.com>, Rakie Kim <rakie.kim@sk.com>
+References: <20261204192912.513546-1-elkin@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261204192912.513546-1-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+On 12/4/26 20:29, Elkin Cruz wrote:
+> From: Hui Su <sh_def@163.com>
+> 
+> Commit dc41e961a269 ("mm/migrate_device: avoid out-of-bounds writes for
+> compound folios") added handling for compound folios that do not fit in
+> the remaining PFN array.
+> 
+> migrate_device_range() and migrate_device_pfns() duplicate the logic for
+> locking device PFNs, encoding compound folios, and handling this boundary
+> condition.
+> 
+> A compound folio cannot be represented partially for migration. Use
+> WARN_ON_ONCE() when one does not fit in the remaining PFN array, while
+> retaining the defensive handling: release the current folio's lock and
+> reference, clear the remaining entries, and stop collecting.
+> 
+> Move the shared collection and encoding logic into a helper so both
+> interfaces handle compound folios consistently. Keep the reference,
+> lock, size lookup, and PFN encoding together so cleanup acts on the folio
+> whose reference and lock were acquired. Also use memset() for compound
+> folio tail entries instead of open-coding the clearing loop.
+> 
+> If a PFN cannot be referenced or its folio cannot be locked, leave that
+> source entry clear and continue at page granularity. Compound tail pages
+> have a zero page->_refcount, so folio_get_nontail_page() cannot acquire
+> them. They are therefore skipped one slot at a time. This preserves
+> collection of later allocated pages in a device chunk containing free
+> PFNs.
+> 
+> Document that an encountered compound folio must fit entirely in the
+> remaining range or PFN array.
+> 
+> Link: https://lore.kernel.org/r/c99ca53a-73ef-4a0c-8738-eba1cc89bea2@kernel.org
+> Link: https://lore.kernel.org/r/60634ab5-3fcc-42fb-8722-4ba6771acfda@kernel.org
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Signed-off-by: Hui Su <sh_def@163.com>
+> [elkin@google.com: rebase onto next-20261204 to retain pin_anon_rmap()]
 
-kernel test robot noticed the following build warnings:
+I'll add your
 
-[auto build test WARNING on net-next/main]
+Co-developed-by: Elkin Cruz <elkin@google.com>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Yang/net-dsa-motorcomm-Remove-local-cpu_ports_mask/20261206-102032
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261206022040.4020726-8-mmyangfl%40gmail.com
-patch subject: [PATCH net-next v5 7/7] net: dsa: motorcomm: Recompute redirect rules on bridge changes
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261206/20261206214303.3mqK1s6q-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206214303.3mqK1s6q-lkp@intel.com/reproduce)
+here :)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206214303.3mqK1s6q-lkp@intel.com/
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-All warnings (new ones prefixed by >>):
-
->> drivers/net/dsa/motorcomm/chip.c:1520:3: warning: add explicit braces to avoid dangling else [-Wdangling-else]
-    1520 |                 else
-         |                 ^
-   1 warning generated.
-
-
-vim +1520 drivers/net/dsa/motorcomm/chip.c
-
-  1498	
-  1499	static void
-  1500	yt921x_acl_refresh_extack(struct yt921x_priv *priv, int port, int res, int res2,
-  1501				  struct netlink_ext_ack *extack)
-  1502	{
-  1503		struct device *dev = yt921x_priv_to_device(priv);
-  1504	
-  1505		if (!res || (res > 0 && res2 < 0))
-  1506			res = res2;
-  1507	
-  1508		if (res < 0)
-  1509			if (extack)
-  1510				NL_SET_ERR_MSG_FMT_MOD(extack,
-  1511						       "Failed to refresh ACL rules: %i",
-  1512						       res);
-  1513			else
-  1514				dev_err(dev, "Failed to refresh ACL rules for port %d: %i\n",
-  1515					port, res);
-  1516		else if (res > 0)
-  1517			if (extack)
-  1518				NL_SET_ERR_MSG_MOD(extack,
-  1519						   "Could not reload some redirect rules due to skip_sw, they no longer work as expected");
-> 1520			else
-  1521				dev_warn(dev, "Could not reload some redirect rules for port %d due to skip_sw, they no longer work as expected\n",
-  1522					 port);
-  1523	}
-  1524	
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Cheers,
+
+David
