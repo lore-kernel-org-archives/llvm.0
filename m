@@ -1,79 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582824;
-	b=By/P3d0P3qfeegrEcPMBcZtnyic4IUC3yatYNKweLkeV+MVoh/cKklP1a4KJZvrPtenP
-	 iutjDsFdODY/3nLtJicgoFBuT/ufHDBxIPEosU8Jv+LNq+BHsPQSB/zIp6opLRcSAYrOY
-	 qS0sBXk4LG0egVp+7FmFo0AiSxaDC1B5r6cRqE/NjRH8NiacsYmiV/ytdIHZlmp7OKPBp
-	 aAqxC/7b3wz6pAg5MjkvIksAETCDz/dqDS9yVxgzI+dUz16H3EHY6/mKXc91Rz2glv+Ma
-	 zb3NexerxNMNFxm3v6DasPNjyrhNCMU6X7mqHxSoSn4EAR6LlEqWtFDPJC2mj9tgzCg==
+	t=1796606067;
+	b=eq3RKlpHMCQAEhPeho7nBEyGb8YdI/KoqMrE9Uz9f5kCQQLs4Q86CrlxDosaGU1I/Yl+
+	 cpDSFy43h3ms8O+kL20aP8vzge+RZdilR+YcTZe44VzTVUMTCXlSfy9bNOxLaUXUBD6Aw
+	 ISBgJK356ZsUutD255PzHQ2Mf5rVLPP1xMcteLCuekFR6lPXooK5aM4vr42MmIkuxeazn
+	 ZrgOL1A85PdMtfUPaUHzBOmCz7wb2qbz6NL35aJgbHApV/3G+Xl5akv+JcmRU3hFhq4b0
+	 sTs5K8T/HpZ+7mPMfzePTcyIdJ8qGrWc0sJXyi5MrsF5/76f7qlSsd0Hkp+F1yC5LIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582824;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=xF11l5QxEH/UiMM7sVgD0mF4lM/Zf4UNDwYO0eWYFY4=;
-	b=kC33/FOsAkVUTjg38rDqeGa2jyUT7CvYZBs5lgtY36RE6cZA2FwGuOtfYhWKnuMKl/Mq
-	 DGGlrbAZBsKF2F1lBGil8XbmRbEXd40opPGCa0o7XuwJxnOunLeLDQggWzXbmpbZNxwT8
-	 z/62T1eo9lsBe3r2/y5HMAq3HKHfy4Ysogf3BsH1Hc++Xbj46zJQhDhQFXZU9Z8CaLp9f
-	 G+XHXXOzbzn9dNadMPmnpWsA4L42OzFNBMHDlOXYaeq57QXK4bVgMNzA5aVcOfS7VBPOO
-	 yhnj66WrtdNm7AAwLbFkXDeIEoJa5MTwKfCaAvPUIcTbFU2mbD7XyLQE2k4dBQ6S8gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606067;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+	b=CMH/X0mTYBLnPVG+8EywtkmCZLTDUP9wpCDCfi9eOb+BDDAAMhDhs44u+JO5qyv3uOko
+	 paWwj8TZSIALf6wNb3pxL3V8v6fTUSwc9usvuxIjEvmwF4t3w83tCqkgrycs2aS5rsLh4
+	 nSy+GEgm1BAOu3Uv2nOhS/G5xmXEAmy4mYLF0GyzedFJo+AeiMKJFRNKNViCWjWMS/BwD
+	 i8sMHaHkVV5Sqnpo294xS80KXgwYf2AJjoNgZi5zgF4uu3xtiHNT09ZLLLbuTAsgqdv0a
+	 dS9ceQ+/5oHOxkkRhKoNw66TY0S6KwkxL2jXSLuYacUe82xN6+Stl72apQFdAWVM9cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0dcLjKb;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PR5+wWpz;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8107C606A321
-	for <llvm@lists.linux.dev>; Sun,  6 Dec 2026 18:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8107C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39AB2606A683
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 01:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39AB2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=C0dcLjKb
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id A54B9138011A;
-	Sun,  6 Dec 2026 13:46:59 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 06 Dec 2026 13:47:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796582819; x=
-	1796586419; bh=xF11l5QxEH/UiMM7sVgD0mF4lM/Zf4UNDwYO0eWYFY4=; b=C
-	0dcLjKbH2ZJlZUD4Jk3BZjBK/mveJ8FVah5yN2GCSe1MRy3UvCdjCiRWTOqvlGZ7
-	ZMj3Qm57ry5fcUA0QwscFe/yfmjYh1wAgUeUMj5+HrmBxO8C43EtI/KoPII/afJn
-	x6YrnoJfzJk1TPDHwgbn4lbIzXDaZTHtssB+tSsI8xwn/3vAUdJEjAijyPHXOMW2
-	wlQlLw9LbZTHpOK+Ebrt0+Vs1dh4/t/dOaAv16bp84tNsJhdWdIeaEa/I8MCtnpA
-	At6jluyvHRw+WqC8MM/XznxWAWy3CJIjzsLKB9WkbZwYgYJ8Ds+R7E4+Jgk9LhVo
-	8aKTHWzmiIC04S8QCKUxg==
-X-ME-Sender: <xms:ma0Va6XEpcOzC2EA24x8HYxsexaYZJpVzpZr5o1K9OkrGJFRucLxoQ>
-    <xme:ma0VaxbM63XDGnVY3k5Dgc7XcY6Tp1WDGsEwiFLl2l20W3y_KUfOTaajSHcysomxY
-    2E41IY-LeamP8_Q2C8KcBnrY0uKoawg8x5JklQPlvq3ToY04pi4lTU>
-X-ME-Proxy-Cause: dmFkZTE3fc9FeaBcZDDTTlaT9azre001/OaCAyFXrP3310EOQcCkt2XdLBdqwK/uob9LTj
-    cM6MDMBOJjs+tVdIQeL2MDrS1fwuyzP0kSj1+arOq/QSUM+r5t01rvabtxysQKuRiIekR6
-    ZclA8mwowMtOBnNjMoswxxVYrr23PBq4ZmGml0KQim9W6whvn8bLqmIWHh2T30ra0ZtHRH
-    ckmkBSZX83H1jigTVMPsVgXFC7E/GGvkJ/XLN3iZdubZSNUHl7JLIKf6cfPK/uzNHTNMYe
-    +2CybKuMfz5hbKpOFw6tnuoim2bKTAltad4ZLnTvKgUBX58Vf0cLWumdc3xTamys0GYhM0
-    WJpvHLfoVbYuIhmFSKGRkpRCQDPa7/qwkZKqXyKw0vB37+YJ6MzKVXvB3/qY6j8CsxbBDc
-    IY1bh20OvIgXl//9yTrQ/OgpuYu0XjxH8GAPK7Ptjs+zQpZGC9XrkY8La/A7QclMqIZNiK
-    zt2v1/RCga8LLr3GhGZKkDhahI6taxTHmx3ND0ozy0zZlzk7ZXn9mdMmRu0h6yT+bYfKWn
-    W3yHibDltP6zBg6q8auSR2wxAEAvNny+1xIhcrqkHzwBsbBw23Po03PqSB3nNtzAYEaWju
-    m9Nw6hKQCCqqmvs1tamGFYc+qhK6sAil4sMN16AtPkMm9D604SpjreQxb//Q
-X-ME-Proxy: <xmx:nq0Va0g0aw5KVzqPpkav-wRduyOF0yIc_ZXkX-g906kidN1MKKl_sg>
-    <xmx:nq0Vaz1YHrvZ9QMBocfYRuWW0tI8kL-NpnkM5cI035W8hKiQTSJDiA>
-    <xmx:nq0Va1D2-woqwNGWOk56ZVRtuZeHNgRow8OcU0ukDKBv0T7nq6Iabg>
-    <xmx:nq0Va4GLVZarrz8gpZili-s8t9L2EJAvPYBmetEkq77OETMDBHmpMg>
-    <xmx:o60VawM0Mbk3UVkei3gl_BmFSehHkXfprBWpqt1h6BTqYTHRAXauMsqD>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 15158F8009E; Sun,  6 Dec 2026 13:46:49 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PR5+wWpz
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so3910761eec.0
+        for <llvm@lists.linux.dev>; Sun, 06 Dec 2026 17:14:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796606066; x=1797210866; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=PR5+wWpzoVmskoQsXJwxqmdd66tISfmwX0hyXfdAU35Emqcjppc6dqClFVwYfaaSs6
+         wwf2mYqnXFlg9814Ksou3V3/0Qv5pY/bmz46BV+I7WIRDam4qBV7ZNXg0hPelqYQlSyn
+         otkzJT3PXr++1nSEdzKBB26M6VUvtgja4vc0s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796606066; x=1797210866;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=KArfPejPC5w3/6eu6vjnfjXjSnqCWvF6eqE9sq9ws6oEOSMjBL6QTFBs8+qDFb0Fv/
+         ac7WvMHGonbHGWG+r0tzyf/DbbNKtku98A7B5quZ0Ij2uBQp4FYtxjyf89VIwKvTCbQu
+         mvnEIBPscIOVALGzmQI1OvTrgK41wM4gWBmX+H35arfrAFnFXFgUh4GzVopIBLzEED7N
+         UKBkiU2u9bui9K+3/bRarKPFrsojI/IvXfTyuOdSlPO/BFqHQsRPEzvztuVo353fqsCW
+         AbfrTE1+RjgvH9Qw7xOnvcjNeoq+CI0WJhs8e4G6Es1IrymUN7k9sX6NbUHupsaFFpfV
+         slPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCJ2wLcGq8Dlyso2jEbpkjnSRxWfmLxPZF1Y+q8RwuaMn0gJ8oSpNFE192PK4RdTZFb07j@lists.linux.dev
+X-Gm-Message-State: AB4q+uELMZrBwVcSvIojE2ChY3bihh51T3YMiZ6C/P9WpwL+49bDh84z
+	9rt3/4amlQBruzfuOmyKEiMwV8pP1iI8VlrhuWlY678syBc5eWJup11ehS/SDaxqoA==
+X-Gm-Gg: AZFdTZfwPmgqyPLH+z/CNfGaXODRDzMP2I3zuzV/3oLlH0Myz5cGhI5jmbDkKAveqtQ
+	b1n+oP1xs1ScyWlBT7WfwXfCx2H5x2F991u1ovyGORa2pDGIC+nNds5PFMNVm+6+N+zAETY82vB
+	Ax1zsACvdXnldQw9B4WJK0NJO3I2cmDLHNzhnApWGkUlGa1d/79Hl4HzddSeTARBQDERijkTwdv
+	3+UFFd8Qm9vDyEuVds5ZcMZQTslH5hFvJn1mZ6/nnINJMsK0H+yk/QePFFcBVtZn9+lY04V9B6e
+	bCQfOVU8n/hc2zPHyk/WkW9jDYvevaQD1ik5UpJGH+/j5XD/dTnS/etmQvtiblCrgV3LXW/r4pS
+	Yz2/iKwp4iURAXGqkVQHCJDh5iKm0YjS7+V24uiMI/RAJtRCvpDVRdfpgvAeNj16vqTlmsBo8l6
+	JeHn95y6/QqYfHrntI0Aj2diFOjUHGwncXY7kUyJv90bBGY9b8zgLQVHE1+17xpxaEKQol1wxBn
+	fSmUTm4s0yEgLbMXocRAX5ERpndK+cknw/OqLFmTcVVdoa9tCoHJbX1Q1sJhPFjAieFjBu07r7p
+	sCDV9qgr5SKJ59OOgGsauIsmhKMSwkJEKmMBH+DYObFQOpoOEtUNmTHfVIkCSNjdNGRlO7fVu63
+	eKpxYePgr4BEkoA==
+X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id 5a478bee46e88-38752129223mr9035367eec.25.1796606066300;
+        Sun, 06 Dec 2026 17:14:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm55257609eec.10.2026.12.06.17.14.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:14:25 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:14:16 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Richard Henderson <richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, 
+	Magnus Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Message-ID: <axYIOrW13VTnj8D3@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+ <axDTLreo7yRoRPrp@google.com>
+ <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -83,149 +119,14 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AeKIDG5f-1vF
-Date: Sun, 06 Dec 2026 19:46:28 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
- linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org,
- "Linus Torvalds" <torvalds@linux-foundation.org>,
- "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
- "Daniel Gomez" <da.gomez@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>,
- "Aaron Tomlin" <atomlin@atomlin.com>, "Josh Poimboeuf" <jpoimboe@kernel.org>,
- "Peter Zijlstra" <peterz@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>,
- "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- "Benno Lossin" <lossin@kernel.org>,
- "Andreas Hindborg" <a.hindborg@kernel.org>,
- "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
- "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>,
- "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>,
- =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Nicolas Schier" <n.schier@fritz.com>, "Kees Cook" <kees@kernel.org>
-Message-Id: <73b0ca54-4c85-4c16-99aa-36131d8c880e@app.fastmail.com>
-In-Reply-To: <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
- <20261204-build-speedup-v7-4-19a89034d8d1@kernel.org>
-Subject: Re: [PATCH v7 4/7] modpost: emit module descriptors as assembly
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 
-On Fri, Dec 4, 2026, at 21:27, Lorenzo Stoakes (ARM) wrote:
-> modpost generates a descriptor for every module in the form of a
-> <module>.mod.c file with .modinfo strings, the __this_module descriptor,
-> exported symbol tables and (with CONFIG_MODVERSIONS set), the CRC of
-> imported symbols.
->
-> These files are compiled like any other kernel C file with all of the
-> -include preamble, as well as including linux/module.h, header dependencies
-> generated by fixdep of a few hundred headers, an objtool run and if LTO is
-> being performed, a link is performed to generate native code.
->
-> On an x86-64 allmodconfig build 11,189 *.mod.c files are built, each
-> taking ~0.24s of CPU time to compile, and module finalisation as a whole
-> 6,300 CPU seconds, or 64 seconds of wall time when run over 128 threads.
->
-> It also generates ~1.3 GiB of *.mod.o.cmd files that every subsequent build
-> has to read back.
->
-> Avoid all this by emitting the descriptors as assembly instead.
->
-> The layout required (size and alignment of struct module, struct
-> modversion_info, the module's name offsets, init, and exit fields and
-> whether the architecture uses PREL32 ksymtab references) can all be derived
-> from scripts/mod/module-offsets.h.
->
-> The fields of __this_module are emitted in offset order rather than
-> declaration order, as CONFIG_RANDSTRUCT shuffles struct module so the name,
-> init and exit fields can land anywhere.
->
-> An assembly file avoids all of the issues previously mentioned so this
-> conversion results in a very significant performance win on kernel build.
->
-> As a consequence of this change, since module-offsets.c includes
-> linux/module.h, scripts/mod is now built after the generated headers in
-> prepare0, rather than before.
->
-> Also update .gitignore and make clean to handle .mod.S files, but keep
-> .mod.c files there to ensure that users do not end up with untracked
-> changes/dirty trees after the change takes effect.
->
-> The sections were confirmed to be byte-for-byte identical to the C version
-> produced - each of .modinfo, .gnu.linkonce.this_module, __ksymtab*,
-> __ksymtab_strings, __kcrctab*, __kflagstab*, __versions,
-> __version_ext_crcs, __version_ext_names and their relocations - for all
-> 8,135 modules of a clang allmodconfig build with CONFIG_COMPILE_TEST off
-> and CONFIG_MODVERSIONS, CONFIG_EXTENDED_MODVERSIONS and
-> CONFIG_MODULE_SRCVERSION_ALL on, and for a sample built with gcc.
->
-> What differs is what the compiler added around them: the __UNIQUE_ID_*
-> locals, the KASAN constructor for the .mod.c globals, and on x86 a
-> .note.gnu.property that the linker already drops from any module containing
-> an assembly file and the loader never reads.
->
-> None of these have any impact on the build, however.
->
-> The assembly carries no debug information, so in order to keep describing
-> __this_module in each module's debug information, define it weakly in
-> module-common.c too, in a section which the module link discards.
->
-> Nothing initialises struct module::arch from C any more, so
-> MODULE_ARCH_INIT is removed from include/linux/module.h and from m68k, the
-> only architecture that defined it.
->
-> x86_64 kernels built with gcc and clang, with CONFIG_MODVERSIONS,
-> CONFIG_EXTENDED_MODVERSIONS and CONFIG_MODULE_SRCVERSION_ALL, were booted,
-> every module and an external one loaded and unloaded, and the srcversions
-> checked against modinfo, i386 and arm64 defconfigs (gcc and clang) and a
-> ThinLTO build were also built as part of testing.
->
-> An x86_64 CONFIG_RANDSTRUCT_FULL build with clang, which places the name
-> field after init and exit, was checked the same way and produces the same
-> .gnu.linkonce.this_module sections and relocations as the C version.
->
-> On the x86_64 allmodconfig with clang 22, "make modules" with every
-> *.mod.o and *.ko deleted goes from 64.5s (6,306 CPU-s) to 28.5s (518
-> CPU-s).
->
-> A consequence of this change is that the make jobs are now so small that
-> make cannot dispatch them quick enough, however the next commit in the
-> series addresses this issue.
->
-> This impacts clean and no-op builds with a large number of modules most
-> noticeably.
->
-> Whole build, 128-thread Threadripper 9980X, best of N runs:
->
->                                          before   after     delta
->                                          -------------------------------
->   x86 allmodconfig, no-op make, gcc        12.7s     2.3s    -10.4s (-82%)
->   x86 allmodconfig, no-op make, clang      13.9s     2.8s    -11.2s (-80%)
->   x86 allmodconfig, clean, gcc            342.6s   306.6s    -36.0s (-11%)
->   x86 allmodconfig, clean, clang          340.1s   290.2s    -49.8s (-15%)
->
-> Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-> Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Hello Michal,
 
->  arch/m68k/include/asm/module.h |   6 -
+On (26/12/03 15:25), Michal Wilczynski wrote:
+[..]
+> Or I can drop the patch and pass the levels through unchanged.
 
-Acked-by: Geert Uytterhoeven <geert@linux-m68k.org> # m68k
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Let's do that?
