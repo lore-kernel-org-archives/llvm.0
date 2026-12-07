@@ -1,70 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667880;
-	b=n5NOh4kYz1hXcL7R6eWZc5YUs/NrUh0QF37Sj2PGLByiu8Cj8lkYaZ++uI2yFOuL5YzW
-	 ZsPximVre1xUfp6h+/NPycEtYq2AYFN0OigIgWe16wI6Zz9hh6PCjtdbyGixjNDZcp/DR
-	 ttdECpwUySFfrKZrePpIRlFdPwNAW4OWu8ISSFuQpZ20kBQMe8eQ+9mX7yehXwzXoSply
-	 Wd6HCk50ojBXVnoMD11NMouSOEFFOuL1x8PrwXgE+L2J3nzBjsjrZBEAXdlHKnJFTDY6D
-	 CdItelRJ3D7FU3idVeRcBEr4SMtCmfepHlh9SdXFLkTkvaLSNTtqo7pSDq6j/oC6W8w==
+	t=1796669108;
+	b=XgII3WwuppKxID2Cd2x5s+eR3KvrkXi9xKpEDyEOj+3S2d5q+xTLehM8KZrkFesIh/yx
+	 aNO4RIrUhS2Fn7gZBEIjUX/fZ5dIvcPhkEoCh0Rcxj6JBC5bDfTYZXP2bMmf9GScGaq+2
+	 6lK/SPz1E7LCb2BWXxKR0zsqseq+O2rEnAqbV7S5MINqe8wp64WPjZTtci7vWX6XNaK2Q
+	 pz07fdiF0BkZCWHEacvv/L1YohypEME3vZ5E6z7jLH704CkEK+vUXWo4T5Jir3HBWb7L8
+	 /4t+O4K0nVi8ZyqOeJpsNMG7NUW3dv/cS8iFuRle+h+WJ4JA16+4O7zRnHYd2Ve64Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667880;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
-	b=G6vVnP7sLYr3ayJgYU+YtgAF9tDdck/iTXW+1D1MFB5x5WSLDGVEv9kkamzg6qdn87F5
-	 +VIaCRsygmBnuyqS449Uc88r1XhLGPMWQXngoRvRkK9l+gPkE8ppzCRu4PLauMfbRhy1T
-	 1HUrTHvdeYOtOqdVOXQcuXln0CfCUnWXUbsBYGj7hQnCB64xreDCYOj66Kl+h6FC35+zX
-	 VWmwrw1q2x6IMG7cGpXeF4xyw0VWie1msHul9QGC18uzNnV4DzkYq86MGo6TnkXSzOPpW
-	 jfABeyC/EyDHhh4PnNDYOkWFv61aEFaIg8UwXEWMI21PP5J3/LSylLmGRRP9xsgpECw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669108;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
+	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
+	 References;
+	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
+	b=P8YCnhU7F7WGJDUQ+16dSXn7vp78cVu3/p6WmyRgMgua0wnGk1+84YoUb9KijZOcOIZd
+	 30lPuvuYgQzcIYrH4wqku4X//4g+keeRcAgm95GS4Ruj/VSgHOPKNeZ5nvjJHoDsbjbZz
+	 FVg7e9ZfPuy9eJub9GLB4qYvIbv/nwwWzmOFgr8ceLwkR69BrF0oMwR7X4iA5wDmF3ayg
+	 N9Lpdk/tcb65biogFoyHay3anGXIg8yHsWZTntgnSn3s92beHkAPcsKcRBmvhNFAzMirL
+	 xXhm/1wuaBCyq5I7aX/P52qvLCkpkp5c8QPvGj8smfdzXQe+WiJxWZN5UoWL8FNFgSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="hLU/9Gt+";
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE80606A682;
-	Mon,  7 Dec 2026 18:24:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99234606A336
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 18:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99234606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4MEEAje
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879631F00936;
-	Mon,  7 Dec 2026 18:24:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667880;
-	bh=1pE5ocm/kcJ233OhdwpsQ+ft+tqNoEB76RGmTolthFI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=h4MEEAjeUmanmIIin56Jw5QjdGQDQ2G8ATRPp+AuafIrKytlxaXA4y4I5fG/0mefe
-	 vUaimewE2nlCSC8lK3jcef1ZoVSJdYrckD1dM4x6200fKu8z+Yoy9vGGti96sSaxPq
-	 M4stSzw3KtdCj2urUPSGtD2KIeHqn5TsUg5Unn6S83lUqT2XStW3XlYGp1oFRc/H1n
-	 siOAmaGl+uWLGFQpfuaMHw/pNGZV3Vp+22JbOb99gSaVX3MmzrzJTOGaotteR5NPH6
-	 GlV8bIEUD3f3Ui1hWJTZfgGZMVnMsvHGkyTFYNJ12enZs63701cO+4lWV0wNZxXshp
-	 U16el4kta1diA==
-From: Brian Masney <masneyb@kernel.org>
-To: Junhui Liu <junhui.liu@pigmoral.tech>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>, Ben Cressey <ben@cressey.dev>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the
- arrays
-Message-Id: <179666785718.22468.13806506557105409951.b4-ty@b4>
-Date: Mon, 07 Dec 2026 13:24:17 -0500
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hLU/9Gt+
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M;
+	Mon,  7 Dec 2026 18:44:58 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796669098;
+	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
+	h=Date:Subject:To:From:In-Reply-To:References:From;
+	b=hLU/9Gt+X96NX8QeCa4Z1K/Pc3cyhdGqgD/UN4ugaAyXcRFz1JtCxcNQZ+dyHpK42
+	 qye7/AUaFGR1OmqewKwpDPDn5ot28nNx3V+w/B0s+RUQ5ZgawcbtbjvzthWQATTTQi
+	 8unVf02Kz5JbeSeqYix1K/gmAjGbFnySJ+bF1bII=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051~vDQZurmxb0347303473eucas1p1k;
+	Mon,  7 Dec 2026 18:44:57 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261207184455eusmtip294d12ec101bf5394be837ad1cbe736ed~vDQX5aHzA0619806198eusmtip2j;
+	Mon,  7 Dec 2026 18:44:55 +0000 (GMT)
+Message-ID: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+Date: Mon, 7 Dec 2026 19:44:55 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -74,58 +64,99 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+To: Juhyung Park <qkrwngud825@gmail.com>, Yann Collet
+	<yann.collet.73@gmail.com>, Nathan Chancellor <nathan@kernel.org>, Nick
+	Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, Richard Henderson
+	<richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, Magnus
+	Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, Thomas
+	Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
+	Morton <akpm@linux-foundation.org>, linux-doc@vger.kernel.org,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-s390@vger.kernel.org, Herbert Xu
+	<herbert@gondor.apana.org.au>, Jonathan Corbet <corbet@lwn.net>, David
+	Laight <david.laight.linux@gmail.com>, Eric Biggers <ebiggers@kernel.org>,
+	Gao Xiang <xiang@kernel.org>, "S. Biplab Raut" <Biplab.Raut@amd.com>,
+	linux-block@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, Nick Terrell <terrelln@meta.com>,
+	linux-parisc@vger.kernel.org, linux-mips@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-alpha@vger.kernel.org, linux-erofs@lists.ozlabs.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1900; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=xk3BneG8jBehn2FSQT8DGuNTcW5C2Knknxorv0ye4xc=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfj4MlmI5HLBx4T6Xypzr9wJ+bnibFvTHoNpxW7l7y
- NoPGVHmHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEzEo47hf+qmT3eW+tjyz7TK
- rLv85YfLzo3LqoxU3x7zOhiq9p/nlQsjw72L1RIODrcsG0V8pu9eOX+XKp/NppIgnpBNl3a/t+s
- vYAMA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-CMS-MailID: 20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+	<axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
 
 
-On Thu, 03 Dec 2026 16:15:38 -0800, Ben Cressey wrote:
-> clk: Set __counted_by counts before filling the arrays
+
+On 12/7/26 11:11, Gao Xiang wrote:
+> Hi Juhyung,
 > 
-> Ten clk drivers access an array annotated with __counted_by while its
-> count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
-> CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
-> this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
-> keeps the flex allocators from setting the count. Nine of the drivers
-> are also affected in older releases.
+> On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+>> FYI,
+>>
+>> 1. The 'current' macro rename is merged upstream:
+>> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
+>>
+>> 2. Latest LZ4 tag causes EROFS decompression corruption.
+>> I've been personally running latest LZ4 and encountered this recently while
+>> working on Android.
+>>
+>> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
+>> but not released as a tag yet.
+>>
+>> Once other merge concerns are resolved, might wanna ask Yann to drop a
+>> stable release. I'm sure he'll cooperate if it's for kernel merge.
 > 
-> [...]
+> Yes, thanks for catching this.
+> 
+> LZ4 v1.11.1 codebase is now broken, it should be fixed before
+> this series lands into the kernel:
+>   either this patchset merges the inplace LZ4 fix or
+>   wait for another new LZ4 release tag.
+> 
+> Thanks,
+> Gao Xiang
+> 
+>>
+>> Thanks,
+> 
 
-Applied, thanks!
+Hi Gao, Juhyung,                                                                                                                                                                                                               
+Thanks for looking. v3 already carries that fix as patch 11 sets
+LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
 
-[01/11] clk: anlogic: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/030c937f04ae
-[02/11] clk: lmk04832: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/0afa6e042a3d
-[03/11] clk: mmp: audio: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/596dbd3b9aff
-[04/11] clk: sifive: prci: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/03055ff0c726
-[05/11] clk: visconti: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/5dd7c951e1a2
-[06/11] clk: clocking-wizard: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/a771252e184c
-[07/11] clk: clps711x: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/5a066b745ef5
-[08/11] clk: starfive: jh7100: Assign .num_reg before accessing .reg
-        https://git.kernel.org/clk/linux/c/2d0f3d949796
-[09/11] clk: bm1880: Size .hws by the highest clock id
-        https://git.kernel.org/clk/linux/c/04141c525fce
-[10/11] clk: bm1880: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/da3420a12bbb
-[11/11] clk: zynqmp: Assign .num before accessing .hws
-        https://git.kernel.org/clk/linux/c/c61eff6c2f1e
+Agreed it is cleaner to take it from upstream though. #2104, #2112 and
+#2230 are all merged, so v4 will pick those upstream commits and drop
+the override. I've also asked Yann for a release with them in previously
+closed #2230 PR thread [1].
+
+Gao, could you have a look at patch 11?
+
+[1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
 
 Best regards,
 -- 
-Brian Masney <masneyb@kernel.org>
-
+Michal Wilczynski <m.wilczynski@samsung.com>
