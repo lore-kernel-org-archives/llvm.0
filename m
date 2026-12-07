@@ -1,134 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654433;
-	b=jovJHgSuAJVmVPH7+PA5v6xWGAcY8GzwiuArKYP+dZGhCQM0likZiy1qXRg0XrzZuKo8
-	 9CqQO20p6MUYtJBkhMQ5se/QMPqK48RiqTo0b/iNYtOm1WZumVd5zh4GslTYp33HLHa1+
-	 I6v3RolcOhki1sXpo6emUHNRxSW/xS7/R8jkpcRVVUGf8U53VpheSNQGEBz7ZCXxG9c7q
-	 7V8Rba+ivsJhda9/QQ153szdhXMFX3iufNMwuIZTbMHjvfY0cK1j3Dq9fZaUa+toXVy96
-	 vih/TiUuTNZ6dvl7/7bIHfECB/TONKSKojdUIL7ujrZx7yxm14ZSkk2IZb0n9v6ihBg==
+	t=1796654598;
+	b=fLa4vL5yN6SENbJK439yVDp8zm/B3nzH1bxFw1GUExxSOYJbX4sqn7IIP5nemmEw5ruR
+	 UyU/72QOvVzRarMk2TtafE4VDUzZkdE12hzI8cNNmln19be421UesBZIAI+EA8yk2POTg
+	 UctGflmPRA24gKMRkH5bh1YWvLPF8F8vnEEuZ1Sp+MF/H4Flw198c29vG9awDj6JG4UeM
+	 ggtrmW/cGnmmXNsQKqiTXyZ2Ua1phBCknYUD5Csc8wyaLMWqNDnRVqUIyFoxoe+UQpzPW
+	 F7/dTQ8DyWlf8W+vbCceJULnjZcuhKHZ7jl1yK20Z0bnnKoHwQvgO7HHQPqKvE1ERSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654433;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZO/T37HLuep1JBLYItZurLGCgSYUdfgJ8ODBdW1jX64=;
-	b=FBQn2mUQmNP0ZBEYGoH0Lqzn8IFbthnQ6wjKYOCQssCYm7vI7Cs9G0H9nASnuBnmv0YF
-	 xRX8dmU0/airZYnakPmze8H7p17eWijGTTAFe+OrNrmqoTGdKiFNtIU+k6twOkbuHRtZN
-	 g6KpZAQmQG2TQ1RCZ5DNl6SXOMNxQfV6UCZEkpZ3deUBsXacmg8ZBoV1Mlg0xsUJcVtiB
-	 xIEoxfoYFyPrcJOQBRPG0PWkyduCxrDRc6Rtr587URY8gFUNGY0I4/f+8topzLX1n+IVU
-	 m59e/QiEnv/Zv6nySSWL8GPtufkwcp4Pca3EcRHmEGTIJ6Cwzqw7Wi5Sktny1+ZaUKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654598;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=itYDZBFn+1IUPuf9r7MpA5EDPQcR5ybGjxo63e+iKtA=;
+	b=jyudmxRJqTWB2rqJnSw2Rkv9h0RlR4XpAeDLliNAJp1Tr1Ds6qixVzk8Bro/KVBD9MeG
+	 y4sgR2N7wuzijzMUVUsXLl2wBA7aRmGlHjK6gnjEA7sTozuFNUINeFB0gP+bIWEpXny8K
+	 o8mXBfsGCVf7CCYaZoBde4yCoaU9b08pqnWp1c0j+GC9wKaXQTpkc3XNjL6SAvy10bEN2
+	 af2UBwMLaT9bM+pXHOxNSeBgkahMhHXKgZmODPoxJ3KHPXsG44lN6xQeB0In5ANqP5QYs
+	 nQqMVdt/ImeGmZftilm87OJZJbp8Eq6IRISJE0v8lQdBIv8Gov33PKFhiNhyPxO5UUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=temperror header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=K7rsRBcR;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BNPEjvPO;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHNHghm4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F90D606A322
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 14:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F90D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0517606A322
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 14:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=K7rsRBcR;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BNPEjvPO
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 31A317A01D8
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 09:40:27 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 09:40:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796654423; x=1796740823; bh=ZO/T37HLue
-	p1JBLYItZurLGCgSYUdfgJ8ODBdW1jX64=; b=K7rsRBcRTrokubHaP28GpHw4I1
-	vVhf7qdnYuI/9nQRLzDj6GCkpgjiyYSxoftDiewvAFSuRwdAci2E14Mt/DrFRycx
-	bDIi19qjU58qJx1/1HXh0F+fVVDOHygy8P+a4vaStxKmQBooFtWNCMJLZ/wxNpNk
-	43UkmMx8+hZLpiBbnLbIQKpRrND2Oo4GS9ut5QZ3d0Bpr2j3p5no9nRK7deAer4l
-	mRaAi2MCyXWiyz4k/iDtG88gNR4ITIbdM9V1OA6xIVTgbk67OG4NsnJrwebhIcgM
-	SrueSq0J7tVSKFvu74NGTsAHaf8r0KL78hgKockQzf4HKdntfselCsWMuwdw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796654423; x=1796740823; bh=ZO/T37HLuep1JBLYItZurLGCgSYUdfgJ8OD
-	BdW1jX64=; b=BNPEjvPOSFffsWiJWHznQ5kM3UYfTvWLUiRnw1J33uJiwhB/xSk
-	F+n7pJLp+FAWjsFw2oAZ31ITLGebyILlEqZy3rRkNwQjaH26EoPoKzT+lbZ1HHtm
-	8P6ad/9/qQVvj+vv3RjSgnnlGg8T2i8luAba3aIno0zNA2aGzZXL3roSCVxDAggM
-	0FJWPDUFLxB9RnL20qNAlYPIybe9HyrFaWnL3GSqHZhd+X4NQ3glR+kj1653sTME
-	BLLgpxZuRil004ohSu3V9WeiG7RQcfc86lhigsVMW+9BkGHV1nb3k1SyjwhPt0jJ
-	eVBcIRaAQglJDD8aD3V2mhTTHaTk+sGg4YQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796654423; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PGxsdm1AbGlzdHMubGludXguZGV2Pg==;
-	s=fm2:rsa-sha256:juXaVGqKKAYsx1FRW9IWBEIU1m+1EDt6Ap5Pn/WaeXi7N8q
-	6XeBvUkJufAOoIeFBsY9BudkKmPwRS0iuNRalyxwUjnKbVa0MqnwPAC3HBR3DFX5
-	FCOo7oXw54PDFEvZw7lZTUnDe3TLPJMBOlb7McMd3KtbW8lJRZ/FxZVil697BtZt
-	dVmT38mfhofaGlKIpXJsxfRN8dhFJUII6w9vv8pp2OAYeJCq6xy7VRqFEobJbK6T
-	Dt8OGU6H/VZRa78ofUz7ozXsE6ysdiG3DYuCbhTaK/Im66s+iaEi5xjXoK1YWpUR
-	I0Z5Bsp1Qv8UDe5P/imDqaAs9oIZDbJnoT2p+7g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Vn4+5htbNI97tH7lv2mxOvzGr4Vt80yxC8H+VJ7Uh24=:ZO/T37HLuep1JBLYItZurLGCgSYUdfgJ8ODBdW1jX64=;
-X-ME-Sender: <xms:VsUWaxpXa3gtKAr-nRooIF-QspsCsyCOu65ZqKrzQ3m3O-6OwuR0qg>
-    <xme:VsUWa_GDNo1JluE554UJi9emhr2FrEyJlDBzlDP5OR7lgw1KVPbIX7iPBTiRsLYhI
-    g7YLPIrs-EycxKDHmXjdUXQzpqVh9uJvFHJVd8FOaXiAbcPPLkalGFY>
-X-ME-Received: <xmr:VsUWa87Z3QowQea4ooaX3_5OSETi-4GuXescUPoMrPtzH-a5To3p4X_WHAEzQj-s3Ljq3d-JA9g-U6kExmf8gV9MrTPaTKczGQ>
-X-ME-Proxy-Cause: dmFkZTFSAEkWQRC6BL4bMyUQalrCYBnd0HxRf5HBWxeDh+lX7DEm3a5S2/TixeRzaqhPpK
-    mRwWXDp9AqssCpU6hYVQbemW6qvqmRagHfsIn/dWwmoki5uhGyIYcrBAjiu5hYNE+ibwoj
-    Dv9gN2L/Ks46xBxC8koHJr2zTttVtKKDZDQSiUcgkUcSgheLkP+g9pMlVp/uklDhDQfVPr
-    mJQx8vjaY4truwUDDEGJc/Fq/5yIxSGtbyRq6MH8/J3Z5MekWEPi97QCODn/6HCkTgUJww
-    0QKsPkyg9szWkw/n4eSUeOyDl4DoYcFq8BO+SCubmtSqd7ta7NVz8zl9M8kHUxYLgj77MK
-    1DUfvU76biMVP+thP7N3ZD3iAwtc4+tS76pVl3cnnI4NdgmWqlK+aJB6LO4myhg3mnBWZz
-    ym+C9a0LqyxuLa2k3StNfvb/FSo93XJXnLBof4slm6ltxcT4oIwtzvHbxn3+e+q0GCq0ul
-    WPrNBK7h9QF4H7lMv6AIiv0ynl86KRsDUZLyFH5Id3cwMfyugiS6hO8wndWSZKYNuwkkwA
-    MpjPfZ6EEcDUMLif9HPcRGt9VTtCyLP7bRfY2ZWrkBk8F0Hq8izCSUMRwscVP8hEzE6Jnf
-    y8E4E1Dt52tznu5/tBTq+mQe6QeRfeuwjkGr65cDHFbp83hpT+i22GPiF1xw
-X-ME-Proxy: <xmx:VsUWa6D_rri46v8c4ITBQtiEU9vqifrzfbWvNJNdE32iE8fQ09mNOA>
-    <xmx:VsUWa3Tj9msMbiE1YzECn0-LIGRKy2GeGZ-P6fB6tt48kg_up9VSJg>
-    <xmx:VsUWa6erxaIFn1qh3ocI4oUUnVL53bxByI41CT2i_Z04wi5FpfcBsw>
-    <xmx:VsUWawTRVPMUUNhuCwUayvyBtvtpIROEX9S_WWKFGN1QIqFT3lj_tw>
-    <xmx:V8UWa3LPmSIuCHHviNDpPLI7DfuakAgJlMXYjf-l0-xB9Z4jIXcvEQqe>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 09:40:21 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:40:19 +0100
-From: Janne Grunau <j@jannau.net>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Asahi Lina <lina+kernel@asahilina.net>,
-	Lyude Paul <lyude@redhat.com>, dri-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH] rust: drm: gem: validate the object type when looking up
- a handle
-Message-ID: <20261207144019.GA998229@robin.jannau.net>
-References: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHNHghm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816851F00A25;
+	Mon,  7 Dec 2026 14:43:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654597;
+	bh=itYDZBFn+1IUPuf9r7MpA5EDPQcR5ybGjxo63e+iKtA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ZHNHghm4AsoGwFDME8LVyNg9ZHuzifL4ZhVcS0y1IfPWOrtlPT2UJnjkhbWO4kGN/
+	 g1hv4Q4RLJ3ucJIVLOvXdDEObTFVRH40sBPhhnOMYdk3yVLQ9GIw7YvUca+R/cI7Vn
+	 2bV73HCRzqNRmSG6W4IzlsWcpAI2aZWmw+KE7LZvV19VdZbWHp2m3tSjuPXIQVaY0I
+	 KLRdees2AYqgKmQk1QoG7R57SYIorm01WbQOpk/DQE8yWN0Vu5qdjAIcJMglqjBEHc
+	 C8vP9jrfe9LzGWdhJNqup7q8AEedO7xwKcVmp+Veqdx+cpkkzv5V8Kx0pgHwpz5ywi
+	 SoegqA5dhx5+g==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id EC18A198003A;
+	Mon,  7 Dec 2026 09:43:14 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 09:43:14 -0500
+X-ME-Sender: <xms:_sUWayD5SdBl-g4OUP-cfVYRgqoPUtK8dvpctMYPYkx2W-2shO7ZVg>
+    <xme:_sUWa3WmYGrQrKqxYsZ5yKi31If0Ea7efZj1e5ZXiEQ0Dxxn4FSyGQ3uOWEpxaeJU
+    Nl87x_xHniMzL2lmLuPsqPajzTSJ3J4mK7-OfrZPFocTvVX77ECEE0>
+X-ME-Proxy-Cause: dmFkZTFRLD8oEYJF1dagBVTbw8esHinsg31A9Abp7uE5Xx38eZH/ekzsiVtZpUfGDV8Nsl
+    0yByYutJW1hiOMqUB6THAUojFqiuUCVuwlmBv0v4yppbQfvwc1s7VOtEixYeeyndsHxhYW
+    1NHrV1eWR9JfRxzMv1gYoRXIGKhChbAPmtMVtgSPPG0hMLMshagxUFt/xgn0dSmjDkT7PW
+    oHd/eNAkfnSdmfIXpZAiHzkgug1oFdiwbjHNCI85PVBbGszzZmSsTF0W/HwXjrxj4zUrJN
+    IA/JZwTlIEVQFT0NUSFSZ/rrm/6D1f1RX1xeHTowrssIdUbM7NAo8ls9vF6ewYeb3368a1
+    J8tNt2iDsexcSi4fLMX12odXHU6oH0RUqRdWMJQ2msXgfbEKUFD5bpCJOgcdgj+twhBRPA
+    +4Vsur49E5q/e6F6PMkVKdZgHG0x3j8NOFz43LaSf+DGscwIsAybACJSYhjg7mfoDnlRfp
+    WDinApbT5ACbn815IvklGR8kdgIMcFnzc6JlMcf0AZtATUGpqErZSI4bkXJpM0MJobMEmr
+    AKvjpOFMPyb8YCy1lrkqhDzdOsUWid78HkLvA0+E/Y7w2bJ8HZgQqFN1UhdJHTxUL3T9JQ
+    yLX3BU8eE6JmKEfu8LxfDWSvi6j7V13DSgFsXAZkpFt25uYKSPwsSTRYXL9A
+X-ME-Proxy: <xmx:AsYWa3JD-oq9WMzjzaivkpCLM5UixMCysG_9Rz1cpc1elcKcU-BvUw>
+    <xmx:AsYWa2k1iA0uSv8gvAQLCJlWjwyJ44jahiuhsdcq499TGjsHtaMYPw>
+    <xmx:AsYWa-Y5uL1-AFedBnws9zXWhg0HgC3q5Mjc8U-8x3Sd4gzUQT4WQA>
+    <xmx:AsYWa9h5H3gVF3IzMgOQTaq1scIJ2xOE_jC2EuEC2H0UmZjh_mNu8A>
+    <xmx:AsYWa0w9STh7iHlL0Bs7VyKuxkL9z_XzxL0JsXzxTTnXCpj0G3ZhTPB->
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9CFF3F80093; Mon,  7 Dec 2026 09:43:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -138,33 +77,74 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
+Date: Mon, 07 Dec 2026 15:42:50 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Usama Arif" <usama.arif@linux.dev>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ dave.hansen@linux.intel.com, x86@kernel.org, "Kees Cook" <kees@kernel.org>,
+ "Peter Zijlstra" <peterz@infradead.org>
+Cc: "H . Peter Anvin" <hpa@zytor.com>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ "Heiko Carstens" <hca@linux.ibm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
+ linux-hardening@vger.kernel.org, llvm@lists.linux.dev,
+ linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
+ kernel-team@meta.com, rkeilty@meta.com,
+ "Atish Patra" <atish.patra@linux.dev>, dgreid@meta.com
+Message-Id: <e38f6408-b942-4e29-8e4d-2abf12fe2ba4@app.fastmail.com>
+In-Reply-To: <20261123174703.133167-2-usama.arif@linux.dev>
+References: <20261123174703.133167-1-usama.arif@linux.dev>
+ <20261123174703.133167-2-usama.arif@linux.dev>
+Subject: Re: [PATCH v2 1/2] x86/boot/startup: Disable kernel stack depth tracking
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 09:47:14PM +0800, Shengqiang Zeng wrote:
-> The GEM handle table belongs to a drm_file and can contain objects
-> allocated by the C helpers as well as Rust objects. The shmem allocation
-> operations expose drm_gem_shmem_dumb_create() and
-> drm_gem_shmem_prime_import_sg_table(), which can create plain C shmem
-> objects. Looking up such a handle and converting it to the driver's Rust
-> object type interprets memory beyond the C allocation as Rust fields.
 
-This is addressed in my "Fix import of dma-buf buffers as DRM GEM shmem
-objects" series [1] by avoiding creating GEM objects by C helpers. With
-the gem shmem Object in the Rust bindings allowing C allocated objects
-is fundamentally broken.
 
-> Check the free callback before converting a lookup result to Self, and
-> release the lookup reference if the object belongs to another
-> implementation. Require both sealed IntoGEMObject implementations to
-> provide this check and document the pointer validity requirement.
+On Mon, 23 Nov 2026, at 18:46, Usama Arif wrote:
+> Commit 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
+> renamed DISABLE_STACKLEAK_PLUGIN to DISABLE_KSTACK_ERASE everywhere
+> except in arch/x86/boot/startup/Makefile. The old name now expands to
+> nothing, so the startup code is built with stack depth tracking enabled.
+>
+> The startup code is linked with every symbol prefixed by __pi_, so that
+> it cannot call into the rest of the kernel by accident. It has no alias
+> for the tracking callback, and tracking stack depth there is of no use.
+>
+> At the default KSTACK_ERASE_TRACK_MIN_SIZE of 100 no startup function is
+> large enough to be tracked, so this went unnoticed. With Clang,
+> CONFIG_AMD_MEM_ENCRYPT=y and a minimum below about 90 bytes,
+> pvalidate_4k_page(), snp_cpuid() and do_vc_no_ghcb() get a call to
+> __sanitizer_cov_stack_depth() and vmlinux fails to link:
+>
+>   ld.lld: error: undefined symbol: __pi___sanitizer_cov_stack_depth
+>
+> Use DISABLE_KSTACK_ERASE, which disables tracking with either compiler.
+>
+> Fixes: 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+> ---
+>  arch/x86/boot/startup/Makefile | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
 
-lookup_handle() is not the only place where such check would be needed
-in current upstream. I don't think the simple check for valid objects
-would work for prime imported DMAbufs. So avoiding with C helper
-allocated GEM objects in the first place is preferable.
+Acked-by: Ard Biesheuvel <ardb@kernel.org>
 
-Janne
-
-Link: https://lore.kernel.org/rust-for-linux/20261205-rust-drm-gem-shmem-imported-sgt-v4-0-f6ccbdafbb76@jannau.net/ [1]
+> diff --git a/arch/x86/boot/startup/Makefile b/arch/x86/boot/startup/Makefile
+> index 5e499cfb29b5c0..0815105e7205c7 100644
+> --- a/arch/x86/boot/startup/Makefile
+> +++ b/arch/x86/boot/startup/Makefile
+> @@ -3,7 +3,7 @@
+>  KBUILD_AFLAGS		+= -D__DISABLE_EXPORTS
+>  KBUILD_CFLAGS		+= -D__DISABLE_EXPORTS -mcmodel=small -fPIC \
+>  			   -Os -DDISABLE_BRANCH_PROFILING \
+> -			   $(DISABLE_STACKLEAK_PLUGIN) \
+> +			   $(DISABLE_KSTACK_ERASE) \
+>  			   $(DISABLE_LATENT_ENTROPY_PLUGIN) \
+>  			   -fno-stack-protector -D__NO_FORTIFY \
+>  			   -fno-jump-tables \
+> -- 
+> 2.53.1-Meta
