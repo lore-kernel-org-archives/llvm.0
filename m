@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651258;
-	b=2EmQLNnfMo3hdgQtJQShWTO8j4vUZtiUlokZzZ6cTIHY5kIFC4XswmTsLwK/Pv8Wagq4
-	 unncEQ9zCOqng+mwhTvz7ZnViLyXI7TM9iXj9W+BTUeH6oXU7pHNfiRY2J36LqWf7ZbGq
-	 UGuLL4QbRL9dsMYPR+uGDG1Qr8NcKnmiWlmOWaa40sA1jljjey+IUfhBr6lHZIFUR4gWG
-	 JrKz3USMV07duZJ0B7Gm6kcEFi9kGZtCka+h7mfno6/OMu5Mgx054PhbqwvTRmpNy3AxO
-	 DyEkb5OSJps9Tm3UoUG5nSLJh50WUG/SWM6TpypU/tmRgA+kokUTaioXICY3VKSPcEw==
+	t=1796651276;
+	b=f++naTjMv8VQp5B9itsUZwpQeyKcrpLl2iNz8jme+RbI7LvhhrRnalM2wylBpvQ8vEwt
+	 z+pBw5Ob9aDddvyzY39nl90I7hH9j5Oo31LW2KYv7K5mEH3KcANms4cpXlfEicpQ/cnjd
+	 xG5VSCgQcch/dfd5PJUUrZEnJRXXeHOabhBPDhNUayYTt+0f2oYRPSobZV2Idy0FWI8xq
+	 BNxfYTLjl8ghfU0e+vxTbbAw2PuEFinZUn2HNYliWfiZQu/IjJmqvSadPuAVa3V5VSOxY
+	 4V5wRXWGcX/dqXxra35WdyeLMndgZhwdqCO0Ds+5tJ6cE6IV5k4/OpOtcm21Jhyet5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=0BbeMhKWeJYt/XP0TZrKx1oQQwTW3wptVUUxdmuWVyw=;
-	b=KU7gsxqgDDo+XNgKHwjy4qsI0t9z1IkNJkTpZHJP3PgRpK3FNNg9XqtHzzuMODfmEgVD
-	 df3y1L1yF5YmXqnIq8upjZQIG5ik3feFmfV2wmfX3l9plRnriBSDQB8lFST8rtnNsassA
-	 HNp6ZLG3SAXIXNIEl27H7vyduwRDEUz9mhbDo0U5sVBMD7tyyWRwCySAS3sPdTfrqybSz
-	 Un0H19gEpJ3AdPqF0n9LNNjDRUytYoK353r0yZdcgDHehrdGiXCL0clcRLrFUXhAcrCa5
-	 PoNGPqgwjTZuNN3O5Uq8H3iV6Y4UbQyhKNkxhdQTxxrtkzArxqVlDCz93n1rH6IZbOg==
+	bh=GCmglwDwL4F0mA42adb1Le+RQElN3Va8SUau71oShmU=;
+	b=p+ee7+RtuMAPVWy3fl4uWzI+UR0x0E/uessKqCO4uHxyrFnCd06yX+3KpAtrduvxy31S
+	 B3Vk5D+zWrYKx2oJR5B+NUF+8ePmbIDYRkkJ2SZ6ZGY2yOnRnfHLHAqr4Doar0wgpQ+rB
+	 Bh7Olt2oKG6hCv9Rxf/u8k50DABtYDJBa9nmYWMvKq4RRpfEXhsJDQxMpLPrkhm6MFnOL
+	 OdcolYXLlyzoZW/FnFb7WwAbOwDQinPJwcUE+cEt7vwbHTqyqKsJC+CbjYY5jrcC4FVdK
+	 W8RGycNfNhB9oxvfcYZBIESj2whcs9bKx2obz9OOMVFLGpqrQ4McuZO6NZ/lcDKHfew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V1ZgXEmn;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS3dHIp0;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABC3606A31F
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 13:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ABC3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F20A606A31F
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 13:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F20A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V1ZgXEmn
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f05b465cd1so22840035ad.3
-        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 05:47:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS3dHIp0
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ccca948203aso1623479a12.3
+        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 05:47:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796651257; x=1797256057; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796651275; x=1797256075; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0BbeMhKWeJYt/XP0TZrKx1oQQwTW3wptVUUxdmuWVyw=;
-        b=V1ZgXEmnYrP8ZlLz1J6oln8NeAxBNR2NDeZbb9WQU2g2YDMyBQJbAWqC+yLZ78BzvX
-         /hqBmJ03cK9Cy2bdQ3scMOCRkGVr2V5IMw3gbyDM8cvZsobgL8SLea/0GSPZG1nFyR2a
-         oi/5hTj+WfxJbCDeqCS2rs/9rQ1F4TeJ8qmIDDRfgia/QkIAzX9fCU6e3+0P7ouROOXH
-         f+GotL1o+le8h0hF2DYuvNNNrWqU40P7tySgbY1ExvlErSWRjDaUSidywiEoCX5n4K9b
-         34yuWIA2Hzedi/FIR7xyL4rvgx5jXXkbeKC5cnnFK8beUolO57d0bnswfxjaWh4X3jMG
-         zWYQ==
+        bh=GCmglwDwL4F0mA42adb1Le+RQElN3Va8SUau71oShmU=;
+        b=jS3dHIp0iI6oEEHSvz/yNv+NKe2YPUd4+ffN0y4aqTokylSEbZd6tFuBHrgoXe9/op
+         MlD+7oU3GvvHRGN2qg0UMnwRBEF40rZzsb+NALLVu0poSiBW/Hqs0xK39EJ0Wr6saZm+
+         5f2CA7QZwsqyfwk1o+tAIe8eMTncdPY3UNxvva38/3+HF1aBOFgR4SJTG+eRn2S07BwG
+         yIZabyM8UzQ5ajfsQbKHCrks8bZrIu00P7sy2F3iKlSwISUJRGnRbcinyLc96VI5/kLf
+         4/8WsqQ4nf07cInSNXwRW/rLuIKCuDvVZ/otl1Uu0CgnIf0D40brTFKJy/wNTqZ2ZJDM
+         F0CA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651257; x=1797256057;
+        d=1e100.net; s=20260707; t=1796651275; x=1797256075;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=0BbeMhKWeJYt/XP0TZrKx1oQQwTW3wptVUUxdmuWVyw=;
-        b=f06KQTj9au7LR75d7Gmq0+4H2RijKDsZRpCHwRcPW+79Tl49Tol7kmhFzY8+K6IlEZ
-         /lVBxFfcGLc+Ge+1ujBjd8b2kayszgiknx9TObRP0c1D3QlaqXanFnSgokjSxwAZB2z7
-         kB53+6PUXF9WEkMBZ1H5/OkmbHX7fFSs7VolIu0FdEp6JndvQavv08GCjlla7bgkyQKY
-         EE2Dl5J/sJGbtwjIz17y5Uwl6G3A8AVxILmPQTU3/iBpl3e2AXNgqLhgr19pb0hcbSh9
-         rTpldbDUQdcawWavLeBWH6018a3IzJMFUlw+Dxq3AoZGbMAGj5gxUyhf8syP8kSLS00r
-         k5qw==
-X-Forwarded-Encrypted: i=1; AL+hErG7/HQVK7kks6Nwii8dZrWexvGvT/P5sQdipv8pZDeNZUfVLcXvJyM5PwLFXx+igDoOlGse@lists.linux.dev
-X-Gm-Message-State: AB4q+uEUhaLG2/LH8d3e8saG2BSo3Ki3OgUlz9Bk+Cv63WrarKzsxqVN
-	xIYMm4q3fBPtuuRDpuplNuRTIfbz7Gdn/McdP8cHMYJIDUOm2mfhXlT+
-X-Gm-Gg: AZFdTZePOOspcwYniOKr1zfSpGd6FgQfyYdODyJVv9lwU4eXG1uiAjCDSoftIk0F5nd
-	FOuDlHHiBgdG6G+dyRWhYQoSxqyZH0B5L6bcmD/URhn+Yko385DEhlIhmp4TlbKQxccR/Yu05Uq
-	SnyO1KhGz1glgeLhIBZyvGdNcD3uIWDjpndZLHgTaun55qoE9szgKQQzgBfo5CX5TkIpB7c/ve/
-	JCL8i2S3DxM+5FT/p+zyaWy1qY9e+Ul/YrloisZ9MzpjYhCTq4ebMr7tUn1cBFxE4/7OQDvJBRZ
-	a4kbAn3GMBL47qxRJcapeCubvcPBC4vBs+uUXT8mxdc+yRPzAigu/Vb9CCH567LgMgT03Ik8s39
-	s2n1Dblog3WxX06KShYvnbOS9nYc+RjOssx5D0FfnCPNuKw3Pd4See2G63q0R/YfdsGMibAFWuP
-	vZc39kMzN8848CvvBmGumpOv0xUFrOu4DV0Gni6XT2ndAA4V/hAzjeuH181Ap4wIlI4jkeEpKbR
-	JMGzg+PQJE1liNfp77HJDKE76dXxgJu1NqxPy9Cxq3sDyk48jcEECWprZPYUIbS8ducKEEH72fD
-	yXfUbigXdndPwRcPDhmULI4Ixn4V3NrIYslP7UGGHLK44ZS4z8hBAUPnoXgRpoiGHSdvvWvb3Y6
-	klbC5VH6QAJU3sPDqmwiGeoVu
-X-Received: by 2002:a17:903:350c:b0:2ea:fb8b:258d with SMTP id d9443c01a7336-2f1ba00a22fmr99953795ad.6.1796651257472;
-        Mon, 07 Dec 2026 05:47:37 -0800 (PST)
+        bh=GCmglwDwL4F0mA42adb1Le+RQElN3Va8SUau71oShmU=;
+        b=qs2Rt199SujWb0zpqdACuz8Qb+Cx5B2PmK+6Zq7fpTFJ4OIeT7bfqyK5G4ghOpFGfd
+         b8TAQwiBNrvhs4jgOJXisYk/FPmlzI2CVMPgx/aGwFrxKXvMiDKcDuIM/27nymJipt63
+         RlOzyNuxyodTdpccEC1mPBCPS7YzMGOAEOH/1uRnsVCucYmCCgglM2ykKr16GXp+yia1
+         8E2jeqNKXAMeAQgdjaYqo66q/HBBAT/3FP23xDuKjagHewSlirJ8Hk7wMxHBw8rIhc2h
+         rzOTg29ZxiVHJYA+u/6fxny9KCAdVTX1GeXvVSIFelT4FBTW2LKtVT72fvyBOettSnp3
+         oxWA==
+X-Forwarded-Encrypted: i=1; AL+hErE9LfGW3z0MqZfbuj8wIwO31Y3nsweqCTEUv4j8nLy0FYMSi4lMSw8E4p7FfMA1UOO/ijyy@lists.linux.dev
+X-Gm-Message-State: APuU4Z9OndeEBCLJ0yU1XP7RyPUwCVpiUVut6cy6ERBV5NWc1QRWmop1
+	mACu/2e2D2Bh9ZAi3v4+a6zyAhPeF2uwLnS85DnlAJBR/vCrhdZNcM/9MHw+37CBySBOFA==
+X-Gm-Gg: AZFdTZde7QyzMaqx4wy6+Ofx/uB7jZuygKi9fxCV+AUc5LC3ocnTzjW4pKIbSE3orfF
+	GFDrbT8VgS1C28IR7H8xGuOhxTpJrFljQ/PudpU1s7ja8/ssbzCcYPwflW+f0+P3ngj02VXVwUK
+	rvi6s27KmaV5hzn2tLlVxuXch2Qu6JWztSH7yKjNoZRFP5WbF8i7kBuEad2lr0chcXFBfTc+XtM
+	gVZqXu+KfaDuGvrvbqJV/Gy121lhS7kXwl++59ZXAZO48cQhzoxo53iYlPDTM/rddvfWDLkyH8T
+	B13qPoh1yXjzjwTdyaN4d0hypMzVh8tZ8/tHuFAdyrm8KaYv4qs8IpYkdMHe6QRsg967VVeOP2p
+	oefGx3A6Myw+Xanmw33/jGwgjYwyI2HvwtgyBRCkJSy1X52p8d7p7Ebg8jqybXkvFToOpYBOHug
+	ZdkuiGhoZq06UKsYeOhiI/bV+HJxCbHPcU1IjHvzF9dkjKQEPVp5eDwCgCJ2bohdbtp3IImbfu7
+	ozpXBJ5N7p2mEwrGEP0buGfKxQf/dumhsAhHRxdz88eaFBH0BXqTauQS9I4ozd5rPXi2ZvcLMkB
+	Veh8Qf5mWRsoeVHgbSPIE5ewX//m1andQ8sYlmZKM9He5rm+oSuTvlluNrAXWLbxFeCxrMcfdgu
+	SsxiUwV44jIZtnW+UVGvgDSh4
+X-Received: by 2002:a05:6300:67c1:b0:3e1:a4ac:2d5b with SMTP id adf61e73a8af0-41561f2cd53mr11454238637.41.1796651274745;
+        Mon, 07 Dec 2026 05:47:54 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e04esm50626375ad.9.2026.12.07.05.47.19
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm5023626a12.26.2026.12.07.05.47.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:47:37 -0800 (PST)
+        Mon, 07 Dec 2026 05:47:54 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>
-Cc: David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Miguel Ojeda <ojeda@kernel.org>,
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>,
 	Boqun Feng <boqun@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
 	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
 	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
 	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
@@ -99,14 +97,12 @@ Cc: David Airlie <airlied@gmail.com>,
 	Nick Desaulniers <ndesaulniers@google.com>,
 	Bill Wendling <morbo@google.com>,
 	Justin Stitt <justinstitt@google.com>,
-	Asahi Lina <lina+kernel@asahilina.net>,
-	Lyude Paul <lyude@redhat.com>,
-	dri-devel@lists.freedesktop.org,
 	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] rust: drm: gem: validate the object type when looking up a handle
-Date: Mon,  7 Dec 2026 21:47:14 +0800
-Message-ID: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com>
+	llvm@lists.linux.dev,
+	Breno Leitao <leitao@debian.org>
+Subject: [PATCH] rust: configfs: set the module owner of attributes
+Date: Mon,  7 Dec 2026 21:47:38 +0800
+Message-ID: <20261207-emailbox-review-0007-v1-1-c2c2e1ee8118@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -118,30 +114,22 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261207-emailbox-review-0006-54c92db617bb
+X-Change-ID: 20261207-emailbox-review-0007-c2a7695799d6
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-The GEM handle table belongs to a drm_file and can contain objects
-allocated by the C helpers as well as Rust objects. The shmem allocation
-operations expose drm_gem_shmem_dumb_create() and
-drm_gem_shmem_prime_import_sg_table(), which can create plain C shmem
-objects. Looking up such a handle and converting it to the driver's Rust
-object type interprets memory beyond the C allocation as Rust fields.
+Attribute::new() initializes ca_owner to NULL. configfs_open_file() uses
+this field to take a reference to the module supplying the show and
+store callbacks. Without an owner, an open attribute file does not hold
+that reference and its callbacks can outlive the module.
 
-Check the free callback before converting a lookup result to Self, and
-release the lookup reference if the object belongs to another
-implementation. Require both sealed IntoGEMObject implementations to
-provide this check and document the pointer validity requirement.
+Pass the module owner from configfs_attrs! to Attribute::new(), matching
+CONFIGFS_ATTR(). Update the expanded macro example for the new argument.
 
-The existing driver type constraints identify the Rust object type once
-the C helper objects have been excluded. Tyr currently has no caller of
-lookup_handle(), so this addresses soundness of the abstraction.
-
-Fixes: c284d3e42338 ("rust: drm: gem: Add GEM object abstraction")
+Fixes: 446cafc295bf ("rust: configfs: introduce rust support for configfs")
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Local patch ID: 0006
+Local patch ID: 0007
 
 Reviewed the error paths, revised the code and commit messages, and
 ran local validation.
@@ -150,121 +138,60 @@ Validation used Linux 7.4-rc5, rustfmt, checkpatch and LLVM kbuild with
 CLIPPY=1 for rust/kernel.o, tyr.o and rnull.o. Hardware timeout and
 module-unload behaviour have not been tested on a running kernel.
 
-Tyr currently has no lookup_handle() caller. Please consider the
-backport scope together with users of the DRM Rust abstractions.
 ---
- rust/kernel/drm/gem/mod.rs   | 44 +++++++++++++++++++++++++++++++++++++++++---
- rust/kernel/drm/gem/shmem.rs | 14 ++++++++++++++
- 2 files changed, 55 insertions(+), 3 deletions(-)
+ rust/kernel/configfs.rs | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-index 85657a39e146..1749d080fef9 100644
---- a/rust/kernel/drm/gem/mod.rs
-+++ b/rust/kernel/drm/gem/mod.rs
-@@ -122,6 +122,19 @@ pub trait IntoGEMObject: Sized + super::private::Sealed {
-     /// - The caller promises that holding the immutable reference returned by this function does
-     ///   not violate rust's data aliasing rules and remains valid throughout the lifetime of `'a`.
-     unsafe fn from_raw<'a>(self_ptr: *mut bindings::drm_gem_object) -> &'a Self;
-+
-+    /// Returns whether `obj` was allocated by this implementation.
-+    ///
-+    /// Generic GEM helpers may put objects of another implementation into the
-+    /// same `drm_file` handle namespace (for example, the C shmem helpers used
-+    /// by `drm_gem_shmem_dumb_create()`). A handle therefore does not, on its
-+    /// own, prove that the object is an instance of `Self`.
-+    ///
-+    /// # Safety
-+    ///
-+    /// `obj` must point to a valid, reference-counted GEM object whose function
-+    /// table remains valid and unchanged for the duration of the call.
-+    unsafe fn is_valid_object(obj: *mut bindings::drm_gem_object) -> bool;
- }
- 
- extern "C" fn open_callback<T: DriverObject>(
-@@ -168,6 +181,20 @@ unsafe fn from_raw<'a>(self_ptr: *mut bindings::drm_gem_object) -> &'a Self {
-         // function
-         unsafe { &*crate::container_of!(Opaque::cast_from(self_ptr), Object<T, Ctx>, obj) }
-     }
-+
-+    unsafe fn is_valid_object(obj: *mut bindings::drm_gem_object) -> bool {
-+        // SAFETY: The caller guarantees that the object and its function table are valid.
-+        let funcs = unsafe { (*obj).funcs.as_ref() };
-+
-+        funcs.is_some_and(|funcs| {
-+            funcs.free.is_some_and(|free| {
-+                core::ptr::fn_addr_eq(
-+                    free,
-+                    Self::free_callback as unsafe extern "C" fn(*mut bindings::drm_gem_object),
-+                )
-+            })
-+        })
-+    }
- }
- 
- /// Base operations shared by all GEM object classes
-@@ -195,6 +222,9 @@ fn create_handle<D, F>(&self, file: &drm::File<F>) -> Result<u32>
-     }
- 
-     /// Looks up an object by its handle for a given `File`.
-+    ///
-+    /// Returns [`ENOENT`] if the handle does not exist, or [`EINVAL`] if the
-+    /// object was allocated by a different GEM implementation.
-     fn lookup_handle<D, F>(file: &drm::File<F>, handle: u32) -> Result<ARef<Self>>
-     where
-         Self: AllocImpl<Driver = D> + AlwaysRefCounted,
-@@ -207,12 +237,20 @@ fn lookup_handle<D, F>(file: &drm::File<F>, handle: u32) -> Result<ARef<Self>>
-             return Err(ENOENT);
-         }
- 
-+        // SAFETY: The lookup reference keeps the object and its immutable function table alive.
-+        if !unsafe { Self::is_valid_object(ptr) } {
-+            // SAFETY: `drm_gem_object_lookup()` returned an owned reference.
-+            unsafe { bindings::drm_gem_object_put(ptr) };
-+            return Err(EINVAL);
-+        }
-+
-         // SAFETY:
-         // - A `drm::Driver` can only have a single `File` implementation.
-         // - `file` uses the same `drm::Driver` as `Self`.
--        // - Therefore, we're guaranteed that `ptr` must be a gem object embedded within `Self`.
--        // - And we check if the pointer is null befoe calling from_raw(), ensuring that `ptr` is a
--        //   valid pointer to an initialized `Self`.
-+        // - `is_valid_object()` checked that the object uses this implementation's free callback,
-+        //   excluding objects allocated by the C helpers. Together with the driver type above,
-+        //   this ensures that `ptr` is embedded in an initialized `Self`.
-+        // - The lookup reference keeps the object alive until ownership is passed to the `ARef`.
-         let obj = unsafe { Self::from_raw(ptr) };
- 
-         // SAFETY:
-diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-index 24cb5343e0db..e6d85874550f 100644
---- a/rust/kernel/drm/gem/shmem.rs
-+++ b/rust/kernel/drm/gem/shmem.rs
-@@ -380,6 +380,20 @@ unsafe fn from_raw<'a>(obj: *mut bindings::drm_gem_object) -> &'a Self {
-             &*container_of!(obj, Self, obj)
-         }
-     }
-+
-+    unsafe fn is_valid_object(obj: *mut bindings::drm_gem_object) -> bool {
-+        // SAFETY: The caller guarantees that the object and its function table are valid.
-+        let funcs = unsafe { (*obj).funcs.as_ref() };
-+
-+        funcs.is_some_and(|funcs| {
-+            funcs.free.is_some_and(|free| {
-+                core::ptr::fn_addr_eq(
-+                    free,
-+                    Self::free_callback as unsafe extern "C" fn(*mut bindings::drm_gem_object),
-+                )
-+            })
-+        })
-+    }
- }
- 
- impl<T: DriverObject> driver::AllocImpl for Object<T> {
+diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
+index dbed72844b31..0c9d61c7a159 100644
+--- a/rust/kernel/configfs.rs
++++ b/rust/kernel/configfs.rs
+@@ -643,11 +643,13 @@ impl<const ID: u64, O, Data> Attribute<ID, O, Data>
+     /// Create a new attribute.
+     ///
+     /// The attribute will appear as a file with name given by `name`.
+-    pub const fn new(name: &'static CStr) -> Self {
++    /// `owner` identifies the module implementing the attribute operations.
++    /// Opening the attribute takes a reference to this module.
++    pub const fn new(name: &'static CStr, owner: &'static ThisModule) -> Self {
+         Self {
+             attribute: Opaque::new(bindings::configfs_attribute {
+                 ca_name: crate::str::as_char_ptr_in_const_context(name),
+-                ca_owner: core::ptr::null_mut(),
++                ca_owner: owner.as_ptr(),
+                 ca_mode: 0o660,
+                 show: Some(Self::show),
+                 store: if O::HAS_STORE {
+@@ -872,7 +874,7 @@ fn as_ptr(&self) -> *const bindings::config_item_type {
+ ///                 }
+ ///             };
+ ///             C
+-///         })
++///         }, kernel::module::this_module::<crate::LocalModule>())
+ ///     };
+ ///
+ ///     static CONFIGURATION_BAR_ATTR: kernel::configfs::Attribute<
+@@ -893,7 +895,7 @@ fn as_ptr(&self) -> *const bindings::config_item_type {
+ ///                 }
+ ///             };
+ ///             C
+-///         })
++///         }, kernel::module::this_module::<crate::LocalModule>())
+ ///     };
+ ///
+ ///     const N: usize = (1usize + (1usize + 0usize)) + 1usize;
+@@ -1044,6 +1046,7 @@ macro_rules! configfs_attrs {
+                             unsafe {
+                                 $crate::configfs::Attribute::new(
+                                     $crate::c_str!(::core::stringify!($name)),
++                                    $crate::module::this_module::<crate::LocalModule>(),
+                                 )
+                             };
+                 )*
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261207-emailbox-review-0006-54c92db617bb
+change-id: 20261207-emailbox-review-0007-c2a7695799d6
 
 Best regards,
 --  
