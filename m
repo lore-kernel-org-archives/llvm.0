@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666461;
-	b=OvxaMl96Wo5RzxhAxF7knLfvJmehAjk/1ssH/E2xPg+aougqSDDRN9tHzAKDHCbRHKPw
-	 t08hwsWhlrxst40HMsfdF51iPzzFlnVA2jt5FGdMfQHcCMVzPu+hbqRh2i1tP3Spl/mTB
-	 BqQnk245uYZSnqEdDpu6cQrJl81b5j0fXLon451G0V/3OPgQJHkxxwSmsLOTobfZ3fsGJ
-	 uUU/tT3wtHEjVcopTMDZOhYcO5APShlnmXYobz7ImUtD+k9zPG7AzDNqPSB/+yfiVmZuc
-	 t0ptEzrsu7/gMhfdHeansfbOFSz9KoCPlO4froPT/1cCrQkpsq7TguNMdwhLBqcpv6A==
+	t=1796667748;
+	b=s9JFhunvHLgQ1YGI50JH/ccbno9D3RWeliyqpxQqwBXORv5jliBBv9rP1hZbTS+J+YTW
+	 lXmdvGhdqWy386m1ZH77ivaBYvJM2teAiv2FaMMowAfSE9UPVsBIUT7UMmm5QTP872ck8
+	 QR8xxlTqZMgXkP5k1NzVexSLTJ9c1igTvnisXOUHJcMng+NkHGnDxl0eCnD/uuLtu7TIq
+	 g5R90fMFFeoPnTC0+1KRZc2uicjycItcJ98qyjGoM8vEPNyFXLmHrnqIYBRbuzZk7erYj
+	 +ksqeyyZJj9RT6muQ1uzaZRtNp15ssazkvWHmMVaown8kBEvNKLDVD1ZC/2L5j8jwGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Cckig1fTqXVmfJO0oOlFbCOFa+MNFPfEkLq+7WFAwXI=;
-	b=N8DoHWwdLrhsefk7XvVkvWfA6SXO+EryvllNiAYTox3FENff72Xi2NrZIJYnpw3cCbJk
-	 M90b7GkcsPg1PCYQQPhJDXo+nt6O8k8DKZSNNvd0UFAh02FfLMcHESAkVmLYTQyNjVgtT
-	 vm4UtUMJNttaT5565e2oL5AtA7u/iC4rU+whZphzQ4GkWryiG55QKR8D5cwltfDUrmUQi
-	 B9cmgG0xWcsVD7/t46GKbLh9IVm3VosRtFRKS7ok6951BoQw8jvGTQz+vzI8rHhbyHnkW
-	 6DAgELMIHwh/6k4oOscUYh2d/ohyQzZRGDtYZtZ5idw3etEWLwOt4yAcJNzOZ0lD1DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667748;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	b=4MH6gFgq697j5lWh8R7fQAHLaoCCaDB/SB7YVMCsfEU1+k64BJ2n4erdtn2mZVgnyZFd
+	 X6kYlUR0TevkQh6EERQiwOCtoEf02S+u90IPea58pd8kDZG3W9+2JhmuobxnGtOsZfLJ4
+	 fSu5EFI+obrtFa1oGVAXORlO4am5FDQ0Dpjm0dl29CjzbsoVkLvdU7NdKCcIBlAreTd7Y
+	 Hn28oiUGHuKmCuC5pDMQt+QCn5BWQZNHV/8SE0XpxEB1T1xP3Ipl05l7sMwveAxBZ1o3m
+	 7CCsC3b6xvSFJeKdXTLChKWFTOIKD63Dl5tPmzHrk3CBoFrGykYUNE6ZLOKR9Ow4j/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AXm49QsS;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FAD606A339
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 18:01:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7FAD606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE053606A31D
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 18:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE053606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AXm49QsS
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869accaac2so60404eec.1
-        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 10:01:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796666460; x=1797271260; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cckig1fTqXVmfJO0oOlFbCOFa+MNFPfEkLq+7WFAwXI=;
-        b=AXm49QsS208tdQn4bbgeR8V3cKLmNqoxkZmlXRvjxx3oMDil5QDBIhpQ0uY5NPQSHO
-         d5rTIfCL4DIZJ21A6sJ9q3AmJe3ohCel1uua3clyh0zfjHZ1fXfFRIK1ul3MzAr9sJey
-         09ViG4cvJNe+rb3hDVyZWNFLszut6JL9+KR6mXe8YJLpC7ZyoM4ayXYgXlTWl+ZNB6h9
-         +E1h5jtjJhIWyp6RYyAQA+BEqcB/rv/I+shTXn19kDTVJKgNWjqv4hyg/EA0hGmrNKXN
-         BohNwpvQQPER9/Ik48ymGS5E8pRoPzqz8lCH/W35cfDJQ32IyKtlIgCVIjljmnPEsiPs
-         Bb/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796666460; x=1797271260;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cckig1fTqXVmfJO0oOlFbCOFa+MNFPfEkLq+7WFAwXI=;
-        b=eBHp6HqthG5IPPQ+mN9b5vknQ3ZaZG0kk2SekbpO9DKjeSRfBs+/9ys+fFUOu2q5sL
-         9jkjutFSsa91+eFUGD/PsoPX2dip8BmEqQUF7aTcxWnpBw1h3sp31HxOCvH311hCLUbG
-         Xsa5OCVaHqY1qdy8hInKY9Ud7UwaKirQYbfKzeBWeCcmLSLQiWBD2zc8GsBC45548Cky
-         vYp7u67R4MCk8QcwV3G4lG0mmkmPvKJ2/+vcTjY2UO4aNx6/490KSbqvzm1Tk3sszdrp
-         31FakF89xLN1IUFpjlaSZ2NNAhK3HCtbWu5Al2xMABExLSJ55IWTeDuVw0788Z7HecnW
-         /SzQ==
-X-Forwarded-Encrypted: i=1; AL+hErExjkH542eUzHRSOlBIknmKBlM1idp9ojRsWZZpgfO64A22xJU84Up0tq8uFbfFZHi7RqL4@lists.linux.dev
-X-Gm-Message-State: AB4q+uEvlgG1YPz30RxtFGfzTa6LWZ4jfrtC7rTsRsLKGTbrSCpXfC3b
-	ZJWCR+Xu16Rh8lbs0Pz+qlS9s6en1/FSCSm19iecjtuktwm5BlQc8UlaiZoC1sNgeyEJXjD3Qii
-	laBSaMQe/+w==
-X-Received: from dybts15.prod.google.com ([2002:a05:7300:f58f:b0:381:e4bb:7fb7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:e9d5:10b0:386:d466:51f1
- with SMTP id 5a478bee46e88-389abec5a7fmr237200eec.4.1796666459489; Mon, 07
- Dec 2026 10:00:59 -0800 (PST)
-Date: Mon,  7 Dec 2026 10:00:53 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796667744;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
+	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
+	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
+	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
+Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
+Date: Mon, 7 Dec 2026 19:22:21 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -75,345 +63,91 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207180053.227964-1-irogers@google.com>
-Subject: [PATCH net v3] sctp: Fix uninitialized new_value in custom sysctl handlers
-From: Ian Rogers <irogers@google.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYg7RGyOhgTTheN@google.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
 
-proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-tbl.data at an uninitialized stack variable new_value before calling
-proc_dointvec() on writes.
 
-proc_dointvec() can return 0 without writing to tbl.data, for example on
-a zero-length write (*lenp == 0) or a write at a non-zero file offset
-ignored by proc_first_pos_non_zero_ignore(). What happens next depends
-on stack auto-initialization:
 
-- With the default CONFIG_INIT_STACK_ALL_ZERO=y, new_value is 0, so a
-  zero-length or non-zero-offset write silently resets settings to 0:
-  proc_sctp_do_auth() sets auth_enable to 0 (disabling SCTP-AUTH),
-  proc_sctp_do_udp_port() passes its SYSCTL_ZERO lower bound, sets
-  udp_port to 0, and calls sctp_udp_sock_stop() (tearing down active
-  SCTP-over-UDP tunnel sockets), and proc_sctp_do_probe_interval() sets
-  probe_interval to 0 (disabling PLPMTUD probing). rto_min and rto_max
-  return -EINVAL because 0 is below their lower bound.
-- With CONFIG_INIT_STACK_NONE=y, proc_sctp_do_auth() stores
-  uninitialized stack bytes into net->sctp.auth_enable and
-  sctp_sk(sk)->ep->auth_enable (leaking them on the next read), while
-  the other four handlers return -EINVAL or apply stack garbage if it
-  happens to fall in range.
+On 12/7/26 04:01, Sergey Senozhatsky wrote:
+> On (26/12/07 11:58), Sergey Senozhatsky wrote:
+>> On (26/12/02 18:33), Michal Wilczynski wrote:
+>>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+>>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+>>> than x86_64 has general-purpose registers, and tests for an external
+>>> dictionary on every candidate, even when none is loaded. On the 4K
+>>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+>>> replaces.
+>>>
+>>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+>>> up the hash chain search without a dictionary": input without a
+>>> dictionary gets its own copy of the search, without the external
+>>> dictionary branch, which checks the maximum match length on pointers
+>>> it already holds. Output is unchanged.
+>>>
+>>> The pull request is not merged yet. If upstream changes it, this patch
+>>> follows; once a release has it, the next re-sync replaces this patch.
+>>> Note the change in lz4_deps.h's description of upstream/.
+>>>
+>>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
+>>
+>> Worth noting that this and next PRs are not merged upstream yet,
+>> as far as I can tell.  Do we want to wait until they are merged?
+> 
+> Ah, #2217 was closed in favor of #2230.  It probably makes sense
+> to not take any un-merged PRs (now and in the future).
+> 
 
-Address all five handlers without introducing data races or stale
-writebacks on ignored writes:
-- Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-  proc_dointvec_minmax(), which validates against extra1/extra2 and
-  leaves the target unchanged on ignored writes.
-- In proc_sctp_do_auth() and proc_sctp_do_probe_interval(), return early
-  on reads (!write), initialize old_value and new_value via READ_ONCE(),
-  and only update the sysctl with WRITE_ONCE() when new_value !=
-  old_value.
-- In proc_sctp_do_udp_port(), return early on reads (!write) and hold
-  sctp_sysctl_mutex across new_value = net->sctp.udp_port and
-  proc_dointvec(), writing back with WRITE_ONCE() only when new_value
-  changed.
+Agreed, the intention is to carry only merged changes, ideally released
+ones (#2230 is merged already, just not released yet).
 
-Converting other readers of these net->sctp fields outside sysctl.c to
-READ_ONCE() is left for a separate change.
+I carried those patches in v3 so as not to regress zram, as explained in
+the cover letter. v4 will drop 16-18 and take only what upstream has
+merged.
 
-Discovered via Clang's -Wconditional-uninitialized on an x86_64
-allyesconfig build; Gemini assisted with triaging the warning, drafting
-the fix and commit message, and writing the QEMU test scripts. Without
-this patch on an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection), a
-zero-length write:
-
-  fd = os.open("/proc/sys/net/sctp/auth_enable", os.O_WRONLY)
-  os.write(fd, b"")
-
-corrupted auth_enable from 0 to -29894, and the same zero-length write
-or os.pwrite(fd, b"1\n", 1) returned -EINVAL on rto_min, rto_max,
-udp_port, and plpmtud_probe_interval.
-
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all five sysctls
-preserve their values across zero-length and non-zero-offset writes,
-reject out-of-range and negative inputs, and pass concurrent
-read/write/ignored-write stress with no KCSAN or lockdep reports in
-SCTP. Also ran tools/testing/selftests/net/sctp_vrf.sh (all 24 IPv4 and
-IPv6 tests passed).
-
-Fixes: 4f3fdf3bc59c ("sctp: add check rto_min and rto_max in sysctl")
-Fixes: b14878ccb7fa ("net: sctp: cache auth_enable per endpoint")
-Fixes: 046c052b475e ("sctp: enable udp tunneling socks")
-Fixes: d1e462a7a5f3 ("sctp: add probe_interval in sysctl and sock/asoc/transport")
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-
-Notes:
-    v3:
-      - Describe the default CONFIG_INIT_STACK_ALL_ZERO=y impact (silent
-        zeroing of auth_enable and probe_interval, and UDP tunnel teardown
-        via sctp_udp_sock_stop() on udp_port) per netdev-ai Sashiko review.
-      - Carry Acked-by: Xin Long and add Daniel Borkmann to CC (blamed
-        Fixes: co-author flagged by NIPA cc_maintainers).
-      - No code changes from v2.
-    
-    v2: https://lore.kernel.org/r/20261201174440.1437470-1-irogers@google.com
-      - Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-        proc_dointvec_minmax() (Xin Long).
-      - Return early on reads (!write), use READ_ONCE()/WRITE_ONCE() with
-        new_value != old_value gating in proc_sctp_do_auth() and
-        proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
-        new_value initialization and proc_dointvec() in
-        proc_sctp_do_udp_port() (Willem de Bruijn, Xin Long).
-      - Reproduced the unpatched stack leak/-EINVAL in QEMU with
-        CONFIG_INIT_STACK_NONE=y and verified the fix under
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
-        tools/testing/selftests/net/sctp_vrf.sh.
-    
-    v1: https://lore.kernel.org/r/20261119170342.1508789-1-irogers@google.com
-
- net/sctp/sysctl.c | 150 +++++++++++++++-------------------------------
- 1 file changed, 48 insertions(+), 102 deletions(-)
-
-diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-index 2b94c211427d..51ab1df526d9 100644
---- a/net/sctp/sysctl.c
-+++ b/net/sctp/sysctl.c
-@@ -45,10 +45,6 @@ static unsigned long max_autoclose_max =
- 
- static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write, void *buffer,
--				size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write, void *buffer,
- 				 size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
-@@ -98,7 +94,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_min,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_min,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = SYSCTL_ONE,
- 		.extra2         = &init_net.sctp.rto_max
- 	},
-@@ -107,7 +103,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_max,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_max,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = &init_net.sctp.rto_min,
- 		.extra2         = &timer_max
- 	},
-@@ -419,62 +415,6 @@ static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 	return proc_dostring(&tbl, 0, buffer, lenp, ppos);
- }
- 
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_min);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_min;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_min = new_value;
--	}
--
--	return ret;
--}
--
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_max);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_max;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_max = new_value;
--	}
--
--	return ret;
--}
--
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 				   void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -489,22 +429,24 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 			     void *buffer, size_t *lenp, loff_t *ppos)
- {
- 	struct net *net = container_of(ctl->data, struct net, sctp.auth_enable);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int new_value, ret;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.auth_enable);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.auth_enable;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0 && new_value != old_value) {
- 		struct sock *sk = net->sctp.ctl_sock;
- 
--		net->sctp.auth_enable = new_value;
-+		WRITE_ONCE(net->sctp.auth_enable, new_value);
- 		/* Update the value in the control socket */
- 		lock_sock(sk);
- 		sctp_sk(sk)->ep->auth_enable = new_value;
-@@ -525,36 +467,37 @@ static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int ret, new_value;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.udp_port;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.udp_port;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		struct sock *sk = net->sctp.ctl_sock;
--
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		mutex_lock(&sctp_sysctl_mutex);
--		net->sctp.udp_port = new_value;
--		sctp_udp_sock_stop(net);
--		if (new_value) {
--			ret = sctp_udp_sock_start(net);
--			if (ret)
--				net->sctp.udp_port = 0;
-+	if (ret == 0) {
-+		if (new_value > max || new_value < min) {
-+			ret = -EINVAL;
-+		} else if (new_value != net->sctp.udp_port) {
-+			struct sock *sk = net->sctp.ctl_sock;
-+
-+			WRITE_ONCE(net->sctp.udp_port, new_value);
-+			sctp_udp_sock_stop(net);
-+			if (new_value) {
-+				ret = sctp_udp_sock_start(net);
-+				if (ret)
-+					WRITE_ONCE(net->sctp.udp_port, 0);
-+			}
-+
-+			/* Update the value in the control socket */
-+			lock_sock(sk);
-+			sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
-+			release_sock(sk);
- 		}
--
--		/* Update the value in the control socket */
--		lock_sock(sk);
--		sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
--		release_sock(sk);
--		mutex_unlock(&sctp_sysctl_mutex);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -564,23 +507,26 @@ static int proc_sctp_do_probe_interval(const struct ctl_table *ctl, int write,
- {
- 	struct net *net = container_of(ctl->data, struct net,
- 				       sctp.probe_interval);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int ret, new_value;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.probe_interval);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.probe_interval;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0) {
- 		if (new_value && new_value < SCTP_PROBE_TIMER_MIN)
- 			return -EINVAL;
- 
--		net->sctp.probe_interval = new_value;
-+		if (new_value != old_value)
-+			WRITE_ONCE(net->sctp.probe_interval, new_value);
- 	}
- 
- 	return ret;
+Best regards,
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Michal Wilczynski <m.wilczynski@samsung.com>
