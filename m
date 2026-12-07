@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671638;
-	b=PgmJJdFxUzK1A/MfNzRaoIJzdBNWt9yic+ocxSmECXgzQKlqX25f55pSq9lmBNL9EjRp
-	 JoDtUCSLY50aOWLx5uQzGMyOAigNhsoS7C+dnFUv5s08QFItqm4/DI1WZW2M4HaOMA1z5
-	 XgZHZkPaT40vaBjt12CX1cswxlTp+ovF3VfcKSqPhq94M6jGqQhIH/gZE7zGUi1PbcuRC
-	 PaPu3YgA3pIHQhSqG70d902HM47azjn7Ljqw5nLmYqE6t+vg09uRH9lJagrlOJGQ6He+W
-	 ko6ZZHk2ZV2brp9YD0DguFb8UQQ5OYHys65LBOhE1PnVYF3UaBpM3gMtUfw+WKGVpWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671638;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=R24eQ0jwoMbVDFshuwLvuRYrkDCgObjftAHeCuk6OOk=;
-	b=ZxWvWGfWbQiAWs6KO7aMhrlY4CJbhT3jB5DxRUh7Gv/ScdA0waCecngtU3d774wtkKNB
-	 TEpTNWpcvZJKJCCCduGyQzIpJatrHRLl1nmi723zvj/9/leIUVMDagyTjqSY9A1xC9FWG
-	 3ssRiMe93RmNrugyBEvCK0kDf283WWkyIeXqWHcyostBqprCoO1QK7Lsq+AOcg7/PraZX
-	 j5cQidVuBepFVnXkPCNM8o7D1+5ya9gUqoZ0VMMQf8cdpX9iw8uA23nIYPCtT4fCDgKV7
-	 NLVQ1yRXXHv2sm4CMAYVM52tkk4gXNenckgUtR4n8mmcqGRsxM43XTVXhkSpMh6cNIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aoeWXeCf;
-	arc=none smtp.remote-ip=91.218.175.11
-Received: from mta0.migadu.com (out-11.mta0.migadu.com [91.218.175.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796671707;
+	b=iG5aH0AarmDGSfQRqG8US+O4HBt1YxCPOPk/xxv2gRHVQS1eeUCT9saa4eO5Ttyu6QJN
+	 qRlsG9DAP0JSnuaIFz+i4Rp4BSOL0WAZ6FEYLwsGEHQuKub18Dfr7Fz/2B8+conOg5aMZ
+	 wuzooLLUjx4injNm+ee558aR38rpezDDv2BqzENBZ8t2QGCUnDqRAAJ3zMU7/6EqX0dvw
+	 UOXMIHxDIi9UmAWXN1UXG/VI/9BYGcx4c9OaVHOd4LvU6rdB+Ugp5uYsxuo3ir/UQwjOD
+	 TVvf+GiVhsFyougrzI/6imkXga/upLCINqtVRksG5569wX72KqWvkpadAXTiUBpVf+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671707;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+	b=O5kSdORtULbnQKMVu3V3syte9VGuHueVb7jpOB92nRo6jtwgm4up4bM24UDPhr0aUS+7
+	 /1CUUyUBuRvc/TaADDQXhMx3F2CkuXgck/nfNjqQfCLoo6IZzBc1r5FOEAIxZfpn6JZr9
+	 /sX3LNL6EkOPEytV+5lYp0JrTNDkKnb5d37kKqE+z1B3pfLNiFXXS5BMXgmJN5rU8CwPb
+	 7YPPPk+uZgKkewkJnk7m2FLgQJKvD5x7FD3IcPQS8N1ghZaE7AOOakxrwKuRi+gORdf46
+	 I8xXTvuKdtpCIEe1Md/LzRKCKBzobeqJRO55cmsKYa8LlhWqF7q7I7KVtXh72/DEolA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RGWHEMGd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4FB606A330
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 19:27:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4FB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A418B606A339
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 19:28:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A418B606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aoeWXeCf
-X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=s68ogY7JOGjCqUyplaTSJWQFv8oQf8c//Fhis9l9/hw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796671635; v=1; x=1797276435;
- b=aoeWXeCfiBVVmK7xbqykhLFu7I381bslflpHnv9MfltmV425OT+fAXlXsQb0L5P9SL+972cG
- MivCrXIHRykoVyhOeziGQ1ckaXqki6hnRodrQ1v2kXYm8N+IINOhqZO7rSwY121Da79M2rKmkTe
- cs9Y58sui22MuEZvVnq6FhU4=
-X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 6daa77f3bd80307b;
-	Mon, 07 Dec 2026 19:27:15 +0000
-X-Mizu-Trace-ID: 6daa77f3bd80307b
-X-Migadu-Flow: FLOW_OUT
-From: Vineet Gupta <vineet.gupta@linux.dev>
-To: ast@kernel.org,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	bpf@vger.kernel.org
-Cc: dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	linux-mm@kvack.org,
-	akpm@linux-foundation.org,
-	chris@chrisdown.name,
-	acme@kernel.org,
-	yonghong.song@linux.dev,
-	eddyz87@gmail.com,
-	martin.lau@linux.dev,
-	nathan@kernel.org,
-	nsc@kernel.org,
-	linux-kbuild@vger.kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Vineet Gupta <vineet.gupta@linux.dev>
-Subject: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu variable declarations
-Date: Mon,  7 Dec 2026 11:26:55 -0800
-Message-ID: <20261207192655.247988-1-vineet.gupta@linux.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RGWHEMGd
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55c7445cf85so40121cf.1
+        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 11:28:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671706; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dIYVxhLy6GL5uwy1Rd3Nyg/KNgZYAA1i6YwrW9dI3FV/eOxyFliLeOxX/n9W8YGYCY
+         FEBPODkK/+z4LJ8PasOX9ArYqp+pClbamBsP+XGHqfeizA7nALzydjynXK+vqN27KRVx
+         pPyfUEutP1HOGqVCHFjn6MDagN0pNUopOig2oBWvZ2E04rAuLOS38mlUl2IIrnG17p2W
+         ZefH3w8WKlNUJluKY1kih0cVpwZjZwIt9faa01XPRYdCwfbNssGajaey7Xoc8fBNPWX+
+         n8i27IV5SRhkHbjC3221+Chejk+aJXcW3PpsvnwbyO+c56hpMlGTWiigoSntdxqNZkv2
+         OgJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+        fh=3ahyVtvP1OLYou+DnuUM7lyc64erVxutwZGYHGQqxM0=;
+        b=ESRHEv4cxA5PBTqbJP7ln9irbQoht5vgRCLG2FLlWpIcDgVOwf1XZktOFbGX27X2yz
+         IefB0b2JxG+oSJhf18N05v7ikLRq9ZsYuL3/+qOssVCdBVirfy5RshcL+iPrNJKij7D9
+         t9mqZJEipqS9dG3BDPv80Z07x1U0QTXjQb9W4xhw7QoFvXgUWoXQJG6Yjtu555ExrFRg
+         psiZpzBjUI4lrRmV5dYyjjBab7KJ844o/D160Aj6qvAefp/t6h/2BjL/Bnh6B+jSjtKR
+         eZLD8QmRERS5CEf5qEFTJXzdul19M39r5jBBoG/yKabVMExGRppwiEKaz53Crmb2Afq8
+         tjkQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796671706; x=1797276506; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+        b=RGWHEMGdxuUQ1c5qnclJc7mUktBUKfLzG6OuIYj9wciyk0quEtm/+ffJtebMGkInsX
+         Ah/adpf3fkdPOfCciR9Ku0lQX30XXkI88USy5Oar4t4lSivS5VgqGbKb6zSGwhsRtDi0
+         NSyx+qxV9qsG3vj3+YDMmNAmQtPJKCoQjN4PPhQQn4TDyCU9HNXOBNvJLolvsgPCUS45
+         BjPXQjh39tXWuEHtggqjgLaYRn8RAAET1Xd6p/NMXtSrVZ2iodQ3/JnDdYJcy7mgDWvg
+         1xUI0ImTxN0cIVm5umjQnt9Bra8NlfaV8Ktw6Y43V/JWGlmzzxipUmfn1DDvFk4QT+SG
+         MWPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671706; x=1797276506;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=reCm4BbcpAsjjVgBUeiHAdk1tj3+cnkp0I9XXhwRcgk=;
+        b=hkxrgGR371LBA6lFtqSE9EwBYdX3frO2POtjN9ZABLKzagnCC3vI2hwQlYIrNl7IVr
+         OLdHyu6ukYdi7lnszS3A/uQ8wkM96CfRpdY6uuilE9rr5kpzsrVF93w3xbIzYDDz4lJ+
+         AZ3XdpgmnSMrznRxpCDFw8ve6A4y2ulA0g65/2VNkpTacVe9+tOKAulYtn4yT9WMiSI7
+         Wm8EScSuKt9zTU3ia3z+6nMAz/9FAickGEG6rG9vtYCgZzCgcwaDdqWRFdT76ysa/p2V
+         LjyAb5iQ/b7d3LeXy5b/O6PY3YnqxfFaWm5eOkDZI0nqa6i4uivPiEVGK4RBO0qAe8DL
+         5cCg==
+X-Forwarded-Encrypted: i=1; AL+hErFKuu2ErwL3DmDwjd1/viYmTAAiHzVYw90kxjQFeA3x4zotGhW2O4R1nJSPcbM3pSsZqOsW@lists.linux.dev
+X-Gm-Message-State: APuU4Z/8OAFq7ThlTCZKHggVYPse6IsfYB8Y9P0cPxQuoUGh2ZR7VgGL
+	uppFZsHcGVXIyLNf98l3y733CDDh0dfooU52/h4utcUAg0PwxfwT7jH2A42Vx0KAUHUso+vIw1J
+	eFQiaJiwax9xoo4S9L8U2KLMV2whiQ6ivkGxFdcjf
+X-Gm-Gg: AZFdTZcuvbA4x1bYGHfUOL7NdPcujZl/sDXxcSt+bLUWkp2GGkNot4qslB6Jtr6JP3A
+	17EqJYJrJ3cZ0wP5EN2E9PoG0Lf0lzLqozSV77HtSACuJzkHmhb9uHydMFZT2H2CXg0UZvCZ3AS
+	nO+0iqyqhfPYLFJzogkRb9KLtNaj7JN9Wpd2jT4ubbiZds21xrG8LuaQlWIrLX62Dnc/bRnP9bj
+	mNdHvcKgF1ycTd6jFORYt9yyaHm38BqCJVSlqlWECUWa94CWF/DhYzCK6tFhLNc9hrtDAusOyVZ
+	KsyW8KRBxjujJuPqruyPcrn+k1v7xGXZg0cg+5juMvuz0U58z9aBm1Lc8XA0YxM98frQmZe4x3D
+	WJ1V2R/6m2PWIfivl1Geb4H8LuM7vMYyZkKpPdXYmLNwe8FfsWu4kwFqYoQakjPFoxTo=
+X-Received: by 2002:a05:622a:2296:b0:55e:36d6:d6b9 with SMTP id
+ d75a77b69052e-55e68483cd7mr1143231cf.19.1796671704616; Mon, 07 Dec 2026
+ 11:28:24 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -83,142 +103,81 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-4-irogers@google.com>
+ <b3e99b3a-7dd6-4e3a-97a8-3011a5f52569@linux.ibm.com>
+In-Reply-To: <b3e99b3a-7dd6-4e3a-97a8-3011a5f52569@linux.ibm.com>
+From: Ian Rogers <irogers@google.com>
+Date: Mon, 7 Dec 2026 11:28:13 -0800
+X-Gm-Features: Aa3M54qddSI3Xt718PDgz5ff_qhDTmeIoBJFm-jUIim0sqbhphadTqwTe37zHEo
+Message-ID: <CAP-5=fW=j3dchKMc3bC80FzKseLsLsTWKVJNXP3WkeXHdySyKg@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 03/30] unwind_user: Support Minimal DWARF CFI
+ user-space unwinding
+To: Jens Remus <jremus@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
+	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, bp@alien8.de, 
+	dave.hansen@linux.intel.com, x86@kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, acme@kernel.org, namhyung@kernel.org, 
+	linux-perf-users@vger.kernel.org, mhiramat@kernel.org, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, 
+	nathan@kernel.org, llvm@lists.linux.dev, nsc@kernel.org, 
+	linux-kbuild@vger.kernel.org, ojeda@kernel.org, 
+	rust-for-linux@vger.kernel.org, ardb@kernel.org, linux-efi@vger.kernel.org, 
+	maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, shuah@kernel.org, 
+	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com, wnliu@google.com, 
+	dylanbhatch@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-__percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
-points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
-variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
-declaration specifier position on the variable's own type.
+On Fri, Nov 27, 2026 at 7:45 AM Jens Remus <jremus@linux.ibm.com> wrote:
+>
+> > + * @use_fp: True if the CFA base register is FP rather than SP.
+> > + * @cfa_indirect: True if the computed CFA address must be dereferenced once in
+> > + *                user memory (DRAP or signal trampoline frame).
+> > + * @sp_from_cfa: True if saved SP is located at *(cfa + @sp_off) (e.g. vdso32
+> > + *               sigreturn frame where CFA points at sigcontext).
+> > + * @fp_from_fp: True if saved FP is located at *(state->fp + @fp_off).
+> > + * @fp_from_sp: True if saved FP is located at *(old_sp + @fp_off).
+> > + * @ra_from_sp: True if saved RA is located at *(old_sp + @ra_off).
+> > + * @ra_from_reg: True if RA is still in @state->ra rather than on the stack.
+>
+> This flag soup is confusing.  For s390 support I would need to add the
+> following to support DW_CFA_register, which would make it even worse:
+>
+>  * @sp_reg: DWARF register number containing the saved SP when if @sp_from_reg
+>             is true.
+>  * @fp_reg: DWARF register number containing the saved FP when if @fp_from_reg
+>             is true.
+>  * @ra_reg: DWARF register number containing the saved RA when if @ra_from_reg
+>             is true.
+>  * @sp_from_reg: True if saved SP is located in @sp_reg.
+>  * @fp_from_reg: True if saved FP is located in @fp_reg.
+>  * @ra_from_reg: True if saved RA is located in @ra_reg.
+>
+> Wouldn't it be preferable to use something more similar to struct
+> dwarf_cfi_row?
+>
+>   cfa_rule: UNDEFINED, SP, FP, SP_INDIRECT, FP_INDIRECT, REGISTER
+>   cfa_reg
+>   cfa_off
+>
+>   {sp|fp|ra}_rule: SAME, OFFSET, SP_OFFSET, FP_OFFSET, VAL_OFFSET,
+>                    REGISTER, UNDEFINED
+>   {sp|fp|ra}_reg
+>   {sp|fp|ra}_off
 
-arch/x86/include/asm/processor.h has
+Completely agreed -- replacing the boolean flags with explicit rule
+enums made both struct unwind_user_frame and kernel/unwind/user.c much
+cleaner and easier to follow.
 
-	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+In RFC v3, struct unwind_user_frame now uses enum unwind_user_cfa_rule
+(UNDEFINED, SP, FP, SP_INDIRECT, FP_INDIRECT, REGISTER) and enum
+unwind_user_reg_rule (SAME, OFFSET, SP_OFFSET, FP_OFFSET, VAL_OFFSET,
+REGISTER, UNDEFINED) with {cfa,sp,fp,ra}_reg and {cfa,sp,fp,ra}_off,
+directly mirroring struct dwarf_cfi_row. I also updated the
+ARCH_INIT_USER_FP_FRAME() definitions across x86, arm64, and riscv, and
+updated the @cfa_off kernel-doc comment as you suggested.
 
-which an x86 defconfig preprocesses to
-
-	extern __seg_gs __attribute__((btf_type_tag("percpu")))
-	__attribute__((section(".data..percpu" "..read_mostly")))
-	__typeof__(struct cpuinfo_x86) cpu_info;
-
-and GCC warns:
-
-	processor.h:232:36: warning: ignoring attributes applied to
-	'struct cpuinfo_x86' after definition [-Wattributes]
-
-which -Werror turns into a build failure.
-
-The compiler is right to object to a type tag on the aggregate, and the
-issue is fundamental: every variant of an aggregate shares one DIE, so
-there is nowhere to put it. clang drops it silently and GCC warns.
-
-The tag is meant to record that a pointer points to per-cpu memory, and
-cpu_info is not a pointer.
-
-And this gets worse: for a pointer-typed per-cpu variable GCC attaches
-the tag to the pointee, so
-
-	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
-
-comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
-is the other way round: hrtimer_running lives in per-cpu memory and
-points at ordinary memory, while that record says it is an ordinary
-pointer to per-cpu memory. clang emits no tag there at all.
-
-Add __percpu_var, which skips the BTF tag (__percpu under sparse) and
-use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
-
-	extern __seg_gs
-	__attribute__((section(".data..percpu" "..read_mostly")))
-	__typeof__(struct cpuinfo_x86) cpu_info;
-
-The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
-
-A side effect is that an x86 defconfig built with clang (not GCC) loses
-140 TYPE_TAG records and the 140 pointers to them, and .BTF shrinks by
-3360 bytes. The reason is that before the patch, the tag on the
-declaration also tagged the type of the explicit cast in
-__verify_pcpu_ptr():
-
-	const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
-
-clang records the type of each explicit cast in DWARF, and pahole
-converted these types to additional "orphan" BTF records, not referenced
-by any other BTF record. The verifier uses the percpu tag only on attach
-function arguments and struct members. So the loss of these tags is
-actually a net improvement.
-
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
----
-Changes in v3:
- - Rebased onto bpf-next. Context-only conflict with b07c1898b0e9
-   ("compiler_types: Emit a BTF type tag for __iomem").
- - Cc kbuild.
- - Explained in the changelog where the BTF records lost in a clang
-   build come from: the cast in __verify_pcpu_ptr() (Alexei Starovoitov).
-
-Changes in v2:
- - Dropped the "message is confusing" sentence: GCC's "after definition"
-   refers to the definition of struct cpuinfo_x86, not to the declaration
-   of cpu_info, so the message is accurate (Chris Down).
- - Dropped 2/2, "local_lock: do not put btf_type_tag on the lock guard
-   type". Only the tag on the typedef generates a warning, and that
-   needs a GCC fix [1] anyway. The pointer usage "T __percpu *" is fine
-   (Chris Down).
- - Rebased onto v7.4-rc2.
-
-v2: https://lore.kernel.org/r/20261117220824.609017-1-vineet.gupta@linux.dev/
-RFC: https://lore.kernel.org/r/20261110012235.1024461-1-vineet.gupta@linux.dev/
-
-[1] https://inbox.sourceware.org/gcc-patches/20261112191815.884167-1-vineet.gupta@linux.dev/
-
- include/linux/compiler_types.h | 8 ++++++++
- include/linux/percpu-defs.h    | 2 +-
- 2 files changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-index 8cfa555664e9..0d6bc569bf67 100644
---- a/include/linux/compiler_types.h
-+++ b/include/linux/compiler_types.h
-@@ -50,6 +50,7 @@
- # define __user		__attribute__((noderef, address_space(__user)))
- # define __iomem	__attribute__((noderef, address_space(__iomem)))
- # define __percpu	__attribute__((noderef, address_space(__percpu)))
-+# define __percpu_var	__percpu
- # define __rcu		__attribute__((noderef, address_space(__rcu)))
- static inline void __chk_user_ptr(const volatile void __user *ptr) { }
- static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
-@@ -68,7 +69,14 @@ static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
- #  define __user	BTF_TYPE_TAG(user)
- # endif
- # define __iomem	BTF_TYPE_TAG(iomem)
-+/*
-+ * btf_type_tag records "points to per-cpu memory", so it belongs on the
-+ * pointer spelling only. Declaring the per-cpu variable itself puts the tag
-+ * in declaration specifier position, where clang drops it and GCC attaches it
-+ * to the wrong type, so __percpu_var leaves it out.
-+ */
- # define __percpu	__percpu_qual BTF_TYPE_TAG(percpu)
-+# define __percpu_var	__percpu_qual
- # define __rcu		BTF_TYPE_TAG(rcu)
- 
- # define __chk_user_ptr(x)	(void)0
-diff --git a/include/linux/percpu-defs.h b/include/linux/percpu-defs.h
-index dbe3267a0a13..f53fc430aaad 100644
---- a/include/linux/percpu-defs.h
-+++ b/include/linux/percpu-defs.h
-@@ -45,7 +45,7 @@
-  * that section.
-  */
- #define __PCPU_ATTRS(sec)						\
--	__percpu __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
-+	__percpu_var __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
- 	PER_CPU_ATTRIBUTES
- 
- #define __PCPU_DUMMY_ATTRS						\
-
-base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
--- 
-2.53.1-Meta
-
+Thanks,
+Ian
