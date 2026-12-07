@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678916;
-	b=03sI25M/qLYzu9vCQm1wnjGK12jpOX6lTzrw+8iBwTVVPxNHE4Oyp7LxMo4kWNY3Axj7
-	 iBC3mQ6UugtSB4KNWamPKwqjaY+ySduZ9+i3n+SeXtzREkybnY1ucbLbQGgEHCqHYm9+i
-	 meit47YMo7v/G7oqu+2VDGY/Cj8YLciYxvTo5YudjVsg28CJsyT89pKO3N6Bdsk1RJpTj
-	 Oqljvs2Yv1BDvpzYM/aRFxOevj7n55gNorM5yle/Ze5rReCkoG23Uzgz1624PjjYcpTC+
-	 mIE8ms8l9ULHGAX/uS09RSrMqDUToiQifWdyjQdw9XniF7rrgECBGaSgmCkb8lEsqRw==
+	t=1796678919;
+	b=jSgU4EH7NniyYn+OKXaMBEBkCddg1EBygsLrksnO7/+cSjaPrKkV1kZqLe5LLWlDyEMj
+	 RnzrOMKEbEYAMh//TLaouSvM6NTwBkpeNT4+O34NUKdjZ8DsV03s+nb8toanwMeodwDVB
+	 kkkcQ9WLgMNcoNXhLQYEpiderh1kA+TV7MPCOiDNx+Q/6DgjRaUUmLg8Hh/UPVQpST6Ax
+	 1LAADwG364NfGJFbztBTrXLE/RAXDweqb6d9CzSTvG7Cr3nfFkxyq2N6gr9buPmtC3h9x
+	 bebsGcpC6HBvZbFss/BdZcU1QKEaAY64Ie6GE6tHIApTWnZK73+majGmhxDy2fNfEcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678919;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=1U6dIY5QybDjlNTX4D2ll29S3HOu+mkpkjmB7iKRv1Q=;
-	b=MBhASrM8QxQeI4Pb40eVVR0NWeUugOsBMDDmccx87ZLEGKJaKjj9dYeiLsGG93jcEFPR
-	 zE+CyQZTa52t5I2w+vDkm9BwKnGITmTWA6NPDqJYDmKQwEuejrtKY/lxbtAeA1uRG+kvG
-	 tE5w/fpcfaDKGsPg6+dnVLwGqNm2ZpGBytDbXeX+TnanBFE0uFF1UI5nzvs6vmtOhTEQv
-	 xCygeeQTKoKsdvCC8gsL39v6UvdPx9I5QGlTpzqwBC2YwOgm8YzttT7w1GRB2Ky2zteK4
-	 dGJ3SbAYlJqxLFIK/AwUOttlO54fx9ACS8EyOqOZHc2cgzrHgvsq0vzwVczj3LmVWVg==
+	bh=k8mDVdr7lx43ru9hEoQSk7HNQc6qiFg4qHhG4lO6vbg=;
+	b=v8SDmyGyPHwznpvQFP6YDg2bGPe75V8Lo7up4tN6Y9PGAwtnsuJsWi9Izk/yOWRWcuB3
+	 m9aX+1u7UddbEB/3oPFOmZTO7jvjmriXi0KIcVS1NMURKHXIvvDvhskZ9qNiZIUUZcn7r
+	 b4oTs7iryT9WIwK0NfRHZe0yfur12nLJ+6IRsPyOHyTZrZCxnvjcme7CbmUHPUuXIlBmd
+	 vwVN2Tfkuf5h76J7EtFhWTzPUu5YvggA/+N/Pn4l+fFy8bRJ/rhDr3hrSzBhvdv21FTT6
+	 h+/vh1lmqJEW37n5BBu8rfaH342DnTv1LSUTxg4/G1VZF5OAKxYaIvTctI0ODKk9PHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i5A4fvct;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IVfKO3Ap;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC365606A32D
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 21:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC365606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF92606A68A
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 21:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF92606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i5A4fvct
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-466d41a1d9aso3780109fac.0
-        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 13:28:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IVfKO3Ap
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cc89e86e4dso4814379b6e.2
+        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 13:28:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796678915; x=1797283715; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796678918; x=1797283718; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1U6dIY5QybDjlNTX4D2ll29S3HOu+mkpkjmB7iKRv1Q=;
-        b=i5A4fvctepcPq2zAkVTZxRbfg5MM1KlJ4LE10YcFrmbfT5ypmCkweH2UfD7lF6k/4i
-         OIWSdmS7eaCJbeAAJ6wb0BCLMRlGXAhneFaGwUk42RF88e72wYLv/otFOawamPUEzLux
-         fkUlu4ETjWwdwUKAr9C5smw21udPVi48fBrzHYn35Ag91y2Hfh+LSoBh7FOOIHqEsxsj
-         NSbAVnyj0pZLioF9HbYe20AAnaDo/yIszIs8vei//2rDYkAyuu/0w/cHjtVe8XFKz8Ma
-         uw+wEpaQ4jyAjlCiiOQn5OMuq+ryYIr095uM9KugVkIu2PSTEtY521Mgta581j+zeQYn
-         qovQ==
+        bh=k8mDVdr7lx43ru9hEoQSk7HNQc6qiFg4qHhG4lO6vbg=;
+        b=IVfKO3ApGG7aFc0VOBqjsxfbxUfUzk+3quY0q2fjhUnnxm7PmL1B6mOl7ud5yd2w16
+         QfhFlYcOC9RrH/67j6kAKGxVXy2liMBl2+Df8MfS2gmaDtXqHWk6Zjw4251NRMOVnrQs
+         y7dURHmNzoXOuXPzDvOn+gQQ1k2TQbAjIYEqmvfT3c1CsblTdoXEUBDs9vcNJpPvPd3W
+         Ea5BJ2GnQShwtAQ6+HrVjEchyzeRTRpvK5lEcB6fiS6uKEpyg/rzT2WAhJV6v8or2u+g
+         bM60xjARD1JEjpMaqRQrqRzTZZ/qstOXaqLZQhz4E1f5Vz1TRn7ctlpZv3LShZmM/q9b
+         r82w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678915; x=1797283715;
+        d=1e100.net; s=20260707; t=1796678918; x=1797283718;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1U6dIY5QybDjlNTX4D2ll29S3HOu+mkpkjmB7iKRv1Q=;
-        b=MUq22l8y7NXaZAsfj9vqqb9g4iPLNjBdg33J8DJCAYglNMbAcivmP9A8f1/AWRMBQE
-         lfCY11SBnV79rftagGoRMZEDrpm+2PIkRKLcbuO/9NGK7827ZUrXuKmH2SGCKPwSg1yR
-         q+s8EotCvu08pqr3CnAu/R0JXGgRhUcfAEYtkI64DziGwZZ783b6hg4QT1whp1//ncSl
-         fArWJqFenzYAieFWvxvIsh0SJXAzZCy2HAgpv36XHLYyhUzAONCns+qS+KtGf1xpwaij
-         ozpQWOVq63k0vkOK0xsHJwagz0QNLB5HxT/8Mev+oBPHBbf7wCx6WyhAYkYiuf7hqwVz
-         oxuw==
-X-Forwarded-Encrypted: i=1; AL+hErGJQhWjQIvXnAturwPBNcdFdgKFAd4yU0l6A8kw1PU67CMoNBvhzxKwhEXPRDetLJkrlk6O@lists.linux.dev
-X-Gm-Message-State: AB4q+uGdMjOiyrD0DN/Cwnm1Rzeajo4XY5THoqQvB3mUJ4PNimaunMoH
-	Jl217CrgQWfx8ODqJul0BqZ4yx7edon5EUImkYG3RpDRZBZ/aRjwbhfKAZzcb5WCRYSlmv1//Ds
-	WgrV0YeDWdQ==
-X-Received: from oarc22-n2.prod.google.com ([2002:a05:6871:596:20b0:4a6:f641:b2fd])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:4192:b0:4ad:8124:9234
- with SMTP id 586e51a60fabf-4e3d80b4ff5mr9259173fac.52.1796678914223; Mon, 07
- Dec 2026 13:28:34 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:28:10 -0800
+        bh=k8mDVdr7lx43ru9hEoQSk7HNQc6qiFg4qHhG4lO6vbg=;
+        b=u65Kr7Z2gZS7knHZR6jLLqmZ80itUjsUXxaKyl+T0jSwnQ2tvEuunvsLoWxVXZE0mt
+         ja8SfrfkNBxFZUcGwj2gGkbfyv3FMYNbziMCQ08hjvE3heuiybu9cm0+aKAK0pImdsWl
+         vNvFOLYw6RirGut4l3dvRmwPKugBNJTQkuekNhL2JWVsTY+0krE+qqfYMidrG7sQCn1Y
+         SCQ6XzpNs5pVT4Q9llb4l9o8l8E3eiT6kOPgpi1293rgOO6V2m6H0kZQBbMpd394I8Pw
+         NuhwekBqSBNSyRXsVBKGO5VbO4VprT2UT/NYH95cLAsiu/nXlFzydUST66NAtunOHkPc
+         6ljQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWarsywCZMA5+ONEQfNx3ae/TzIwqFnNpspz+qOuaAgR50AhMAb8fZY6e9vmtlXOBUz85k@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Psd/Rs8TzsXi1QKpHF2CNeftWJbQY9rkiQGITYSHZbGBGM9Jc
+	899TpqrxYH7rHf5dAMGMLjh7l8JqilnQrPMPoqJLHWEFfNb1dv5Fo6SpeVtwQ2ihA++FfSrMd4R
+	Exrg/kxYiVw==
+X-Received: from oigv2-n1.prod.google.com ([2002:a05:6809:6c2:10b0:4f4:549a:d85d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1986:b0:572:72d4:9ac9
+ with SMTP id 5614622812f47-57f207be25cmr10369808b6e.27.1796678917695; Mon, 07
+ Dec 2026 13:28:37 -0800 (PST)
+Date: Mon,  7 Dec 2026 13:28:11 -0800
 In-Reply-To: <20261207212817.1541814-1-irogers@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207212817.1541814-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207212817.1541814-4-irogers@google.com>
-Subject: [RFC PATCH 3/9] tools headers: Add linux/unwind_dwarf_cfi.h copy from
- the kernel sources
+Message-ID: <20261207212817.1541814-5-irogers@google.com>
+Subject: [RFC PATCH 4/9] tools include: Add linux/uaccess.h stub for userspace tools
 From: Ian Rogers <irogers@google.com>
 To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
 	linux-perf-users@vger.kernel.org
@@ -97,195 +96,31 @@ Cc: peterz@infradead.org, jpoimboe@kernel.org, rostedt@goodmis.org,
 	dylanbhatch@google.com, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Copy include/linux/unwind_dwarf_cfi.h to
-tools/include/linux/unwind_dwarf_cfi.h for host unwinding verification
-tools under tools/, and add it to tools/perf/check-headers.sh.
+Add a minimal tools/include/linux/uaccess.h providing a no-op
+might_fault() stub so userspace tools under tools/ can compile shared
+kernel code that includes <linux/uaccess.h>.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/include/linux/unwind_dwarf_cfi.h | 160 +++++++++++++++++++++++++
- tools/perf/check-headers.sh            |   1 +
- 2 files changed, 161 insertions(+)
- create mode 100644 tools/include/linux/unwind_dwarf_cfi.h
+ tools/include/linux/uaccess.h | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+ create mode 100644 tools/include/linux/uaccess.h
 
-diff --git a/tools/include/linux/unwind_dwarf_cfi.h b/tools/include/linux/unwind_dwarf_cfi.h
+diff --git a/tools/include/linux/uaccess.h b/tools/include/linux/uaccess.h
 new file mode 100644
-index 000000000000..1572c4bd34dd
+index 000000000000..5a9e6bf4cfb5
 --- /dev/null
-+++ b/tools/include/linux/unwind_dwarf_cfi.h
-@@ -0,0 +1,160 @@
++++ b/tools/include/linux/uaccess.h
+@@ -0,0 +1,9 @@
 +/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+#ifndef _LINUX_UNWIND_DWARF_CFI_H
-+#define _LINUX_UNWIND_DWARF_CFI_H
++#ifndef _TOOLS_INCLUDE_LINUX_UACCESS_H
++#define _TOOLS_INCLUDE_LINUX_UACCESS_H
 +
-+#include <linux/types.h>
++#ifndef might_fault
++#define might_fault() do { } while (0)
++#endif
 +
-+/*
-+ * Minimal DWARF Call Frame Information (CFI) unwinder subset.
-+ *
-+ * Evaluates a strictly bounded, non-Turing-complete subset of .eh_frame and
-+ * .eh_frame_hdr tables matching SFrame's stack-unwinding state model (plus
-+ * fixed-pattern DRAP stack-realignment and signal-frame expressions):
-+ *  - Advances PC monotonically through a single FDE (no backward jumps)
-+ *  - Tracks CFA = (SP | FP | scratch) + cfa_off or *(FP/SP + cfa_off)
-+ *  - Tracks stack save offsets, CFA-relative SP value offsets, and register
-+ *    moves for SP, FP, and RA (ignoring callee-saved GPR spills)
-+ *  - Rejects general DWARF expressions and DW_EH_PE_indirect FDE/table pointer
-+ *    encodings (skipping CIE personality and LSDA fields without dereferencing).
-+ */
-+
-+/* Hard safety bounds enforced on CIE/FDE lengths, offsets, and state stack */
-+#define DWARF_CFI_MAX_CIE_LEN		128U
-+#define DWARF_CFI_MAX_FDE_LEN		4096U
-+#define DWARF_CFI_MAX_CIE_DELTA		(64U * 1024U * 1024U)
-+#define DWARF_CFI_MAX_FDE_COUNT		(4U * 1024U * 1024U)
-+#define DWARF_CFI_MAX_STATE_STACK	4U
-+
-+/**
-+ * enum dwarf_cfi_cfa_rule - Addressing mode for computing the CFA
-+ * @DWARF_CFI_CFA_UNDEFINED: CFA rule has not been established yet.
-+ * @DWARF_CFI_CFA_SP: CFA = stack pointer + cfa_off.
-+ * @DWARF_CFI_CFA_FP: CFA = frame pointer + cfa_off.
-+ * @DWARF_CFI_CFA_FP_INDIRECT: DRAP stack realignment: CFA = *(FP + cfa_off).
-+ * @DWARF_CFI_CFA_SP_INDIRECT: Signal trampoline frame: CFA = *(SP + cfa_off).
-+ * @DWARF_CFI_CFA_REGISTER: Transient prologue/epilogue scratch register:
-+ *                          CFA = reg(cfa_reg) + cfa_off.
-+ */
-+enum dwarf_cfi_cfa_rule {
-+	DWARF_CFI_CFA_UNDEFINED = 0,
-+	DWARF_CFI_CFA_SP,
-+	DWARF_CFI_CFA_FP,
-+	DWARF_CFI_CFA_FP_INDIRECT,
-+	DWARF_CFI_CFA_SP_INDIRECT,
-+	DWARF_CFI_CFA_REGISTER,
-+};
-+
-+/**
-+ * enum dwarf_cfi_rule - Recovery rule for caller's SP, FP, or return address
-+ * @DWARF_CFI_RULE_SAME: Register retains its value from the current frame
-+ *                       (or defaults to CFA for SP).
-+ * @DWARF_CFI_RULE_OFFSET: Saved on the stack at *(CFA + off).
-+ * @DWARF_CFI_RULE_FP_OFFSET: Saved relative to FP at *(FP + off) (DRAP frame).
-+ * @DWARF_CFI_RULE_SP_OFFSET: Saved relative to SP at *(SP + off) (sigframe).
-+ * @DWARF_CFI_RULE_VAL_OFFSET: Value is CFA + off; only used for SP.
-+ * @DWARF_CFI_RULE_REGISTER: Saved in another register (DW_CFA_register).
-+ * @DWARF_CFI_RULE_UNDEFINED: Explicitly undefined (DW_CFA_undefined); marks
-+ *                            the bottom of a stack (e.g. _start or clone).
-+ */
-+enum dwarf_cfi_rule {
-+	DWARF_CFI_RULE_SAME = 0,
-+	DWARF_CFI_RULE_OFFSET,
-+	DWARF_CFI_RULE_FP_OFFSET,
-+	DWARF_CFI_RULE_SP_OFFSET,
-+	DWARF_CFI_RULE_VAL_OFFSET,
-+	DWARF_CFI_RULE_REGISTER,
-+	DWARF_CFI_RULE_UNDEFINED,
-+};
-+
-+/**
-+ * struct dwarf_cfi_arch - Architecture DWARF register numbers and word size
-+ * @sp_off: Initial SP offset from the CFA unless a CIE instruction says
-+ *          otherwise, caller SP = CFA + @sp_off.
-+ *          0 on most ABIs; -160 on s390, where CFA = caller SP + 160.
-+ * @ws: Target address/word size in bytes (4 or 8).
-+ * @sp_reg: DWARF register number for the stack pointer.
-+ * @fp_reg: DWARF register number for the frame pointer.
-+ * @ra_reg: Default DWARF return-address column number.
-+ */
-+struct dwarf_cfi_arch {
-+	s32 sp_off;
-+	u8 ws;
-+	u8 sp_reg;
-+	u8 fp_reg;
-+	u8 ra_reg;
-+};
-+
-+/**
-+ * struct dwarf_cfi_row - Evaluated Minimal DWARF unwind state at a target PC
-+ * @cfa_off: Byte offset added to the CFA base register.
-+ * @sp_off: Byte offset used to recover SP when @sp_rule is an offset rule.
-+ * @fp_off: Byte offset used to load the saved FP when @fp_rule is an offset.
-+ * @ra_off: Byte offset used to load the saved RA when @ra_rule is an offset.
-+ * @cfa_rule: CFA computation mode (&enum dwarf_cfi_cfa_rule).
-+ * @cfa_reg: DWARF register number when @cfa_rule is %DWARF_CFI_CFA_REGISTER.
-+ * @sp_rule: Recovery rule for the stack pointer (&enum dwarf_cfi_rule;
-+ *           %DWARF_CFI_RULE_SAME indicates caller SP equals CFA).
-+ * @sp_reg: DWARF register number holding saved SP when @sp_rule is
-+ *          %DWARF_CFI_RULE_REGISTER.
-+ * @fp_rule: Recovery rule for the frame pointer (&enum dwarf_cfi_rule).
-+ * @fp_reg: DWARF register number holding saved FP when @fp_rule is
-+ *          %DWARF_CFI_RULE_REGISTER.
-+ * @ra_rule: Recovery rule for the return address (&enum dwarf_cfi_rule).
-+ * @ra_reg: DWARF register number holding saved RA when @ra_rule is
-+ *          %DWARF_CFI_RULE_REGISTER.
-+ * @signal: True if the CIE carries the 'S' signal/interrupt frame augmentation,
-+ *          indicating that the saved PC points directly to the interrupted
-+ *          instruction rather than after a call instruction.
-+ * @ra_signed: True on AArch64 when DW_CFA_AARCH64_negate_ra_state indicates
-+ *             that the saved return address carries a PAC signature.
-+ */
-+struct dwarf_cfi_row {
-+	s32 cfa_off;
-+	s32 sp_off;
-+	s32 fp_off;
-+	s32 ra_off;
-+	u8 cfa_rule;
-+	u8 cfa_reg;
-+	u8 sp_rule;
-+	u8 sp_reg;
-+	u8 fp_rule;
-+	u8 fp_reg;
-+	u8 ra_rule;
-+	u8 ra_reg;
-+	bool signal;
-+	bool ra_signed;
-+};
-+
-+/**
-+ * struct eh_frame_hdr_entry - Binary-search index entry for an FDE
-+ * @start_off: Signed 32-bit offset from the table base (or entry field) to the
-+ *             FDE's initial PC location.
-+ * @fde_off: Signed 32-bit offset from the table base (or entry field) to the
-+ *           start of the FDE record in .eh_frame.
-+ */
-+struct eh_frame_hdr_entry {
-+	s32 start_off;
-+	s32 fde_off;
-+};
-+
-+#ifdef CONFIG_UNWIND_DWARF_CFI
-+
-+int dwarf_cfi_eval_fde_kmem(const u8 *fde, const u8 *eh_start,
-+			    const u8 *eh_end, unsigned long pc,
-+			    const struct dwarf_cfi_arch *arch,
-+			    struct dwarf_cfi_row *out_row);
-+
-+int dwarf_cfi_unwind_eh_frame_hdr(const u8 *hdr, size_t hdr_size,
-+				  const u8 *eh_start, const u8 *eh_end,
-+				  unsigned long pc,
-+				  const struct dwarf_cfi_arch *arch,
-+				  struct dwarf_cfi_row *out_row);
-+
-+int dwarf_cfi_unwind_user_eh_frame_hdr(unsigned long hdr_uaddr,
-+				       size_t hdr_size, unsigned long pc,
-+				       const struct dwarf_cfi_arch *arch,
-+				       struct dwarf_cfi_row *out_row);
-+
-+#endif /* CONFIG_UNWIND_DWARF_CFI */
-+
-+#endif /* _LINUX_UNWIND_DWARF_CFI_H */
-diff --git a/tools/perf/check-headers.sh b/tools/perf/check-headers.sh
-index 3e684c851a86..1b1bd04a6690 100755
---- a/tools/perf/check-headers.sh
-+++ b/tools/perf/check-headers.sh
-@@ -30,6 +30,7 @@ declare -a FILES=(
-   "include/linux/hash.h"
-   "include/linux/kmsan-checks.h"
-   "include/linux/list-sort.h"
-+  "include/linux/unwind_dwarf_cfi.h"
-   "include/uapi/linux/hw_breakpoint.h"
-   "arch/x86/include/asm/cpufeatures.h"
-   "arch/x86/include/asm/inat_types.h"
++#endif /* _TOOLS_INCLUDE_LINUX_UACCESS_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
