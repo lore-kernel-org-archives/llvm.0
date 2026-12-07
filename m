@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657993;
-	b=qyZ9WsWom6S+WzDkhh2Qr/Y+ZSikx2SVdEDgI+D+zh3E5JXIu5c82xvhInrJK9n6m2+1
-	 MVS+5vq8vsRkN4pp4XPoIAGiYKdZpQzO8sPwM2La2T/Ojzfq301zqt1Y0eCA9KIQx8FrL
-	 z7aK+b58oBoHVUluOc5a7kVjnMEgInhjf56rkBDPaMdK8OMDEQUDZ8PJX+B1/wrHJeqjT
-	 VWY3M79Rk2+objLsnIAmIZgF0JfWO19yQnC9jKdVt4AsU6Is8wA15kQPR2eOQJ1Hrujme
-	 5ua288KWaTthzYgCwKwDZSgJTj+3i/tv1h4GazdgTHtUPl93vJq6X0rOK24WI1Jff0A==
+	t=1796658561;
+	b=XDQvaXI+1qy33da87t2cGrxjCWPdYrmAOMvUknrpZYRxKLJsjWHBhR+XVc6pK9S8w1lc
+	 UzYeeZaxl0I3Cbwss44Ym/b9TLmOgSP47GyuoFrErHC1QAecDXHN+YvCvQMDraEaLQHg0
+	 RwAnA+cP3AgiUwss6q52UhIGrsBE/GA5HNIcmU08yKvXymAilJqRRx054ovwcj8BmhyH5
+	 XnPmDMthWOGWzJS/7gCJIPqgWVHp/ivcJ+lieMyFBHZ/bquwR14rqaXDIj57eYRdd6CuK
+	 Fc4IpwDrWpCqG6w/y36p6EwWZJUlz7g1a6uh5pghwX+KnmbLzW2tJrjOUbmMkQdabBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657993;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
-	b=zUdfKZD/1RWutiWFzHDrmQw1hXZ/XfxUy+ixkicP6cWcpdGAGYGJ/hBbK5JbG3hZ+RMW
-	 WajzzB9hBWBZh7Vrsf1EvFL1QNl8c2u2b60P9R3jPAu2eKK58bzTRzWfMLo5QSAatvAda
-	 CIx+VFtLlG2E1muQdCLnaPx9tY5BuFE8cnCfn+DykHQduoOAFxTLxRAGNx4Uun/02e2Li
-	 gHQE5EQdNu+7mY73b1v7u/yUp65HBpScpcvDSHV5qG5w4K9xVvv4pP/h8ydFZbTAHGZwB
-	 NRGe5esZwP7K8ssvdpTNYF+4XGE269iSaF0FdQFRttCb9PYKGyatUGYtzVJ1PQjBE/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658561;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
+	b=vNubOu+tQxhh6fwD1TXe6vyqqGIw4D19ihzoyCr6SXjN79Jx9l3852VKSiduZytI4Nf1
+	 Vf67OdNocNrM4JeJ/ppKjoERgeLVe+XrYbdl6lzj71QGw+8Yp4TCNdyiVX0+CkCBX2zbn
+	 890UlArhtyEsXIIPbz9RXOf4fVqaqXDbFdZ2Gm8YuAQqvxPjg+fIJv+uVsZAyQcsKzXXc
+	 HXkP6MNSrQnEnVFDLKyzIzrWEQyuOAvcZTkEl35pHlby2ynnNWUHwbvi+VfCVp5xMWZuW
+	 v5UK2I4ZaJFEPtUp6LMERetLkwLacNasj+rvGVHBc9nc5gMPbMYoydzRc339KSwuazg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2AA606A33E;
-	Mon,  7 Dec 2026 15:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2AA606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443F7606A324;
+	Mon,  7 Dec 2026 15:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796657991; x=1828193991;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
-  b=hKI7JRoLTKmT4j+PjIkZh3W8ONA/3XKBPl7C1mGOisRg2UXHCjYwz8lv
-   vqsUrLqvM0l8FfdUj0H+zmSK9ducWcNSNZ6/Jdt4dLkiwKliRLde8eWAC
-   v8QTUm783PbBbK8IbA5y6dA3dYC6UNV3q9YkNafl0Dk+7x8oqvhiIt+2R
-   htVBcwOnJCjsJNV6Qzy7svmY85wDGSTWohownkGogMwfV8nK7FzS/V/KV
-   sg/yT+Wx7K+E6jQ8SVUD8isIYddkyRflEUdE3uCiVeveinzw0wOVQWDHu
-   YEk/xsyztqsgbdEkjUGQaw8YYH9GNhg+baPFhWDf13b9WvFK9tupYpx+K
-   Q==;
-X-CSE-ConnectionGUID: Nk23dCS7SXaXzfLX8VHZOw==
-X-CSE-MsgGUID: JJXA+tHrS46Cw5KAH54KDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576617"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5576617"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:39:50 -0800
-X-CSE-ConnectionGUID: JD+vCHAHRsetfsWGDv06NQ==
-X-CSE-MsgGUID: 4ZaOJOvZQx2y4kO6FeM0vA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14587138"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 07:39:43 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaaoV-00000001puc-1Ft9;
-	Mon, 07 Dec 2026 15:39:39 +0000
-Date: Mon, 7 Dec 2026 23:39:37 +0800
-From: kernel test robot <lkp@intel.com>
-To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>, Peter Xu <peterx@redhat.com>
-Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-Message-ID: <20261207232920.VE8AQ6qm-lkp@intel.com>
-References: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC201F00A13;
+	Mon,  7 Dec 2026 15:49:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658560;
+	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=j0wFwKXSlBSA9aqmW6789X6bOOeoSXJWOAWXHSR5NXM2alKND6ukVWK5BNxafVZ1K
+	 6vpbZgHOtk/uZKlxrsBxgOMYV2qTY9QeZEQ5T/o7ofhCAKisDHu0nhnC+zOZrW8RjU
+	 sm0Phl1e6eByc3/LLH+UEaAEz+CANJtF3VGbpzTPVkZI6UXGuRZ8lsTO4dbESzX70I
+	 qQBFDW9i0o+YWIbm0StYmIIjhkc2oDlhNL7e/IvcNW4jffPBEWEKGlXFlWnLJ0SXqp
+	 kLCFuetwL+Ow/fkd25/lj6aB9oCBeQxyU1tn9X7Ey9MsizMK4cY3SGIWQKeTfPl8pz
+	 vGFG52+yzWXSg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 38324198003A;
+	Mon,  7 Dec 2026 10:49:17 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:49:17 -0500
+X-ME-Sender: <xms:eNUWayN5vikp4PugrdYy6IrSHhf1t9WUfXVXupdHi_PvMcnI2NVi_g>
+    <xme:eNUWa6Y7dJpk1wlGf6Ic4iQyLJUI3rvxtWbkiD2zu_h8aMPE4NFVXvpvPumgOWvH3
+    _RZcdjNrJ-vX11M2X5skJ6EJheo6gxBehns4X5bG8b_QLWiyOQ6VvTg>
+X-ME-Proxy-Cause: dmFkZTE2a6DqUWkz6+OA/JI10iMeSMO+NgwmbEHxz2Qjp0RnV6pCMZFmF3dHCf43KZbS3T
+    SKjswWa0qmNtEIfcy1icDphMFoTxXM7LIxTY4jibAKUym2dSuRaxJE33NeRJYQIJj/XaZd
+    BurbvTd7V3JbGIkSUslvhyp6wb2Ev9r/Djv80c8ctQooL+lWQO7BaAEBrShEGDNtUtM9LZ
+    GzTEBUUa+lmGzb102DZZS0fPw2UQF6XgwBWvjQk6gAgWwoUrBICN5Ni9Ku1XOUYIEfvfNq
+    l4huhryNZjbpnxLA7OVJ90h4xsPu0RLqn5j8Wg/2+Mq4TSjmSqQHQzjpG71ZZJA6apq8ny
+    yYRGeegGoQZHI4CgFnKjmiqaqbGpTqPfLU1gGwg3GNI3+DIeWWPypAfO0gD7XpZTbEVxo7
+    rUK+7HCbEAAdUL8GB9d3XR1ALdTSc4NqPQfpiHMYhh+Ls/uvyAbag7WOiMST6ralGrCLc5
+    P/LCAsDoa5LwiVqPWeTG9Nf9J1zM19oOANoSZQimspWASKJ1SQ8wULtUHph3iKQdFBILAP
+    bQOHuZU6q4U515FHbaFoCc7xq0hYTzLqckUK/VJgEDzYLWTQFqkHG/TN8IKKGbc/CpqY4M
+    Mxvl6l1WO1ZDx0nLbldo6PK+F5EiRSE9jTsS35hcT//u6yLWShnJ4oCUSpHQ
+X-ME-Proxy: <xmx:fdUWa5Ffalj59k0MNL6hiyd7yIhCGMLLSownUZ9gVVoMRnbbaraDJg>
+    <xmx:fdUWa5KIC97MsfZMKvqB_DnTol34E1oK20gcH0TprAaUzgn5SJEWjg>
+    <xmx:fdUWa5YeXDzdX2U__EW8Be1uIjnco5B2wfgsHzRmcdxHIcKN2qC5ag>
+    <xmx:fdUWa-qB48a2lVINhb6mhPxu6-uCnL6pZY95XxJtaOiJdRRIdRTiGA>
+    <xmx:fdUWa5EN3qi0zniclRwIqMuEmoUX8JYQ6r7M15wIkbJo6YOTYqPa-Q6D>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E1EAAF80093; Mon,  7 Dec 2026 10:49:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -104,73 +77,52 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+Date: Mon, 07 Dec 2026 16:48:52 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Jason Gunthorpe" <jgg@nvidia.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Jonathan Corbet" <corbet@lwn.net>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Justin Stitt" <justinstitt@google.com>,
+ linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+ linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+ llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
+ "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
+ "Leif Lindholm" <leif.lindholm@oss.qualcomm.com>
+Cc: "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>,
+ linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+ =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
+ "Ross Philipson" <ross.philipson@gmail.com>
+Message-Id: <e1175843-d73d-4fc5-9b13-42008cbefa22@app.fastmail.com>
+In-Reply-To: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+References: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can be used
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Nam,
+Hi Jason,
 
-kernel test robot noticed the following build errors:
+(cc Leif)
 
-[auto build test ERROR on tip/x86/mm]
-[also build test ERROR on mm-core/for-next vgupta-arc/for-curr arm64/for-next/core deller-parisc/for-next powerpc/next powerpc/fixes s390/features jcmvbkbc-xtensa/xtensa-for-next linus/master geert-m68k/for-next geert-m68k/for-linus v7.4-rc6 next-20261204]
-[cannot apply to vgupta-arc/for-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On Fri, 20 Nov 2026, at 18:52, Jason Gunthorpe wrote:
+> DRTM is defined over SMCs, but if the stub blindly issues an SMC the
+> machine might crash. To do this safely and automatically, the stub has to
+> extract the ACPI_FADT_PSCI_COMPLIANT (without HVC) from the ACPI table,
+> then check with PSCI if SMCC 1.1 is supported
+>
+> Implement a really basic ACPI walk down to the FACP and pull it out.  Be
+> strict about parsing the ACPI. Put it in the drtm file for now as it is
+> the only expected user.
+>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Nam-Cao/mm-Generalize-PERF_COUNT_SW_PAGE_FAULTS/20261207-110059
-base:   tip/x86/mm
-patch link:    https://lore.kernel.org/r/0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao%40linutronix.de
-patch subject: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/reproduce)
+This is fine as proof of concept code, but not for production.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@intel.com/
+We shouldn't have to parse ACPI tables to find out something that the firmware
+should be able to tell us directly. If no protocol exists today that can help
+here, we should define it and make it mandatory for systems that support DRTM.
 
-All error/warnings (new ones prefixed by >>):
-
->> arch/arm/mm/fault.c:124:46: error: call to undeclared function 'str_write_read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-         |                                                            ^
->> arch/arm/mm/fault.c:124:32: warning: pointer/integer type mismatch in conditional expression ('char *' and 'int') [-Wconditional-type-mismatch]
-     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-         |                                              ^ ~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/printk.h:534:35: note: expanded from macro 'pr_alert'
-     534 |         printk(KERN_ALERT pr_fmt(fmt), ##__VA_ARGS__)
-         |                                          ^~~~~~~~~~~
-   include/linux/printk.h:511:60: note: expanded from macro 'printk'
-     511 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
-         |                                                            ^~~~~~~~~~~
-   include/linux/printk.h:483:19: note: expanded from macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                                 ^~~~~~~~~~~
-   1 warning and 1 error generated.
-
-
-vim +/str_write_read +124 arch/arm/mm/fault.c
-
-3c341b217414d1 Wang Kefeng       2021-12-03  116  
-2e707106fac7f8 Wang Kefeng       2021-09-22  117  static void die_kernel_fault(const char *msg, struct mm_struct *mm,
-2e707106fac7f8 Wang Kefeng       2021-09-22  118  			     unsigned long addr, unsigned int fsr,
-2e707106fac7f8 Wang Kefeng       2021-09-22  119  			     struct pt_regs *regs)
-2e707106fac7f8 Wang Kefeng       2021-09-22  120  {
-2e707106fac7f8 Wang Kefeng       2021-09-22  121  	bust_spinlocks(1);
-2e707106fac7f8 Wang Kefeng       2021-09-22  122  	pr_alert("8<--- cut here ---\n");
-b40b84b120f5cb Wang Kefeng       2022-10-11  123  	pr_alert("Unable to handle kernel %s at virtual address %08lx when %s\n",
-fb0e5f266ebc86 Kuninori Morimoto 2025-08-07 @124  		 msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-2e707106fac7f8 Wang Kefeng       2021-09-22  125  
-2e707106fac7f8 Wang Kefeng       2021-09-22  126  	show_pte(KERN_ALERT, mm, addr);
-2e707106fac7f8 Wang Kefeng       2021-09-22  127  	die("Oops", regs, fsr);
-2e707106fac7f8 Wang Kefeng       2021-09-22  128  	bust_spinlocks(0);
-0e25498f8cd43c Eric W. Biederman 2021-06-28  129  	make_task_dead(SIGKILL);
-2e707106fac7f8 Wang Kefeng       2021-09-22  130  }
-2e707106fac7f8 Wang Kefeng       2021-09-22  131  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
