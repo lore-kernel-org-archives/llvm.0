@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611080;
-	b=rjk0UWXoBkAuzQURdLTJus7F25wA8L0sOHXtVqNpoRlPldIrJiQFIFXTQfJxVLpk7+62
-	 YMyXHTX9Q2dfa+q+F61a/p8GDmByLccI7QkakbGK7gEnzcgbEyuaZTnNNsD/dorzvmYZe
-	 LtEIKIDG0t50Rea24kMBLHwMYhaC+mdyEVRB30dECkeB7rtMjHK8OdPBVz8Fey9NEsnzI
-	 XKVqUDgV8YPJfOHIITPvygxbVXir6SO+Z0K4YZ7hRnMqa6w52havyTO165aUDaJWj8RAH
-	 CYJoCg494GO2MreIlt+xBMBU/B1bsGQjMdbdfNKKA9XQ6xWvH6UgLmgwbW6ny0um0gw==
+	t=1796611095;
+	b=0NxOnr0CaqxUxaRLhyu/L2uNzxA5GrPog8/vZGzoiEu80ezzkl6fxr5RPYDFaAIacABM
+	 mSBzVQu/7quPnD1V+Y/tQPrFv0JqvdvhxC84fxOkJozNUgxfnYJBOgkI66QAM0xGadXzr
+	 hLEn4l/yuYTeJx50yg09fIOeZpEtOE0RO4kx/OvG67c01fWywc35G69iFoyei7vUa9804
+	 BjH1MTTeCJOR071akF+vmrIJUpA7rYGlghh8Q0h+dabBSFKVFCj7OqqfaF6IeUXnz2i82
+	 kDd618UaDVdYp7XPJA4C0h4y8hV1ndX7qwUWsG9miaR2ts6L4vnDDNAGpGI048X2NOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f9ipNOFCeCY8lpJ9taZk7NVbHKTAw6+TdJMPxeadMKE=;
-	b=N5Dbt31mNlvefjzACn+wKIuH8ipN4ERogRCTdGiEstvmJoAfjWsuSKHgNVAp/cIomZHE
-	 9FiKl6/Zuc2iuD4LuhXGHsI3wraC4yeF0OxiDA7TA7/s/7F8wFkMVo2Mn1aHZXIa7jNDJ
-	 tr/SaKN54oJjJYyQTJdBGo6b0LifwAFWZEXCP2GyhRmw80y1XT+GKEpHKgD0RgKPdPUxn
-	 zkWCgpVKrTjmMUcXTYIGw40jS46Mq3mgi8eArHDrBDT39GAwHKlRE9WCGgY1nuglW7d4h
-	 Ap2tmpjMWhTjJCt/X2ssO1VTX1Y/BfZLzVpdgZLMdU3hxrqstqd/h/FIxZWy5BMA+Lg==
+	bh=/pgOceKe4hdGKna9ezGYz7lpa56ihrPV2EMnpjGLQe4=;
+	b=iuJuz6MyX4QV0oOHVx7ZcuMUZm559zAnKZ/rtl1VOV3NjBvhcMwK7GwuQ56at0vfb87r
+	 BiUCgC5i9hrdjktaX9+C2kOsRdl9vVr94yXbKZs1jxA6YbJ1dGQGx+JTe//6CDI6hfkK5
+	 1Tducx/6f9YADsI8MHWxP6d2qsxUV6GMi55cVgDitm70RBENX5rzXxm2J4GQYukJR/7Vv
+	 XBXFHcwe8RYcnclfktZhNuHM2pKH3X9nHnDhpPvmUymUV8wZWzom9DuaKQkpttzpdy5Cc
+	 ATYWzvaf80gr6TYE4Dfa80Fd2y8sH2QRVqHVlm3gyXgXLj+EN4zLi6/7EBOmzF9f0uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=QlBeukcX;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HVNtReA1;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB83F606A324
-	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 02:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB83F606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D442606A324
+	for <llvm@lists.linux.dev>; Mon,  7 Dec 2026 02:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D442606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=QlBeukcX
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so4064156eec.1
-        for <llvm@lists.linux.dev>; Sun, 06 Dec 2026 18:37:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HVNtReA1
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3874cf7625cso3565539eec.0
+        for <llvm@lists.linux.dev>; Sun, 06 Dec 2026 18:38:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796611079; x=1797215879; darn=lists.linux.dev;
+        d=bytedance.com; s=google; t=1796611095; x=1797215895; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=f9ipNOFCeCY8lpJ9taZk7NVbHKTAw6+TdJMPxeadMKE=;
-        b=QlBeukcXpmfGpojsoq+f5avjapbymDTAPalMpyyoB7mBQwW18b13Q7CHuZ2T3qchZk
-         zFSFKJvez8Q48vHrSoSGwvcT8k9yXRQJe0KvRtlMtJLYXAHdWLVgHAbnrdqdiP6g2a6/
-         QJ+68xVe3FiLEVp81rjtTXYVF8j3AvTuOcZIzcul3d/rGPguQkbG1Tn7JS2K26Z4unvR
-         ftUdNfWN4wjONnEFKqYcE1yZZNovnErZLwXYWQb05I6NHfPeUVDtUrAeATftYQ6GgTOL
-         CxvYQPMtr8PjEuhMtaL67cSQbpeBihgOly2C7WdNJb32msmFxjwMQ1w9WJrbArRjS/OM
-         A/BA==
+        bh=/pgOceKe4hdGKna9ezGYz7lpa56ihrPV2EMnpjGLQe4=;
+        b=HVNtReA1pAbdmkF6/olT3Q9CAo0AD/kmfPhxF840sD3oN0PFYTDHXf+B1By+20Iymn
+         vBTYeIvm7uaPaKz5EEhuVVYyJ7f4uH/isrLxjUpC54mpCUL+gYt2nU4uOrn9SrPEt8kw
+         V7LO5WXrNaw8HvtGanKccHODPTIaLi8MQsDalcLtDLbesekOqU/A5ZND905iqmiPtfJ7
+         sYY60NP4OMzMc+uySwHUhZ/gg57OSgOFTrX4AkID+xsmN3drDZ9PQZYsTrWy44evbGIH
+         fn7ppzxZ2o6GqC2MRg0tVGRMyEfWKbXABp77D54Kw/Rv3zUc9geMLqgjZPiy6cK4OCrd
+         TbVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611079; x=1797215879;
+        d=1e100.net; s=20260707; t=1796611095; x=1797215895;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=f9ipNOFCeCY8lpJ9taZk7NVbHKTAw6+TdJMPxeadMKE=;
-        b=2VzG8Md3GmNu09y0a8WSElOZe3FuB4APW5l8ZDiVtEBbYQ3Iqn4mkQ4RXgaCWS7WO+
-         yCWnY1tw5Vb+5itIpOCPgb+exE5fXmTWnSN7L5vosMfa6UHJiByQtp5D87en6OlvkPC7
-         5ts9rDNOjtIStTmVXKEGWlV9ydJw92hqxJbgu4+7cx9kts3rSDNnQQhcQoFiyBjyFlew
-         VMxYeNmo8v0iefasY08Eg5dx9QUN0Y0JtOJOTtGh+MRUacJsMWw1KpF7nBPH13/+f0PB
-         Z+rmbS03GKyId8Dmv2xrR9jlTD2dN+JzaVJx3TqW4BY7pxyBNE4L1ovzEiyd9KfY/4Ar
-         yKNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHy/T+dgoDLVfLldHUVwZnAV8e9WEEQk5ada+3If2zDWf+gWrlao2covYPFEPYzt2wSDpNM@lists.linux.dev
-X-Gm-Message-State: AB4q+uFc/aJpTwV6hvRiCl2KZfzwe+1OwrPdxJXhTAoYhk+CA3NnTslO
-	RDjezgLbrBnpa4pLoP/YtA7A+N+bzxSPNrm/bkBDFUWc/HLJrDlXFg0WcJ8ugWtTQiw=
-X-Gm-Gg: AZFdTZf1VwFbJcw09V6kRzXiqjvQiQe13CGktAcOpITy+N6OsKipK/5z6r8Cx34GhBV
-	Yh4TQ8LH+0Y6BBIflmXMXekjOodmeyxv8dz/bw3F02CAFUwE+62wueL2jbbosXVtoTi/LFJTcLz
-	GbzvplqVtUhoVnoXLz0Aari3C388/+omYKaBWWPx8PR8ljAbfsgI4uH3N2y3pPB4aQqp8BJGryV
-	/DSxW6mhceaOTixEvXZ+kChG7eTVTurIIaANmahcodykgPdIUTMYKNjVU+tSJNqrawnkZJcQ6xW
-	40jxNCoQnf8poJGkgb8ExK+EzClmPEEjDSqiTcbxdBw8S+dD7t5w1ns2wrM10HGmJ+VxNpPVo2t
-	4bIuXoEfm3AtOJK8RnRS8xclbPA44U968N1rp3Rd8Wob9oOHgfOdQMGNNYVvUfTOpfLx9PEVK/v
-	21MVOQeAK+4nsAFF0akkHNiZMzqvBW3AYuOSeL0Gip4dUMd/LtblxH3h8msReAIUaD7kLUfhEvL
-	N10VEBvebXzGTSD5+iz1j0ZQajx1omR69QsCubh0o8tuDaXJfz/dq0OlOcI73ygnBqDDG4OVRXs
-	uDfnaZXip9BL1WUK6LZNfe1U+PeeKNWG7Wi82bRO7kd8KdfJiKRCR3CqIz7OS9Eam1D4KrLu6wQ
-	WRRDR0RtqHONTMw==
-X-Received: by 2002:a05:693c:65cf:b0:36d:4560:dd38 with SMTP id 5a478bee46e88-3875220da8fmr8863750eec.37.1796611078787;
-        Sun, 06 Dec 2026 18:37:58 -0800 (PST)
+        bh=/pgOceKe4hdGKna9ezGYz7lpa56ihrPV2EMnpjGLQe4=;
+        b=SNLx1VksW8F89LWk41XsT6gRyu3UXga8tg7kZPzaAQunapUGIevRFJlnKqwCEEISI1
+         0EC32QFoEAB/vV5BVSLWZHAuKIs6JIGm6A7wVTZZab8rUqfplQH2OMIbZjJkH2pDjLgx
+         iX5I+6zG+QN/6EZwjB+/m3ef3JtrqPY6sCbGdN3U2iMG9yeYRXpNLgA9mit5IxyHPm0b
+         E1evKxZrOVF1L9RQtcCXcn/n51HR2MgbWYZfuUP073vmzmYUtTykhm9l0jLZ3nwmo6GU
+         1HrRO34UItzd1d5SFow3VUsnKIvg3USmTcw7ZYDdF/yq5J2spHMtydHclg5OyTdlCa1L
+         mtSA==
+X-Forwarded-Encrypted: i=1; AL+hErHFMbv2kVhhK0cyZgluzc08uagLD7MBNvMmy2nVUQF7zrSjn9ajbVG3v6uiWJovCNAkQpD4@lists.linux.dev
+X-Gm-Message-State: AB4q+uF3M/dnw8PLNdurtgcZmV5WxaKW6FU0+E8vOo1+Xb0ZXa1ySZgG
+	+pDrcBW8WcVHFybib163LfSxio5RVdur07+xsx2tVxNxPDZQJ/T0u1usqwq8xs6utRQ=
+X-Gm-Gg: AZFdTZf2Y9fEiW/IBJCajwUcXftrFA7jspWOq/d0VFMewxONwMWSstKBs6DpmQpSEK+
+	HK4lGGFOrVd1OZpI/BUxBW0IMH4UufrS10QOX+eykRIkEYPtxGbqIOPTCwl2cAkGiLZDgOyuw6V
+	18dS0KOY7i6B3YATBgeq+mNbOf2zh5xAIjuLc6rNQ8cJxX3sLC+BOAJFre7B8wjBmw/PYUcSrj9
+	tqBdSUx1Yq9HeoE9dgN4N4p65cR2tzxwzI/RUMn0z5eKlcEzjzauGvaRG/9mO+jNCrZVKqwkMUs
+	Rudg3XxwdZqs9jYGJbNo3FysRkeOpr8pWt7TT1XtAa8BNKSOgQf0vqNdkDJi/Q5MCVxUtAfCfXP
+	owsNVYr7i9SJ3amm259l6MnZnpE/TZxtNvQkO29qb9DqmuGFi4WCBlCwkOWZg19XGT0lT50DBU5
+	lpR36a6h3eJaapi+XMblzXnw922Th9sUd8v7KXBG84f3nDIs0lNxwb/gGoGEzF+ippTgiMsCnk4
+	qqh03UhUsCqwnNLAjSfvoWpYD/NnfTPrOFF4VRvG3n0KezDglTO8qpByQq8MhxcEDzfk+OH9zTO
+	J/odPOTxZe2+v5klFiPCkKjgLopaA2sf/UO4uvK+GEe7e5PV1iIqg8qmfMUbkCIftWnT
+X-Received: by 2002:a05:7300:4628:b0:385:e4d9:e0e7 with SMTP id 5a478bee46e88-38751fbefd9mr10689758eec.5.1796611094392;
+        Sun, 06 Dec 2026 18:38:14 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.245])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.37.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.37.59
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:37:58 -0800 (PST)
+        Sun, 06 Dec 2026 18:38:13 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -135,9 +134,9 @@ To: pjw@kernel.org,
 	bpf@vger.kernel.org,
 	linux-arch@vger.kernel.org,
 	llvm@lists.linux.dev
-Subject: [PATCH v13 01/10] riscv: store percpu offset into thread_info
-Date: Mon,  7 Dec 2026 10:35:44 +0800
-Message-Id: <20261207023553.4591-2-cuiyunhui@bytedance.com>
+Subject: [PATCH v13 02/10] riscv: add infrastructure for preemptible this_cpu operations
+Date: Mon,  7 Dec 2026 10:35:45 +0800
+Message-Id: <20261207023553.4591-3-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261207023553.4591-1-cuiyunhui@bytedance.com>
 References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
@@ -152,216 +151,357 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RISC-V currently derives the current per-CPU offset from the CPU number
-and __per_cpu_offset[]. Cache it in thread_info so per-CPU accesses can
-load the offset directly.
+Generic this_cpu operations disable preemption or local interrupts to
+keep per-CPU accesses on the current CPU. Provide infrastructure for
+RISC-V operations to remain preemptible.
 
-Initialize the cached offset for the boot and secondary CPUs, and
-propagate it across context switches. Set it before each secondary CPU
-startup, including parallel bringup and CPU hotplug.
+Track the registers used for per-CPU address generation so exception
+return can repair an interrupted operation after CPU migration.
 
-Link: https://lists.riscv.org/g/tech-privileged/topic/risc_v_tech_arch_review/113437553?page=2
-Link: https://lore.kernel.org/r/20260826012457.ig3rfmji7vywf6kc@offworld
+Preserve this state across exception handlers so handlers can use
+per-CPU operations independently. Make the entry/exit protocol available
+to NMI-like paths, including SBI Supervisor Software Events.
+
+Suggested-by: David Laight <david.laight.linux@gmail.com>
+Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+Suggested-by: Jisheng Zhang <jszhang@kernel.org>
+Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- arch/riscv/include/asm/asm.h         |  6 +-----
- arch/riscv/include/asm/percpu.h      | 16 ++++++++++++++++
- arch/riscv/include/asm/switch_to.h   |  9 +++++++++
- arch/riscv/include/asm/thread_info.h |  5 ++++-
- arch/riscv/kernel/asm-offsets.c      |  4 +++-
- arch/riscv/kernel/smpboot.c          | 10 +++++++++-
- arch/riscv/net/bpf_jit_comp64.c      | 15 ++-------------
- 7 files changed, 44 insertions(+), 21 deletions(-)
- create mode 100644 arch/riscv/include/asm/percpu.h
+ arch/riscv/include/asm/asm.h         | 21 ++++++++++++
+ arch/riscv/include/asm/percpu.h      | 50 +++++++++++++++++++++++++++-
+ arch/riscv/include/asm/ptrace.h      | 26 +++++++++++++++
+ arch/riscv/include/asm/thread_info.h |  8 ++++-
+ arch/riscv/kernel/Makefile           |  6 ++++
+ arch/riscv/kernel/asm-offsets.c      |  4 +++
+ arch/riscv/kernel/entry-common.c     | 30 +++++++++++++++++
+ arch/riscv/kernel/entry.S            | 17 ++++++++++
+ arch/riscv/mm/extable.c              | 18 ----------
+ 9 files changed, 160 insertions(+), 20 deletions(-)
+ create mode 100644 arch/riscv/kernel/entry-common.c
 
 diff --git a/arch/riscv/include/asm/asm.h b/arch/riscv/include/asm/asm.h
-index b8bf842d4c136..06ac38f733b0a 100644
+index 06ac38f733b0a..f39b49faae18c 100644
 --- a/arch/riscv/include/asm/asm.h
 +++ b/arch/riscv/include/asm/asm.h
-@@ -92,11 +92,7 @@
+@@ -81,6 +81,27 @@
+ 
+ /* Common assembly source macros */
+ 
++#ifdef CONFIG_SMP
++/*
++ * Save and clear the active per-CPU GPR state on exception entry. Entry
++ * paths which bypass handle_exception, such as SBI Supervisor Software
++ * Events (SSE), must pair this with pcpu_gprs_exit around their handlers.
++ */
++.macro pcpu_gprs_entry tsk regs tmp
++	REG_L \tmp, TASK_TI_PCPU_GPRS(\tsk)
++	REG_S \tmp, PT_PCPU_GPRS(\regs)
++	REG_S zero, TASK_TI_PCPU_GPRS(\tsk)
++.endm
++
++/*
++ * Restore the saved state before resuming the interrupted context. tmp must
++ * contain PT_PCPU_GPRS from the interrupted frame.
++ */
++.macro pcpu_gprs_exit tsk tmp
++	REG_S \tmp, TASK_TI_PCPU_GPRS(\tsk)
++.endm
++#endif
++
+ /*
+  * NOP sequence
+  */
+diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+index bbb88a42b48f8..008533fba57ff 100644
+--- a/arch/riscv/include/asm/percpu.h
++++ b/arch/riscv/include/asm/percpu.h
+@@ -3,13 +3,61 @@
+ #ifndef __ASM_PERCPU_H
+ #define __ASM_PERCPU_H
+ 
++#include <linux/bits.h>
++#include <linux/stringify.h>
+ #include <linux/thread_info.h>
+ 
++#include <asm/asm.h>
+ #include <asm/current.h>
++#include <asm/gpr-num.h>
  
  #ifdef CONFIG_SMP
- .macro asm_per_cpu dst sym tmp
--	lw    \tmp, TASK_TI_CPU_NUM(tp)
--	slli  \tmp, \tmp, RISCV_LGPTR
--	la    \dst, __per_cpu_offset
--	add   \dst, \dst, \tmp
--	REG_L \tmp, 0(\dst)
-+	REG_L \tmp, TASK_TI_PCPU_OFFSET(tp)
- 	la    \dst, \sym
- 	add   \dst, \dst, \tmp
- .endm
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-new file mode 100644
-index 0000000000000..bbb88a42b48f8
---- /dev/null
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -0,0 +1,16 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
+ #define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
+-#endif
 +
-+#ifndef __ASM_PERCPU_H
-+#define __ASM_PERCPU_H
++#define PCPU_GPR_PCP_SHIFT	0
++#define PCPU_GPR_PCP		GENMASK(4, 0)
++#define PCPU_GPR_OFF_SHIFT	5
++#define PCPU_GPR_OFF		GENMASK(9, 5)
++#define PCPU_GPR_ADDR_SHIFT	10
++#define PCPU_GPR_ADDR		GENMASK(14, 10)
 +
-+#include <linux/thread_info.h>
++#define __PCPU_GPR_NUM(gpr)	".L__gpr_num_%[" __stringify(gpr) "]"
 +
-+#include <asm/current.h>
++#define __PCPU_GPRS_VALUE						\
++	"("								\
++		"(.L__pcpu_gpr_pcp << " __stringify(PCPU_GPR_PCP_SHIFT) ") | " \
++		"(.L__pcpu_gpr_off << " __stringify(PCPU_GPR_OFF_SHIFT) ") | " \
++		"(.L__pcpu_gpr_addr << " __stringify(PCPU_GPR_ADDR_SHIFT) ")" \
++	")"
 +
++#define __PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)			\
++	".set .L__pcpu_gpr_pcp, " __PCPU_GPR_NUM(pcp) "\n" \
++	".set .L__pcpu_gpr_off, " __PCPU_GPR_NUM(off) "\n" \
++	".set .L__pcpu_gpr_addr, " __PCPU_GPR_NUM(addr) "\n" \
++	".if ((.L__pcpu_gpr_pcp == .L__pcpu_gpr_off) || " \
++	      "(.L__pcpu_gpr_pcp == .L__pcpu_gpr_addr) || " \
++	      "(.L__pcpu_gpr_off == .L__pcpu_gpr_addr))\n" \
++	".error \"PCPU GPRs overlap\"\n" \
++	".endif\n"
++
++/*
++ * Mark a region where the per-CPU offset and address registers may need to
++ * be rewritten by exception return after migration.  The three registers
++ * must remain distinct for the whole region.
++ */
++#define __PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)		\
++	__DEFINE_ASM_GPR_NUMS						\
++	__PCPU_GPRS_ASSERT_DISTINCT(pcp, off, addr)			\
++	"li %[" __stringify(off) "], " __PCPU_GPRS_VALUE "\n"	\
++	REG_S " %[" __stringify(off) "], %[" __stringify(gprs) "]\n"	\
++	REG_L " %[" __stringify(off) "], %[" __stringify(pcpu_offset) "]\n" \
++	"add %[" __stringify(addr) "], %[" __stringify(pcp) "], "	\
++	     "%[" __stringify(off) "]\n"
++
++#define __PCPU_GPRS_END(gprs)						\
++	REG_S " zero, %[" __stringify(gprs) "]\n"
++
++#endif /* CONFIG_SMP */
+ 
+ #include <asm-generic/percpu.h>
+ 
+diff --git a/arch/riscv/include/asm/ptrace.h b/arch/riscv/include/asm/ptrace.h
+index addc8188152f7..338612cb5d28d 100644
+--- a/arch/riscv/include/asm/ptrace.h
++++ b/arch/riscv/include/asm/ptrace.h
+@@ -53,6 +53,10 @@ struct pt_regs {
+ 	unsigned long cause;
+ 	/* a0 value before the syscall */
+ 	unsigned long orig_a0;
 +#ifdef CONFIG_SMP
-+#define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
++	/* Active preemptible per-CPU operation, if any. */
++	unsigned long pcpu_gprs;
 +#endif
-+
-+#include <asm-generic/percpu.h>
-+
-+#endif /* __ASM_PERCPU_H */
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 970f89935f0ee..1b11c79847610 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -107,6 +107,14 @@ static inline void __switch_to_envcfg(struct task_struct *next)
- 			:: "r" (next->thread.envcfg) : "memory");
+ };
+ 
+ #define PTRACE_SYSEMU			0x1f
+@@ -145,6 +149,28 @@ static inline unsigned long regs_get_register(struct pt_regs *regs,
+ 	return *(unsigned long *)((unsigned long)regs + offset);
  }
  
-+static inline void __switch_to_pcpu_offset(struct task_struct *prev,
-+					   struct task_struct *next)
++static __always_inline unsigned long
++regs_get_gpr(struct pt_regs *regs, unsigned int offset)
 +{
-+#ifdef CONFIG_SMP
-+	next->thread_info.pcpu_offset = prev->thread_info.pcpu_offset;
-+#endif
++	if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
++		return 0;
++
++	return *(unsigned long *)((unsigned long)regs + offset);
 +}
 +
- extern struct task_struct *__switch_to(struct task_struct *,
- 				       struct task_struct *);
- 
-@@ -143,6 +151,7 @@ do {							\
- 	if (switch_to_should_flush_icache(__next))	\
- 		local_flush_icache_all();		\
- 	__switch_to_envcfg(__next);			\
-+	__switch_to_pcpu_offset(__prev, __next);		\
- 	((last) = __switch_to(__prev, __next));		\
- } while (0)
- 
++static __always_inline void regs_set_gpr(struct pt_regs *regs,
++					 unsigned int offset, unsigned long val)
++{
++	if (unlikely_notrace(!offset || offset > MAX_REG_OFFSET))
++		return;
++
++	*(unsigned long *)((unsigned long)regs + offset) = val;
++}
++
++#ifdef CONFIG_SMP
++void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs);
++#endif
++
+ /**
+  * regs_get_kernel_argument() - get Nth function argument in kernel
+  * @regs:       pt_regs of that context
 diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/asm/thread_info.h
-index 55019fdfa9eca..523e95c1eedb8 100644
+index 523e95c1eedb8..7889ffe8ecc72 100644
 --- a/arch/riscv/include/asm/thread_info.h
 +++ b/arch/riscv/include/asm/thread_info.h
-@@ -53,6 +53,7 @@
- struct thread_info {
- 	unsigned long		flags;		/* low level flags */
- 	int                     preempt_count;  /* 0=>preemptible, <0=>BUG */
-+	int			cpu;
- 	/*
- 	 * These stack pointers are overwritten on every system call or
- 	 * exception.  SP is also saved to the stack it can be recovered when
-@@ -60,8 +61,10 @@ struct thread_info {
+@@ -61,14 +61,20 @@ struct thread_info {
  	 */
  	long			kernel_sp;	/* Kernel stack pointer */
  	long			user_sp;	/* User stack pointer */
--	int			cpu;
- 	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
-+#ifdef CONFIG_SMP
-+	unsigned long		pcpu_offset;
-+#endif
+-	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
+ #ifdef CONFIG_SMP
++	/*
++	 * Keep the offset and frequently written GPR state on the same
++	 * cache line. Match the state width to pt_regs and assembly accesses.
++	 */
+ 	unsigned long		pcpu_offset;
++	unsigned long		pcpu_gprs;
+ #endif
  #ifdef CONFIG_SHADOW_CALL_STACK
++	/* Keep both pointers on one cache line for shadow-stack checks. */
  	void			*scs_base;
  	void			*scs_sp;
+ #endif
++	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
+ #ifdef CONFIG_64BIT
+ 	/*
+ 	 * Used in handle_exception() to save a0, a1 and a2 before knowing if we
+diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
+index f54c336bf547c..1f0639d807f1a 100644
+--- a/arch/riscv/kernel/Makefile
++++ b/arch/riscv/kernel/Makefile
+@@ -3,6 +3,11 @@
+ # Makefile for the RISC-V Linux kernel
+ #
+ 
++KASAN_SANITIZE_entry-common.o := n
++UBSAN_SANITIZE_entry-common.o := n
++KCOV_INSTRUMENT_entry-common.o := n
++CFLAGS_entry-common.o += -DDISABLE_BRANCH_PROFILING
++
+ CFLAGS_syscall_table.o	+= $(call cc-disable-warning, override-init)
+ CFLAGS_compat_syscall_table.o += $(call cc-disable-warning, override-init)
+ 
+@@ -52,6 +57,7 @@ obj-y	+= alternative.o
+ obj-y	+= cpu.o
+ obj-y	+= cpufeature.o
+ obj-y	+= entry.o
++obj-$(CONFIG_SMP) += entry-common.o
+ obj-y	+= irq.o
+ obj-y	+= process.o
+ obj-y	+= ptrace.o
 diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-offsets.c
-index a75f0cfea1e9f..50fdfe75eaf78 100644
+index 50fdfe75eaf78..9cfd0ee8e6316 100644
 --- a/arch/riscv/kernel/asm-offsets.c
 +++ b/arch/riscv/kernel/asm-offsets.c
-@@ -38,6 +38,9 @@ void asm_offsets(void)
- 	OFFSET(TASK_THREAD_SUM, task_struct, thread.sum);
- 
+@@ -40,6 +40,7 @@ void asm_offsets(void)
  	OFFSET(TASK_TI_CPU, task_struct, thread_info.cpu);
-+#ifdef CONFIG_SMP
-+	OFFSET(TASK_TI_PCPU_OFFSET, task_struct, thread_info.pcpu_offset);
-+#endif
+ #ifdef CONFIG_SMP
+ 	OFFSET(TASK_TI_PCPU_OFFSET, task_struct, thread_info.pcpu_offset);
++	OFFSET(TASK_TI_PCPU_GPRS, task_struct, thread_info.pcpu_gprs);
+ #endif
  	OFFSET(TASK_TI_PREEMPT_COUNT, task_struct, thread_info.preempt_count);
  	OFFSET(TASK_TI_KERNEL_SP, task_struct, thread_info.kernel_sp);
- 	OFFSET(TASK_TI_USER_SP, task_struct, thread_info.user_sp);
-@@ -50,7 +53,6 @@ void asm_offsets(void)
- 	OFFSET(TASK_TI_A2, task_struct, thread_info.a2);
- #endif
+@@ -132,6 +133,9 @@ void asm_offsets(void)
+ 	OFFSET(PT_STATUS, pt_regs, status);
+ 	OFFSET(PT_BADADDR, pt_regs, badaddr);
+ 	OFFSET(PT_CAUSE, pt_regs, cause);
++#ifdef CONFIG_SMP
++	OFFSET(PT_PCPU_GPRS, pt_regs, pcpu_gprs);
++#endif
  
--	OFFSET(TASK_TI_CPU_NUM, task_struct, thread_info.cpu);
- #ifdef CONFIG_RISCV_USER_CFI
- 	OFFSET(TASK_TI_CFI_STATE, task_struct, thread_info.user_cfi_state);
- 	OFFSET(TASK_TI_USER_SSP, task_struct, thread_info.user_cfi_state.user_shdw_stk);
-diff --git a/arch/riscv/kernel/smpboot.c b/arch/riscv/kernel/smpboot.c
-index 6436cf1fac067..a40f0c47a238d 100644
---- a/arch/riscv/kernel/smpboot.c
-+++ b/arch/riscv/kernel/smpboot.c
-@@ -177,6 +177,10 @@ void __init setup_smp(void)
+ 	OFFSET(SUSPEND_CONTEXT_REGS, suspend_context, regs);
  
- static int start_secondary_cpu(int cpu, struct task_struct *tidle)
- {
-+	/* The idle task is reused across CPU hotplug. */
-+	tidle->thread_info.cpu = cpu;
-+	tidle->thread_info.pcpu_offset = per_cpu_offset(cpu);
+diff --git a/arch/riscv/kernel/entry-common.c b/arch/riscv/kernel/entry-common.c
+new file mode 100644
+index 0000000000000..164505962d131
+--- /dev/null
++++ b/arch/riscv/kernel/entry-common.c
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +
- 	if (cpu_ops->cpu_start)
- 		return cpu_ops->cpu_start(cpu, tidle);
- 
-@@ -192,7 +196,6 @@ int arch_cpuhp_kick_ap_alive(unsigned int cpu, struct task_struct *tidle)
- int __cpu_up(unsigned int cpu, struct task_struct *tidle)
- {
- 	int ret;
--	tidle->thread_info.cpu = cpu;
- 
- 	ret = start_secondary_cpu(cpu, tidle);
- 	if (!ret) {
-@@ -210,6 +213,11 @@ int __cpu_up(unsigned int cpu, struct task_struct *tidle)
- }
- #endif
- 
-+void __init smp_prepare_boot_cpu(void)
++#include <linux/bitfield.h>
++#include <linux/compiler.h>
++#include <linux/percpu.h>
++
++#include <asm/current.h>
++#include <asm/ptrace.h>
++
++/*
++ * If the interrupted context had an active per-CPU operation, rewrite its
++ * saved offset and address registers for the CPU on which it will resume.
++ */
++void noinstr riscv_pcpu_regs_fixup(struct pt_regs *regs)
 +{
-+	__my_cpu_offset = per_cpu_offset(smp_processor_id());
-+}
++	unsigned long pcpu_offset = __my_cpu_offset;
++	unsigned long gprs = regs->pcpu_gprs;
++	unsigned long pcp;
++	unsigned int reg_pcp;
++	unsigned int reg_off;
++	unsigned int reg_addr;
 +
- void __init smp_cpus_done(unsigned int max_cpus)
- {
- }
-diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index 7d15617aee1ba..b7b2429f31be4 100644
---- a/arch/riscv/net/bpf_jit_comp64.c
-+++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -12,7 +12,6 @@
- #include <linux/smp.h>
- #include <asm/text-patching.h>
- #include <asm/cfi.h>
--#include <asm/percpu.h>
- #include "bpf_jit.h"
++	reg_pcp = FIELD_GET(PCPU_GPR_PCP, gprs);
++	reg_off = FIELD_GET(PCPU_GPR_OFF, gprs);
++	reg_addr = FIELD_GET(PCPU_GPR_ADDR, gprs);
++
++	pcp = regs_get_gpr(regs, reg_pcp * sizeof(unsigned long));
++	regs_set_gpr(regs, reg_off * sizeof(unsigned long), pcpu_offset);
++	regs_set_gpr(regs, reg_addr * sizeof(unsigned long), pcp + pcpu_offset);
++}
+diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+index 628b85e3915a7..bb50317deecc5 100644
+--- a/arch/riscv/kernel/entry.S
++++ b/arch/riscv/kernel/entry.S
+@@ -198,6 +198,10 @@ SYM_CODE_START(handle_exception)
+ 	REG_S s4, PT_CAUSE(sp)
+ 	REG_S s5, PT_TP(sp)
  
- /*
-@@ -1553,15 +1552,8 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
- 			if (rd != rs)
- 				emit_mv(rd, rs, ctx);
- #ifdef CONFIG_SMP
--			/* Load current CPU number in T1 */
--			emit_lw(RV_REG_T1, offsetof(struct thread_info, cpu),
-+			emit_ld(RV_REG_T1, offsetof(struct thread_info, pcpu_offset),
- 				RV_REG_TP, ctx);
--			/* Load address of __per_cpu_offset array in T2 */
--			emit_addr(RV_REG_T2, (u64)&__per_cpu_offset, extra_pass, ctx);
--			/* Get address of __per_cpu_offset[cpu] in T1 */
--			emit_sh3add(RV_REG_T1, RV_REG_T1, RV_REG_T2, ctx);
--			/* Load __per_cpu_offset[cpu] in T1 */
--			emit_ld(RV_REG_T1, 0, RV_REG_T1, ctx);
- 			/* Add the offset to Rd */
- 			emit_add(rd, rd, RV_REG_T1, ctx);
++#ifdef CONFIG_SMP
++	pcpu_gprs_entry tp sp s0
++#endif
++
+ 	/*
+ 	 * Set the scratch register to 0, so that if a recursive exception
+ 	 * occurs, the exception vector knows it came from the kernel
+@@ -281,6 +285,16 @@ SYM_CODE_START_NOALIGN(ret_from_exception)
+ 	move a0, sp
+ 	call riscv_v_context_nesting_end
  #endif
-@@ -2228,10 +2220,7 @@ static void emit_priv_stack_frame(struct rv_jit_context *ctx)
- 	fp += round_up(ctx->prog->aux->stack_depth, STACK_ALIGN);
- 	emit_imm(RV_REG_S5, fp, ctx);
- #ifdef CONFIG_SMP
--	emit_lw(RV_REG_T1, offsetof(struct thread_info, cpu), RV_REG_TP, ctx);
--	emit_imm(RV_REG_T2, (u64)__per_cpu_offset, ctx);
--	emit_sh3add(RV_REG_T1, RV_REG_T1, RV_REG_T2, ctx);
--	emit_ld(RV_REG_T1, 0, RV_REG_T1, ctx);
-+	emit_ld(RV_REG_T1, offsetof(struct thread_info, pcpu_offset), RV_REG_TP, ctx);
- 	emit_add(RV_REG_S5, RV_REG_S5, RV_REG_T1, ctx);
- #endif
++#ifdef CONFIG_SMP
++	REG_L t0, PT_PCPU_GPRS(sp)
++	beqz t0, .Lpcpu_regs_restored
++	move a0, sp
++	call riscv_pcpu_regs_fixup
++	REG_L t0, PT_PCPU_GPRS(sp)
++	pcpu_gprs_exit tp t0
++.Lpcpu_regs_restored:
++#endif
++
+ 	REG_L a0, PT_STATUS(sp)
+ 	restore_userssp s3, a0
+ 	/*
+@@ -341,6 +355,9 @@ SYM_CODE_START_LOCAL(handle_kernel_stack_overflow)
+ 	REG_S x3,  PT_GP(sp)
+ 	REG_S x5,  PT_T0(sp)
+ 	save_from_x6_to_x31
++#ifdef CONFIG_SMP
++	pcpu_gprs_entry tp sp s0
++#endif
+ 
+ 	REG_L s0, TASK_TI_KERNEL_SP(tp)
+ 	csrr s1, CSR_STATUS
+diff --git a/arch/riscv/mm/extable.c b/arch/riscv/mm/extable.c
+index e252eba55edec..cb64c58148a83 100644
+--- a/arch/riscv/mm/extable.c
++++ b/arch/riscv/mm/extable.c
+@@ -27,24 +27,6 @@ static bool ex_handler_fixup(const struct exception_table_entry *ex,
+ 	return true;
  }
+ 
+-static inline unsigned long regs_get_gpr(struct pt_regs *regs, unsigned int offset)
+-{
+-	if (unlikely(!offset || offset > MAX_REG_OFFSET))
+-		return 0;
+-
+-	return *(unsigned long *)((unsigned long)regs + offset);
+-}
+-
+-static inline void regs_set_gpr(struct pt_regs *regs, unsigned int offset,
+-				unsigned long val)
+-{
+-	if (unlikely(offset > MAX_REG_OFFSET))
+-		return;
+-
+-	if (offset)
+-		*(unsigned long *)((unsigned long)regs + offset) = val;
+-}
+-
+ static bool ex_handler_uaccess_err_zero(const struct exception_table_entry *ex,
+ 					struct pt_regs *regs)
+ {
 -- 
 2.39.5
 
