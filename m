@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773187;
-	b=TDBmUeWPfnBJmLAsljklDqxaWVp8/HJd8+NU1SrtAaeJbldfotPST1WG6wTnFZXAHFlz
-	 QYDWCakiyn2v2tOwewVtZZa7T+iyHw/TfqU5gUx0FQeNbrUDQcIAvMMJerP+UyuQCGhj2
-	 qI1kjlDS7F+exQwHJXe2OYdZxoHNb2gSuixXzF9kuBhDY/C0lg/xH/HejH2b0k7G8+f/+
-	 J4LeosD++/TEBF9UMuKJ2YdPq4Sr/8XFuxeglwo7iYQjRF3Ibw5KR/5iv34JEFCZZvzPC
-	 Ar6GX+r+0qd0A0326D8plecXbqiPuxgX0sBUF6/aV34YXtMnifcZjy3QU8F2puM3pEA==
+	t=1796773454;
+	b=otZYW3OKCL+FAOhVVnFu7sE5L4LLMjWIHVbV53TVodYc3dnT3qMheXQzLpK9dcO4daZu
+	 kidOjdlCUeExINib1/Ycr/EAV7qAn2ZEEly7JFZAOXJZr+1E+HRzgUbZCEq4idFznuYdW
+	 IDqqcwyhXGqoBHY6OzhU0fKZfc6Rn5riQqleRVYZsgkgjSWhEFCzdX1O3Z31hsip7q3Wl
+	 Xwe1XiMFVZiK/4uXAy86eScTqpZKpP0GZV8Q3yIgCtNHrO0vUXU0IhsYmh7tZ5CQtUs7k
+	 EVOKGaL7qex/PN9b3WRI5GfRR6Gt2/9sCZHkqNxaCgs5NebaaU/mOf8RMN424TSIIfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773454;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4s1T3LJI60RIH92KKYo6I8Q13GA9LXW0Mrx0uQgkKGg=;
-	b=3nER96mAXBjyCdOd3ZdYB2Twf51T2Q9IIcLvURoIe4AHVBFYfvM0v6zqXcw/cNYDRAqe
-	 RyASyRrHUunept/N9B0DAoAqtwk16KOWmXA7FuVy0oUl7lXm2eIRHwFEeiD7n84Wmbdpo
-	 n8LEOgxYQpm2urHUQt5RrBkeYRw1Pv+h6n6e7IhtX+m5TLiLjhkLEiYgWeoL9txToYyIj
-	 029M0HJdGhAEOFmj3TwcdNrcUKZcJCnXab26Xhc6LiCeuTo+OEhYM2s4e6xgPIC1EnhWp
-	 uOAP84XxvcUO0ixtDuLt6R/G4Wc522HvZTfeqkPURxnrIW8nF0m2M5H5Px5jQMeiLNw==
+	bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
+	b=Zpyd3dok23/HUS9p+SbwIS674JFTy70YBuIxFfZ/6rbAWEA8IysvgzRiv9um2LMTmE+k
+	 dizDSj28zW0BpTA4rnojLLNUTcKxNcxA8nsYOEnfpJMFqWQUDInubbzhYP+V6Uutk4YTb
+	 efeCVy0afl1KJ/OXk/rqTSk6yuBL1AWQu/zYmWZpui4EQV3gpP8LUQC1ZdZ3h+c+SLa4k
+	 3VpesESAJDj0HiTRAb8aMU8R4Oe6Beyvu8iorwx2HRwKa7w6YaFB/AkXdwSi8bXb/KYOP
+	 aRMkW8+Bk1A8pgHZtmLVAW+ypUOGAjaG3ycMQDvsCaGvRKHG6OOOw9HWmzRhzLL6s3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RArlTsSW;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jza7rO6x;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA01E606A31D
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 23:39:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA01E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A15606A32F
+	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 23:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A15606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RArlTsSW
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f20dc236b7so3425455ad.1
-        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 15:39:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jza7rO6x
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38751f8cc15so855803eec.1
+        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 15:44:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773186; x=1797377986; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796773452; x=1797378252; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4s1T3LJI60RIH92KKYo6I8Q13GA9LXW0Mrx0uQgkKGg=;
-        b=RArlTsSWEGZYMZKjO2PQb5cOfhZopszC71McFx4fKooqJsW3KLn45rY58scPtuGMC2
-         1wB2924tz3P6UV/026pfLZnWEpqHj3J4iWFT7eVQ154ToVmvk4J6T/SL14D/WKa1kSlC
-         TvY4a4qG4qyZ8himLKt6816SVGzKPTiXNAoWNmBdmTNZ9KOjTTLmw/hDSPufoOotsyQh
-         SHn3ZPb4qDVeoPJ7ku+qwkyNVqIY7tPTxy0xbdXIBqg3gZNZT/O3VkicMRfNgdgAXvQH
-         J6ZW5gaVY7lMqGJkaV6qbime0eK+fktbn1qKUc2w6u5dWL8mIqcxflWAAzwHI9F672dg
-         q5KA==
+        bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
+        b=jza7rO6xfSP2ii4HDJ9bUOi3Q5Vj50eiNSPUIaNpZC3SmxKHfpoZLsFuHm+w/18j+s
+         /zfr3y7rftnEuR7skzk9p4jk2mAZaa7kcHv6DJ0/J5hw+fAvLIMdVY8RKcMQRVf9h62q
+         kj4f7WhFicbuywmvLXasJjbhcYeu3OI3FGGVZW0zaEtaz5gZStMMB9d/XqrlpzRngc/S
+         /9nqfKU106SS+0n07ohqB6x3c+aaGEnAlTgIWuAgcMYq0svfW6kEmW4JVFjsPxNriIVO
+         HR/dGR7G6x7b9Hlxsxuiub0LQJuSpviq6TEJ3d8HGR6WQjF5JWiQmGMaUFZuZfKk2DfK
+         Yobg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773186; x=1797377986;
+        d=1e100.net; s=20260707; t=1796773452; x=1797378252;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4s1T3LJI60RIH92KKYo6I8Q13GA9LXW0Mrx0uQgkKGg=;
-        b=1LfHUZ7tbACMYwV/Xhk9KMhmUS4CM8Zd5Tw7Q+Gsx20vhKV+8w9gPslugLDg9WaX+Q
-         uH9PEOvw3RpvG88TFOvQuooo0b2LLiMyNMEo+ubjXjV9EgP1L7xzFHruv8Of5zPONlIB
-         4qxJwdoSDjarjPnl18rS5/GjJfxYvTrPDdwcsEjY0Te5I9fVneLy87Z29beB7G27OH8t
-         d01xiBSfpTzLz8+vqsIdN90COpFoWkzch9BDY4yuHZFQ93bbWZeUTnuzGaLOdbmuQMd6
-         ary3JaYC2+ssibZqsTJe9B6PHhvoh2xFpQ4XDs7YhMdrbGXx/z6k/S5OwRWhq11eG3DC
-         lE9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGgiYECiPYcC5Pr7v5LNGQGPF623EpnHjmgDDD6W/4XLgRI0WKc/Z4fTvVED9XxoO+yVoQJ@lists.linux.dev
-X-Gm-Message-State: AB4q+uEPy6fWCimf5iYANZfd9YK4QkEwLetdO5jXcplMUUaG94ssuYwW
-	r4JnZmhK5dYVNDoh4vb8bvPa61R4A0FLO1/qE/YqCtad6uU/0FmDw7vK8MMRDzzXPaBX8BExvjZ
-	Bbg==
-X-Received: from pjbmu1.prod.google.com ([2002:a17:90b:3881:b0:3b3:a2d4:ce8])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4e86:b0:3a8:7096:9b48
- with SMTP id 98e67ed59e1d1-3b86f0ef687mr1336251a91.1.1796773185993; Tue, 08
- Dec 2026 15:39:45 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:39:35 +0000
+        bh=mMx5CHpkJEDhGqh0XoAaP7jCT8qaNjXPWDtCOpp1XcM=;
+        b=oYhq1pDskAYvnoWinpQaM52ubh1z1f0QEe7W0S9L0d0tP9NbPQvbI0nImddYIp8jS3
+         /plxoDYNncO/tZmD2MGc709pud6iKs1sF/7idXPNpAv2L8iuN3FoUsi6uxVwbcovXb3b
+         oKJfGr48wQkjfd3PG3Qg5ouHTWBethFjS119JWlbBLIH9zNgs1Dw+2wGFKKLaA6M7xIU
+         9+DMEZeWRSQI4uMpcuxgekZWtGnUIA9quAz8IpBDSFviOQkNiHmeJZ3129hwUD2QGW6H
+         DVuIjk8uY27Z74nVlBwUl6dohe5iJY0/vA2ZUFSR1qgmIXedfMvg2Z/0+/FqNmw47ntS
+         hQoA==
+X-Forwarded-Encrypted: i=1; AL+hErHcxqb2yCxjzVHPvCaYynH33rvMk+VKO4pASh2q2oYo4835vttnYt1bYmtLb3qS7VfsEgzn@lists.linux.dev
+X-Gm-Message-State: AB4q+uGMUM8VzRjaCq5TF0TmDLSSEPbRDyPfEDv0+tnGMCSho4KoUmvV
+	Xhxx2pXaIG1dCQBq1OgFU1vKAkEk/EqBwIttGCHwsOFiBrsmSGtGAJ9+UtppitEWEhGb18Amm3B
+	RYQ==
+X-Received: from dybgx3.prod.google.com ([2002:a05:7301:2403:b0:386:a9a2:8073])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6191:10b0:385:774:fb23
+ with SMTP id 5a478bee46e88-389bc4fc55bmr799732eec.6.1796773452089; Tue, 08
+ Dec 2026 15:44:12 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:44:08 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,57 +77,37 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208233935.1901668-1-elkin@google.com>
-Subject: [PATCH] PM: hibernate: invalidate handle->buffer on snapshot write error
+Message-ID: <20261208234408.1910503-1-elkin@google.com>
+Subject: [PATCH] virtio_pci: clear vqs[] on error in vp_find_vqs_{msix,intx}()
 From: Elkin Cruz <elkin@google.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, linux-pm@vger.kernel.org, 
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	"=?UTF-8?q?Eugenio=20P=C3=A9rez?=" <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
 	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
 	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-snapshot_write_next() and snapshot_write_finalize() have handle state
-hazards because /dev/snapshot (kernel/power/user.c) persists
-snapshot_data.handle across write() and ioctl() calls:
+vp_find_vqs_msix() and vp_find_vqs_intx() write the return value of
+vp_find_one_vq_msix() and vp_setup_vq() directly into caller-supplied
+vqs[i], and on failure call vp_del_vqs(vdev) without clearing either the
+ERR_PTR() stored in vqs[i] or the freed struct virtqueue pointers in
+vqs[0..i-1].
 
-1. Both get_buffer() call sites store its return value directly into
-   handle->buffer before checking IS_ERR(), leaving an ERR_PTR() value
-   in handle->buffer if get_buffer() fails. A subsequent unaligned
-   write() or SNAPSHOT_ATOMIC_RESTORE then bypasses the NULL check in
-   snapshot_write() or passes the ERR_PTR() to
-   hibernate_restore_protect_page().
-2. Error returns once handle->cur >= 1 (during header loading, bitmap
-   creation, metadata PFN unpacking, prepare_image(), page protection,
-   or get_buffer()) leave handle->buffer pointing at the previous
-   metadata or read-only protected page, allowing subsequent write() or
-   SNAPSHOT_ATOMIC_RESTORE calls to re-enter on partial state or fault
-   writing to a protected page.
-3. snapshot_write_finalize() neither rejects handles that have not
-   entered the data-page phase (handle->cur <= nr_meta_pages + 1) or
-   have a NULL handle->buffer, nor invalidates handle->buffer when
-   invoked prematurely while copy pages remain or after protecting the
-   final page.
+Virtio drivers that tear down virtqueues across freeze/restore (such as
+virtio_can in drivers/net/can/virtio_can.c, or virtio_transport prior
+to commit 2a24ba1694f1 ("vsock/virtio: clear vqs[] to avoid a UAF on a
+failed PM restore")) clear their vqs[] array on freeze and re-populate
+it via virtio_find_vqs() on restore. If vp_find_vqs() fails during
+virtio_can_restore() while the device remains bound, a subsequent
+virtio_can_remove() or freeze calls virtio_can_del_vq(), which bypasses
+if (!vq) return and passes the ERR_PTR() or dangling virtqueue pointers
+into virtqueue_detach_unused_buf().
 
-Route all handle->cur >= 1 error paths in snapshot_write_next() through
-an out_err label that clears handle->buffer, reject subsequent
-snapshot_write_next() calls on an invalidated handle
-(handle->cur && !handle->buffer) with -EINVAL, require a live data-phase
-handle in snapshot_write_finalize(), and clear handle->buffer on
-premature finalization or completion. Image page reclamation remains
-the callers' responsibility (load_image_and_restore(), hibernate(),
-SNAPSHOT_FREE, and snapshot_release()) so in-flight restore I/O bios
-are drained before swsusp_free() runs, consistent with
-commit cd9d27923e16 ("PM: hibernate: do not free the image in place
-while restore I/O is in flight").
+Stage each virtqueue pointer in a local variable before storing it into
+vqs[i], and clear all populated vqs[0..i-1] slots to NULL after
+vp_del_vqs() on the error unwind paths.
 
-Also move the O_WRONLY and frozen permission check in
-SNAPSHOT_ATOMIC_RESTORE ahead of snapshot_write_finalize() so calling
-the ioctl on an O_RDONLY or unfrozen descriptor continues returning
--EPERM without attempting to finalize the handle.
-
-Fixes: f577eb30afdc ("[PATCH] swsusp: low level interface")
-Fixes: 69643279a88d ("Hibernate: Do not oops on resume if image data are incorrect")
-Fixes: 734eba62cd32 ("PM: hibernate: Drain trailing zero pages on userspace restore")
+Fixes: d2a7ddda9ffb ("virtio: find_vqs/del_vqs virtio operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
@@ -140,181 +120,101 @@ then checked against linux-next (not runtime-tested on hardware).
 Thanks,
 Elkin
 
- kernel/power/snapshot.c | 70 ++++++++++++++++++++++++++++-------------
- kernel/power/user.c     |  6 ++--
- 2 files changed, 52 insertions(+), 24 deletions(-)
+ drivers/virtio/virtio_pci_common.c | 33 ++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index fcacc0131599..a6b36377c7cd 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -2792,14 +2792,17 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
-  * location computed by the data_of() macro.
-  *
-  * The function returns 0 to indicate the "end of file" condition.  Negative
-- * numbers are returned on errors, in which cases the structure pointed to by
-- * @handle is not updated and should not be used any more.
-+ * numbers are returned on errors, after which the structure pointed to by
-+ * @handle is invalidated and should not be used any more.
-  */
- int snapshot_write_next(struct snapshot_handle *handle)
- {
- 	static struct chain_allocator ca;
- 	int error;
- 
-+	if (handle->cur && !handle->buffer)
-+		return -EINVAL;
-+
- next:
- 	/* Check if we have already loaded the entire image */
- 	if (handle->cur > 1 && handle->cur > nr_meta_pages + nr_copy_pages + nr_zero_pages)
-@@ -2817,18 +2820,18 @@ int snapshot_write_next(struct snapshot_handle *handle)
- 	} else if (handle->cur == 1) {
- 		error = load_header(buffer);
- 		if (error)
--			return error;
-+			goto out_err;
- 
- 		safe_pages_list = NULL;
- 
- 		error = memory_bm_create(&copy_bm, GFP_ATOMIC, PG_ANY);
- 		if (error)
--			return error;
-+			goto out_err;
- 
- 		error = memory_bm_create(&zero_bm, GFP_ATOMIC, PG_ANY);
- 		if (error) {
- 			memory_bm_free(&copy_bm, PG_UNSAFE_CLEAR);
--			return error;
-+			goto out_err;
- 		}
- 		nr_zero_pages = 0;
- 
-@@ -2836,29 +2839,40 @@ int snapshot_write_next(struct snapshot_handle *handle)
- 	} else if (handle->cur <= nr_meta_pages + 1) {
- 		error = unpack_orig_pfns(buffer, &copy_bm, &zero_bm);
- 		if (error)
--			return error;
-+			goto out_err;
- 
- 		if (handle->cur == nr_meta_pages + 1) {
-+			void *buf;
-+
- 			error = prepare_image(&orig_bm, &copy_bm, &zero_bm);
- 			if (error)
--				return error;
-+				goto out_err;
- 
- 			chain_init(&ca, GFP_ATOMIC, PG_SAFE);
- 			memory_bm_position_reset(&orig_bm);
- 			memory_bm_position_reset(&zero_bm);
- 			restore_pblist = NULL;
--			handle->buffer = get_buffer(&orig_bm, &ca);
--			if (IS_ERR(handle->buffer))
--				return PTR_ERR(handle->buffer);
-+			buf = get_buffer(&orig_bm, &ca);
-+			if (IS_ERR(buf)) {
-+				error = PTR_ERR(buf);
-+				goto out_err;
-+			}
-+			handle->buffer = buf;
- 		}
- 	} else {
-+		void *buf;
-+
- 		copy_last_highmem_page();
- 		error = hibernate_restore_protect_page(handle->buffer);
- 		if (error)
--			return error;
--		handle->buffer = get_buffer(&orig_bm, &ca);
--		if (IS_ERR(handle->buffer))
--			return PTR_ERR(handle->buffer);
-+			goto out_err;
-+
-+		buf = get_buffer(&orig_bm, &ca);
-+		if (IS_ERR(buf)) {
-+			error = PTR_ERR(buf);
-+			goto out_err;
-+		}
-+		handle->buffer = buf;
- 	}
- 	handle->sync_read = (handle->buffer == buffer);
- 	handle->cur++;
-@@ -2871,6 +2885,10 @@ int snapshot_write_next(struct snapshot_handle *handle)
+diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
+index 79d3395f3705..fb68c7cb7477 100644
+--- a/drivers/virtio/virtio_pci_common.c
++++ b/drivers/virtio/virtio_pci_common.c
+@@ -387,7 +387,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+ 	struct virtio_pci_admin_vq *avq = &vp_dev->admin_vq;
+ 	struct virtqueue_info *vqi;
+-	int i, err, nvectors, allocated_vectors, queue_idx = 0;
++	int i = 0, err, nvectors, allocated_vectors, queue_idx = 0;
+ 	struct virtqueue *vq;
+ 	bool per_vq_vectors;
+ 	u16 avq_num = 0;
+@@ -419,6 +419,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 		nvectors = 2;
  	}
  
- 	return PAGE_SIZE;
-+
-+out_err:
-+	handle->buffer = NULL;
-+	return error;
++	i = 0;
+ 	err = vp_request_msix_vectors(vdev, nvectors, per_vq_vectors, desc);
+ 	if (err)
+ 		goto error_find;
+@@ -431,15 +432,16 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 			vqs[i] = NULL;
+ 			continue;
+ 		}
+-		vqs[i] = vp_find_one_vq_msix(vdev, queue_idx, vqi->callback,
+-					     vqi->name, vqi->ctx, false,
+-					     &allocated_vectors, vector_policy,
+-					     &vp_dev->vqs[queue_idx]);
++		vq = vp_find_one_vq_msix(vdev, queue_idx, vqi->callback,
++					 vqi->name, vqi->ctx, false,
++					 &allocated_vectors, vector_policy,
++					 &vp_dev->vqs[queue_idx]);
+ 		queue_idx++;
+-		if (IS_ERR(vqs[i])) {
+-			err = PTR_ERR(vqs[i]);
++		if (IS_ERR(vq)) {
++			err = PTR_ERR(vq);
+ 			goto error_find;
+ 		}
++		vqs[i] = vq;
+ 	}
+ 
+ 	if (!avq_num)
+@@ -457,6 +459,8 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 
+ error_find:
+ 	vp_del_vqs(vdev);
++	while (--i >= 0)
++		vqs[i] = NULL;
+ 	return err;
  }
  
- /*
-@@ -2885,25 +2903,35 @@ int snapshot_write_finalize(struct snapshot_handle *handle)
+@@ -466,7 +470,7 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
  {
- 	int error;
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+ 	struct virtio_pci_admin_vq *avq = &vp_dev->admin_vq;
+-	int i, err, queue_idx = 0;
++	int i = 0, err, queue_idx = 0;
+ 	struct virtqueue *vq;
+ 	u16 avq_num = 0;
  
-+	if (!handle->buffer || handle->cur <= nr_meta_pages + 1)
-+		return -ENODATA;
-+
- 	/*
--	 * Call snapshot_write_next() to drain any trailing zero pages,
--	 * but make sure we're in the data page region first.
-+	 * Call snapshot_write_next() to drain any trailing zero pages.
- 	 * This function can return PAGE_SIZE if the kernel was expecting
- 	 * another copy page. Return -ENODATA in that situation.
- 	 */
--	if (handle->cur > nr_meta_pages + 1) {
--		error = snapshot_write_next(handle);
--		if (error)
--			return error > 0 ? -ENODATA : error;
-+	error = snapshot_write_next(handle);
-+	if (error) {
-+		if (error > 0) {
-+			handle->buffer = NULL;
-+			return -ENODATA;
-+		}
-+		return error;
+@@ -494,14 +498,15 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ 			vqs[i] = NULL;
+ 			continue;
+ 		}
+-		vqs[i] = vp_setup_vq(vdev, queue_idx, vqi->callback,
+-				     vqi->name, vqi->ctx,
+-				     VIRTIO_MSI_NO_VECTOR, &vp_dev->vqs[queue_idx]);
++		vq = vp_setup_vq(vdev, queue_idx, vqi->callback,
++				 vqi->name, vqi->ctx,
++				 VIRTIO_MSI_NO_VECTOR, &vp_dev->vqs[queue_idx]);
+ 		queue_idx++;
+-		if (IS_ERR(vqs[i])) {
+-			err = PTR_ERR(vqs[i]);
++		if (IS_ERR(vq)) {
++			err = PTR_ERR(vq);
+ 			goto out_del_vqs;
+ 		}
++		vqs[i] = vq;
  	}
-+
- 	copy_last_highmem_page();
- 	error = hibernate_restore_protect_page(handle->buffer);
-+	handle->buffer = NULL;
-+	if (error)
-+		return error;
-+
- 	/* Do that only if we have loaded the image entirely */
- 	if (handle->cur > 1 && handle->cur > nr_meta_pages + nr_copy_pages + nr_zero_pages) {
- 		memory_bm_recycle(&orig_bm);
- 		free_highmem_data();
- 	}
--	return error;
-+	return 0;
+ 
+ 	if (!avq_num)
+@@ -518,6 +523,8 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ 	return 0;
+ out_del_vqs:
+ 	vp_del_vqs(vdev);
++	while (--i >= 0)
++		vqs[i] = NULL;
+ 	return err;
  }
  
- int snapshot_image_loaded(struct snapshot_handle *handle)
-diff --git a/kernel/power/user.c b/kernel/power/user.c
-index 264c04846374..43d30bab6c87 100644
---- a/kernel/power/user.c
-+++ b/kernel/power/user.c
-@@ -324,13 +324,13 @@ static long snapshot_ioctl(struct file *filp, unsigned int cmd,
- 		break;
- 
- 	case SNAPSHOT_ATOMIC_RESTORE:
--		error = snapshot_write_finalize(&data->handle);
--		if (error)
--			break;
- 		if (data->mode != O_WRONLY || !data->frozen) {
- 			error = -EPERM;
- 			break;
- 		}
-+		error = snapshot_write_finalize(&data->handle);
-+		if (error)
-+			break;
- 		if (!snapshot_image_loaded(&data->handle)) {
- 			error = -ENODATA;
- 			break;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
