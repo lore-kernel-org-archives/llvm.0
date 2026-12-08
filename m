@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746615;
-	b=Em+VirUiFMyJ+sl8d7FH6JWi6qbXnLwC6IjCo5c2/bsERYkINKBEthLCubGF77k4m/8h
-	 o5sAMPAQvQuIUi21qSdc2Gqbs/9Z7cy4Cny2jfDc+79u8augBjPprN21E4bBEntiVFbvZ
-	 jvljOTkc0u059L3bMaJSyeCCa2UFyCoRqALARMdFfAp17qSvlWJwVIB7FGqMO61njD8ZK
-	 obgsSc5G4zlWwqDg2l5z8plTtviCfuCztL5ZMZk8XIsD+7XeqDJHMNdfEuEkzltZTSU9F
-	 RkNZNRODXun1AaRQ59495VaOq3Jx7XW18398msALfOvHKAEWmtg3WUQqX0nQvMlieMw==
+	t=1796750011;
+	b=SuJKiOvrV6Wa2bTIh2Cwrr+r8NOSI45JmJMcKgws7sidgU/VPig1aOBzyGde5DudB2jS
+	 lzoXL5qTMWyNB4itreBucadfdhxP+O9f/zY7iAsqjfor7uVkK63XHrIuCByuFQjWaCW6+
+	 NfUQQ5bJCXDxIokvHZwnjwU/BhNF9tL6ks4ZSEnVfIuJiZ3pXiH+JOEH9LTrYd4i2jZTy
+	 XTUs8n2nx5UPjfExGMgB8zOVLKPdwS0LZHmG3uG/hQrz1swHVZsumW4BnQ//rTdZKgSxs
+	 6sHsIrfNMiHGgPW5ItNJwE9GVnIOZAC4nMw9iNNimHLhw2NKxlVW9sdLRkg2A8Y0XsQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750011;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
-	b=5W3BAPB3KXdKdwqOl7rXpBf61jxswv0nfkJPEF8UvzMflBmq50Oufn0YD7gbNdACjMua
-	 7ClKsXett6lfMNMNBGnqmBfQBjD7qtauLjnJs8ePf4+tMck0+Ps14hDe2NVI8zel1VXVp
-	 9GPpt/kwzHMeOIfR4D3bANMn5QEOcnvkPH0l8EOSrtKMPp13d+X3aYj6lSjqYO/eh430p
-	 qmTmL3P4ExRM0/+9lz+Ix+pxhW0vHZdITV3DD9nBRSShz2vwTWu9v11kKY5wqpW7EyMnT
-	 w2ZA8DxCL7NAaX7IGPGG+h6cnD408zHV7zx92WJyDZINcAhSTtJpfnPG41VjvlGjXgg==
+	bh=UMYKYYxmnG3PDVrgTVRowziHxp6X7oEE/kMNqWmRLZk=;
+	b=W63aoMZR2OHIHXy2grTnuydViQoDRb3a4VWqS4Z0DX+dcdRFZwMbsuGNGZ+GMPf9C/yX
+	 jcRQqf3oLiK2fULbiiG/m4X1HkX3KPU13zAZpeV7REXdGK0L2s5VEpxXiheIG4HqrGPyg
+	 tuL9ihxLdnba/ht2A/3NYWirQ6AnwlAYtz/QCX/wk+0pmQDWm0BRPjNN3CasLFCxCVMlr
+	 HexiLrt1Rbnlv+JVFD/lXLX/7z3hekk00Bbxg0iXgfvFUuZhlqA9JolljJwL1fdUs/Aiw
+	 ss6xxWScOc1AIj494EgTLQezEhEpNzQqSjY3mkA7hYHvCXu81pBAxiVAQQREMkQ7Eag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KsXCXPJI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A9KNIUqp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7251E606A31D
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 16:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7251E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A437D606A31D
+	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 17:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A437D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KsXCXPJI
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55df91cf1e0so333611cf.0
-        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 08:16:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796746614; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A9KNIUqp
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5df1f13so3649c88.0
+        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 09:13:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796750010; cv=none;
         d=google.com; s=arc-20260327;
-        b=CvilyqpNSjagBIGNZc689vVU7qyzRZxyXr/Q7MzKg4uAnmJmZOsaUnUc96gqhjICr5
-         VgjySl4RGZM0T8cXjwI9OS2u1x6DKk9YB8f6k9iK2bKbSqKe6Nqua2B+v0eBUM4ecz+h
-         mBVie91/OojDtCCyDccDw3cqR+efJ6lOYOLlBrt7KMi6GdFKZNznQMEUMpbrrG234vQK
-         5nrAmFrAFJxur3Ylrzog2EtJb7JDFLRH4QFaMKdnITsyMmH+6+/bjpFYdF1AUP8OhM5j
-         JkZVkMipSK/z9Q1PtNuYhRRr2bkC+yY5vL/ew3xKJN2psc1cD6v+FsU2DW5owMA5PhiP
-         qjJA==
+        b=fdk2KG7j6JfsgT9IarVw0V95RQDpEQbpyMy4L/KoA6tjEdWtZTdIZv2cgFQ7uTFqsr
+         YgSQs040Q5NNecspx6YN8BV7rt7FvyuaReW4jgI4XwdTvEs63xLnpWgNVjgozjYLkD6q
+         bDPp/Sh+XzQiKTWQEd8dsk4WVt4p3hhfcig9kdOJN8+hcACC83Ex7725uMidmL8cn8s4
+         D7aUpCDIBMWyHqfvqpiAj1sm0TC26svHvoF9/HdZA9ovxzkH2QeXaClbuaOlLyL/dtzT
+         nNosrtP/Dthrm3VphnmAsNFEjMFIhvb4nJ9xVUg8zfsdPvmL7MFEPnUKsmp4NOIc0fZp
+         HUuQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
-        fh=LLdxXit51LAVvpKpWnpZ3XOoTUMJTljkKMFn750PGhk=;
-        b=NydXBh+T2y2GWAmdbrAPcy9jTB2xBcZzlsfvoFpWw9U4kJw2b2fFxMkJdjMVdbF+oZ
-         17qsv9zimdV20RQHE9tqLE3mGpUa8NyuP6YIz8YMhmJ2ey4U+YEJwb6HkEfI7rD8eBgU
-         TZvzOt/ZAyCTBOKHcOzkTxMNpEyaBlvzOU+4O3sAZzr3osLp4FkjkcoL18y3JlC8UhSq
-         Thtk6IxTZqvC6TewEzOVGdBAHfwEjR7e2Rb/GUNptMmbTvVdxhHIwy7puIe/gye3ERJF
-         Xm1GD8cvXTA7xBPRNsQIWE8yKZMDhB/78YTJqCnwGX9qhTtZtbOSNUpnUL+IfKg3KG8L
-         eF1Q==;
+        bh=UMYKYYxmnG3PDVrgTVRowziHxp6X7oEE/kMNqWmRLZk=;
+        fh=WTnMp+weVAe3cwO6y7IYNcGMTEf6mJWQEPKGQseAB6w=;
+        b=cNiGV8ZxAjwB9EC4NUpB1OaMqvuKaEdeF9UOH24yO5B2iuph/MMVm2ud3e6TyKgtc8
+         qmSeBn+F2IjDsozHXhR5MY5VdDuGVn6MU3i0Y33up7MV570G476/ZhLi9GuO9mAng08c
+         4+5v+srHaYlE9Q7BhqeUs2Np3hd5NWdR4i0bxHLbd3cVzuMHPduWDmByG07kWNr+S6gp
+         JjuDE1d9CiLaJCJmvXPygXspxzHp0b9ZEo6MIVcQgCYCgTho0V4cktflCOjoK2nqX0Ap
+         Mlo6iiZBaAi+gulDLGpa0BoJBge8FH+cUVl6QHJ6iQIRGdMF69tvuenDj0kAFZc7jyob
+         kANQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796746614; x=1797351414; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796750010; x=1797354810; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
-        b=KsXCXPJIxm9D+XGbWv32/4ZlqrawjuHo4NxA99qR3MMB/et004oMIiF1e7Eyy7LF+H
-         ro2WOFmNNuvjGBBgjYZbEdOBAYCtMsaY+7me26CokWjNgiqv0KbCqjJPEVvsLPW6QFvf
-         Gwu7XksdcxIxrQMsHDJzht/Ke23pPwB7YxTu7oyPoIwlfmM9K77bhPmIOqkp0FaI+94n
-         +OFN1/APF19I5gjUn5jwg6FY/HS/zE7wh4OZZRBqtLdHFZe2nqqTIPuvnhSrFUV365vR
-         ++t41hc2M2ta7tM+gGnUu+015jhMfunOGRPfbZCqV+dubeKRcyP/VahPQqfINnDmVEVB
-         b7lQ==
+        bh=UMYKYYxmnG3PDVrgTVRowziHxp6X7oEE/kMNqWmRLZk=;
+        b=A9KNIUqpHcs9YOO8MFp1620Z+oPeUevDkucqk77Ff/bXFHQ3H/VaMcOL1KV2CcBrzJ
+         1PRSoJeHk3XC955AxK2L8QRB5GLJj1bxGLxZ8VGQi7+DynD+vK3w3FyA69npmSvJrvve
+         V6732JbOtjUPnBJuzJSaxZ41/JH15bmIdGgojwbw3LZQdgimJPjbZP+DvCA2DgLdvqcF
+         ig/Yt2uLwo3Nxp2s67EdVg7EaGOK0vmTtgNP6O7cjVKvjYoacQrzKcxceOj90nHo8ZwB
+         ZHCSFdd1AVLWXptMUJgS8XrNCYqxwNzKb5ZQHowaqSR4TTM7QqqN8D8yb8qByXMyN9yk
+         eLRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746614; x=1797351414;
+        d=1e100.net; s=20260707; t=1796750010; x=1797354810;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
-        b=TnPp38RKTy+CwNKJDhJMrka2TmoZmuK5ZHgAYlTljsGHeYx0nxcrDDmu5tNRBQ/vAa
-         6Ncg5hpHIOxYM7e2kf2yuZs4+UFn/nhUfIEaBAWNiFcMyZrrhAAMNKlf0h4twozx32ez
-         7FlZ1LBEPs6+CTzUgNMCSaSuZ4V1ljHH9EcKlWiOWRzkfKeWD3Y6uld10DucwU8K0TrW
-         bYgCRpStwYL1P2r58rlFsr606ewKMWB8E5TAwSxkkQ9dwaAFI0QLJzDFsRFuLkofbTmG
-         v2hgy/GzTNufnA0c5EOWzOhNjhih0H2bMzG2RsPb+d5C2cUMvqfsB4GvqEG/Q2UpJsxT
-         2aGw==
-X-Forwarded-Encrypted: i=1; AL+hErGozYSEh82KZRll36xUWg2s2+H9WUk+U+dWyQuHKSrf+7wx5AeeviuloVuR5m1H/yThLx0N@lists.linux.dev
-X-Gm-Message-State: APuU4Z+HHe8wH9av0ZqJyktsWivt1pstZ8PLjSNVbvNMUlsFrHuMqjUZ
-	QToM8V4DE2AyWr8JZgrTr+53SOZt8rFNMtVbZv7i/uQzml8U5ij1+t7RVUBiA+Lfycz6EhrM517
-	4I/9pLEdYtFv3d+uUFKnEJguBuFSAqPjXtMySjZi2
-X-Gm-Gg: AZFdTZd8Av4ZvgDAOD7VrnUXReDstY6PUixpLG7gm8poQfKKydL7cFYMEp8949sD8zc
-	1es4SBz0OKh23fHtdrcbVsw0CBviTlNxjiN89y1QNAc6Uxg74LfBb2lPy6XIx/hilSyeoQS1ImG
-	W0zgMChIbq9M6bwbIoYUMZi9HCUxAXD9fzY3Zx4mqFmf1s76cub0P3c995CnmIcB9TTPjFbs2oH
-	UmTRegXiIC3xYlOpuxB4IobvGhW3kyVEg7h2tE1LPjF9rUc8MOQ6/95Z8Y8iJ1Ut7eDe9+umrj7
-	Fqe4Fi68XvLERo6VzAE7Cm5KwE+e7/iMiVvSEKJy+Bi9eJkhNNXDZR8mcwx1mtxQPrV/DA1ccjg
-	t2uJu3bIKG7rO2iZndXvD7ADl2MHRLYFiQ7touLU0UiH6tMvTnaLkpZuysegn7cAeLikkQFY9j9
-	649/GAs231MXfCQnazXRLIePHbTNDeQq/gFTXXeWAuN7YkZjU=
-X-Received: by 2002:a05:622a:4d06:b0:55e:36e8:b805 with SMTP id
- d75a77b69052e-55e6a098806mr9354731cf.22.1796746613500; Tue, 08 Dec 2026
- 08:16:53 -0800 (PST)
+        bh=UMYKYYxmnG3PDVrgTVRowziHxp6X7oEE/kMNqWmRLZk=;
+        b=RNBbwtPCyODXgQqXolYkIkrOYaRqCOzsGvsFyyw4jQQXRbEQcsbtKuPnoGhfUtLQHO
+         z7Fievx41wETCsF9hQ6gSH6LXUN0U60deDl0acV4GRxJT/Z0Vz5BdTDUz323M2oux0un
+         08QuB0IbLRM8w+uBv94yMDTshPRBe4CWt0root6N9qSs5hPYXMkf+ILpacJzqUpfXXyZ
+         nyc39U52w3Wwar9gjrGPVvxQHmdjy8tikgWgVrMx11OAVQPtX027XOHqL4ViNOarK5Vj
+         nCX/8x8SNR/e3pxvU25q3q8SmbmSoR1yrJ+Lw8Bthgp9p+6M3BT9Bp9K10Ry+3LxloMR
+         0aNg==
+X-Forwarded-Encrypted: i=1; AL+hErGTMEAOA8HCMJbqOUkDOCWpzoTkvsUfM7xw5fsVNDlNbLYI0+TrmEu9zdp6W41ZuSHlwnYi@lists.linux.dev
+X-Gm-Message-State: APuU4Z9BtzHXUrxBQkRUA97U8EzZtng9kEwhpKgikPJr5yYgYBD5LWsB
+	ZCn619I9fBdyN3OPxrLuCFydgdAFrsUzZ/Nlp55oRxj0STFPgmRvCsqbLGfYz850SDHs7lpaBfh
+	CckdEQ53DbjR1UqNKJJmdpmktTs53M4ZIMM98bwoi
+X-Gm-Gg: AZFdTZfUJgIud8jxG8G6zXR111t2vvOySHtCLL54HVan9vjL69pOavv0wQ3nCCsqagd
+	BX4nZnIM+8s5Fkygj3mX0TbP+z+rTZPECyIa4tf7AQcLKpcWGVhwLuTBX8vbHHRTnaqt2xf+5cP
+	sADYwrCCGrdPq1WX0Z47DVOrxd6CQRYMtRlUyOi9hKdKLJg0FSuyDGXXzNTBpxGBuIwrjkalLtc
+	ol7pL94L1F6Y1OENEcayzGlzPe+8mdYUfRTzsngXlneo/yGgTI8gGNdoPUykHZYmV+U+LpLs0Q3
+	XSAoG9u6V706KBX8/3qSZ+gPzFIoODnZEN0UiCs5lg9cO/A3N53S+qF4gxjAVM5qri3lgu38lwr
+	GlZIeW6WwxqXVPusjYx03SP6m1ooM+O4kJH28NOozYZGMaLh/8kZrcWWrOAsWMV7FlJgQGGF1Hr
+	vGzIIhFjK3YscpFOGCW+KuhcFBEsIo0I90ZVnI9jJjN5iW/G7U4jU3QzqULeNn/tmlbIQJlbk8L
+	tRFHzcbFztjoA+cas6nroZWxq4vpZ5NVlsS5jNNMM2NeSLYmb1GX4a/cg==
+X-Received: by 2002:a05:7022:ea4b:b0:1b5:f642:c9a8 with SMTP id
+ a92af1059eb24-1b5f642cbd0mr2294081c88.24.1796750008730; Tue, 08 Dec 2026
+ 09:13:28 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -105,183 +106,113 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
- <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org> <he7trifq3caskew446gnypesfekenf7eykiaqdqap4srpblvpm@ylute5a7rpla>
-In-Reply-To: <he7trifq3caskew446gnypesfekenf7eykiaqdqap4srpblvpm@ylute5a7rpla>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 8 Dec 2026 08:16:42 -0800
-X-Gm-Features: Aa3M54rJva1iFXsyIdcxIDMuKT94EkNg7F_brbi4d5slb5hn9v9UaWVBwbIYI-c
-Message-ID: <CAJuCfpFtKQWOGpJ1WheP_G9rMmnE6k-wun=y9fOguThjSiTAcg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm/vma: fix mk_vma_flags() failing to constant-fold
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
-	llvm@lists.linux.dev, Andrii Nakryiko <andrii.nakryiko@gmail.com>
+References: <20261202193116.982004-1-weihsu@google.com>
+In-Reply-To: <20261202193116.982004-1-weihsu@google.com>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Tue, 8 Dec 2026 09:13:14 -0800
+X-Gm-Features: Aa3M54rlOL6peGnAMq_12DK-34Qh3WHWg5FyyZGuzfUbuWeiuSJ_dlnVK5df-Mg
+Message-ID: <CAKwvOdnmPU-gsyD88N0TQE7gSVNFtAgitSSkghRLKn5opY=vhg@mail.gmail.com>
+Subject: Re: [PATCH v2] ARM: stacktrace: Fix Clang frame pointer upper bound
+ and alignment check
+To: Wei-chung Hsu <weihsu@google.com>
+Cc: Russell King <linux@armlinux.org.uk>, Nathan Chancellor <nathan@kernel.org>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Ard Biesheuvel <ardb@kernel.org>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 7:23=E2=80=AFAM Liam R. Howlett <liam@infradead.org>=
- wrote:
+On Wed, Dec 2, 2026 at 11:31=E2=80=AFAM Wei-chung Hsu <weihsu@google.com> w=
+rote:
 >
-> On 26/12/07 08:13PM, Lorenzo Stoakes (ARM) wrote:
-> > The intent of the new VMA flags helpers is that they are equivalent to =
-the
-> > legacy VMA flags interface, i.e. when establishing a constant flag mask=
-,
-> > that the compiler generate a constant value in the assembly.
-> >
-> > This, however, is unfortunately broken in some versions of GCC where
-> > arch___set_bit() does a memory clobber which can result in generated
-> > instructions.
-> >
-> > Additionally, GCC does not reliably unroll the loop in __mk_vma_flags()=
-,
-> > which prevents constant-folding regardless of architecture.
-> >
-> > clang is also affected, though to a lesser degree, primarily when
-> > CONFIG_CC_OPTIMIZE_FOR_SIZE is set.
-> >
-> > Force both the loop unrolling in __mk_vma_flags() and the use of the
-> > generic bit setting API in vma_flags_set_flag() to ensure GCC does the
-> > right thing under these circumstances.
-> >
-> > After this patch:
-> >
-> >             | Folds         | Full build  |      | Boot +
-> >             | -O2  -Os  DBG | def  allmod | Size | tests
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D+=3D=
-=3D=3D=3D=3D=3D=3D=3D
-> > x86-64      |  Y    Y    Y  |  Y     Y    |  Y   |    Y
-> > arm64       |  Y    Y    Y  |  Y     a    |  Y   |    -
-> > riscv64     |  Y    Y    Y  |  -     -    |  -   |    -
-> > ppc64le     |  Y    Y    Y  |  -     -    |  -   |    -
-> > s390x       |  Y    Y    Y  |  -     -    |  -   |    -
-> > loongarch64 |  Y    Y    Y  |  -     -    |  -   |    -
-> > i386        |  Y    -    -  |  Y     -    |  -   |    -
+> When built with Clang (CONFIG_CC_IS_CLANG) and frame pointers
+> (CONFIG_FRAME_POINTER), unwind_frame() reads two 32-bit words starting
+> at fp: *(unsigned long *)(fp) and *(unsigned long *)(fp + 4), i.e. 8
+> bytes [fp, fp + 7].
 >
-> We need more ASCII tables.
+> However, frame_pointer_check() copied the GCC upper-bound check
+> (fp > high - 4), which assumes accesses stay below fp (fp - 12 .. fp - 4)=
+.
+> It also does not verify 4-byte alignment of fp.
 >
-> >
-> > Y =3D mk_vma_flags()/append_vma_flags() of constant bits folds / builds
-> >     clean / tests pass with every compiler tested (GCC >=3D 11 and clan=
-g 23)
-> > - =3D not tested
-> > a =3D build error in myri10ge only (GCC 16.2, the only compiler tried),
-> >     the same build error occurs without this patch
-> >
-> > bloat-o-meter on defconfig vmlinux:
-> >
-> >   x86-64, GCC 11.5  -8254 bytes
-> >   x86-64, GCC 15.3  -4986 bytes
-> >   x86-64, GCC 16.2  -5106 bytes
-> >   x86-64, clang 23   -454 bytes
-> >   arm64, GCC 16.2    +104 bytes
-> >   arm64, clang 23     +29 bytes
-> >
-> > Also update the userland VMA tests to reflect the change.
-> >
-> > Suggested-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-> > Reported-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-> > Closes: https://lore.kernel.org/all/CAEf4BzaZCcCUi4Gb7euH=3DcB1Oqy06hiw=
-7nF5L72VA0fh_HUjHQ@mail.gmail.com/
-> > Fixes: 1c628004e0de ("mm: add mk_vma_flags() bitmap flag macro helper")
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> With CONFIG_VMAP_STACK=3Dy, if an interrupt or lockdep trace_hardirqs_on(=
+)
+> unwinds through hand-written assembly that uses r11 (fp) as a scratch
+> pointer (such as __aes_arm_encrypt / __aes_arm_decrypt), an unaligned or
+> top-of-stack fp value in (high - 8, high - 4] (e.g. 0xf554bffb or
+> 0xf6733ff9, 5-7 bytes below high) passes frame_pointer_check(), and the
+> subsequent read of *(unsigned long *)(fp + 4) faults into the unmapped
+> VMAP_STACK guard page:
 >
-> Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+>   Unable to handle kernel paging request at virtual address f554c000
+>   Internal error: Oops: 207 [#1] SMP ARM
+>   PC is at walk_stackframe+0x11c/0x17c
+>    walk_stackframe from return_address+0x6c/0xa8
+>    return_address from trace_hardirqs_on+0x158/0x1e8
+>    trace_hardirqs_on from __aes_arm_encrypt+0x4b8/0x500
+>
+> Reject unaligned frame pointers via !IS_ALIGNED(fp, 4) before the
+> call_with_stack() pc check (call_with_stack() always keeps fp 4-byte
+> aligned on both Clang and GCC), and tighten the Clang upper bound to
+> fp > high - 8 so both *(fp) and *(fp + 4) stay strictly within
+> [low, high).
+>
+> Fixes: b4d5ec9b39f8 ("ARM: 8992/1: Fix unwind_frame for clang-built kerne=
+ls")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wei-chung Hsu <weihsu@google.com>
 
-Acked-by: Suren Baghdasaryan <surenb@google.com>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 
+> ---
+> Changes in v2:
+> - Move the !IS_ALIGNED(fp, 4) check before the call_with_stack() pc check
+>   with its own comment (per Nick Desaulniers). Dropped Prasanna's v1
+>   Reviewed-by due to the control-flow reorder.
+> - Add Cc: stable@vger.kernel.org (per Nick Desaulniers).
+> - Verified call_with_stack() in arch/arm/lib/call_with_stack.S maintains
+>   4-byte fp alignment on both Clang and GCC.
+> - Will submit to Russell King's ARM patch tracker after list review.
 >
-> > ---
-> >  include/linux/mm.h                | 6 +++++-
-> >  tools/testing/vma/include/dup.h   | 5 ++++-
-> >  tools/testing/vma/include/stubs.h | 3 +++
-> >  3 files changed, 12 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/include/linux/mm.h b/include/linux/mm.h
-> > index 3826e51b1bc5..d0b304e69bc3 100644
-> > --- a/include/linux/mm.h
-> > +++ b/include/linux/mm.h
-> > @@ -39,6 +39,7 @@
-> >  #include <linux/iommu-debug-pagealloc.h>
-> >  #include <linux/kcsan-checks.h>
-> >  #include <linux/vmemmap-optimization.h>
-> > +#include <linux/unroll.h>
-> >
-> >  struct mempolicy;
-> >  struct anon_vma;
-> > @@ -1034,7 +1035,8 @@ static __always_inline void vma_flags_set_flag(vm=
-a_flags_t *flags,
-> >  {
-> >       unsigned long *bitmap =3D flags->__vma_flags;
-> >
-> > -     __set_bit((__force int)bit, bitmap);
-> > +     /* x86 arch___set_bit() is inline asm, preventing constant-foldin=
-g. */
-> > +     generic___set_bit((__force int)bit, bitmap);
-> >  }
-> >
-> >  static __always_inline vma_flags_t __mk_vma_flags(vma_flags_t flags,
-> > @@ -1042,6 +1044,8 @@ static __always_inline vma_flags_t __mk_vma_flags=
-(vma_flags_t flags,
-> >  {
-> >       int i;
-> >
-> > +     /* Unroll so the compiler can constant-fold. */
-> > +     unrolled_full
-> >       for (i =3D 0; i < count; i++)
-> >               vma_flags_set_flag(&flags, bits[i]);
-> >       return flags;
-> > diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/includ=
-e/dup.h
-> > index dc4927d26296..6d850a79f03a 100644
-> > --- a/tools/testing/vma/include/dup.h
-> > +++ b/tools/testing/vma/include/dup.h
-> > @@ -875,7 +875,8 @@ static __always_inline void vma_flags_set_flag(vma_=
-flags_t *flags,
-> >  {
-> >       unsigned long *bitmap =3D ACCESS_PRIVATE(flags, __vma_flags);
-> >
-> > -     __set_bit((__force int)bit, bitmap);
-> > +     /* x86 arch___set_bit() is inline asm, preventing constant-foldin=
-g. */
-> > +     generic___set_bit((__force int)bit, bitmap);
-> >  }
-> >
-> >  /* Use when VMA is not part of the VMA tree and needs no locking */
-> > @@ -917,6 +918,8 @@ static __always_inline vma_flags_t __mk_vma_flags(v=
-ma_flags_t flags,
-> >  {
-> >       int i;
-> >
-> > +     /* Unroll so the compiler can constant-fold. */
-> > +     unrolled_full
-> >       for (i =3D 0; i < count; i++)
-> >               vma_flags_set_flag(&flags, bits[i]);
-> >       return flags;
-> > diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/incl=
-ude/stubs.h
-> > index ce5df2ede891..c56501e6e8e1 100644
-> > --- a/tools/testing/vma/include/stubs.h
-> > +++ b/tools/testing/vma/include/stubs.h
-> > @@ -31,6 +31,9 @@ struct unmap_desc;
-> >
-> >  #define data_race(expr) expr
-> >
-> > +#define unrolled_full
-> > +#define generic___set_bit ___set_bit
-> > +
-> >  #define ASSERT_EXCLUSIVE_WRITER(x)
-> >
-> >  struct vm_userfaultfd_ctx {};
-> >
-> > --
-> > 2.56.1
-> >
+> Link to v1: https://lore.kernel.org/all/20261130232454.176395-1-weihsu@go=
+ogle.com/
+>
+>  arch/arm/kernel/stacktrace.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/arm/kernel/stacktrace.c b/arch/arm/kernel/stacktrace.c
+> index 620aa82e3..dae8ac614 100644
+> --- a/arch/arm/kernel/stacktrace.c
+> +++ b/arch/arm/kernel/stacktrace.c
+> @@ -50,6 +50,10 @@ static int frame_pointer_check(struct stackframe *fram=
+e)
+>         unsigned long fp =3D frame->fp;
+>         unsigned long pc =3D frame->pc;
+>
+> +       /* check current frame pointer is 4-byte aligned */
+> +       if (!IS_ALIGNED(fp, 4))
+> +               return -EINVAL;
+> +
+>         /*
+>          * call_with_stack() is the only place we allow SP to jump from o=
+ne
+>          * stack to another, with FP and SP pointing to different stacks,
+> @@ -65,7 +69,7 @@ static int frame_pointer_check(struct stackframe *frame=
+)
+>
+>         /* check current frame pointer is within bounds */
+>  #ifdef CONFIG_CC_IS_CLANG
+> -       if (fp < low + 4 || fp > high - 4)
+> +       if (fp < low + 4 || fp > high - 8)
+>                 return -EINVAL;
+>  #else
+>         if (fp < low + 12 || fp > high - 4)
+> --
+> 2.56.1.915.g69d5ec7298-goog
+>
+
+
+--=20
+Thanks,
+~Nick Desaulniers
