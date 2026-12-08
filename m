@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737844;
-	b=smV4abtcyxDzBcFJ5I8wd/zLgw4fzWW0AgnkCY+jGxRiFWPX0ItR/WZL05gBBYecGqDy
-	 awsVkCOQlvqqENOjbRAdRYEqmubgLDliGTI9B9SMeMOe2aW3Pwjr8GFGBzXBXgSmtG+Mt
-	 GWZ4MAHY7m7uW33I0gzjRs5TI5T6LeibplNPPGZn8oSP9zlb3tRbCaBGCFdQ7lVLD26gW
-	 8TCTin+YV0WH/Y1+o0wTD4U66d1Nxw+6i2YTE2YFalK4L4Qy8f7dpMNt20QwkD1mjKp6E
-	 N6waeDhtEMlXyhJ3GIuO6LvB42ZswBp2quBseo2ePmHD0EPlJbVd5mFzZGkj3VdM83w==
+	t=1796737926;
+	b=URwEFUo7UN3H4fGJVwJtL51G7irwCXLCggiJzOXlMyVYOIpLz0icUkXTkW/3ywgpVZ49
+	 v/nJtYYzzvbICAlIp5fBq6SH2PitHa3KaQVSxsZV5L9V1LXfB8OnlabX5oEVyBo7AsoJ+
+	 0Rb7YvyTnk50GI/nF7c3ZITKIV8NqcDLoy5mVTf+3cBjENhpPWW1BA0ZZWfTSDGZrN9J9
+	 a4vVsV7OuP/g6B6znT9gplJGGSby7vSVEReW8+nJ5v3BGJ07ewydiPtSfNZfviaa4xVMx
+	 ZXDy3zORHWKU2IEanUqC8Wa4+oiz1waaMVV114+2nYsewoOLgNhBmDY4sfgHYbq5QfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737844;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Xs5Qqn7nZgPNdHDy34V/mLSL7V+8abBzeebWnLnd0sU=;
-	b=bIzuseFh2FhqJMk7bLVZTLHZehgcJmd4EMMOyLqjNQVzKEftQzPnWlbH8C7OiNJWRXOP
-	 Hegd6gVZDpU+F/nSv9r1Wrlgk0rKSymXC8HkSUtt9JCcBFk7eUpctDs2NMf57OpJXTp4n
-	 ifJ6G8L7HdarF+NU2WWEF52t+GaOyIp51Tw9xLJ4Vh62oOyYY1m3oG5Ep23Sp/HOJyrTV
-	 KPJITgfCd/ZuQgKSEq0MM54lFHpIVsOlPeCALDK/3yVVe2Qf3hCmYtWrqAlmcDPRXMWQl
-	 M+u7oqKkrJuB0ORqCovK96+ZxECQf8WVHdONz7gYza7dkLUdHOxxRkAEcWEsgfZnD/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737926;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=ZWaLRTbQmeE3S21PS5DK9Lhpy2JIf5UHhaxjYMGIVLG9uVRIKQMzQO51H+/lIO8RXD2n
+	 Yy9pJQ2Zzn99oBsQVCf6AHNeP6ZS4KaTXGK41IquLOgMQdNJdkYxjgSbD+Czm0g8IafOX
+	 WlFWZesVFhJdKwzotQaDqBADEcPG8SHUa7j7XwIcQ9ZNEyC+x6xb2gJ0ObVLywFsyYvRT
+	 Vxh1mGno7G7Fs3Lgjmb/xKG/iMCSvrmjyiZr7GYDPsYgRpUfnZAenA8gEYN7KmgRwaoE3
+	 qY8urgySa+iDymdf69lkjlXXKtmEozuhPSZP/fEYY1aPfAnCR09GlTXjtHEcZlAmy+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=McBnQHwE;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwc+DESf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8F1606A32D;
-	Tue,  8 Dec 2026 13:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C8F1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81380606A32D;
+	Tue,  8 Dec 2026 13:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=McBnQHwE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796737844; x=1828273844;
-  h=date:from:to:cc:subject:message-id;
-  bh=Xs5Qqn7nZgPNdHDy34V/mLSL7V+8abBzeebWnLnd0sU=;
-  b=McBnQHwEq2TABwSY9XUnymXpb/6UcjDMoOL/vpOCcplNT/M5N8PIo8Gd
-   vltw+JFHj/8Nli+fD07p70kSHRSOY8kw7cJ7NvsmLVKO/ls33+78mmAZq
-   v9CyW/nfp+Wj9ATaXmSrMieomiGtVPH0jLoR2AXQz8JK9f+kn6TuemM3q
-   T0u22kjCEFKcrf1npuK9taUjy2dhjvGEkB26TMI6nyrbBK5JWFBCzZnkt
-   jm/qcGALpqjiwL6Xl8OFbEB1s/w02KcayrVAJ+DdQ/IWKuYAkhF6mZddF
-   vme5Fk7/WOZkSIcY2gskC/Ef+1sjA0f3HER94Z8K0ZqpKGfgRRMNTVpnn
-   g==;
-X-CSE-ConnectionGUID: EgwANHnbQMCXaA+Sc1rsZQ==
-X-CSE-MsgGUID: jpWq5Z0wRA2Gq86zyNDorw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687129"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5687129"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 05:50:43 -0800
-X-CSE-ConnectionGUID: etibTMPWTDKIb43tCD2rmA==
-X-CSE-MsgGUID: 9MyHrgoUS1SE9XmYrJVCUA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15579715"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 05:50:11 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xava4-000000000Hj-2Ty3;
-	Tue, 08 Dec 2026 13:50:08 +0000
-Date: Tue, 08 Dec 2026 21:49:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [linux-next:master 11259/16297]
- drivers/gpu/drm/msm/msm_iommu.c:224:2: error: a randomized struct can only be
- initialized with a designated initializer
-Message-ID: <20261208214010.50REoroj-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwc+DESf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954651F00A07;
+	Tue,  8 Dec 2026 13:52:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796737926;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Uwc+DESfh+1vgiCKjht/Y0mlwvzt8ipnhIYaGMtg6kr2vjv1kKVlFmgXotzibQWRP
+	 Yd6bTAfnE0XIYia2cam1sBZ7J43/Qt/q4/bP1EaFRhW3AtcLFrZcfKaERK+93JCKr2
+	 eR69QIUJGBmoXR0rAsl5DvZUP72sYG5XX9qGbmCUlyZsMqmono+lLDn1Eqo0fYlX+J
+	 LgYw4IBUElM3uNmpdwccr2VRKoeHP61UM2HwNsdGeXanXDKk2lamsFZtAVCqQGWe+r
+	 G6BSUIhXGLXrt7xLtVZXsaiVkt2IE5Zbi4HLcFBm+W/uqrNp5CvJd7Qm2qfQOJM6NT
+	 YDES1Z15roYiQ==
+From: netdev-bot+sinfo@kernel.org
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
+Subject: 
+ Re: [PATCH net-next v24 00/15] net: pcs: Introduce support for fwnode PCS
+Date: Tue, 08 Dec 2026 13:52:04 +0000
+Message-ID: <179673792413.3307.17587946548136823666@kernel.org>
+In-Reply-To: <20261208134922.236684-1-ansuelsmth@gmail.com>
+References: <20261208134922.236684-1-ansuelsmth@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -80,39 +76,27 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
 
-Hi Rob,
+Hi!
 
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   29beb21c21ada7207692b2d69fc58dcd15dab6e9
-commit: aa20cf2a2960b170c25152ee00cece5f021efc63 [11259/16297] drm/msm: Extract out map/unmap helpers
-config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208214010.50REoroj-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208214010.50REoroj-lkp@intel.com/reproduce)
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208214010.50REoroj-lkp@intel.com/
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-All errors (new ones prefixed by >>):
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
->> drivers/gpu/drm/msm/msm_iommu.c:224:2: error: a randomized struct can only be initialized with a designated initializer
-     224 |         __unmap_pgtable, __map_pgtable, __flush_pgtable
-         |         ^
-   1 error generated.
-
-
-vim +224 drivers/gpu/drm/msm/msm_iommu.c
-
-   222	
-   223	static const struct map_ops pgtable_ops = {
- > 224		__unmap_pgtable, __map_pgtable, __flush_pgtable
-   225	};
-   226	
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
