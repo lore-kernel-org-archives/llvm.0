@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772780;
-	b=Jzb8lSQX4JehgNlXKlh97jkK6ot/qW3ufhFXaNR4e56USdTmP8hoHY2hKICVAsMRHOmn
-	 OM+5sxhALHnVhxS5mf4EnRVyJuTvcfYbOwpE52sj8C7iDG3u7ItGUXTZJIp9wFI9isK5W
-	 qFbadEn7cBx+Qku6U7mAPOSYNzc5ht+YaPCsqdSmyFtI5meg8URPwoF+S0aknyJxA6enT
-	 SOrd6D9hsRLalmGrbAIwzxf6LocTHx1d1lcF+2qkm8ejMcmSgwH8C6+4B8qXNxhymipQU
-	 JxFFQPPpSbk7QLYpAnsJ5+7xujXtxK5Dqt5hqMKn7ouc1qX0+6TRiZcT3LKOAT4p4jA==
+	t=1796772782;
+	b=R8QgMetb9IxUe/afQPrPIqjQSuPEed6M8GE8k5PcbVxajg5lUfx/QOxSan4XV3xMWQ1l
+	 VbZGJJ5ifphyZGLVnYd3f2Vc2/oc9qTYEUVc5IoY9GsTdXH0men8vDGDfiHVxExqInFpC
+	 IAZdEEAHBL6JUvU8gTPrqNdL8k5jUo86zSDvioK7YIJWvhhZrmgROd0jOupozLPo9jLUk
+	 mJ5ogzU8i6mRRjbLGGvupZMtt8az8ZWcgWrPW62eWOF+L4kg6bnwFEHMugt1ClbeZyFvp
+	 RILcmT13vip73AGqP579byT2+mEJDFTiKC/oGr7w6GNkcnrQafOzmgqSdk8VOEG41DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=py5i6Fdr777LMo80DugjDrDQ/qbWDGqkXJowe2IfSDk=;
-	b=3Qer/fgzSxqZpdoeQblI811e5dYPomMPmxyuGgE92cYMMvHcQi9l7J8L+SZrDL4mA96W
-	 th3Z7TrVEmDI50KLdpAlSnhs8Hzj5aMmx5095Z9zUSFkRG6ir0rnpqiyEdaYbyI/ln4pv
-	 F86Sb0hcaQHSOzKS0r9c/ui0jA/uIpDiKPKtGUReskfhoPdCbTk7ZDlB+ecs5wx2ryZui
-	 6TQ5sS/MNjPfOHcuDAUcEmNR48NBmzq1zjNTCqcOXu3O7lVV3xTLt2dgG5hBANi9UjGXu
-	 7jfLRJQ9MFedimECBzXsjW4e8jmzkuC+Krzt+cLeMGkFFnxTC5UZP74+Ui6uO3cktvQ==
+	bh=kOoFFqplCn+AOl5faTm6wrYxeHYdIaqM3pY9kS/jMFE=;
+	b=mddG3F3PLFMUchaO0G5BT1tFGS3rmToJE5w6kNJ0F+FF6cNrQmI5oQVXzXTOJV4iO+AC
+	 7afK9S7geyebpXAeKkDR9ncLxxeRVA95P/fKa3VbQfezDuKNp9b15dM9OPwbaFE/yvzX+
+	 elyDFTX5e1Ml7AhdizxDebvedMNzrBqXjmlrSDhxFQZMILUlQfYkBRQMv2PsAGX77+d7X
+	 saeIiWqzNgrawbN1oK4ZDyVAam489O61bQx0KSUBDNtpojnP4D4sOR1Qdhm9SREmFKke2
+	 RCFKTy1Jc8Dd1RF/1k26kzFcuOQQlaDAreSCwUgzgwaKUZufTFdyuGZt60dQD4xHTzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UsVnBPe7;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="G/Q54Zxt";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBAD606A33F
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 23:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBAD606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E49606A682
+	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 23:33:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E49606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UsVnBPe7
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a0f79047so505735eec.1
-        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 15:33:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G/Q54Zxt
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-387568f8f14so429798eec.1
+        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 15:33:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796772779; x=1797377579; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796772781; x=1797377581; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=py5i6Fdr777LMo80DugjDrDQ/qbWDGqkXJowe2IfSDk=;
-        b=UsVnBPe7ore2q7s16iqehHqpqBFiroqyAqfePHQAVio8tIO2FPpT/epcOtSsUZoUN1
-         5pFqseulYu6/V8Op5GHH4k0uOkE2ILgMoeVXcb+6D7BOvQ6HBECcNIPPqFQaSdxelwR5
-         cLKjqzrTKsq0Lesav9SwO6/i3sTQdTRqYJMaGSbYb8yfcO/Z4iC4EOTJD5aph9AfpswM
-         Hd/42hBGKPpVBcnzV8SoSE+cvbF+q2QGKuCPlYV7Tx5fya2JX1QxFt9F9X+3/eFYWTSE
-         wPdY8TJKvd+rFbkeqA4+NXmvD/vAPtdjYDlo+QLPRv/9DKo9jOppdJihTaS84b5tAH1G
-         LZ3g==
+        bh=kOoFFqplCn+AOl5faTm6wrYxeHYdIaqM3pY9kS/jMFE=;
+        b=G/Q54ZxtJarvTROb9JObQMT2d3HNA1m/JkzN+Ktp2KTgdnif7tD3THU5SGtVivvFHK
+         hStwfSoK/UiuE7PL7G4vA4CCfbUc2g6O4VPsLODu4SIW90XwylwIlHZNW3wFuLvN+I1w
+         /ySN7hTn7hOf5ZV46vBHj0dd0Oq6lnyxGcKcp5zF2554uaQm5neoWnqSmjB98Y5JbKB6
+         i/4iHkl0avDxduN3qJeOP3/0ZYWSF+UzrG06kHfbB492/UY3WV5B3eMinlpBngLJ7+WR
+         Od3iAOIesGRSWOoyPEF0R/a7ATkZzkFiMCNI6MH5RPOXOW4nH7sibbFYtcJdrhYAZtQ5
+         /ZLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772779; x=1797377579;
+        d=1e100.net; s=20260707; t=1796772781; x=1797377581;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=py5i6Fdr777LMo80DugjDrDQ/qbWDGqkXJowe2IfSDk=;
-        b=wTVu+yAiMGMM65wwbp8zFYDb391kOlGfDNuxduL1wKJIpQrAamSKrc6GU/vQlKgwoV
-         GtLD2AryFxNXrkLQ9BDAOQSOM6yZVS35uBmh82CvOWzNTKo5HptVmM81b+rw4AdR3O6O
-         VKeQ3dtJnbZNOkyzmLIPcJAVAM1dfs09qYzB+ub4p1AzpcDczDz6kdnifjVZvuGvfO7K
-         ejM4OVQwhZG7y3Ew4wS77MGcw4FC/L3f4fjxzuQVvTGx5rjM8Xzd0Oh+J8k54vJE5vmN
-         PtNTFWjplzm9hyeK+/4t0p7L2C2SAbPPpZ61oQUk1ExfLlgtcgfL9y6ZFTK0eKwD95Wk
-         xhxA==
-X-Forwarded-Encrypted: i=1; AL+hErF9TTENmDAbQ4ihxjILgvgcz/wsWLWuisXtrrD9O4niCpeX/n6uK2aqRfaeAUyJjk70LJIm@lists.linux.dev
-X-Gm-Message-State: AB4q+uExiepykR8qGPO7342ohBY8cUtBoRfUlAAREcJrIeaAZX2vNf3N
-	3/Yhzbv5t8Eooa/KlIvl7o2e4USd7Vp56spXo2qrpJ++M0AowDW6oULyDKrKWO12nv+Oi2rxgSG
-	6Ig==
-X-Received: from dybvz14.prod.google.com ([2002:a05:7301:7a0e:b0:387:4d44:7a5b])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:c39e:b0:386:cffd:bda6
- with SMTP id 5a478bee46e88-389bc4229e1mr935197eec.5.1796772778719; Tue, 08
- Dec 2026 15:32:58 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:32:53 +0000
+        bh=kOoFFqplCn+AOl5faTm6wrYxeHYdIaqM3pY9kS/jMFE=;
+        b=dYT1xTZOAzWtIvbrL7FTbXOAMGcz+W7EGJ6KXjLpSMeHWC7CM3uTFkuW1Djb4AQLGi
+         vWJPQTVy00JMUwRF3KqvHJpXWAF1ms4m5Mt/OJJwReSiHvw1st3vflYzXlAFsL2vgrwt
+         gfQqYEhOs+5cWd3tMdYuJ51xH2tZaOwaaFBSsxAgI+o2lGhpFk8iZQbh3t6pE7Td2Uip
+         5xqLO8QyNtY20WILA9ArWZScZVnEYOsCqrn/0iW7DAw81TBzwlBmANAZYGqOLwIN9+r9
+         7ISIyfSI5PSqWykO9g15HUi05fqp015uVpomadrd6mg6X1dtp9mVEcVq9uUs2XOYeDDj
+         LIaA==
+X-Forwarded-Encrypted: i=1; AL+hErE+tmXC6D/Em2iSp8VGj5A7ktT7sLbEMifZ4Pq86Gkz71kXYrEUQGOiN47q+RuPMbX5PujA@lists.linux.dev
+X-Gm-Message-State: AB4q+uGUkQZxTU37V4iMrDoh91oVUqOAiR0VkoZFtYtQ7MsTeC2+ruzX
+	IYvHwFcgqwCcSl3gSrOQrydXl8VWcrXz7rgwmGj4fczo5o9zed+cVDMvaEnTJ8DwHInXIDxETIC
+	ouA==
+X-Received: from dybmn5.prod.google.com ([2002:a05:7300:d205:b0:387:484b:dc7d])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ea16:b0:386:5adb:ac29
+ with SMTP id 5a478bee46e88-389bc360596mr934074eec.7.1796772780637; Tue, 08
+ Dec 2026 15:33:00 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:32:54 +0000
 In-Reply-To: <20261208233254.1891985-1-elkin@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208233254.1891985-1-elkin@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208233254.1891985-2-elkin@google.com>
-Subject: [PATCH v2 1/2] media: s2255: validate transfer size, payload, and
- offset in save_frame
+Message-ID: <20261208233254.1891985-3-elkin@google.com>
+Subject: [PATCH v2 2/2] media: s2255: advance marker pointer and use unaligned
+ reads in save_frame
 From: Elkin Cruz <elkin@google.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -91,165 +91,124 @@ Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In read_pipe_completion(), pipe_info->cur_transfer_size is never
-updated from purb->actual_length, so short USB bulk transfers leave
-save_frame() scanning and copying up to 16384 bytes of stale data.
-In save_frame(), marker scanning in S2255_READ_IDLE reads 5 little-endian
-32-bit words (up to pdword[4]), but the loop bound only subtracts 12
-from cur_transfer_size without first checking that a full header fits.
-In addition, skipping by DEF_USB_BLOCK can advance past the buffer,
-payloads smaller than PREFIX_SIZE underflow vc->pkt_size - PREFIX_SIZE,
-and frame offsets past cur_transfer_size underflow copy_size.
+In save_frame(), pdword was initialized once from transfer_buffer before
+the marker-search loop and never updated as jj incremented, repeatedly
+inspecting offset 0 instead of scanning through the transfer buffer.
 
-Define S2255_MARKER_HDR_SIZE (5 * sizeof(__le32)), record
-purb->actual_length (bounded by max_transfer_size) in
-pipe_info->cur_transfer_size on completion while submitting URBs with
-max_transfer_size, require cur_transfer_size >= S2255_MARKER_HDR_SIZE,
-bound the loop by cur_transfer_size - S2255_MARKER_HDR_SIZE, cap
-DEF_USB_BLOCK skips against remaining bytes, reject payloads smaller
-than PREFIX_SIZE, and validate offset and frm->lpvbits before
-transitioning frm->state to S2255_READ_FRAME.
+Derive pdata from pipe_info->transfer_buffer + jj on each iteration and
+read the 32-bit little-endian marker and header fields via get_unaligned()
+and get_unaligned_le32() since jj advances one byte at a time.
 
-Fixes: 38f993ad8b1f ("V4L/DVB (8125): This driver adds support for the Sensoray 2255 devices.")
+Fixes: 3fa0060526ea ("V4L/DVB: s2255drv: fixes for big endian arch")
 Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- drivers/media/usb/s2255/s2255drv.c | 58 +++++++++++++++++++++---------
- 1 file changed, 41 insertions(+), 17 deletions(-)
+ drivers/media/usb/s2255/s2255drv.c | 32 ++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/media/usb/s2255/s2255drv.c b/drivers/media/usb/s2255/s2255drv.c
-index ba717cdf31ad..9efe368b7015 100644
+index 9efe368b7015..f191cf35d66f 100644
 --- a/drivers/media/usb/s2255/s2255drv.c
 +++ b/drivers/media/usb/s2255/s2255drv.c
-@@ -62,6 +62,11 @@
- #define S2255_VIDSTATUS_TIMEOUT 350
- #define S2255_MARKER_FRAME	cpu_to_le32(0x2255DA4AL)
- #define S2255_MARKER_RESPONSE	cpu_to_le32(0x2255ACACL)
-+/*
-+ * Marker header parsed by save_frame(): 5 little-endian 32-bit words
-+ * (marker, channel, response/field, payload/vidstatus, jpg_size).
-+ */
-+#define S2255_MARKER_HDR_SIZE	(5 * sizeof(__le32))
- #define S2255_RESPONSE_SETMODE  cpu_to_le32(0x01)
- #define S2255_RESPONSE_FW       cpu_to_le32(0x10)
- #define S2255_RESPONSE_STATUS   cpu_to_le32(0x20)
-@@ -1714,17 +1719,22 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
- 	idx = vc->cur_frame;
- 	frm = &vc->buffer.frame[idx];
+@@ -31,6 +31,7 @@
+ #include <linux/videodev2.h>
+ #include <linux/mm.h>
+ #include <linux/vmalloc.h>
++#include <linux/unaligned.h>
+ #include <linux/usb.h>
+ #include <media/videobuf2-v4l2.h>
+ #include <media/videobuf2-vmalloc.h>
+@@ -1721,7 +1722,6 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
  	if (frm->state == S2255_READ_IDLE) {
--		int jj;
-+		u32 jj, max_jj;
+ 		u32 jj, max_jj;
  		unsigned int cc;
- 		__le32 *pdword; /*data from dsp is little endian */
--		int payload;
-+		u32 payload;
-+
-+		if (pipe_info->cur_transfer_size < S2255_MARKER_HDR_SIZE)
-+			return -EINVAL;
-+
-+		max_jj = pipe_info->cur_transfer_size - S2255_MARKER_HDR_SIZE;
+-		__le32 *pdword; /*data from dsp is little endian */
+ 		u32 payload;
+ 
+ 		if (pipe_info->cur_transfer_size < S2255_MARKER_HDR_SIZE)
+@@ -1729,16 +1729,18 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+ 
+ 		max_jj = pipe_info->cur_transfer_size - S2255_MARKER_HDR_SIZE;
  		/* search for marker codes */
--		pdata = (unsigned char *)pipe_info->transfer_buffer;
-+		pdata = pipe_info->transfer_buffer;
- 		pdword = (__le32 *)pdata;
--		for (jj = 0; jj < (pipe_info->cur_transfer_size - 12); jj++) {
-+		for (jj = 0; jj <= max_jj; jj++) {
- 			switch (*pdword) {
+-		pdata = pipe_info->transfer_buffer;
+-		pdword = (__le32 *)pdata;
+ 		for (jj = 0; jj <= max_jj; jj++) {
+-			switch (*pdword) {
++			__le32 marker, resp;
++
++			pdata = pipe_info->transfer_buffer + jj;
++			marker = get_unaligned((__le32 *)pdata);
++			switch (marker) {
  			case S2255_MARKER_FRAME:
--				dprintk(dev, 4, "marker @ offset: %d [%x %x]\n",
-+				dprintk(dev, 4, "marker @ offset: %u [%x %x]\n",
+ 				dprintk(dev, 4, "marker @ offset: %u [%x %x]\n",
  					jj, pdata[0], pdata[1]);
  				offset = jj + PREFIX_SIZE;
  				bframe = 1;
-@@ -1737,8 +1747,9 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+-				cc = le32_to_cpu(pdword[1]);
++				cc = get_unaligned_le32(pdata + 4);
+ 				if (cc >= MAX_CHANNELS) {
+ 					dprintk(dev, 0,
+ 						"bad channel\n");
+@@ -1747,7 +1749,7 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
  				/* reverse it */
  				dev->cc = G_chnmap[cc];
  				vc = &dev->vc[dev->cc];
--				payload =  le32_to_cpu(pdword[3]);
--				if (payload > vc->req_image_size) {
-+				payload = le32_to_cpu(pdword[3]);
-+				if (payload < PREFIX_SIZE ||
-+				    payload > vc->req_image_size) {
+-				payload = le32_to_cpu(pdword[3]);
++				payload = get_unaligned_le32(pdata + 12);
+ 				if (payload < PREFIX_SIZE ||
+ 				    payload > vc->req_image_size) {
  					vc->bad_payload++;
- 					/* discard the bad frame */
+@@ -1755,21 +1757,22 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
  					return -EINVAL;
-@@ -1747,9 +1758,11 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
- 				vc->jpg_size = le32_to_cpu(pdword[4]);
+ 				}
+ 				vc->pkt_size = payload;
+-				vc->jpg_size = le32_to_cpu(pdword[4]);
++				vc->jpg_size = get_unaligned_le32(pdata + 16);
  				break;
  			case S2255_MARKER_RESPONSE:
--
--				pdata += DEF_USB_BLOCK;
--				jj += DEF_USB_BLOCK;
-+				if (max_jj - jj < DEF_USB_BLOCK)
-+					jj = max_jj;
-+				else
-+					jj += DEF_USB_BLOCK;
-+				pdata = pipe_info->transfer_buffer + jj;
- 				if (le32_to_cpu(pdword[1]) >= MAX_CHANNELS)
+ 				if (max_jj - jj < DEF_USB_BLOCK)
+ 					jj = max_jj;
+ 				else
+ 					jj += DEF_USB_BLOCK;
+-				pdata = pipe_info->transfer_buffer + jj;
+-				if (le32_to_cpu(pdword[1]) >= MAX_CHANNELS)
++				cc = get_unaligned_le32(pdata + 4);
++				if (cc >= MAX_CHANNELS)
  					break;
- 				cc = G_chnmap[le32_to_cpu(pdword[1])];
-@@ -1806,20 +1819,28 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
- 		return -EINVAL;
- 	}
- 
--	if (frm->state == S2255_READ_IDLE) {
--		frm->state = S2255_READ_FRAME;
-+	if (offset > pipe_info->cur_transfer_size) {
-+		frm->state = S2255_READ_IDLE;
- 		frm->cur_size = 0;
-+		return -EINVAL;
- 	}
- 
--	/* skip the marker 512 bytes (and offset if out of sync) */
--	psrc = (u8 *)pipe_info->transfer_buffer + offset;
--
- 	if (!frm->lpvbits) {
- 		dprintk(dev, 1, "s2255 frame buffer == NULL.%p %p %d %d",
- 			frm, dev, dev->cc, idx);
-+		frm->state = S2255_READ_IDLE;
-+		frm->cur_size = 0;
- 		return -ENOMEM;
- 	}
- 
-+	if (frm->state == S2255_READ_IDLE) {
-+		frm->state = S2255_READ_FRAME;
-+		frm->cur_size = 0;
-+	}
-+
-+	/* skip the marker 512 bytes (and offset if out of sync) */
-+	psrc = pipe_info->transfer_buffer + offset;
-+
- 	pdest = frm->lpvbits + frm->cur_size;
- 
- 	copy_size = (pipe_info->cur_transfer_size - offset);
-@@ -2072,6 +2093,9 @@ static void read_pipe_completion(struct urb *purb)
- 	}
- 
- 	if (status == 0) {
-+		pipe_info->cur_transfer_size =
-+			min_t(u32, purb->actual_length,
-+			      pipe_info->max_transfer_size);
- 		s2255_read_video_callback(dev, pipe_info);
- 	} else {
- 		pipe_info->err_count++;
-@@ -2083,7 +2107,7 @@ static void read_pipe_completion(struct urb *purb)
- 	usb_fill_bulk_urb(pipe_info->stream_urb, dev->udev,
- 			  pipe,
- 			  pipe_info->transfer_buffer,
--			  pipe_info->cur_transfer_size,
-+			  pipe_info->max_transfer_size,
- 			  read_pipe_completion, pipe_info);
- 
- 	if (pipe_info->state != 0) {
-@@ -2111,7 +2135,7 @@ static int s2255_start_readpipe(struct s2255_dev *dev)
- 	usb_fill_bulk_urb(pipe_info->stream_urb, dev->udev,
- 			  pipe,
- 			  pipe_info->transfer_buffer,
--			  pipe_info->cur_transfer_size,
-+			  pipe_info->max_transfer_size,
- 			  read_pipe_completion, pipe_info);
- 	retval = usb_submit_urb(pipe_info->stream_urb, GFP_KERNEL);
- 	if (retval) {
+-				cc = G_chnmap[le32_to_cpu(pdword[1])];
++				cc = G_chnmap[cc];
+ 				if (cc >= MAX_CHANNELS)
+ 					break;
+ 				vc = &dev->vc[cc];
+-				switch (pdword[2]) {
++				resp = get_unaligned((__le32 *)(pdata + 8));
++				switch (resp) {
+ 				case S2255_RESPONSE_SETMODE:
+ 					/* check if channel valid */
+ 					/* set mode ready */
+@@ -1788,19 +1791,18 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+ 					wake_up(&dev->fw_data->wait_fw);
+ 					break;
+ 				case S2255_RESPONSE_STATUS:
+-					vc->vidstatus = le32_to_cpu(pdword[3]);
++					vc->vidstatus =
++						get_unaligned_le32(pdata + 12);
+ 					vc->vidstatus_ready = 1;
+ 					wake_up(&vc->wait_vidstatus);
+ 					dprintk(dev, 5, "vstat %x chan %d\n",
+-						le32_to_cpu(pdword[3]), cc);
++						vc->vidstatus, cc);
+ 					break;
+ 				default:
+ 					pr_info("s2255 unknown resp\n");
+ 				}
+-				pdata++;
+ 				break;
+ 			default:
+-				pdata++;
+ 				break;
+ 			}
+ 			if (bframe)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
