@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723671;
-	b=uwjAGcpyOslw9885pIUtk7aiq6ce0ayqpqHEa21jvb5kYBHogRwtuGolFj8S4v8z43/C
-	 i5931LgUT6KDJ3rERP8JIxK5jFbuWz7e9w6YiR8mRgVCx5p/Cfc9SbWuM+hDjzn64G53b
-	 rNM6oga5zraVD9NDBWYwQphyO4toJa5HYq/epy5reaX0Y93eBAbZd82T/ttzWjWBH3pSJ
-	 pdE2ltNoDJCk9WU8Gw7DdFUfGLNu3BpEJeoahJP5phi6rKH0zn+d+9t9kAYN3LuvuhxnH
-	 PO+rGVXyufRjvCFPXqaDoXk7Kx7NOdMXf82xR30B9tcuuWmEq5YNkchIG4ryl6PKt7Q==
+	t=1796726002;
+	b=ENgPDGw0qvFVx3Vm/3ZR/lIDysisTYHBHliuIbUxyg8Xl/LiLXua9EI3bvvZSuiTqQNL
+	 Uae4/fJHnVxTOAtPa30LiPv7L0seM8nWjeRufT1l1IW+5L6gwMmaMs1PN5IED1klDh/LU
+	 PAUq+aoh0cPWszdLnX1Hc6ZH2ffyYc+3vw+6QkEUg22tb/Eege1/tqDqmTr/qux8Bv0nR
+	 3wF7i+oo3d/W+hqZi5ZekBlYmEBmFpm7IQnxNkoCc1USy6L1WjB43ElKZnaO0+ojoSZwg
+	 to0+i4Ym+admGovEtr0Vq8viscYq1vS1wooUDPDyhlRjW9sWxVZHAxCu+WcB5HJlBrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723671;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=UNjxUmTie8ChDFXW46gYLiCETFxy6uJOuiYzKxnwi+o=;
-	b=d9MkwGD+A69tjMW0ZhvqfXl5XyJDGAZbq6MYMqEXFRoG90JffawtdplBNQ/ft4vlPQg5
-	 UDBUK+ZA91ckhYbVoroXFOspvvg8zobnDMqzcfGih3R4thI5MpXYu/wCvYAjDDXiaZ2tU
-	 TxRbRElfmtYp9Pmc7XCn3rdRjc8tSJCjuKeyWv3VcMVuFEU009XIs1OlpdpPMm6lCD/nz
-	 3e4r73KqE+Jj89vicN2x8zcPhZ4wwkUAesVx6OJwpNgWidUWUE2o6iphcnmuefZg1qOc8
-	 moHJbDNyJ6LALsK46mumHB3Yq2eCY8onm4oN0B5/w/exl80vOgKhIUX9QkzmgNsUzoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726002;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=V+tE/AYnt0gPIo9w4oe+i/zC/IsNBhmQaiZfe78FOiA=;
+	b=YHuB6Z5M56RhZHouOg1KV8hV+5ybCm/InRvTmmG97Sfvxib3JtuT3TUkZKKXrMJG6bGJ
+	 qSg8kTywFgvZwjheIfHz2HJGXGLXap8akfa/a+w30nV2XqC7/+Xpn+SBpJEj0GZovGisr
+	 pAY3Ja7pFdk6BZnsvOlsmD9rXMhEbVrdDSEDXYymw5DiZ9HZohAFLvWryWAh218+9bwS3
+	 ibWAO3BTWbE7avQNAwjNj+dGUx6DkfDi/aU8m/6b3GVh35E4R4Q3BgV2JR51l6dX4qQ8H
+	 hV0QBbzK67sWt3FZQAlUKMVeBl+WieaDCyBkEl2cyQUKdqD6w02QR9avqx6+t3og41w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J924LsMG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QfF6mNF4;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06E1606A32D;
-	Tue,  8 Dec 2026 09:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2615606A338;
+	Tue,  8 Dec 2026 10:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2615606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J924LsMG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F99A1F0092B;
-	Tue,  8 Dec 2026 09:54:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796723671;
-	bh=UNjxUmTie8ChDFXW46gYLiCETFxy6uJOuiYzKxnwi+o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J924LsMG5J5Kp0Zx0Bky9HfIZgS20jMnY9ZjB5WdtXvVPKdtY54i/35sr3Cr6MbLT
-	 jepVgc2BXZFpG8JuMPGtEwbzTH+kc3HpKQ8xA692LGoEf4iQUg/Pvg9k4phgqZxhjm
-	 dJAQjLC1oDXadqCuO3Lmsto198qNPfmoa41BRSTat3zaxvM38x4BHPCGVmBfMdzUnh
-	 OIqDzahAfK0nPK1Mi5ydZo5mHWAkdSzH0cBmlLdHRe0h9oM8cNjNUL51v4V0bUupKD
-	 ky9iqpedeSC/Q+eM6ceycyNm/T9Yn4S/YHBPxrOTXDncsX2c0LiRT0jscSGU4FOHon
-	 eexXMvjYaAbAA==
-Date: Tue, 8 Dec 2026 09:54:24 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: kernel test robot <yi1.lai@intel.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>, Nick Terrell <terrelln@fb.com>, 
-	David Sterba <dsterba@suse.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
- a queued writer
-Message-ID: <axfTxszewrckMFtI@gremlin>
-References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
- <202612080935.7463565b-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QfF6mNF4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796726002; x=1828262002;
+  h=date:from:to:cc:subject:message-id;
+  bh=V+tE/AYnt0gPIo9w4oe+i/zC/IsNBhmQaiZfe78FOiA=;
+  b=QfF6mNF45sHTVQUrCN+YNkjagTmbnGJHgwd8Bj/nVFcyYSNvR2WHN6WE
+   /99zdfMKb7S57P92kZwjzpkoTLQX4QnZgynpO1lxNv4UhBihIQdxORUv/
+   NF5ESirh+lngu1wcy3Fxe3g83JxHkN8Tv3YwIcTOIpaxJL3KCr5VCpbme
+   cSKx6eb3AGc+OU96urYw1cY+e3s3VG/naVo6FoI+5oeyOQr9PYUPelHuK
+   GeuwSfKfls9ORCfiLA7gxIMZFYGqrl1IhzoVQIZdATgIMM+HhL7RnzW3f
+   Z2hsN9uWG05wwSh9kSf79B71HooAmIv203taDW456O7jspy5UlFYuXuMj
+   A==;
+X-CSE-ConnectionGUID: nF7fvp5ITQiAmAn8GHrMRg==
+X-CSE-MsgGUID: yXl6HejnTVueWvPEvtJVog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5552156"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5552156"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 02:33:21 -0800
+X-CSE-ConnectionGUID: G/5aSg7ORLC7lFfgwVvxqA==
+X-CSE-MsgGUID: jrA5W+liROOLh91mLRU4SA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15070146"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 08 Dec 2026 02:33:20 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xasVZ-000000005rE-3H4F;
+	Tue, 08 Dec 2026 10:33:17 +0000
+Date: Tue, 08 Dec 2026 11:33:12 +0100
+From: kernel test robot <lkp@intel.com>
+To: Dinh Nguyen <dinguyen@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [dinguyen:agilex5_edac_v5 2/3]
+ drivers/edac/altera_edac.h:423:1: error: version control conflict marker in
+ file
+Message-ID: <20261208112405.H4ULEULQ-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -63,90 +80,101 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <202612080935.7463565b-lkp@intel.com>
 
-On Tue, Dec 08, 2026 at 10:57:05AM +0800, kernel test robot wrote:
->
-> Hello,
->
-> kernel test robot noticed a 31.0% regression of fxmark.ssd_btrfs_DWAL_128_directio.works/sec on:
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/dinguyen/linux.git agilex5_edac_v5
+head:   7b0e8d2ca20a5c8b5a4130661d3aabfa9cfde2f5
+commit: 7042edd390d4a135825104749745da8decff8027 [2/3] EDAC/altera: Add support for Agilex5 ECC manager
+config: arm64-randconfig-2004-20261208 (https://download.01.org/0day-ci/archive/20261208/20261208112405.H4ULEULQ-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ab706b50e254becdbaeecc3eda55d472ebc7bf39)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208112405.H4ULEULQ-lkp@intel.com/reproduce)
 
-Ugh, ack.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208112405.H4ULEULQ-lkp@intel.com/
 
-Looking into it.
+All errors (new ones prefixed by >>):
 
->
->
-> commit: 38bd80d9177fe074c62293387f2f284aa306e5e5 ("[PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer")
-> url: https://github.com/intel-lab-lkp/linux/commits/Lorenzo-Stoakes-ARM/locking-rwsem-don-t-let-readers-retain-the-lock-past-a-queued-writer/20261126-221443
-> patch link: https://lore.kernel.org/all/20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org/
-> patch subject: [PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer
->
-> testcase: fxmark
-> config: x86_64-rhel-9.4
-> compiler: gcc-14
-> test machine: 256 threads 4 sockets INTEL(R) XEON(R) PLATINUM 8592+ (Emerald Rapids) with 256G memory
-> parameters:
->
-> 	nr_threads: 2c
-> 	disk: 1SSD
-> 	media: ssd
-> 	test: DWAL
-> 	fstype: btrfs
-> 	directio: directio
-> 	cpufreq_governor: performance
->
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <yi1.lai@intel.com>
-> | Closes: https://lore.kernel.org/oe-lkp/202612080935.7463565b-lkp@intel.com
->
->
-> Details are as below:
-> -------------------------------------------------------------------------------------------------->
->
->
-> The kernel config and materials to reproduce are available at:
-> https://download.01.org/0day-ci/archive/20261208/202612080935.7463565b-lkp@intel.com
->
-> =========================================================================================
-> compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
->   gcc-14/performance/directio/1SSD/btrfs/x86_64-rhel-9.4/ssd/2c/debian-13-x86_64-20250902.cgz/lkp-emr-2sp1/DWAL/fxmark
->
-> commit:
->   05441d697f ("Merge tag 'cocci-7.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jlawall/linux")
->   38bd80d917 ("[PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer")
->
-> 05441d697f7f9a92 38bd80d9177fe074c62293387f2
-> ---------------- ---------------------------
->          %stddev     %change         %stddev
->              \          |                \
->     441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
->       6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
->       9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
->       0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
->       1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
->       0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
->    1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
->      27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
->      32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
->       8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
->
->
-> Disclaimer:
-> Results have been estimated based on internal Intel analysis and are provided
-> for informational purposes only. Any difference in system hardware or software
-> design or configuration may affect actual performance.
->
->
-> --
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
->
+   In file included from drivers/edac/altera_edac.c:30:
+>> drivers/edac/altera_edac.h:423:1: error: version control conflict marker in file
+     423 | <<<<<<< HEAD
+         | ^
+>> drivers/edac/altera_edac.c:2141:9: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
+    2141 |                 edac->agilex5_irqs[i] = irq;
+         |                 ~~~~  ^
+>> drivers/edac/altera_edac.c:2188:12: error: no member named 'flag' in 'struct altr_arria10_edac'
+    2188 |         if (edac->flag == SOCFPGA_AGILEX5) {
+         |             ~~~~  ^
+>> drivers/edac/altera_edac.c:2188:20: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
+    2188 |         if (edac->flag == SOCFPGA_AGILEX5) {
+         |                           ^~~~~~~~~~~~~~~
+   drivers/edac/altera_edac.c:2195:24: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
+    2195 |                 edac->sb_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_SBE];
+         |                                ~~~~  ^
+   drivers/edac/altera_edac.c:2236:19: error: no member named 'flag' in 'struct altr_arria10_edac'
+    2236 |         } else if (edac->flag == SOCFPGA_A10) {
+         |                    ~~~~  ^
+   drivers/edac/altera_edac.c:2243:19: error: no member named 'flag' in 'struct altr_arria10_edac'
+    2243 |         } else if (edac->flag == SOCFPGA_AGILEX5) {
+         |                    ~~~~  ^
+   drivers/edac/altera_edac.c:2243:27: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
+    2243 |         } else if (edac->flag == SOCFPGA_AGILEX5) {
+         |                                  ^~~~~~~~~~~~~~~
+   drivers/edac/altera_edac.c:2244:24: error: no member named 'agilex5_irqs' in 'struct altr_arria10_edac'
+    2244 |                 edac->db_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_DBE];
+         |                                ~~~~  ^
+   drivers/edac/altera_edac.c:2274:20: error: use of undeclared identifier 'SOCFPGA_AGILEX5'
+    2274 |           .data = (void *)SOCFPGA_AGILEX5 },
+         |                           ^~~~~~~~~~~~~~~
+>> drivers/edac/altera_edac.c:2277:1: error: definition of variable with array type needs an explicit size or an initializer
+    2277 | MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
+         | ^
+   include/linux/module.h:256:21: note: expanded from macro 'MODULE_DEVICE_TABLE'
+     256 | static typeof(name) __mod_device_table(type, name)                      \
+         |                     ^
+   include/linux/module.h:247:2: note: expanded from macro '__mod_device_table'
+     247 |         __PASTE(__mod_device_table__,   \
+         |         ^
+   include/linux/compiler_types.h:16:23: note: expanded from macro '__PASTE'
+      16 | #define __PASTE(a, b) ___PASTE(a, b)
+         |                       ^
+   include/linux/compiler_types.h:15:24: note: expanded from macro '___PASTE'
+      15 | #define ___PASTE(a, b) a##b
+         |                        ^
+   <scratch space>:210:1: note: expanded from here
+     210 | __mod_device_table__kmod_altera_edac__of__altr_edac_a10_of_match
+         | ^
+   11 errors generated.
 
---
-Cheers, Lorenzo
+
+vim +423 drivers/edac/altera_edac.h
+
+   413	
+   414	struct altr_arria10_edac {
+   415		struct device		*dev;
+   416		struct regmap		*ecc_mgr_map;
+   417		int sb_irq;
+   418		int db_irq;
+   419		struct irq_domain	*domain;
+   420		struct irq_chip		irq_chip;
+   421		struct list_head	a10_ecc_devices;
+   422		struct notifier_block	panic_notifier;
+ > 423	<<<<<<< HEAD
+   424	
+   425		enum altr_platform	platform;
+   426	=======
+   427		unsigned long		flag;
+   428	
+   429		/*
+   430		 * Agilex5 ECC manager supports up to 7 named interrupts. Entries
+   431		 * are indexed by the altr_agilex5_irq_idx enum and hold the virtual
+   432		 * IRQ number.
+   433		 */
+   434		u32			agilex5_irqs[ALTR_AGILEX5_NUM_IRQS];
+   435	>>>>>>> fa60d8e393d02 (EDAC/altera: Add support for Agilex5 ECC manager)
+   436	};
+   437	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
