@@ -1,111 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720923;
-	b=cO4BUF9zcLHyMYRGG6MXp1xdcIj9Z+geT03m6+3fV/vqP5F6dTVS285Dv7ZcES/lbKPd
-	 oQQ0wuNp03vOq0KWBGMAnbiO2iscRerigwBV5u0Dc9hQMuWGdUkVO+dMkspuAy2Evu6p2
-	 1hl6rzpLiDkYlKcPh4SQ5jEm5K+emCnhtU8NagXWOvzMDr9BBdXkeDDFVn09A02/aAjPm
-	 2SNDWXZzW+TACSkS4cpfKKjZc9F5RaTQQyqj63t36cP3dytpzXS1/1fRJy+/PvHdvgltr
-	 hJMPdfD/lnbx7uIhur60SovpovAFL7n2Uu3G62iCZG8BlIEdxiRCBwELG/ccMawM87g==
+	t=1796722672;
+	b=cmMKn5ICEIJos632D5iNA6rVefb6sKvvQNACQhGH53OAh9tUgG7sdL6yAVEzexzhhBRt
+	 Y+O5kq8l9L7yEIHD/909Wdo5x+pBoz1wuQXMb4pV+D78tnhogyQHQiMJwydtxHkE8wEt0
+	 J0I1MZVdUfTyurz8ipls1OWgovao4/IKX93e5D4tUAi1MutWZAijzf/Kk0G+0wIuBcyob
+	 g+35swmjkr/g6AWWNyH0jAXd9dxQTjABevckmKeQzyIBHJ+nSdVQU/zvhHDh0S7WQhH9+
+	 wC4Rw8epaippIeXdvKf38BGq9p5OiyWS81rb/C83lmMrHhnL7o/J67m6NTu58Wy9xWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qPr1CNdnxDu66CxQXd979mOW+F7W6twUIGZVYcrNCCA=;
-	b=e9eADLJUeR03C7gbAn6HewqMo5ZcgOl3UAem0hkuVkE4k3Z/mON/RMhF5W350yW7JEBr
-	 pg2xwqa8m1YoVJ+94m3pb7onJy+fqHI+z5FGcULNKhx/S05FJu8zDgypiKh0Fj6Z++hnn
-	 CoC4ZxnBzqtiiUD6ziwIP+aZOIY6sJ9fWjzp0j/t2WXKEDYtGk9lbrMym5kF+YT+t8cRR
-	 fXHK9UgeTj080+m8NgpzZRHqtXBgwriAgV0BSuiWD0mB+Vw9zNNCDpWPJOFF0CfDT0VRO
-	 TncadmuAtWFdqY4wbI0Jq4ef8/SbhmmsaS9ASt3/2p1qHE+yfyRyGJmvX8kseh5qamg==
+	bh=Jbi9ZCrqeYhKspu0xJlKP01tp8A/8L2nMceS9I65e48=;
+	b=Dd8hhMxMX5L34fDmf3k4L2aqPxGCwKyQLb0z/yH0SGyVggbrVfQaxcFjHuCxX+BlM0nA
+	 oKrrj/XOvvTVkZbDBgN890fnjvNT/BPLda7y7y0H045tdulOJotePRY5pMG4/pYqGw6RJ
+	 PF52QPDV/H2ynpDqJ5RpwAZMWAG7ooHhcciYjpzkeccIfpkIwjh41pSDZXRZKU0yRy00q
+	 K+08RcDUj1eJa8qdLMs8f2lhZC8p6zw8Phylf4Z31fxweCA4U9McG68nwCieaFnzDEMxQ
+	 YYxfvFJiCUn5ASRbSC+GB+iryR1hV3O+zeYqz0L90pTNv7nRuJV8NuysydYO8M+Ll2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izIM2mLW;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqH2z7kr;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5652D606A31D
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 09:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5652D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB8C606A335
+	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 09:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB8C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=izIM2mLW
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491846221ffso3750359f8f.3
-        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 01:08:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqH2z7kr
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f3f8e00920so4430745ad.1
+        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 01:37:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720922; x=1797325722; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796722672; x=1797327472; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qPr1CNdnxDu66CxQXd979mOW+F7W6twUIGZVYcrNCCA=;
-        b=izIM2mLWUq5rNMyv8qm1bD2mht4kEFcuVfYD95TpF3wVyIVDQgE52PGYp0NVilfbVn
-         70QGVTkZbL0T5PVyZElgx0cYKK/o5MS62PmCEiNR+bjbCsNf3hBAIJXbuKvSCiIuMYTX
-         UP4ICMvlWIji+D+4qejjOzBCM2Z0S1kdbAXhrIJQ8Tnozybz7qNuGFiOnHoCgCBhgm7p
-         kT6Xm9cAypP2Bay6Zn/dC7m0d635NQtuJn5hqAuhdetknzgQbAJKht9bxt8LUl40EwJB
-         mXK5Dy6WQzgPu9Y0PWc3AzvcX7Lja121+zNiNYZ0foe328yxRbot3QG3Ul9VTay0GVJL
-         PR5A==
+        bh=Jbi9ZCrqeYhKspu0xJlKP01tp8A/8L2nMceS9I65e48=;
+        b=HqH2z7krBe8jEZDnCkX5Ba6Und1Dopx3QkoPZCxIWhj/qO9BdJM4BK4WDtOg0wbF0l
+         YMbvdJE3jg1AuX8lHmYsVmWwHlRVd5zMFphKhkeZHP+lENKDyMvEgBik+ftIZjERNjhP
+         Odx0eU2gx/FKC0Icz7Jz8qrWrzBr0nvgMiaz3XI7DAxyaFkhwOPtAOs7cSmT2pzuJahx
+         sK83sKu8K9j6UE0bf83wuYRk6ZF/Giwfcsz2vMIJjM6TO9/k6Xk4Kw1PrWXQC4l0Snw+
+         wMdQcu2GlF9YPeEaxsZlsy17qnV3p1+oIyzAyG7UNod9ogUn0OGeiwCO0aqJBHdUqKjz
+         Qxaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720922; x=1797325722;
+        d=1e100.net; s=20260707; t=1796722672; x=1797327472;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qPr1CNdnxDu66CxQXd979mOW+F7W6twUIGZVYcrNCCA=;
-        b=As2FLfQLdUxqTofnO0lh2zhFqXADP0DQMoOcyYQx44ZvuwzO/6esjXUrNUN9+9PBTd
-         zi7eAQ2Y1MnBQkk62pIvvFB9EBKlhd0rGXtm3XEvKFL74CXJ3aH3l0MMd6J5nKKsBg8S
-         j+GbS1YEgHWPBBGsSKZ0rcnkUmiu2wNpDngfbE8qntu0fZSblufkpPJBOXwhOay5zkT9
-         0VLvQz7AzTKwtNS7Q/Z8uu7G4krgi9qnReOMpcrp4e2RplvrtcADXU3eYypnvbXk9e35
-         OMQinxJohaoDXGxH7+SoNGWI3B27fYgn8Du3ifzZrqVFmr/+xmYixrotA5Ry00kyl3FZ
-         tVgA==
-X-Forwarded-Encrypted: i=1; AL+hErF+4iWA9j+T3clZiUot97NmMMlSKYtiTlUZspSuf7v3g6X5F548B5rQatDTo5O1OQ5OBHn2@lists.linux.dev
-X-Gm-Message-State: APuU4Z92sam7vMix6/lZi529A/9KMpkzoT9coF2ovfnu1NZVJDfLlyJ6
-	5RiCt0cjyEEMtwK5EZgSi1hWWYrptA01c8uOXBIh5n3W96mdQ0AHwlpd
-X-Gm-Gg: AZFdTZeS5rReREsKjE3THrhBx7og9DQIXjCpeogPXQGayrNy6eEmZHwmuAO9C8jiD6e
-	ho6eKNvS4SO2tse38OtW9APGL0uLuR0e4TtzkAyc3etXy9r1BR8og3BWzn00C3G08aOZ58UAFbG
-	uF569jO7RqCecg8yVRKQyU2pYQ5baU/CTkSlYVWIJF6QrLXDuMvsysWeAL9aEhwbS8ATMpUksPs
-	LdBet8vBojY/Nl4P+LEs9h7Tp5nw+X/WmTL/nT7/Sizb06rvDWEyc8ingPqKO+bLEiisgUfF/8m
-	rJZiGIPsbTED0iHcLmouyzmqQcuifJewGWniJXEqrzzUP7PLtCNI/LYPyilXJstnSA/DrgYLXJG
-	YSWyMw8xxj4eQHfJMGXNjQU0cD9upBVNdLRlfUT15KckmzYQXw/+57MRxemE3hTvDLoBbUdj7cq
-	t0ufaruA8dvAZzma6KEL6xttZBBy5BsAdFYyRiOHoHh962mG2+MSwxAzR6oxbhc9zoutoS/kDgp
-	Ef/xWLKGzZPKKvzfaVeFTqvCmTua2z4ihKfE+zRC9nKyo8OdiJ5T4v4Wh1vuvW8JCYAMwWhwQLI
-	wgyZSMJaznbMab9C0fW1G8+Q46X0P6L4sOt9rvYtGtiUwlFvpIsSlb5k04O6xH+I
-X-Received: by 2002:a05:600c:a49:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbeb8cf93cmr246680285e9.35.1796720921501;
-        Tue, 08 Dec 2026 01:08:41 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5efecsm63935705e9.15.2026.12.08.01.08.39
+        bh=Jbi9ZCrqeYhKspu0xJlKP01tp8A/8L2nMceS9I65e48=;
+        b=Bck/Jv25PRcXCdipY1vXQXTQ71l2NBuYCyyWMN6SbLd9xRPX0UaqxV/RGL90r3JdUU
+         RrLVuC99jglv1NokbXLq69s72jcsU0l/Nb0gKGlGayIAATGSbdw2lZ5dE7S2vuZ96q3r
+         avU+BqRFNH/aMiq3bdsnbVNwyoWBsozR9tcFB3EqNkW5T/nwLdUUS2t/OjjpTeI8/dt4
+         N2QEVsnQ/MqVC0y7lz77cAmL0RqgNzeu7pYhch3gSx65DEdumXkuXpOvxpqWyWax2cRY
+         F2a3jWrzbhwZf6013QoW4UjP1CN+ErEcg1hVh7ys89ctf+gPl1LkDrFY50Zhjc2vqYGm
+         lXpw==
+X-Forwarded-Encrypted: i=1; AL+hErEowS+u0cgR+6pgeHMJAVLwCYvVN/T/EgFIKLxFvPC2EViJXTSX2k3gYxiJ455kXENnr4ub@lists.linux.dev
+X-Gm-Message-State: AB4q+uGc14EH+iKsoiGAkdwwuuTSFGLYc2Dl91V8zZptTONK6hDoU8TN
+	HSrrKN7JQ2JW6DuuewYBuZkv6G0x+QotS7PM82y4jpevNoOMCyEr1Dg9
+X-Gm-Gg: AZFdTZe9n055alZTyuua5uNEjR7dB9ZXIcA1ONsoi23BtpRCNn5s2ilyI8g1oweOz+c
+	YCwrHgujsJLtUHdwFbFiekYkwuMMRD77EVG5oty6BGVW4TBGFusmuIhDAWojTI2tQsdEheMTbsH
+	q6NfoLZiS2zV4TFmbf0HHPagE91RPP+PmRHBUEwy7FZNUh5yDMvBJqAv9NNL+EHMa3AzHhCUIXE
+	9xX4A0cIhk/2R3yeZFOlyZJyZpWRaSZfAgdly4hsVc40df42UHzgzTtd++WMO54x2xUxC9uiqm4
+	0eUvHCRChw+epKTVI36wc9z4libGL2rK1Mfghzzeb0cwnn33+lI4E5WA1WIG6/b05OtUmrPz8Yl
+	U5awnKbLzKZGDuAVXfFbMAHfYDU/xylVyhjU8yqIS5oyGBTHq/qEeYLeiF5a4TIlXpoerEhtsYO
+	AXLHewyC9HyistWn6Sbt+WD8qCPpiOKmzaUZTE7ugaTLR8S8LDNw5Bsyh/GUCbrO/w0lxx/zEdx
+	NKRHj3DEtXSyODs6UaEQQ2jajPGuhBMJrHAEiC3h9QSvDnZcWazb9mD56nX0lSLjYbuR5PTL9Um
+	b/ybZvR4D05Ywt4wUgfxp9eKy90CgG+lrD0tjKf8iGyKm1FID1s6McrVbrgNtA4VExkfw0+/GUB
+	mVMnl61vT7pqEB/1kdLpYwd8Q
+X-Received: by 2002:a17:902:dac7:b0:2ef:f6dd:87f7 with SMTP id d9443c01a7336-2f3fe7ac937mr16117505ad.7.1796722671683;
+        Tue, 08 Dec 2026 01:37:51 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e7dsm63726775ad.26.2026.12.08.01.37.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 01:08:41 -0800 (PST)
-Date: Tue, 8 Dec 2026 09:08:37 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Yunhui Cui <cuiyunhui@bytedance.com>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
- alex@ghiti.fr, dennis@kernel.org, tj@kernel.org, cl@gentwo.org,
- oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com,
- puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net,
- jszhang@kernel.org, tglx@kernel.org, conor.dooley@microchip.com,
- thuth@redhat.com, ajones@ventanamicro.com, ben.dooks@codethink.co.uk,
- rkrcmar@ventanamicro.com, samuel.holland@sifive.com, zong.li@sifive.com,
- debug@rivosinc.com, seanwascoding@gmail.com, andybnac@gmail.com,
- menglong8.dong@gmail.com, cyrilbur@tenstorrent.com,
- wangruikang@iscas.ac.cn, atishp@rivosinc.com, apatel@ventanamicro.com,
- arnd@arndb.de, nathan@kernel.org, nick.desaulniers+lkml@gmail.com,
- morbo@google.com, justinstitt@google.com, qingfang.deng@siflower.com.cn,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, bpf@vger.kernel.org, linux-arch@vger.kernel.org,
- llvm@lists.linux.dev
-Subject: Re: [PATCH] riscv: clean up AMOCAS handling in this_cpu cmpxchg
-Message-ID: <20261208090837.37fbdabf@pumpkin>
-In-Reply-To: <20261208034923.62248-1-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-9-cuiyunhui@bytedance.com>
-	<20261208034923.62248-1-cuiyunhui@bytedance.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Tue, 08 Dec 2026 01:37:51 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Janne Grunau <j@jannau.net>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Asahi Lina <lina+kernel@asahilina.net>,
+	Lyude Paul <lyude@redhat.com>,
+	dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH] rust: drm: gem: validate the object type when looking up a handle
+Date: Tue,  8 Dec 2026 17:37:36 +0800
+Message-ID: <20261208093736.2174156-1-poilandgginchi@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207144019.GA998229@robin.jannau.net>
+References: <20261207-emailbox-review-0006-v1-1-71ac62a864d7@gmail.com> <20261207144019.GA998229@robin.jannau.net>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -115,139 +121,20 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue,  8 Dec 2026 11:49:23 +0800
-Yunhui Cui <cuiyunhui@bytedance.com> wrote:
+Hi Janne,
 
-> The native-width and subword AMOCAS paths duplicate the per-CPU address
-> handling and operand constraints. This is a cleanup suggested in review,
-> with no functional change.
-> 
-> Factor out the shared assembly while preserving the expected-value
-> input/output constraint and helper interfaces.
-> 
-> Link: https://sashiko.dev/#/patchset/20261207023553.4591-1-cuiyunhui%40bytedance.com?part=8
-> Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-> ---
-> Please fold this cleanup into [PATCH v13 8/10] "riscv: implement
-> preemptible this_cpu cmpxchg operations".
-> 
->  arch/riscv/include/asm/percpu.h | 51 ++++++++++++++++-----------------
->  1 file changed, 24 insertions(+), 27 deletions(-)
-> 
-> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-> index 275abdd1c5a76..1bb2d7e5d992d 100644
-> --- a/arch/riscv/include/asm/percpu.h
-> +++ b/arch/riscv/include/asm/percpu.h
-> @@ -290,30 +290,38 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
->  __PERCPU_8_16_XCHG_CASE(8, .b)
->  __PERCPU_8_16_XCHG_CASE(16, .h)
->  
-> +#define __PERCPU_AMOCAS(sfx, isa, ret_arg, pcp_arg, new_arg)		\
-> +do {									\
-> +	__PCPU_OP_CONTEXT();						\
-> +									\
-> +	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr,		\
-> +					pcpu_offset)			\
-> +		".option push\n"					\
-> +		".option arch, +" isa "\n"				\
-> +		"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"		\
-> +		".option pop\n"						\
-> +		__PCPU_GPRS_END(gprs)					\
-> +		: [gprs] "=m" (__ti->pcpu_gprs),			\
-> +		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
-> +		  [ret] "+&r" (ret_arg)					\
-> +		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-> +		  [pcp] "r" (pcp_arg), [new] "r" (new_arg)		\
-> +		: "memory");						\
-> +} while (0)
-> +
+Thanks for pointing me to your series. I've read it and agree with your
+approach of avoiding C-helper-allocated GEM objects in the Rust shmem
+abstraction. This addresses the allocation and import paths more fully
+than adding a check in lookup_handle().
 
-Don't believe everything the AI bots suggest :-)
+I'll study the design of your series to better understand how the Rust
+GEM wrappers should handle object allocation and dma-buf imports.
 
-This adds back hidden arguments.
-Something like:
-#define AMOCAS(sfx, ...) \
-	".option push\n"	\
-	".option arch +zacas +zabha\n"	\
-	"amocas" #sfx ", " #__VA_ARGS__ "\n"	\
-	".option pop\n"
-with the define below then having:
-	AMOCAS(sfx, %[ret], %[new], 0(%[addr]))
-would factor out most of the repeated mess.
+Thanks for the explanation.
 
-Although for grepability passing amocas_sfx through instead of
-pasting on the suffix wouldn't do any harm.
-In which case the name of the define could be more generic.
-
-The ".option arch" is there to stop the assembler rejecting the opcode.
-It can't matter if all the possible extensions are always requested
-provided the same version of the assembler adds them all.
-
-David
-
->  #define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
->  static __always_inline unsigned long					\
->  __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
->  			   unsigned long new)				\
->  {									\
-> -	__PCPU_OP_CONTEXT();						\
->  	u##sz ret = (u##sz)old;						\
->  									\
->  	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
->  	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
->  	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
-> -		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-> -			".option push\n"				\
-> -			".option arch, +zacas\n"			\
-> -			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
-> -			".option pop\n"					\
-> -			__PCPU_GPRS_END(gprs)				\
-> -			: [gprs] "=m" (__ti->pcpu_gprs),		\
-> -			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
-> -			  [ret] "+&r" (ret)				\
-> -			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-> -			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
-> -			: "memory");					\
-> +		__PERCPU_AMOCAS(sfx, "zacas", ret, pcp, (u##sz)new);	\
->  	} else {							\
-> +		__PCPU_OP_CONTEXT();					\
->  		const long cmp = (long)(s##sz)(u##sz)old;		\
->  		unsigned long rc;					\
->  									\
-> @@ -357,20 +365,8 @@ __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
->  	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
->  	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
->  	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
-> -		__PCPU_OP_CONTEXT();					\
-> -									\
-> -		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-> -			".option push\n"				\
-> -			".option arch, +zacas, +zabha\n"		\
-> -			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
-> -			".option pop\n"					\
-> -			__PCPU_GPRS_END(gprs)				\
-> -			: [gprs] "=m" (__ti->pcpu_gprs),		\
-> -			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
-> -			  [ret] "+&r" (ret)				\
-> -			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-> -			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
-> -			: "memory");					\
-> +		__PERCPU_AMOCAS(sfx, "zacas, +zabha", ret, pcp,		\
-> +				(u##sz)new);				\
->  	} else {							\
->  		__PCPU_8_16_LRSC_CONTEXT(sz, pcp, unsigned long);	\
->  		const unsigned long old_field =				\
-> @@ -532,6 +528,7 @@ __percpu_cmpxchg128_case(void __percpu *pcp, u128 old, u128 new)
->  #undef __PERCPU_8_16_OP_CASE
->  #undef __PERCPU_XCHG_AMO_CASE
->  #undef __PERCPU_8_16_XCHG_CASE
-> +#undef __PERCPU_AMOCAS
->  #undef __PERCPU_CMPXCHG_CASE
->  #undef __PERCPU_8_16_CMPXCHG_CASE
->  #undef __PCPU_8_16_LRSC_CONTEXT
-> 
-> base-commit: 3e9715c757358569d1fadd1231c04667139d0055
-
+Best regards,
+Shengqiang Zeng
