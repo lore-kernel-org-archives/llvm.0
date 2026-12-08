@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796746565;
-	b=bcBHxLAVkCOXvcgKSrnrZVMxZ3vOqRjIi/i4TDCYMnqAm4m1HYzeXUNSNPFvQeFE/0al
-	 JZhrQj92GXQek7tu4RrXawD9V9a5n2auS99l+Ie4uh4vcUYX/q9CkzhFjNmrSx4+yzG3s
-	 P0dkl9WqLx3BuCeJtDi6WeffNHNFieCr/eUZq5TDLON/NiAZbjqT5iyTqighhnhg8B17J
-	 sa3qg6MZ0aipxN9TYwEBQ5JAO6XBXdAJT93mzfwv9+rtqP2syU0VEpkysaDUZQmIGrh6T
-	 ORbK7+tS0XlTEPoips/HT6I1XZhfa+k1CtPdpfHQZ7UH997/gk/gIw2ZZck0qs1+pMA==
+	t=1796746615;
+	b=Em+VirUiFMyJ+sl8d7FH6JWi6qbXnLwC6IjCo5c2/bsERYkINKBEthLCubGF77k4m/8h
+	 o5sAMPAQvQuIUi21qSdc2Gqbs/9Z7cy4Cny2jfDc+79u8augBjPprN21E4bBEntiVFbvZ
+	 jvljOTkc0u059L3bMaJSyeCCa2UFyCoRqALARMdFfAp17qSvlWJwVIB7FGqMO61njD8ZK
+	 obgsSc5G4zlWwqDg2l5z8plTtviCfuCztL5ZMZk8XIsD+7XeqDJHMNdfEuEkzltZTSU9F
+	 RkNZNRODXun1AaRQ59495VaOq3Jx7XW18398msALfOvHKAEWmtg3WUQqX0nQvMlieMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
-	b=r24Ch5rqkigWvfV5tj30huo1vYe1GT9EJQNCFUliZF4Q/1j9LhfwmCtL0ZucIuXUNgcX
-	 WIKc1nfpFhxniDJgVbJt1vl3vJDP64Hy+ahR/jp0j3KNGqzvD+Yoty9WRdbPoK9neRp++
-	 ByB69UjQi/OavlbWe7PPrcdwSAh3znzPuD7MovyTWTYti2kMGd03xfHsmZ5AEOWPRhKvN
-	 vq7Y7lZG06kkCc64tvt6V+SrnPo7paAIhxWmq2xZSM1fOMd+/7RVJiIrOI/lm6tAKkOsx
-	 VCQ432cdwja8qp44cDFepQndBCnJ/aX0jna0Kw6sGYtS796Iazw4yP8IJ/Qmkv5LrwQ==
+	bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
+	b=5W3BAPB3KXdKdwqOl7rXpBf61jxswv0nfkJPEF8UvzMflBmq50Oufn0YD7gbNdACjMua
+	 7ClKsXett6lfMNMNBGnqmBfQBjD7qtauLjnJs8ePf4+tMck0+Ps14hDe2NVI8zel1VXVp
+	 9GPpt/kwzHMeOIfR4D3bANMn5QEOcnvkPH0l8EOSrtKMPp13d+X3aYj6lSjqYO/eh430p
+	 qmTmL3P4ExRM0/+9lz+Ix+pxhW0vHZdITV3DD9nBRSShz2vwTWu9v11kKY5wqpW7EyMnT
+	 w2ZA8DxCL7NAaX7IGPGG+h6cnD408zHV7zx92WJyDZINcAhSTtJpfnPG41VjvlGjXgg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nkO1m2Me;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KsXCXPJI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33FC606A31D
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 16:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A33FC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7251E606A31D
+	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 16:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7251E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nkO1m2Me
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55df91cf1e0so333271cf.0
-        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 08:16:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796746564; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KsXCXPJI
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55df91cf1e0so333611cf.0
+        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 08:16:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746614; cv=none;
         d=google.com; s=arc-20260327;
-        b=ofFMmaEVwgsnfh1t1Dv09i01RugHdC+wwyo8phOlYAmTdlm1vOoE9c1ZV9zJMa9qM8
-         IYtF/+cK1Dawo0Jy+gPjeWN+p86V3UJ1ecsruJ1vq1ADxrOuKByVNUOo6/0MJouXW3g+
-         AqVGq8XD5XZNtY8VOgIKtQ8qTx4cnD5FR+Tz3/Ud6b5CLzu18HOMjNnP4c0p9Hcigo0B
-         wrlT64PN6jafUdrqGxdw0x0INacB0SmbZ8pKI58/Jc1kqYVvDgTFlGkaWF96kGitk+pS
-         OJPK6hmIV+Ej82JhEH0WsRW+UHnxUF/XcG9TWH+Im4CNmH3mjEMs0pu4JKWBP0wXkFMf
-         VE4g==
+        b=CvilyqpNSjagBIGNZc689vVU7qyzRZxyXr/Q7MzKg4uAnmJmZOsaUnUc96gqhjICr5
+         VgjySl4RGZM0T8cXjwI9OS2u1x6DKk9YB8f6k9iK2bKbSqKe6Nqua2B+v0eBUM4ecz+h
+         mBVie91/OojDtCCyDccDw3cqR+efJ6lOYOLlBrt7KMi6GdFKZNznQMEUMpbrrG234vQK
+         5nrAmFrAFJxur3Ylrzog2EtJb7JDFLRH4QFaMKdnITsyMmH+6+/bjpFYdF1AUP8OhM5j
+         JkZVkMipSK/z9Q1PtNuYhRRr2bkC+yY5vL/ew3xKJN2psc1cD6v+FsU2DW5owMA5PhiP
+         qjJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
-        fh=pDEYHzmVQVvjByLTGNDtIbLWfF577UXv7SKfud1Dd/Q=;
-        b=eZBCXq+Z8AvnmznvvzBkMj6SV4uPItAkC8AK1YFm/u7Q1kmpmaQOdGQlyGfihze/Lc
-         P9RnnFY/zizzaF7dWO/Z6P/2WToZoI9uQx49sNIrlFWBp2kzhTXaP/2DynVZxqcXjBwN
-         VpmkqNqe7cluQRvJExPB4wawevTyV9x8CRCklT3XafsF/hZf3YvQgbcBuUtk0pQXxle7
-         3b7XVKtqzOXeGF8VSbE16RvnW9Vj34MqLKJIKCsoy/35dgX4ZTYJj/HyVaF/YKIQlng4
-         9DWBmGHptkIszfiky18IxHlhjUOk+PCP2lP8cW8Myp2Ld8DnrQzi7FirL3gLZnoDs586
-         Wu6Q==;
+        bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
+        fh=LLdxXit51LAVvpKpWnpZ3XOoTUMJTljkKMFn750PGhk=;
+        b=NydXBh+T2y2GWAmdbrAPcy9jTB2xBcZzlsfvoFpWw9U4kJw2b2fFxMkJdjMVdbF+oZ
+         17qsv9zimdV20RQHE9tqLE3mGpUa8NyuP6YIz8YMhmJ2ey4U+YEJwb6HkEfI7rD8eBgU
+         TZvzOt/ZAyCTBOKHcOzkTxMNpEyaBlvzOU+4O3sAZzr3osLp4FkjkcoL18y3JlC8UhSq
+         Thtk6IxTZqvC6TewEzOVGdBAHfwEjR7e2Rb/GUNptMmbTvVdxhHIwy7puIe/gye3ERJF
+         Xm1GD8cvXTA7xBPRNsQIWE8yKZMDhB/78YTJqCnwGX9qhTtZtbOSNUpnUL+IfKg3KG8L
+         eF1Q==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796746564; x=1797351364; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796746614; x=1797351414; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
-        b=nkO1m2MeFTzmt7mH9xxbBA2sqCCod6eASOtd0t4TxD8uX9H8TZctdnR0G+ex0qIKb4
-         WANsu0qdzKTjJ1LYBGniKxotMdo3bOLXEk8UkCfJacrRlSTfep/gzJKsragM06bOu53x
-         adp9WrTNPSgcU17oYx+cDu+/kRXdRq+Es9f8murhFOwwQxqhaUsVy75aK204TcaH/rz1
-         87vkNbQ3eLoOQfp2mdpC6bt0p92vKxfGsygYKbGwtq89/zrwXSdpQQzFDDPqpIA+wCiO
-         8PfBk79M05XkIo0unurPQdGrNnbXL6TvH/V89xeUZ4j1+pvapEMNW515jnnbMUdPSGcc
-         jFbg==
+        bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
+        b=KsXCXPJIxm9D+XGbWv32/4ZlqrawjuHo4NxA99qR3MMB/et004oMIiF1e7Eyy7LF+H
+         ro2WOFmNNuvjGBBgjYZbEdOBAYCtMsaY+7me26CokWjNgiqv0KbCqjJPEVvsLPW6QFvf
+         Gwu7XksdcxIxrQMsHDJzht/Ke23pPwB7YxTu7oyPoIwlfmM9K77bhPmIOqkp0FaI+94n
+         +OFN1/APF19I5gjUn5jwg6FY/HS/zE7wh4OZZRBqtLdHFZe2nqqTIPuvnhSrFUV365vR
+         ++t41hc2M2ta7tM+gGnUu+015jhMfunOGRPfbZCqV+dubeKRcyP/VahPQqfINnDmVEVB
+         b7lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796746564; x=1797351364;
+        d=1e100.net; s=20260707; t=1796746614; x=1797351414;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=So7Ock+bk+Mguovm9w9y/et0aFTJDJPBhgvInZbs6YQ=;
-        b=HJX5lVF/Igp+F7EMmDQ+0ITn+zUBty/E9JHfn4yty7DfcWwixluLukwZY4ThdEHuLL
-         R+CMU0C9OKacQbNKpd70JPZaeSsQ67Tw5I/P25vE/kurlc1E8LBdI8892SscRuDwCJV+
-         pJMlOECU/dlN3su9z3WEEUlGU55hiIsN0zagalPCk+ldyjce3YN1Im1Kq/bz9O+6WfQM
-         4xIZGaP99lvvyAYHd2Ky74zajGyGOwJsqFOo9uVXiC8hhais95a7g0wmJaHcvPdGRgLn
-         1Il0KQK5Dq8VPGK76VfSrvhm9t0sPz9GSfPFZdMnZvWWGmoMWg2TKdgSHZ5Mrmesa8H9
-         VuNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFud+qyKY82bdWxmVyE3j0q8PaNv26WGQsGi7/wi99YzQQ8G+ujoXcEgdMUNVlSydwdtuv4@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Zn3J6RpgmmPgPTHoa81uBFM8H1MfyMoLIufJdWL6gHw0OoYUn
-	n7JXu2jFVvyh69wg5qpRJv273Qfp/atKp/QrdcQyBvrDQp2BU9BfY7bKWiNK6qgqoMTtAv55XNp
-	6+NxUN18z7R2KaVE9sbMj2i9q3skPlL3x0ZNdvUMK
-X-Gm-Gg: AZFdTZeUrmAV0FmpxvT/Zmr5jC1WhOrSKtR854Ol3oWNwymFJRW/HCD0juZ8hLMMI1e
-	PD2vEcFmW0qph7z+8HnQHQwAl18L7JO6kD8eNduGtKeaB/omSHbCRzxh8fHrdimQtHI5pZ+w2Y4
-	Du63Z9oBIuaBNWepaShc/gmTv3FqwJi0/Nya3Y4u9IYLeFngZXEltCGmy42247VXl7hifE6gH5g
-	w81FW2pJ3FkPhKFGbsZaeDDKujUpKX8bvFP/2WR4nVCYxgvzNCz7qoa4//353ZuPflVDzdnRonQ
-	X545clWEBPN8iSIk+SA5/p7+IVl3NqxfDqTwebFfONO8ERmK+cAxweJv0BdQi8WcyrfrhRF3lCY
-	yfacROQrsSghtZx5Pmhw3jg2WBUTVIvMHzmMKck5Zm9ZC3DTDQqo92TGewXYDoMnHr29kbiO5L5
-	9MwdTchDaoJTOYW86zU/Z75uDc6JiVkq5q4WcCqt0cR+YDyNk=
-X-Received: by 2002:a05:622a:4293:b0:55e:36fd:9305 with SMTP id
- d75a77b69052e-55e6a0b2f0bmr9825891cf.26.1796746562531; Tue, 08 Dec 2026
- 08:16:02 -0800 (PST)
+        bh=TpE/Zz+o60IT7xo6VDaxzN9hVE4W9KT3XT1VhHrl438=;
+        b=TnPp38RKTy+CwNKJDhJMrka2TmoZmuK5ZHgAYlTljsGHeYx0nxcrDDmu5tNRBQ/vAa
+         6Ncg5hpHIOxYM7e2kf2yuZs4+UFn/nhUfIEaBAWNiFcMyZrrhAAMNKlf0h4twozx32ez
+         7FlZ1LBEPs6+CTzUgNMCSaSuZ4V1ljHH9EcKlWiOWRzkfKeWD3Y6uld10DucwU8K0TrW
+         bYgCRpStwYL1P2r58rlFsr606ewKMWB8E5TAwSxkkQ9dwaAFI0QLJzDFsRFuLkofbTmG
+         v2hgy/GzTNufnA0c5EOWzOhNjhih0H2bMzG2RsPb+d5C2cUMvqfsB4GvqEG/Q2UpJsxT
+         2aGw==
+X-Forwarded-Encrypted: i=1; AL+hErGozYSEh82KZRll36xUWg2s2+H9WUk+U+dWyQuHKSrf+7wx5AeeviuloVuR5m1H/yThLx0N@lists.linux.dev
+X-Gm-Message-State: APuU4Z+HHe8wH9av0ZqJyktsWivt1pstZ8PLjSNVbvNMUlsFrHuMqjUZ
+	QToM8V4DE2AyWr8JZgrTr+53SOZt8rFNMtVbZv7i/uQzml8U5ij1+t7RVUBiA+Lfycz6EhrM517
+	4I/9pLEdYtFv3d+uUFKnEJguBuFSAqPjXtMySjZi2
+X-Gm-Gg: AZFdTZd8Av4ZvgDAOD7VrnUXReDstY6PUixpLG7gm8poQfKKydL7cFYMEp8949sD8zc
+	1es4SBz0OKh23fHtdrcbVsw0CBviTlNxjiN89y1QNAc6Uxg74LfBb2lPy6XIx/hilSyeoQS1ImG
+	W0zgMChIbq9M6bwbIoYUMZi9HCUxAXD9fzY3Zx4mqFmf1s76cub0P3c995CnmIcB9TTPjFbs2oH
+	UmTRegXiIC3xYlOpuxB4IobvGhW3kyVEg7h2tE1LPjF9rUc8MOQ6/95Z8Y8iJ1Ut7eDe9+umrj7
+	Fqe4Fi68XvLERo6VzAE7Cm5KwE+e7/iMiVvSEKJy+Bi9eJkhNNXDZR8mcwx1mtxQPrV/DA1ccjg
+	t2uJu3bIKG7rO2iZndXvD7ADl2MHRLYFiQ7touLU0UiH6tMvTnaLkpZuysegn7cAeLikkQFY9j9
+	649/GAs231MXfCQnazXRLIePHbTNDeQq/gFTXXeWAuN7YkZjU=
+X-Received: by 2002:a05:622a:4d06:b0:55e:36e8:b805 with SMTP id
+ d75a77b69052e-55e6a098806mr9354731cf.22.1796746613500; Tue, 08 Dec 2026
+ 08:16:53 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,13 +106,13 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
- <20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org> <zzczt3phlekgz5qsgw3kc4srt7vm6obqyp3wpguty4b7b7pmvy@nc5xkijpubni>
-In-Reply-To: <zzczt3phlekgz5qsgw3kc4srt7vm6obqyp3wpguty4b7b7pmvy@nc5xkijpubni>
+ <20261207-fix-gcc-vma-flags-folding-v1-1-fe21254695c2@kernel.org> <he7trifq3caskew446gnypesfekenf7eykiaqdqap4srpblvpm@ylute5a7rpla>
+In-Reply-To: <he7trifq3caskew446gnypesfekenf7eykiaqdqap4srpblvpm@ylute5a7rpla>
 From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 8 Dec 2026 08:15:51 -0800
-X-Gm-Features: Aa3M54olnHSDN4wAYp5kgyTyUyOrARMdftm0dG-faGpO5u033LOaSJ8fOSl6Wko
-Message-ID: <CAJuCfpGqwS=NhauW=LxQCgOOkmw7qZ7Ezi3OznzaBec5uCU3RA@mail.gmail.com>
-Subject: Re: [PATCH 2/2] mm/vma: ensure constant-folding of VMA flag operations
+Date: Tue, 8 Dec 2026 08:16:42 -0800
+X-Gm-Features: Aa3M54rJva1iFXsyIdcxIDMuKT94EkNg7F_brbi4d5slb5hn9v9UaWVBwbIYI-c
+Message-ID: <CAJuCfpFtKQWOGpJ1WheP_G9rMmnE6k-wun=y9fOguThjSiTAcg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm/vma: fix mk_vma_flags() failing to constant-fold
 To: "Liam R. Howlett" <liam@infradead.org>
 Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, 
 	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
@@ -122,991 +122,165 @@ Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.or
 	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
 	Justin Stitt <justinstitt@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
 	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
-	llvm@lists.linux.dev
+	llvm@lists.linux.dev, Andrii Nakryiko <andrii.nakryiko@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 7:36=E2=80=AFAM Liam R. Howlett <liam@infradead.org>=
+On Tue, Dec 8, 2026 at 7:23=E2=80=AFAM Liam R. Howlett <liam@infradead.org>=
  wrote:
 >
 > On 26/12/07 08:13PM, Lorenzo Stoakes (ARM) wrote:
-> > The intent of the new vma_flags_t API is to try to perform constant-fol=
-ding
-> > where vm_flags_t also would have done so.
+> > The intent of the new VMA flags helpers is that they are equivalent to =
+the
+> > legacy VMA flags interface, i.e. when establishing a constant flag mask=
+,
+> > that the compiler generate a constant value in the assembly.
 > >
-> > That is, if the aggregate result of VMA flags API operations ultimately
-> > result in a compile-time available constant value, the compiler should
-> > generate code against that constant with no runtime impact.
+> > This, however, is unfortunately broken in some versions of GCC where
+> > arch___set_bit() does a memory clobber which can result in generated
+> > instructions.
 > >
-> > However it turns out that GCC has issues with doing this in many cases,
-> > and clang in some.
-
-Quite some churn... I wish we could fix the compilers but I realize it
-will take some time.
-Some nits below but overall LGTM.
-
+> > Additionally, GCC does not reliably unroll the loop in __mk_vma_flags()=
+,
+> > which prevents constant-folding regardless of architecture.
 > >
-> > So introduce a helper to perform unroll-hinted iteration of VMA flag sy=
-stem
-> > words, for_each_vma_flag_word(), and utilise this in every helper that
-> > compilation tests have demonstrated issues with.
+> > clang is also affected, though to a lesser degree, primarily when
+> > CONFIG_CC_OPTIMIZE_FOR_SIZE is set.
 > >
-> > Additionally, ensure inlining on helpers which are sensitive to this wi=
-th
-> > __always_inline.
+> > Force both the loop unrolling in __mk_vma_flags() and the use of the
+> > generic bit setting API in vma_flags_set_flag() to ensure GCC does the
+> > right thing under these circumstances.
 > >
-> > Extensive testing was done, ensuring both correctness and constant-fold=
-ing
-> > behaviour:
+> > After this patch:
 > >
-> >             | Folds, 1 word | Folds, 2 words | Full build  |      | Boo=
-t +
-> >             | -O2  -Os  DBG | -O2  -Os  DBG  | def  allmod | Size | tes=
-ts
+> >             | Folds         | Full build  |      | Boot +
+> >             | -O2  -Os  DBG | def  allmod | Size | tests
 > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D
-> > x86-64      |  Y    Y    Y  |  Y    Y    Y   |  Y     Y    |  Y   |    =
-Y
-> > arm64       |  Y    Y    Y  |  Y    Y    Y   |  Y     d    |  Y   |    =
--
-> > riscv64     |  Y    Y    Y  |  b    b    b   |  e     -    |  -   |    =
--
-> > ppc64le     |  Y    Y    Y  |  Y    Y    Y   |  -     -    |  -   |    =
--
-> > s390x       |  Y    Y    Y  |  c    c    c   |  -     -    |  -   |    =
--
-> > loongarch64 |  a    Y    a  |  b    b    b   |  -     -    |  -   |    =
--
-> > i386        |  Y    -    -  |  Y    -    -   |  Y     -    |  -   |    =
--
+=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D+=3D=
+=3D=3D=3D=3D=3D=3D=3D
+> > x86-64      |  Y    Y    Y  |  Y     Y    |  Y   |    Y
+> > arm64       |  Y    Y    Y  |  Y     a    |  Y   |    -
+> > riscv64     |  Y    Y    Y  |  -     -    |  -   |    -
+> > ppc64le     |  Y    Y    Y  |  -     -    |  -   |    -
+> > s390x       |  Y    Y    Y  |  -     -    |  -   |    -
+> > loongarch64 |  Y    Y    Y  |  -     -    |  -   |    -
+> > i386        |  Y    -    -  |  Y     -    |  -   |    -
+>
+> We need more ASCII tables.
+>
 > >
-> > Y =3D folds / builds clean / tests pass with every compiler tested
-> >     (GCC >=3D 11 and clang 23)
+> > Y =3D mk_vma_flags()/append_vma_flags() of constant bits folds / builds
+> >     clean / tests pass with every compiler tested (GCC >=3D 11 and clan=
+g 23)
 > > - =3D not tested
-> > a =3D folds, but GCC 15.3 keeps one dead stack store when returning
-> >     __VMA_UFFD_FLAGS from a function. Other compilers fold cleanly.
-> > b =3D folds when inlined into the user, but GCC adds a stack frame and
-> >     canary to any function returning a 2 word struct by value, and
-> >     vma_flags_clear_all()/vma_overwrite_flags() become memset()
-> > c =3D folds, but GCC 13.5 leaves an unused stack frame in functions
-> >     returning a mk_vma_flags_from_masks() result; other compilers fold
-> >     cleanly
-> > d =3D build error in myri10ge only (GCC 16.2, the only compiler tried),
+> > a =3D build error in myri10ge only (GCC 16.2, the only compiler tried),
 > >     the same build error occurs without this patch
-> > e =3D builds clean, but the only config built was nommu_virt_defconfig
->
-> Again, love the table.
->
 > >
-> > bloat-o-meter on vmlinux, this patch against the previous one in the
-> > series:
+> > bloat-o-meter on defconfig vmlinux:
 > >
-> >   x86-64 defconfig, GCC 16.2           +72 bytes
-> >   x86-64 defconfig, GCC 11.5            -3 bytes
-> >   x86-64 defconfig, clang 23            -4 bytes
-> >   arm64 defconfig, GCC 16.2            +37 bytes
-> >   arm64 defconfig, clang 23             +7 bytes
-> >   x86-64 debug, GCC 16.2               +66 bytes
-> >   x86-64 debug, GCC 16.2, two words -25011 bytes
-> >
-> > Going from one word to two costs 36,874 bytes without this patch and 11=
-,863
-> > bytes with it (x86-64 debug, GCC 16.2).
+> >   x86-64, GCC 11.5  -8254 bytes
+> >   x86-64, GCC 15.3  -4986 bytes
+> >   x86-64, GCC 16.2  -5106 bytes
+> >   x86-64, clang 23   -454 bytes
+> >   arm64, GCC 16.2    +104 bytes
+> >   arm64, clang 23     +29 bytes
 > >
 > > Also update the userland VMA tests to reflect the change.
 > >
+> > Suggested-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+> > Reported-by: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+> > Closes: https://lore.kernel.org/all/CAEf4BzaZCcCUi4Gb7euH=3DcB1Oqy06hiw=
+7nF5L72VA0fh_HUjHQ@mail.gmail.com/
+> > Fixes: 1c628004e0de ("mm: add mk_vma_flags() bitmap flag macro helper")
 > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 >
 > Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+
+Acked-by: Suren Baghdasaryan <surenb@google.com>
+
 >
 > > ---
-> >  include/linux/mm.h              | 101 +++++++++++++++++++++++++++-----=
---------
-> >  include/linux/mm_types.h        |  13 +++++-
-> >  include/linux/userfaultfd_k.h   |  24 +++++-----
-> >  mm/vma.h                        |   2 +-
-> >  tools/testing/vma/include/dup.h |  93 +++++++++++++++++++++++++-------=
-----
-> >  5 files changed, 161 insertions(+), 72 deletions(-)
+> >  include/linux/mm.h                | 6 +++++-
+> >  tools/testing/vma/include/dup.h   | 5 ++++-
+> >  tools/testing/vma/include/stubs.h | 3 +++
+> >  3 files changed, 12 insertions(+), 2 deletions(-)
 > >
 > > diff --git a/include/linux/mm.h b/include/linux/mm.h
-> > index d0b304e69bc3..52c832ad9e62 100644
+> > index 3826e51b1bc5..d0b304e69bc3 100644
 > > --- a/include/linux/mm.h
 > > +++ b/include/linux/mm.h
-> > @@ -972,8 +972,8 @@ static inline void vma_init(struct vm_area_struct *=
-vma, struct mm_struct *mm)
-> >  }
+> > @@ -39,6 +39,7 @@
+> >  #include <linux/iommu-debug-pagealloc.h>
+> >  #include <linux/kcsan-checks.h>
+> >  #include <linux/vmemmap-optimization.h>
+> > +#include <linux/unroll.h>
 > >
-> >  /* Use when VMA is not part of the VMA tree and needs no locking */
-> > -static inline void vm_flags_init(struct vm_area_struct *vma,
-> > -                              vm_flags_t flags)
-> > +static __always_inline void vm_flags_init(struct vm_area_struct *vma,
-> > +             vm_flags_t flags)
+> >  struct mempolicy;
+> >  struct anon_vma;
+> > @@ -1034,7 +1035,8 @@ static __always_inline void vma_flags_set_flag(vm=
+a_flags_t *flags,
 > >  {
-> >       VM_WARN_ON_ONCE(!pgtable_supports_soft_dirty() && (flags & VM_SOF=
-TDIRTY));
-> >       vma_flags_clear_all(&vma->flags);
-> > @@ -1012,8 +1012,8 @@ static inline void vm_flags_clear(struct vm_area_=
-struct *vma,
-> >   * Use only if VMA is not part of the VMA tree or has no other users a=
-nd
-> >   * therefore needs no locking.
-> >   */
-> > -static inline void __vm_flags_mod(struct vm_area_struct *vma,
-> > -                               vm_flags_t set, vm_flags_t clear)
-> > +static __always_inline void __vm_flags_mod(struct vm_area_struct *vma,
-> > +             vm_flags_t set, vm_flags_t clear)
-> >  {
-> >       vm_flags_init(vma, (vma->vm_flags | set) & ~clear);
-> >  }
-> > @@ -1079,7 +1079,11 @@ static __always_inline int vma_flags_count(const=
- vma_flags_t *flags)
-> >  {
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >
-> > -     return bitmap_weight(bitmap, NUM_VMA_FLAG_BITS);
-> > +     int i, count =3D 0;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             count +=3D hweight_long(bitmap[i]);
-> > +     return count;
-> >  }
-> >
-> >  /*
-> > @@ -1107,7 +1111,10 @@ static __always_inline vma_flags_t vma_flags_and=
-_mask(const vma_flags_t *flags,
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_and =3D to_and.__vma_flags;
-> >
-> > -     bitmap_and(bitmap_dst, bitmap, bitmap_to_and, NUM_VMA_FLAG_BITS);
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap_dst[i] =3D bitmap[i] & bitmap_to_and[i];
-> >       return dst;
-> >  }
-> >
-> > @@ -1128,7 +1135,12 @@ static __always_inline bool vma_flags_test_any_m=
-ask(const vma_flags_t *flags,
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_test =3D to_test.__vma_flags;
-> >
-> > -     return bitmap_intersects(bitmap_to_test, bitmap, NUM_VMA_FLAG_BIT=
-S);
-> > +     unsigned long acc =3D 0;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             acc |=3D bitmap[i] & bitmap_to_test[i];
-
-Can we return early once we see a non-zero acc?
-
-> > +     return acc;
-> >  }
-> >
-> >  /*
-> > @@ -1146,7 +1158,12 @@ static __always_inline bool vma_flags_test_all_m=
-ask(const vma_flags_t *flags,
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_test =3D to_test.__vma_flags;
-> >
-> > -     return bitmap_subset(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-> > +     unsigned long acc =3D 0;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             acc |=3D bitmap_to_test[i] & ~bitmap[i];
-> > +     return !acc;
-> >  }
-> >
-> >  /*
-> > @@ -1172,7 +1189,17 @@ static __always_inline bool vma_flags_test_all_m=
-ask(const vma_flags_t *flags,
-> >  static __always_inline bool vma_flags_test_single_mask(const vma_flags=
-_t *flags,
-> >               vma_flags_t flagmask)
-> >  {
-> > -     VM_WARN_ON_ONCE(vma_flags_count(&flagmask) > 1);
-> > +     unsigned long seen =3D 0;
-> > +     bool many =3D false;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i) {
-> > +             const unsigned long w =3D flagmask.__vma_flags[i];
-> > +
-> > +             many |=3D (w & (w - 1)) || (w && seen);
-> > +             seen |=3D w;
-> > +     }
-> > +     VM_WARN_ON_ONCE(many);
-
-But you already fixed vma_flags_count(), so why do you need to open-code he=
-re?
-
-Also I think semantically VM_WARN_ON_ONCE(!vma_flags_empty(&flagmask))
-would be better and vma_flags_empty() can exit the loop early as
-opposed to vma_flags_count().
-
-> >
-> >       return vma_flags_test_any_mask(flags, flagmask);
-> >  }
-> > @@ -1184,7 +1211,10 @@ static __always_inline void vma_flags_set_mask(v=
-ma_flags_t *flags,
 > >       unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_set =3D to_set.__vma_flags;
 > >
-> > -     bitmap_or(bitmap, bitmap, bitmap_to_set, NUM_VMA_FLAG_BITS);
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap[i] |=3D bitmap_to_set[i];
+> > -     __set_bit((__force int)bit, bitmap);
+> > +     /* x86 arch___set_bit() is inline asm, preventing constant-foldin=
+g. */
+> > +     generic___set_bit((__force int)bit, bitmap);
 > >  }
 > >
-> >  /*
-> > @@ -1201,6 +1231,7 @@ static __always_inline vma_flags_t __mk_vma_flags=
-_from_masks(size_t count,
-> >       vma_flags_t flags =3D EMPTY_VMA_FLAGS;
-> >       size_t i;
+> >  static __always_inline vma_flags_t __mk_vma_flags(vma_flags_t flags,
+> > @@ -1042,6 +1044,8 @@ static __always_inline vma_flags_t __mk_vma_flags=
+(vma_flags_t flags,
+> >  {
+> >       int i;
 > >
+> > +     /* Unroll so the compiler can constant-fold. */
 > > +     unrolled_full
 > >       for (i =3D 0; i < count; i++)
-> >               vma_flags_set_mask(&flags, masks[i]);
+> >               vma_flags_set_flag(&flags, bits[i]);
 > >       return flags;
-> > @@ -1226,7 +1257,10 @@ static __always_inline void vma_flags_clear_mask=
-(vma_flags_t *flags,
-> >       unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_clear =3D to_clear.__vma_flags;
-> >
-> > -     bitmap_andnot(bitmap, bitmap, bitmap_to_clear, NUM_VMA_FLAG_BITS)=
-;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap[i] &=3D ~bitmap_to_clear[i];
-> >  }
-> >
-> >  /*
-> > @@ -1249,7 +1283,10 @@ static __always_inline vma_flags_t vma_flags_dif=
-f_pair(const vma_flags_t *flags,
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       unsigned long *bitmap_dst =3D dst.__vma_flags;
-> >
-> > -     bitmap_xor(bitmap_dst, bitmap, bitmap_other, NUM_VMA_FLAG_BITS);
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap_dst[i] =3D bitmap[i] ^ bitmap_other[i];
-> >       return dst;
-> >  }
-> >
-> > @@ -1423,7 +1460,7 @@ static __always_inline bool vma_test_atomic_flag(=
-struct vm_area_struct *vma,
-> >   * Overwrite the VMA's flags with new ones, preserving atomic VMA flag=
-s in the
-> >   * process. The write is done once and once only.
-> >   */
-> > -static inline void vma_overwrite_flags(struct vm_area_struct *vma,
-> > +static __always_inline void vma_overwrite_flags(struct vm_area_struct =
-*vma,
-> >               vma_flags_t new_flags)
-> >  {
-> >       vma_flags_t atomic;
-> > @@ -1562,7 +1599,7 @@ static inline bool vma_is_initial_stack(const str=
-uct vm_area_struct *vma)
-> >               vma->vm_end >=3D vma->vm_mm->start_stack;
-> >  }
-> >
-> > -static inline bool vma_flags_can_grow(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_can_grow(const vma_flags_t *flag=
-s)
-> >  {
-> >       if (vma_flags_test_single_mask(flags, VMA_GROWSUP))
-> >               return true;
-> > @@ -1572,12 +1609,12 @@ static inline bool vma_flags_can_grow(const vma=
-_flags_t *flags)
-> >       return false;
-> >  }
-> >
-> > -static inline bool vma_can_grow(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_can_grow(const struct vm_area_struct *=
-vma)
-> >  {
-> >       return vma_flags_can_grow(&vma->flags);
-> >  }
-> >
-> > -static inline bool vma_is_temporary_stack(const struct vm_area_struct =
-*vma)
-> > +static __always_inline bool vma_is_temporary_stack(const struct vm_are=
-a_struct *vma)
-> >  {
-> >       if (!vma_can_grow(vma))
-> >               return false;
-> > @@ -1605,12 +1642,12 @@ static inline bool vma_is_accessible(const stru=
-ct vm_area_struct *vma)
-> >       return vma->vm_flags & VM_ACCESS_FLAGS;
-> >  }
-> >
-> > -static inline bool is_shared_maywrite(const vma_flags_t *flags)
-> > +static __always_inline bool is_shared_maywrite(const vma_flags_t *flag=
-s)
-> >  {
-> >       return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT=
-);
-> >  }
-> >
-> > -static inline bool vma_is_shared_maywrite(const struct vm_area_struct =
-*vma)
-> > +static __always_inline bool vma_is_shared_maywrite(const struct vm_are=
-a_struct *vma)
-> >  {
-> >       return is_shared_maywrite(&vma->flags);
-> >  }
-> > @@ -1622,7 +1659,7 @@ static inline bool vma_is_shared_maywrite(const s=
-truct vm_area_struct *vma)
-> >   *
-> >   * Returns: true if the flags indicate a hugetlb mapping, false otherw=
-ise.
-> >   */
-> > -static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_hugetlb(const vma_flags_t *fl=
-ags)
-> >  {
-> >       return IS_ENABLED(CONFIG_HUGETLB_PAGE) &&
-> >              vma_flags_test(flags, VMA_HUGETLB_BIT);
-> > @@ -1634,7 +1671,7 @@ static inline bool vma_flags_is_hugetlb(const vma=
-_flags_t *flags)
-> >   *
-> >   * Returns: true if @vma is a hugetlb mapping, false otherwise.
-> >   */
-> > -static inline bool vma_is_hugetlb(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_is_hugetlb(const struct vm_area_struct=
- *vma)
-> >  {
-> >       return vma_flags_is_hugetlb(&vma->flags);
-> >  }
-> > @@ -1655,7 +1692,7 @@ static inline bool vma_is_hugetlb(const struct vm=
-_area_struct *vma)
-> >   *
-> >   * Returns: true if the flags indicate an mm-managed mapping.
-> >   */
-> > -static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_mm_managed(const vma_flags_t =
-*flags)
-> >  {
-> >       return !vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BI=
-T);
-> >  }
-> > @@ -1668,7 +1705,7 @@ static inline bool vma_flags_is_mm_managed(const =
-vma_flags_t *flags)
-> >   *
-> >   * Returns: true if the VMA is mm-managed.
-> >   */
-> > -static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_is_mm_managed(const struct vm_area_str=
-uct *vma)
-> >  {
-> >       return vma_flags_is_mm_managed(&vma->flags);
-> >  }
-> > @@ -1684,7 +1721,7 @@ static inline bool vma_is_mm_managed(const struct=
- vm_area_struct *vma)
-> >   *
-> >   * Returns: true if the flags indicate a fixed mapping.
-> >   */
-> > -static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags=
-)
-> > +static __always_inline bool vma_flags_is_fixed_mapping(const vma_flags=
-_t *flags)
-> >  {
-> >       /*
-> >        * VMA_PFNMAP_BIT should imply VMA_DONTEXPAND_BIT, but some calle=
-rs set
-> > @@ -1702,7 +1739,7 @@ static inline bool vma_flags_is_fixed_mapping(con=
-st vma_flags_t *flags)
-> >   *
-> >   * Returns: true if the VMA maps a fixed mapping.
-> >   */
-> > -static inline bool vma_is_fixed_mapping(const struct vm_area_struct *v=
-ma)
-> > +static __always_inline bool vma_is_fixed_mapping(const struct vm_area_=
-struct *vma)
-> >  {
-> >       return vma_flags_is_fixed_mapping(&vma->flags);
-> >  }
-> > @@ -1727,7 +1764,7 @@ static inline bool vma_is_fixed_mapping(const str=
-uct vm_area_struct *vma)
-> >   *
-> >   * Returns: true if the flags imply an mm-backed mapping, otherwise fa=
-lse.
-> >   */
-> > -static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_mm_backed(const vma_flags_t *=
-flags)
-> >  {
-> >       /* hugetlb is a fixed mapping, but core mm owns it entirely. */
-> >       if (vma_flags_is_hugetlb(flags))
-> > @@ -1750,7 +1787,7 @@ static inline bool vma_flags_is_mm_backed(const v=
-ma_flags_t *flags)
-> >   *
-> >   * Returns: true if the VMA is mm-backed, otherwise false.
-> >   */
-> > -static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_is_mm_backed(const struct vm_area_stru=
-ct *vma)
-> >  {
-> >       return vma_flags_is_mm_backed(&vma->flags);
-> >  }
-> > @@ -1761,7 +1798,7 @@ static inline bool vma_is_mm_backed(const struct =
-vm_area_struct *vma)
-> >   * @flags: The VMA flags to test.
-> >   * Returns: true if the flags permit merging, false otherwise.
-> >   */
-> > -static inline bool vma_flags_can_merge(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_can_merge(const vma_flags_t *fla=
-gs)
-> >  {
-> >       /*
-> >        * VMA merging assumes that a VMA's flags and fields completely d=
-escribe
-> > @@ -1787,7 +1824,7 @@ static inline bool vma_flags_can_merge(const vma_=
-flags_t *flags)
-> >   * @vma: The VMA to test.
-> >   * Returns: true if the flags permit merging, otherwise false.
-> >   */
-> > -static inline bool vma_can_merge(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_can_merge(const struct vm_area_struct =
-*vma)
-> >  {
-> >       return vma_flags_can_merge(&vma->flags);
-> >  }
-> > @@ -2509,7 +2546,7 @@ void unpin_folios(struct folio **folios, unsigned=
- long nfolios);
-> >   *
-> >   * Returns: true if the flags indicate a CoW mapping, otherwise false.
-> >   */
-> > -static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_cow_mapping(const vma_flags_t=
- *flags)
-> >  {
-> >       return vma_flags_test(flags, VMA_MAYWRITE_BIT) &&
-> >               !vma_flags_test(flags, VMA_SHARED_BIT);
-> > @@ -2523,7 +2560,7 @@ static inline bool vma_flags_is_cow_mapping(const=
- vma_flags_t *flags)
-> >   *
-> >   * Returns: true if the VMA is a CoW mapping, otherwise false.
-> >   */
-> > -static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma=
-)
-> > +static __always_inline bool vma_is_cow_mapping(const struct vm_area_st=
-ruct *vma)
-> >  {
-> >       return vma_flags_is_cow_mapping(&vma->flags);
-> >  }
-> > @@ -2537,7 +2574,7 @@ static inline bool vma_is_cow_mapping(const struc=
-t vm_area_struct *vma)
-> >   * Returns: true if the VMA descriptor describes a CoW mapping, otherw=
-ise
-> >   * false.
-> >   */
-> > -static inline bool vma_desc_is_cow_mapping(struct vm_area_desc *desc)
-> > +static __always_inline bool vma_desc_is_cow_mapping(struct vm_area_des=
-c *desc)
-> >  {
-> >       return vma_flags_is_cow_mapping(&desc->vma_flags);
-> >  }
-> > @@ -2556,7 +2593,7 @@ static inline bool is_nommu_shared_mapping(vm_fla=
-gs_t flags)
-> >       return flags & (VM_MAYSHARE | VM_MAYOVERLAY);
-> >  }
-> >
-> > -static inline bool is_nommu_shared_vma_flags(const vma_flags_t *flags)
-> > +static __always_inline bool is_nommu_shared_vma_flags(const vma_flags_=
-t *flags)
-> >  {
-> >       return vma_flags_test_any(flags, VMA_MAYSHARE_BIT, VMA_MAYOVERLAY=
-_BIT);
-> >  }
-> > diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> > index 9f51a0ec6745..0d1fcd74396b 100644
-> > --- a/include/linux/mm_types.h
-> > +++ b/include/linux/mm_types.h
-> > @@ -20,6 +20,7 @@
-> >  #include <linux/seqlock.h>
-> >  #include <linux/percpu_counter.h>
-> >  #include <linux/types.h>
-> > +#include <linux/unroll.h>
-> >  #include <linux/futex_types.h>
-> >  #include <linux/rseq_types.h>
-> >  #include <linux/bitmap.h>
-> > @@ -904,6 +905,11 @@ struct mmap_action {
-> >   * accessed via vma_flags_xxx() helper functions.
-> >   */
-> >  #define NUM_VMA_FLAG_BITS BITS_PER_LONG
-> > +#define NUM_VMA_FLAG_WORDS BITS_TO_LONGS(NUM_VMA_FLAG_BITS)
-> > +/* Iterate over VMA flag system words, unrolled to permit constant-fol=
-ding. */
-> > +#define for_each_vma_flag_word(i) \
-> > +     unrolled_full \
-> > +     for (i =3D 0; i < NUM_VMA_FLAG_WORDS; i++)
-> >  typedef struct {
-> >       DECLARE_BITMAP(__vma_flags, NUM_VMA_FLAG_BITS);
-> >  } vma_flags_t;
-> > @@ -915,7 +921,12 @@ static __always_inline bool vma_flags_empty(const =
-vma_flags_t *flags)
-> >  {
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >
-> > -     return bitmap_empty(bitmap, NUM_VMA_FLAG_BITS);
-> > +     unsigned long acc =3D 0;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             acc |=3D bitmap[i];
-> > +     return !acc;
-> >  }
-> >
-> >  /*
-> > diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_=
-k.h
-> > index 54850cdabf5e..6a78cc7daa4c 100644
-> > --- a/include/linux/userfaultfd_k.h
-> > +++ b/include/linux/userfaultfd_k.h
-> > @@ -184,29 +184,29 @@ static inline bool uffd_disable_huge_pmd_share(st=
-ruct vm_area_struct *vma)
-> >   * and pollute the tracked working set, so each page must be populated=
- by its
-> >   * own fault.
-> >   */
-> > -static inline bool uffd_disable_fault_around(struct vm_area_struct *vm=
-a)
-> > +static __always_inline bool uffd_disable_fault_around(struct vm_area_s=
-truct *vma)
-> >  {
-> >       return vma_test_any_mask(vma,
-> >               mk_vma_flags_from_masks(VMA_UFFD_WP, VMA_UFFD_RWP,
-> >                                       VMA_UFFD_MINOR));
-> >  }
-> >
-> > -static inline bool userfaultfd_missing(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_missing(struct vm_area_struct =
-*vma)
-> >  {
-> >       return vma_test_any_mask(vma, VMA_UFFD_MISSING);
-> >  }
-> >
-> > -static inline bool userfaultfd_wp(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_wp(struct vm_area_struct *vma)
-> >  {
-> >       return vma_test_any_mask(vma, VMA_UFFD_WP);
-> >  }
-> >
-> > -static inline bool userfaultfd_minor(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_minor(struct vm_area_struct *v=
-ma)
-> >  {
-> >       return vma_test_any_mask(vma, VMA_UFFD_MINOR);
-> >  }
-> >
-> > -static inline bool userfaultfd_rwp(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_rwp(struct vm_area_struct *vma=
-)
-> >  {
-> >       /*
-> >        * Callers gate PAGE_NONE usage on this; PAGE_NONE is a BUILD_BUG=
-()
-> > @@ -258,7 +258,7 @@ static inline bool userfaultfd_huge_pmd_protected(s=
-truct vm_area_struct *vma,
-> >       return userfaultfd_protected(vma) && pmd_uffd(pmd);
-> >  }
-> >
-> > -static inline bool userfaultfd_armed(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_armed(struct vm_area_struct *v=
-ma)
-> >  {
-> >       return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
-> >  }
-> > @@ -353,22 +353,22 @@ static inline bool is_mergeable_vm_userfaultfd_ct=
-x(struct vm_area_struct *vma,
-> >       return true;
-> >  }
-> >
-> > -static inline bool userfaultfd_missing(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_missing(struct vm_area_struct =
-*vma)
-> >  {
-> >       return false;
-> >  }
-> >
-> > -static inline bool userfaultfd_wp(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_wp(struct vm_area_struct *vma)
-> >  {
-> >       return false;
-> >  }
-> >
-> > -static inline bool userfaultfd_minor(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_minor(struct vm_area_struct *v=
-ma)
-> >  {
-> >       return false;
-> >  }
-> >
-> > -static inline bool userfaultfd_rwp(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_rwp(struct vm_area_struct *vma=
-)
-> >  {
-> >       return false;
-> >  }
-> > @@ -414,7 +414,7 @@ static inline bool userfaultfd_huge_pmd_protected(s=
-truct vm_area_struct *vma,
-> >       return false;
-> >  }
-> >
-> > -static inline bool userfaultfd_armed(struct vm_area_struct *vma)
-> > +static __always_inline bool userfaultfd_armed(struct vm_area_struct *v=
-ma)
-> >  {
-> >       return false;
-> >  }
-> > @@ -472,7 +472,7 @@ static inline void userfaultfd_unmap_abort(struct l=
-ist_head *uf)
-> >  {
-> >  }
-> >
-> > -static inline bool uffd_disable_fault_around(struct vm_area_struct *vm=
-a)
-> > +static __always_inline bool uffd_disable_fault_around(struct vm_area_s=
-truct *vma)
-> >  {
-> >       return false;
-> >  }
-> > diff --git a/mm/vma.h b/mm/vma.h
-> > index 3fc3b47a954b..9287a0c58fa8 100644
-> > --- a/mm/vma.h
-> > +++ b/mm/vma.h
-> > @@ -648,7 +648,7 @@ static inline bool is_data_mapping(vm_flags_t flags=
-)
-> >       return (flags & (VM_WRITE | VM_SHARED | VM_STACK)) =3D=3D VM_WRIT=
-E;
-> >  }
-> >
-> > -static inline bool is_data_mapping_vma_flags(const vma_flags_t *vma_fl=
-ags)
-> > +static __always_inline bool is_data_mapping_vma_flags(const vma_flags_=
-t *vma_flags)
-> >  {
-> >       return vma_flags_test(vma_flags, VMA_WRITE_BIT) &&
-> >               !vma_flags_test_any(vma_flags, VMA_SHARED_BIT, VMA_STACK_=
-BIT);
 > > diff --git a/tools/testing/vma/include/dup.h b/tools/testing/vma/includ=
 e/dup.h
-> > index 6d850a79f03a..97874d68dbca 100644
+> > index dc4927d26296..6d850a79f03a 100644
 > > --- a/tools/testing/vma/include/dup.h
 > > +++ b/tools/testing/vma/include/dup.h
-> > @@ -435,6 +435,12 @@ struct vma_iterator {
-> >  #define DECLARE_BITMAP(name, bits) \
-> >       unsigned long name[BITS_TO_LONGS(bits)]
-> >
-> > +#define NUM_VMA_FLAG_WORDS BITS_TO_LONGS(NUM_VMA_FLAG_BITS)
-> > +/* Iterate over VMA flag system words, unrolled to permit constant-fol=
-ding. */
-> > +#define for_each_vma_flag_word(i) \
-> > +     unrolled_full \
-> > +     for (i =3D 0; i < NUM_VMA_FLAG_WORDS; i++)
-> > +
-> >  #define EMPTY_VMA_FLAGS ((vma_flags_t){ })
-> >
-> >  #define MAPCOUNT_ELF_CORE_MARGIN     (5)
-> > @@ -444,7 +450,12 @@ static __always_inline bool vma_flags_empty(const =
-vma_flags_t *flags)
-> >  {
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >
-> > -     return bitmap_empty(bitmap, NUM_VMA_FLAG_BITS);
-> > +     unsigned long acc =3D 0;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i)
-> > +             acc |=3D bitmap[i];
-
-Early exit once acc !=3D 0?
-
-> > +     return !acc;
-> >  }
-> >
-> >  /* What action should be taken after an .mmap_prepare call is complete=
-? */
-> > @@ -880,8 +891,8 @@ static __always_inline void vma_flags_set_flag(vma_=
+> > @@ -875,7 +875,8 @@ static __always_inline void vma_flags_set_flag(vma_=
 flags_t *flags,
+> >  {
+> >       unsigned long *bitmap =3D ACCESS_PRIVATE(flags, __vma_flags);
+> >
+> > -     __set_bit((__force int)bit, bitmap);
+> > +     /* x86 arch___set_bit() is inline asm, preventing constant-foldin=
+g. */
+> > +     generic___set_bit((__force int)bit, bitmap);
 > >  }
 > >
 > >  /* Use when VMA is not part of the VMA tree and needs no locking */
-> > -static inline void vm_flags_init(struct vm_area_struct *vma,
-> > -                              vm_flags_t flags)
-> > +static __always_inline void vm_flags_init(struct vm_area_struct *vma,
-> > +             vm_flags_t flags)
+> > @@ -917,6 +918,8 @@ static __always_inline vma_flags_t __mk_vma_flags(v=
+ma_flags_t flags,
 > >  {
-> >       vma_flags_clear_all(&vma->flags);
-> >       vma_flags_overwrite_word(&vma->flags, flags);
-> > @@ -935,7 +946,11 @@ static __always_inline int vma_flags_count(const v=
-ma_flags_t *flags)
-> >  {
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
+> >       int i;
 > >
-> > -     return bitmap_weight(bitmap, NUM_VMA_FLAG_BITS);
-> > +     int i, count =3D 0;
+> > +     /* Unroll so the compiler can constant-fold. */
+> > +     unrolled_full
+> >       for (i =3D 0; i < count; i++)
+> >               vma_flags_set_flag(&flags, bits[i]);
+> >       return flags;
+> > diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/incl=
+ude/stubs.h
+> > index ce5df2ede891..c56501e6e8e1 100644
+> > --- a/tools/testing/vma/include/stubs.h
+> > +++ b/tools/testing/vma/include/stubs.h
+> > @@ -31,6 +31,9 @@ struct unmap_desc;
+> >
+> >  #define data_race(expr) expr
+> >
+> > +#define unrolled_full
+> > +#define generic___set_bit ___set_bit
 > > +
-> > +     for_each_vma_flag_word(i)
-> > +             count +=3D hweight_long(bitmap[i]);
-> > +     return count;
-> >  }
+> >  #define ASSERT_EXCLUSIVE_WRITER(x)
 > >
-> >  static __always_inline bool vma_flags_test(const vma_flags_t *flags,
-> > @@ -953,8 +968,10 @@ static __always_inline vma_flags_t vma_flags_and_m=
-ask(const vma_flags_t *flags,
-> >       unsigned long *bitmap_dst =3D dst.__vma_flags;
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_and =3D to_and.__vma_flags;
-> > +     int i;
-> >
-> > -     bitmap_and(bitmap_dst, bitmap, bitmap_to_and, NUM_VMA_FLAG_BITS);
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap_dst[i] =3D bitmap[i] & bitmap_to_and[i];
-> >       return dst;
-> >  }
-> >
-> > @@ -966,8 +983,12 @@ static __always_inline bool vma_flags_test_any_mas=
-k(const vma_flags_t *flags,
-> >  {
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_test =3D to_test.__vma_flags;
-> > +     unsigned long acc =3D 0;
-> > +     int i;
-> >
-> > -     return bitmap_intersects(bitmap_to_test, bitmap, NUM_VMA_FLAG_BIT=
-S);
-> > +     for_each_vma_flag_word(i)
-> > +             acc |=3D bitmap[i] & bitmap_to_test[i];
-
-ditto.
-
-> > +     return acc;
-> >  }
-> >
-> >  #define vma_flags_test_any(flags, ...) \
-> > @@ -978,8 +999,12 @@ static __always_inline bool vma_flags_test_all_mas=
-k(const vma_flags_t *flags,
-> >  {
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_test =3D to_test.__vma_flags;
-> > +     unsigned long acc =3D 0;
-> > +     int i;
-> >
-> > -     return bitmap_subset(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-> > +     for_each_vma_flag_word(i)
-> > +             acc |=3D bitmap_to_test[i] & ~bitmap[i];
-> > +     return !acc;
-> >  }
-> >
-> >  #define vma_flags_test_all(flags, ...) \
-> > @@ -988,7 +1013,17 @@ static __always_inline bool vma_flags_test_all_ma=
-sk(const vma_flags_t *flags,
-> >  static __always_inline bool vma_flags_test_single_mask(const vma_flags=
-_t *flags,
-> >                                               vma_flags_t flagmask)
-> >  {
-> > -     VM_WARN_ON_ONCE(vma_flags_count(&flagmask) > 1);
-> > +     unsigned long seen =3D 0;
-> > +     bool many =3D false;
-> > +     int i;
-> > +
-> > +     for_each_vma_flag_word(i) {
-> > +             const unsigned long w =3D flagmask.__vma_flags[i];
-> > +
-> > +             many |=3D (w & (w - 1)) || (w && seen);
-> > +             seen |=3D w;
-> > +     }
-> > +     VM_WARN_ON_ONCE(many);
-
-VM_WARN_ON_ONCE(!vma_flags_empty(&flagmask));
-
-> >
-> >       return vma_flags_test_any_mask(flags, flagmask);
-> >  }
-> > @@ -997,8 +1032,10 @@ static __always_inline void vma_flags_set_mask(vm=
-a_flags_t *flags, vma_flags_t t
-> >  {
-> >       unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_set =3D to_set.__vma_flags;
-> > +     int i;
-> >
-> > -     bitmap_or(bitmap, bitmap, bitmap_to_set, NUM_VMA_FLAG_BITS);
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap[i] |=3D bitmap_to_set[i];
-> >  }
-> >
-> >  #define vma_flags_set(flags, ...) \
-> > @@ -1008,8 +1045,10 @@ static __always_inline void vma_flags_clear_mask=
-(vma_flags_t *flags, vma_flags_t
-> >  {
-> >       unsigned long *bitmap =3D flags->__vma_flags;
-> >       const unsigned long *bitmap_to_clear =3D to_clear.__vma_flags;
-> > +     int i;
-> >
-> > -     bitmap_andnot(bitmap, bitmap, bitmap_to_clear, NUM_VMA_FLAG_BITS)=
-;
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap[i] &=3D ~bitmap_to_clear[i];
-> >  }
-> >
-> >  #define vma_flags_clear(flags, ...) \
-> > @@ -1022,8 +1061,10 @@ static __always_inline vma_flags_t vma_flags_dif=
-f_pair(const vma_flags_t *flags,
-> >       const unsigned long *bitmap_other =3D flags_other->__vma_flags;
-> >       const unsigned long *bitmap =3D flags->__vma_flags;
-> >       unsigned long *bitmap_dst =3D dst.__vma_flags;
-> > +     int i;
-> >
-> > -     bitmap_xor(bitmap_dst, bitmap, bitmap_other, NUM_VMA_FLAG_BITS);
-> > +     for_each_vma_flag_word(i)
-> > +             bitmap_dst[i] =3D bitmap[i] ^ bitmap_other[i];
-> >       return dst;
-> >  }
-> >
-> > @@ -1097,8 +1138,8 @@ static __always_inline void vma_clear_flags_mask(=
-struct vm_area_struct *vma,
-> >   * Overwrite the VMA's flags with new ones, preserving atomic VMA flag=
-s in the
-> >   * process. The write is done once and once only.
-> >   */
-> > -static inline void vma_overwrite_flags(struct vm_area_struct *vma,
-> > -                                    vma_flags_t new_flags)
-> > +static __always_inline void vma_overwrite_flags(struct vm_area_struct =
-*vma,
-> > +             vma_flags_t new_flags)
-> >  {
-> >       vma_flags_t atomic;
-> >
-> > @@ -1165,23 +1206,23 @@ static __always_inline void vma_desc_clear_flag=
-s_mask(struct vm_area_desc *desc,
-> >  #define vma_desc_clear_flags(desc, ...) \
-> >       vma_desc_clear_flags_mask(desc, mk_vma_flags(__VA_ARGS__))
-> >
-> > -static inline bool is_shared_maywrite(const vma_flags_t *flags)
-> > +static __always_inline bool is_shared_maywrite(const vma_flags_t *flag=
-s)
-> >  {
-> >       return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT=
-);
-> >  }
-> >
-> > -static inline bool vma_is_shared_maywrite(struct vm_area_struct *vma)
-> > +static __always_inline bool vma_is_shared_maywrite(struct vm_area_stru=
-ct *vma)
-> >  {
-> >       return is_shared_maywrite(&vma->flags);
-> >  }
-> >
-> > -static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_cow_mapping(const vma_flags_t=
- *flags)
-> >  {
-> >       return vma_flags_test(flags, VMA_MAYWRITE_BIT) &&
-> >               !vma_flags_test(flags, VMA_SHARED_BIT);
-> >  }
-> >
-> > -static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma=
-)
-> > +static __always_inline bool vma_is_cow_mapping(const struct vm_area_st=
-ruct *vma)
-> >  {
-> >       return vma_flags_is_cow_mapping(&vma->flags);
-> >  }
-> > @@ -1674,17 +1715,17 @@ static inline bool file_is_dev_zero(const struc=
-t file *file)
-> >       return file && file->f_op =3D=3D &zero_fops;
-> >  }
-> >
-> > -static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_mm_managed(const vma_flags_t =
-*flags)
-> >  {
-> >       return !vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BI=
-T);
-> >  }
-> >
-> > -static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_is_mm_managed(const struct vm_area_str=
-uct *vma)
-> >  {
-> >       return vma_flags_is_mm_managed(&vma->flags);
-> >  }
-> >
-> > -static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags=
-)
-> > +static __always_inline bool vma_flags_is_fixed_mapping(const vma_flags=
-_t *flags)
-> >  {
-> >       /*
-> >        * VMA_PFNMAP_BIT should imply VMA_DONTEXPAND_BIT, but some calle=
-rs set
-> > @@ -1693,18 +1734,18 @@ static inline bool vma_flags_is_fixed_mapping(c=
-onst vma_flags_t *flags)
-> >       return vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_DONTEXPAND_B=
-IT);
-> >  }
-> >
-> > -static inline bool vma_is_fixed_mapping(const struct vm_area_struct *v=
-ma)
-> > +static __always_inline bool vma_is_fixed_mapping(const struct vm_area_=
-struct *vma)
-> >  {
-> >       return vma_flags_is_fixed_mapping(&vma->flags);
-> >  }
-> >
-> > -static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_hugetlb(const vma_flags_t *fl=
-ags)
-> >  {
-> >       return IS_ENABLED(CONFIG_HUGETLB_PAGE) &&
-> >              vma_flags_test(flags, VMA_HUGETLB_BIT);
-> >  }
-> >
-> > -static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_is_mm_backed(const vma_flags_t *=
-flags)
-> >  {
-> >       /* hugetlb is a fixed mapping, but core mm owns it entirely. */
-> >       if (vma_flags_is_hugetlb(flags))
-> > @@ -1719,12 +1760,12 @@ static inline bool vma_flags_is_mm_backed(const=
- vma_flags_t *flags)
-> >       return vma_flags_is_mm_managed(flags) && !vma_flags_is_fixed_mapp=
-ing(flags);
-> >  }
-> >
-> > -static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_is_mm_backed(const struct vm_area_stru=
-ct *vma)
-> >  {
-> >       return vma_flags_is_mm_backed(&vma->flags);
-> >  }
-> >
-> > -static inline bool vma_flags_can_merge(const vma_flags_t *flags)
-> > +static __always_inline bool vma_flags_can_merge(const vma_flags_t *fla=
-gs)
-> >  {
-> >       /*
-> >        * VMA merging assumes that a VMA's flags and fields completely d=
-escribe
-> > @@ -1745,7 +1786,7 @@ static inline bool vma_flags_can_merge(const vma_=
-flags_t *flags)
-> >       return !vma_flags_is_hugetlb(flags);
-> >  }
-> >
-> > -static inline bool vma_can_merge(const struct vm_area_struct *vma)
-> > +static __always_inline bool vma_can_merge(const struct vm_area_struct =
-*vma)
-> >  {
-> >       return vma_flags_can_merge(&vma->flags);
-> >  }
+> >  struct vm_userfaultfd_ctx {};
 > >
 > > --
 > > 2.56.1
