@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697456;
-	b=SIZ7ln3P9NxmipuomYszU/tDvjyK1WWXfy9JnsEoG+p5vhIY4EWK/w2yHBZ/2jPoUAHk
-	 kKEuhyCIzNhms7okTAXrrrvrUlWoksJGRb5uZPRTZxHzk34omxwkdyVTOvqntqvIvhkV0
-	 PmvO2XW8xUq1z+nboQApE7alanubC6Zm7YN4ARh0rQ7KpjM3Q5VhX81nhOT0kuPhK5+El
-	 y+n87WgtZRsCudNPJ7xKJuTQDMO3s7jmNefVzwooJdl15phO9T23bnjjR4TCvkUzsNB/t
-	 2IZLCcwEBqS5aWCGFlxSv3/lKbGNxv6j+dtmxk2gZ9AMAQsjynOh6NXUMYhSSxJ18mQ==
+	t=1796698633;
+	b=YI8WJ/kcXSIz9etZqOL17EApgmz2KI3NjSazzDM1a8sAjSVLViznscOltFv8Zn7AsvF1
+	 f+Q4DCzJHhqSJ/tHHE+NxNvsW8DNuatey/bQp4T8Dx3m8pi7pjrcWzCTa+y14MlC0a0Rc
+	 sxyEjeOBzbHDrtJhDOckD75DCJRadcDCN+mEhlMcL0ZwJOxYLgSiWJg9a0vHByp891At2
+	 RoZGcA4f59KTHPbM0KtdO78QqHVQ/w+dX7uWg2PYMO9nDKNRDvuT/PynbX2fEu9HdTlZm
+	 98HjfnLtidB5mj53ocfB9kND4/WoX6qCo1VXRiMi2r+CZcSx/Jgy4bJdWmbIKqCsEsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698633;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=P7B8HV/kEP9ktN8lZfKmYTD99uOvAJdLB6pqC5MONYE=;
-	b=dTDxa0uud3lKhsQ0bX281swted3SByB/jbEjT127B3GpwtioWQpb1aqtv2wuGbX2GJvA
-	 WcvCvsEJJsBJlKG4BO05agePegYfxplFMJwqTJuRI9978p8SU0Wm82ClSCCrwxtHiKbIY
-	 27oJxm3qSBtmXQKkqw9gkXCVvTGgLbXxt83SzoieZgDsnWRO95m2oSktGvCbNOHd5uZ7V
-	 c/Z0AYMlMRCJRx3sL3CrdHqzjt0JO72rKl/RFUJYGxgacZRt1xbCBIQIrtJ6wJJ6H2Xd1
-	 2DoIuE1I3pM63s9s36q8jMa7J6rwWQ5x8w16R2/gox8ZPBV/LN0ONxRJvW0eVbANHUw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=d6cCsf7IM/XtHYclwIY+hG2U6rN+6Kv9LevdegFaV38=;
+	b=DxpVA3BTspTekhEbM3Z66+JyhuM+30uRk5AWY+inGAuwsQMdOcLsYH+BpSs6Z7+ug8Ph
+	 ZTJr08ijf0LZh0DKp55HRlv+FqvG/mpd404k1NJT1uH7dM3+sFhu32HDZG038xaXcI+k6
+	 0PF4cQtHUyXlfywSsXb3mkNP1AjiGeHSrSFOmJGZiBnoswEIeBaAz4W2qCek79DmD/ThG
+	 kvhWwZns394i8nXDDxZh5izjL+GQxuTqc89mxmhe6G1JWwZWqX2rjXoT0Q+wgPfUzSg/+
+	 59rCqYmo/ri10dBbSakb6870M99t7jqKxwU1tYjduGv0VBhQATsx+HvkBAjlXXnt60g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SOm//JB4";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkJmrqPs;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93557606A32D;
-	Tue,  8 Dec 2026 02:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93557606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C15606A32D;
+	Tue,  8 Dec 2026 02:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C15606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SOm//JB4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkJmrqPs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796697455; x=1828233455;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=P7B8HV/kEP9ktN8lZfKmYTD99uOvAJdLB6pqC5MONYE=;
-  b=SOm//JB4DjxBwyXKlMgduYqSIsoZptGvCR5/Xcg9DeBGZx1yiAy34R86
-   2tpZmtJ+HMKA45teSEDgHhlDUUPLXtIlT1/KXDNRIT/rMo2shcjrI4eeb
-   HmgWCIaqUdqn5GJUU5Zn6Rn51r2AkbHC5J/WxS4d3tCnjhY37hLWF8TCU
-   bcaWNjvOwSr6+uBvBjhQ1OJTm5YQ2YF/By8chzN3WjDl2STvtZQYsdAPX
-   Il2Ry0hdfiqJfUg69r286E6li9O4TfE29odXuiD8O0Ok8Sr7UaEaCV3l4
-   CEjEqjqMzaaHo7TBvCnQXC40NuC4438KRVZlrWIBhXbthZuKkKY9ltG/m
-   Q==;
-X-CSE-ConnectionGUID: qs1l9ZRYR36Rh2jD0w06Qg==
-X-CSE-MsgGUID: nQ3uV2cRTfGCA8PLtMy6GA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5567389"
+  t=1796698633; x=1828234633;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding:in-reply-to;
+  bh=d6cCsf7IM/XtHYclwIY+hG2U6rN+6Kv9LevdegFaV38=;
+  b=dkJmrqPsbp9rMjJQT/qSvB4rJ5Qf5VOHgPPJ7UqWkL+vr41MRnXhqDt3
+   f38SOuvQ419CajX6axMpRJfSa3D1FoO586xnSub2+sdFKTUR3RQXzVV2I
+   PMY3j0P92i8aiS9N4O9GaxnhINgzgUMUijb1dQcjIW7Ur4kJMRGyzvEuc
+   nGreWF43YDRpody8jQf1qfcXJTmO4o4WVzdh16CK0wCxsyqz2JKA48toW
+   gIQ3oWkNwY0d4gMBiXWXxi7MPrlUpy8P25cmgX3DUGyGXCMpYhjx19+LO
+   ceuz/xU8avF7UXChHfO3cHN54u2+1y3/fzEae0+Szw/U7V9RuCE30Bk4r
+   A==;
+X-CSE-ConnectionGUID: STCKR4RKRrOasBqX0dtFhQ==
+X-CSE-MsgGUID: IScHHKlORWGWIyGBlahyDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5490815"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5567389"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:37:34 -0800
-X-CSE-ConnectionGUID: Hl7LU6MASKO/ErdkshsEmw==
-X-CSE-MsgGUID: xFNsHv6HTj+gz2ZFQtKM1A==
+   d="scan'208";a="5490815"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:57:12 -0800
+X-CSE-ConnectionGUID: Q1ByVAUIT/O0HHDylnJkVw==
+X-CSE-MsgGUID: 5HH3slwgQoeMXxAzHQ9Zsg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14723353"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 18:37:30 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xal55-00000001qzv-1SfW;
-	Tue, 08 Dec 2026 02:37:27 +0000
-Date: Tue, 8 Dec 2026 10:36:57 +0800
-From: kernel test robot <lkp@intel.com>
-To: Siva Reddy Kallam <siva.kallam@broadcom.com>, leonro@nvidia.com,
-	jgg@nvidia.com, davem@davemloft.net, edumazet@google.com,
-	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
-	horms@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org, vikas.gupta@broadcom.com,
-	ajit.khaparde@broadcom.com, dharmender.garg@broadcom.com,
-	sachin.holla@broadcom.com, Raqib Jones <raqib.jones@broadcom.com>,
-	Siva Reddy Kallam <siva.kallam@broadcom.com>
-Subject: Re: [RDMA v2 02/13] RDMA/bng_re: Add MPC, XID management, doorbell
- infrastructure
-Message-ID: <20261208103456.ylGSt7Tm-lkp@intel.com>
-References: <20261204155249.1002019-3-siva.kallam@broadcom.com>
+   d="scan'208";a="15332584"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:57:08 -0800
+Date: Tue, 8 Dec 2026 10:57:05 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>, llvm@lists.linux.dev,
+	ljs@kernel.org, yi1.lai@intel.com
+Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
+ a queued writer
+Message-ID: <202612080935.7463565b-lkp@intel.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -90,108 +87,80 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261204155249.1002019-3-siva.kallam@broadcom.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
 
-Hi Siva,
 
-kernel test robot noticed the following build warnings:
+Hello,
 
-[auto build test WARNING on rdma-rdma/for-next]
-[also build test WARNING on linus/master v7.4-rc6 next-20261204]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+kernel test robot noticed a 31.0% regression of fxmark.ssd_btrfs_DWAL_128_directio.works/sec on:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Siva-Reddy-Kallam/bnge-Keep-the-RoCE-MSI-X-minimum-for-the-MPC-vector/20261204-074753
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-next
-patch link:    https://lore.kernel.org/r/20261204155249.1002019-3-siva.kallam%40broadcom.com
-patch subject: [RDMA v2 02/13] RDMA/bng_re: Add MPC, XID management, doorbell infrastructure
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208103456.ylGSt7Tm-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208103456.ylGSt7Tm-lkp@intel.com/reproduce)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208103456.ylGSt7Tm-lkp@intel.com/
+commit: 38bd80d9177fe074c62293387f2f284aa306e5e5 ("[PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer")
+url: https://github.com/intel-lab-lkp/linux/commits/Lorenzo-Stoakes-ARM/locking-rwsem-don-t-let-readers-retain-the-lock-past-a-queued-writer/20261126-221443
+patch link: https://lore.kernel.org/all/20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org/
+patch subject: [PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer
 
-All warnings (new ones prefixed by >>):
+testcase: fxmark
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 256 threads 4 sockets INTEL(R) XEON(R) PLATINUM 8592+ (Emerald Rapids) with 256G memory
+parameters:
 
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'root' not described in 'bng_re_xm_rb_insert'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'data' not described in 'bng_re_xm_rb_insert'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'fn' not described in 'bng_re_xm_rb_insert'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'root' not described in 'bng_re_xm_insert_by_id'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'data' not described in 'bng_re_xm_insert_by_id'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'root' not described in 'bng_re_xm_search_by_id'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'xid' not described in 'bng_re_xm_search_by_id'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'root' not described in 'bng_re_xm_insert_by_free_range'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'data' not described in 'bng_re_xm_insert_by_free_range'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'root' not described in 'bng_re_xm_search_best_free'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:169 function parameter 'xm' not described in 'bng_re_xm_reset_pending_ranges'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'xm' not described in 'bng_re_xm_search_best_free_wrapper'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free_wrapper'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'start_id' not described in 'bng_re_xm_init'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_ids' not described in 'bng_re_xm_init'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_active_ids' not described in 'bng_re_xm_init'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'avoid_reuse' not described in 'bng_re_xm_init'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'xm' not described in 'bng_re_xm_alloc_range'
->> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'num_ids' not described in 'bng_re_xm_alloc_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'tag' not described in 'bng_re_xm_alloc_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'xm' not described in 'bng_re_xm_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'id' not described in 'bng_re_xm_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'decr_active' not described in 'bng_re_xm_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'xm' not described in 'bng_re_xm_trans_range_by_pointer'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'nd' not described in 'bng_re_xm_trans_range_by_pointer'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'xm' not described in 'bng_re_xm_consolidate_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'prev' not described in 'bng_re_xm_consolidate_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'root' not described in 'bng_re_xm_consolidate_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'xm' not described in 'bng_re_xm_free_node_matching_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'tag' not described in 'bng_re_xm_free_node_matching_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'nd' not described in 'bng_re_xm_free_node_matching_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'xm' not described in 'bng_re_xm_free_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'tag' not described in 'bng_re_xm_free_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'xm' not described in 'bng_re_xm_get_stats'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'stats' not described in 'bng_re_xm_get_stats'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'root' not described in 'bng_re_xm_rb_insert'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'data' not described in 'bng_re_xm_rb_insert'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'fn' not described in 'bng_re_xm_rb_insert'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'root' not described in 'bng_re_xm_insert_by_id'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'data' not described in 'bng_re_xm_insert_by_id'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'root' not described in 'bng_re_xm_search_by_id'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'xid' not described in 'bng_re_xm_search_by_id'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'root' not described in 'bng_re_xm_insert_by_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'data' not described in 'bng_re_xm_insert_by_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'root' not described in 'bng_re_xm_search_best_free'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:169 function parameter 'xm' not described in 'bng_re_xm_reset_pending_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'xm' not described in 'bng_re_xm_search_best_free_wrapper'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free_wrapper'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'start_id' not described in 'bng_re_xm_init'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_ids' not described in 'bng_re_xm_init'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_active_ids' not described in 'bng_re_xm_init'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'avoid_reuse' not described in 'bng_re_xm_init'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'xm' not described in 'bng_re_xm_alloc_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'num_ids' not described in 'bng_re_xm_alloc_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'tag' not described in 'bng_re_xm_alloc_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'xm' not described in 'bng_re_xm_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'id' not described in 'bng_re_xm_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'decr_active' not described in 'bng_re_xm_free_range'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'xm' not described in 'bng_re_xm_trans_range_by_pointer'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'nd' not described in 'bng_re_xm_trans_range_by_pointer'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'xm' not described in 'bng_re_xm_consolidate_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'prev' not described in 'bng_re_xm_consolidate_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'root' not described in 'bng_re_xm_consolidate_ranges'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'xm' not described in 'bng_re_xm_free_node_matching_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'tag' not described in 'bng_re_xm_free_node_matching_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'nd' not described in 'bng_re_xm_free_node_matching_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'xm' not described in 'bng_re_xm_free_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'tag' not described in 'bng_re_xm_free_tag'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'xm' not described in 'bng_re_xm_get_stats'
-   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'stats' not described in 'bng_re_xm_get_stats'
+	nr_threads: 2c
+	disk: 1SSD
+	media: ssd
+	test: DWAL
+	fstype: btrfs
+	directio: directio
+	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/202612080935.7463565b-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261208/202612080935.7463565b-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/directio/1SSD/btrfs/x86_64-rhel-9.4/ssd/2c/debian-13-x86_64-20250902.cgz/lkp-emr-2sp1/DWAL/fxmark
+
+commit: 
+  05441d697f ("Merge tag 'cocci-7.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jlawall/linux")
+  38bd80d917 ("[PATCH v2] locking/rwsem: don't let readers retain the lock past a queued writer")
+
+05441d697f7f9a92 38bd80d9177fe074c62293387f2
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+    441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
+      6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
+      9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
+      0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
+      1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
+      0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
+   1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
+     27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
+     32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
+      8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
 
 -- 
 0-DAY CI Kernel Test Service
 https://github.com/intel/lkp-tests/wiki
+
