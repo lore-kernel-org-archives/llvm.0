@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771873;
-	b=bTDAHDlTs2dQOwTedc8eDzEnrTTCCY9X6of3cteUr3/v3X+bBk+dFGx7GIbTYa+9czz0
-	 vKJhKmTzBDbSCeT2+S4tBsal0omGOy96IChwZXAmcEoswdWTxUVJxK08JSxZcAd6riTrG
-	 EL7uSW8jgB3o0/BnZljsAtGg1H2GLC7pUAJwTDsvS3/ZlshWFgs2+K12qRrjVjg8yGmY7
-	 I/DromNDek9bnesEUZlF8wpVPz8rpR6caWKrNUVjGAFsv65To0AFbTKeLumBnvLJTgCUC
-	 1tv1KTc/GUBiKiWBXmBYQ/NXSDD2ITXrvnjvoN5lr49wez+1Mq1G748hhyILMnj0DhA==
+	t=1796772753;
+	b=j++8L/8NPT6EyQbl8CwciTjzGF5c6jKia9XC0elXHEOSD1YvIEbG5Oni9juEDdOp7W28
+	 vJOOBkDT79Rg/qrOt+Ojb+/PK39sQAKCsKNXQoSPnYhel2aotAtzX8sDLPzohG4XZSwgF
+	 OUigKk4vvK3mlC8RnUwAxecJmRyfQj6P3hgzzbiCbxTq7odgUsntGI1+m97fSMTJsnjkP
+	 Ak3BhZC5QmWGNtbHuWVDYRh4YqaZMbBLSITpOEet9zGeOqhf1HS5feo61claFPj0cX+kV
+	 4wtv/YL6MBcJZsiIE4dfWThNxVZtPUaYQIklH25fDaWJ+kSMeNti84zqV92rpxcN/oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772753;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-	b=SqF5e3Hocf2C7MLrYgBExlYM30lsjQyJowmK28jRHtJJHt4+9f+KIdskQtXL9V5HWeTZ
-	 R3YmfQXmEGQN5pFmLuyAGonTIxENsvXrjmFesCsw73PyNup3HotJqNcX4gY5DegfQhqfi
-	 5yfaIusUYxq04v0nh72PX26kIs1kjOs42zzQTrTuRuGOFSg9XQ3G6Hl6EMeJ8OKgjw+KQ
-	 /BkgmOiyVB8NqFHlSDI/lY6K4/Lauwrt0eaRNHcw2iZUcoiep9i0VhI724N5XJ0KxRxBs
-	 95StO6noej/QC2IBHkBuQWPcfqiHjcYbGiJ/qcN3OOlzhBG9lUYXUYcCNCd/jVfG69A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=EOfY/oyQVO3eMcDfMLDoRlQ/7orTjHXg1FZf56NCpVA=;
+	b=RAs0qLk40GX2AtA1oOSajobZv2Vl0C9ChXAWtWJgQP8nro36OiWW50lCUE8LHXFGdeCa
+	 WSSfZe9HsWE1FxXDvpBAeeKkwg+dIUq2KeIMc/bg1J3Ubc9qcHl6ASjGljKoxMlZDGg/x
+	 6lRZumQMgRBhmJ/vWn4wj7n1TcA5YG6+05Lxzt09FmBzIyMMIG3U2flBxefC8mISkY7Zb
+	 P7gIVex/EPQ0iTRYjZYYjfbDSjonFWIud9S1upmIsnj8BmpEc1eTy20DF69Kz+1SpTgjG
+	 GkSPvOKJaJZPZsmc9Tf9EWYGr9uu0ODSrxMwrZh5sTCzsHIdtk7h7Er46ZrIzv4gPkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N8cyCqss;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h+IlGs9E;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C34606A692
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 23:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C34606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951D3606A31D
+	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 23:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 951D3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N8cyCqss
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71c22aea877so441915eaf.0
-        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 15:17:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h+IlGs9E
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso490417eec.1
+        for <llvm@lists.linux.dev>; Tue, 08 Dec 2026 15:32:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796771871; x=1797376671; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-        b=N8cyCqssF0C6+mqbFySReREHp/t+vYKg4npTW6guJPIy+JKCuZQZixHJTA/BELnGwS
-         /0/5IJ4h4G9gnbjFwJIxJysa+Fm/02jHeiCF7m/ES5qqIDzVb3N+5pZ5pYelVsm2mNFT
-         9BkmxJyo0tgmsWRkZFXCplnu7hbWhdMaEQC9VCStMmUi9JgqtLPE+CgvCRYXyObtZz1r
-         fod+SecsEqoH6enlRsUrbXBaxxZTKxuOiTdl3ZjBi667weySYV8FaX8LgH5vxGEqjVhY
-         ieds7uBKD2VFU+fqBchd4/GMXdfcF7IOqVqyONSzM/RitNxTeZotUaXlMJw1JvVXYK6d
-         1x2g==
+        d=google.com; s=20260707; t=1796772752; x=1797377552; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EOfY/oyQVO3eMcDfMLDoRlQ/7orTjHXg1FZf56NCpVA=;
+        b=h+IlGs9E2pNEjb/jy2tepXM8Kuoc8FtUvyxyzI7cys/tdG+WsVq4c2ysj8TfshOS9w
+         4LeBzPianFXoCsTQbE59mIeiriIlnPL2ypfGE8UW8pPv0i7rHdIbYIoeXyr5iN8pGqgE
+         /ciIHGR01Mm9feovhFgHEjr1eYydFzzscTIFzU/kQAjNEv5I5l1m42w5W1IkjYj+I/WQ
+         Y0Q0u9El1HhpSNf1gs+ZGIxN9WndOHDA79TBC6bYxgk+90Squ7syZtrX1wrB23y6O939
+         kWmlZ0eXdx5VQxg65UFrDI2zGcKlqEqASkEFYliNs0+HzAdl+QIPehPTsfSQ1vsG+JKO
+         svBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771871; x=1797376671;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=83d5rsXl3XRZgcgD2mgd7+zlAks7KAJVQ2jSdVx+F44=;
-        b=FAakcVE8O1rnere2Ks+zMsc1fkpRr4pc/fwoNCTGl0FGoieqzh5GaGsJFExK+TQ3bt
-         pjwU1pag3mGTImv5K9+9LBY8LchXt9CSplooz+vv9HYJWvkrvVtFWXmdPX/Pn1PbbtL8
-         0VJUa9XbuSZ568xP2V9yY1eWUsGEDfblf7uKFt5TQCtUhzy/yAqsE24NVenoPauRckgG
-         R3MGfk4e8SrrRG+cNpnmnmmKxlT976Fk/mLovgSQyo5mOnz1zZ4LCCZZMBe2HMYEKc85
-         XyBpCHR65E/OoM2jXF34sCedmHBwj2HxsSfUKNa0qzh33RGeSqdmppp3GcR1ZSsfZrNx
-         jhQw==
-X-Forwarded-Encrypted: i=1; AL+hErFfJOmsSUEQWlWGblLuMo5i5syIY3JhiIK95SS6Bdvq1O8D0sGrKGMj4u45Cof61LnWhrv/@lists.linux.dev
-X-Gm-Message-State: APuU4Z/sm1p+EVpR0bsxMLBD4JABeaOoxlTwOlBkFio+x6fvcxWQiNQm
-	WW/g8C4G04gwyg9G3Ggkq0D74TUsdi8mWGHAsTK+K48Nq74jMMQ1OaqR6K5gtle93fDQcwDv7BS
-	u/w==
-X-Received: from oabsq3.prod.google.com ([2002:a05:6871:8283:b0:4ad:8f23:4d1b])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:8183:b0:71a:ee31:7b5b
- with SMTP id 006d021491bc7-71c1ae8a80fmr2897849eaf.3.1796771870791; Tue, 08
- Dec 2026 15:17:50 -0800 (PST)
-Date: Tue,  8 Dec 2026 23:17:41 +0000
-In-Reply-To: <20261208231741.1857255-1-elkin@google.com>
+        d=1e100.net; s=20260707; t=1796772752; x=1797377552;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EOfY/oyQVO3eMcDfMLDoRlQ/7orTjHXg1FZf56NCpVA=;
+        b=as9raJePymYHEUjbz0BSrw65SUVvdyyHzLOFQydlDc0hHlartsJfKCOW5oSc9kAZOf
+         iMH42T/L+eD7SkuZrykRydP0rjrja5zkes+IMCQFpogHhHBiGp83vQrXrU3oaC9Ntp7K
+         dW7qwd8tV0wK0i54DhQWVYAIyliyW4GCY+Ujsf5BkLsZPtDDNSw6MK2hfYNGCHW2xWhw
+         FM8akqPLXzwoCnDDFIIKljPHADI4N0BsX2wOkMBJlZuTjCntv5/i1i3LnU/fqXStYMPW
+         uTPqLqmmt9ibEQ1Y/HYxotct2weiz3IzIrz3rkz3XUC8wkTohJ6eh93Os54Dw/YZ0Iwa
+         j47A==
+X-Forwarded-Encrypted: i=1; AL+hErESB4ToS35zeoTk3IIz8J09T9IVgwngZPVuEZfrFdRJYSRlj68FANShhzKYBjF0/BfukFqM@lists.linux.dev
+X-Gm-Message-State: AB4q+uH0lUV93bNwJnpMIUDZBZflm9kFRIm3E04l8SY+v5jgSYVjttT7
+	UrarV3V54DF9F24YMfOVzzrYoZWAk2e79KQ5SCnO2JSnalXMZ4c4jneI9npBJ5p24n4UgGzixg5
+	Y4Q==
+X-Received: from dybts3.prod.google.com ([2002:a05:7300:f583:b0:387:491a:9d74])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:220a:b0:386:b351:d5eb
+ with SMTP id 5a478bee46e88-389bc55fad8mr1297070eec.7.1796772751434; Tue, 08
+ Dec 2026 15:32:31 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:21:56 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,136 +76,62 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261208231741.1857255-1-elkin@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208231741.1857255-3-elkin@google.com>
-Subject: [PATCH v2 2/2] usb: chipidea: udc: factor out free_req_tds() helper
+Message-ID: <20261208232156.1868706-1-elkin@google.com>
+Subject: [PATCH] affs: preserve error code on write failure in affs_write_end_ofs()
 From: Elkin Cruz <elkin@google.com>
-To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>
+To: David Sterba <dsterba@suse.com>
+Cc: linux-fsdevel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-_hardware_enqueue(), _ep_nuke(), ep_free_request(), and ep_dequeue() all
-open-code the same list_for_each_entry_safe() loop to free every td_node
-in hwreq->tds via dma_pool_free() and kfree().
+When affs_getemptyblk_ino() or affs_bread_ino() returns an ERR_PTR in bh
+and jumps to err_bh:, bh = prev_bh currently executes before
+if (!written) written = PTR_ERR(bh);. When written == 0, prev_bh is either:
+- NULL (when boff == 0 && bidx == 0), causing affs_write_end_ofs() to
+  return 0 instead of the negative error code, which leaves
+  generic_perform_write() retrying the same zero-progress write in an
+  infinite livelock; or
+- a valid buffer_head from affs_bread_ino(inode, bidx - 1, 0) (when
+  boff == 0 && bidx > 0), causing PTR_ERR(prev_bh) to truncate a kernel
+  pointer into int written and return a bogus value to
+  generic_perform_write() (underflowing iov_iter_revert() or advancing
+  file position past the copy length).
 
-Factor this loop into a shared free_req_tds() helper (using
-list_del_init() and clearing node->ptr consistently) and remove the now
-unused local iterators.
+Swap the order at err_bh: so that the error code is extracted from bh
+before restoring bh = prev_bh.
 
-No functional change intended.
-
-Suggested-by: Xu Yang <xu.yang_2@oss.nxp.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- drivers/usb/chipidea/udc.c | 42 +++++++++++++++-----------------------
- 1 file changed, 16 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index 91caaf83eea7..5ece754fe6f4 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -669,6 +669,18 @@ static void sglist_do_debounce(struct ci_hw_req *hwreq, bool copy)
- 	sg_free_table(&hwreq->sgt);
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
+
+Thanks,
+Elkin
+
+ fs/affs/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/affs/file.c b/fs/affs/file.c
+index 23e088a7ed4f..22f7ce88bf69 100644
+--- a/fs/affs/file.c
++++ b/fs/affs/file.c
+@@ -831,9 +831,9 @@ static int affs_write_end_ofs(const struct kiocb *iocb,
+ 	return written;
+ 
+ err_bh:
+-	bh = prev_bh;
+ 	if (!written)
+ 		written = PTR_ERR(bh);
++	bh = prev_bh;
+ 	goto done;
  }
  
-+static void free_req_tds(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
-+{
-+	struct td_node *node, *tmpnode;
-+
-+	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
-+		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
-+		list_del_init(&node->td);
-+		node->ptr = NULL;
-+		kfree(node);
-+	}
-+}
-+
- /**
-  * _hardware_enqueue: configures a request at hardware level
-  * @hwep:   endpoint
-@@ -796,12 +808,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 	return 0;
- 
- err_unmap:
--	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
--		list_del_init(&firstnode->td);
--		firstnode->ptr = NULL;
--		kfree(firstnode);
--	}
-+	free_req_tds(hwep, hwreq);
- 	usb_gadget_unmap_request_by_dev(ci->dev->parent,
- 					&hwreq->req, hwep->dir);
- err_debounce:
-@@ -933,7 +940,6 @@ static int _ep_nuke(struct ci_hw_ep *hwep)
- __releases(hwep->lock)
- __acquires(hwep->lock)
- {
--	struct td_node *node, *tmpnode;
- 	if (hwep == NULL)
- 		return -EINVAL;
- 
-@@ -945,12 +951,7 @@ __acquires(hwep->lock)
- 		struct ci_hw_req *hwreq = list_entry(hwep->qh.queue.next,
- 						     struct ci_hw_req, queue);
- 
--		list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--			dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--			list_del_init(&node->td);
--			node->ptr = NULL;
--			kfree(node);
--		}
-+		free_req_tds(hwep, hwreq);
- 
- 		list_del_init(&hwreq->queue);
- 		hwreq->req.status = -ESHUTDOWN;
-@@ -1687,7 +1688,6 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
--	struct td_node *node, *tmpnode;
- 	unsigned long flags;
- 
- 	if (ep == NULL || req == NULL) {
-@@ -1699,12 +1699,7 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- 
- 	spin_lock_irqsave(hwep->lock, flags);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del_init(&node->td);
--		node->ptr = NULL;
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	kfree(hwreq);
- 
-@@ -1746,7 +1741,6 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
- 	unsigned long flags;
--	struct td_node *node, *tmpnode;
- 
- 	if (ep == NULL || req == NULL || hwreq->req.status != -EALREADY ||
- 		hwep->ep.desc == NULL || list_empty(&hwreq->queue) ||
-@@ -1757,11 +1751,7 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	if (hwep->ci->gadget.speed != USB_SPEED_UNKNOWN)
- 		hw_ep_flush(hwep->ci, hwep->num, hwep->dir);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del(&node->td);
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	/* pop request */
- 	list_del_init(&hwreq->queue);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
