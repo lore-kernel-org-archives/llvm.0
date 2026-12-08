@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689085;
-	b=MVnOB3klriDb/+EOL04KZ/3bfGcqETwyOFXb2pC5aZNiyrwyMgvUuB/05UgZvqXAwK8l
-	 EOv6/ngJivlTdTE9Xp6RKj/7Ay3WzNJT5Swovs5mfuze0G9HhDregEwCyIfvHKDKDIDZN
-	 oinjb4qZuR1Y11s/ky2uAu4Zsfv+I4RhDBQ2vFLvtywV73ZMZqB8Ubdg75JsceAZmermd
-	 Uu3irlFIubLYWsY5U+9d/LYO9yqAhNzrWOC48IX4Bbqcc6VcYK1OQCNeCg0D/kMiNr+gV
-	 vB43zQeLQMNlAyG7Fj0bqVU9FodMutf9XVnvf12ka73DKabhhcEY4ITXsK/0q3FvckQ==
+	t=1796693414;
+	b=xrUFXkCJm8gQ5PG+Sm13aWNpggF3j8s8WFcSE0FKz23iSzSd2Fs1i5BIg5vjVm/2ebzs
+	 CYtFNqPEuZeXDDb4VL9dKoPTIODcaNGLse94kxU/xg+JpggcHiaLIHjwtXIAqth+/nI/C
+	 B0tXNSzptOP4qYhUdPlnYekd0iyNhUB7i/bvDRgTFzCR93G647uYJEBCZZ7wuYi6Manav
+	 6SPhWqTWttD13NqwpLHOo6xZImKEL/bdHqt2n4WLGmb2BpwC4HEmRoL1jrrL2cL23bgRz
+	 539ceKlQe6pRzVot3oOJZeDrRO2mA+f9AyKZaVjtNHFVeuUbUjX4tjNsXffngT1n8cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689085;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=PegGUv3+QNiRJdHdL2+3horSe5J88ujy1Z59kSui+I4=;
-	b=grjYThofGQf6/oltrH3+tuKAuGDHU1N42AtZXBIwiQ7omGG17ayt8rELhfYqFVdXTsi+
-	 uaoglN7PMekZWs0A4tDxqaoPAgiLfzeDBLVEaIKHmtxr8py1eCU/fRaptcpbOKqCUt1iU
-	 RuirW9yf6oKXmWsuxHm0JTmggjM6HgAERs7DZSlj5I3nRf8H15oNjo+QS6bRlTELHOjPb
-	 p4TlCaBYiYZWwVhMTegDFoOCGXevvouqMTT9GZi3gKy+DG73hnRKc9NAfKb8a/lmK5ttS
-	 6oQGSADEJYK/qyqN7VwdePNUswjuJf16zwjN/sXsdRKW7uZRlXkzGDCM2brRxv/UEug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693414;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
+	b=b21MalXwLi+RuYkj/901XUfgBeJk9plcvBYF7K2tmQ4ZUo1bFeHer6N4wVr2F6Th+H0G
+	 zbyPS301YoNpoJH9KNzrdoOY05pBUYZ+Us+r63g21eohqaF0G19VuXodKlmAxBbHuff7W
+	 bgyYh/7IfYuFr7MKuyv7flcegX/yBQE2UnyEwatP+7fN37bMbpnghxROaBfV+C4SdLDZL
+	 Tyn0dQXHl//oJ976uAp6wAOEcLA9R6Sevli1O/ARquW0KkZC+OH32AOKpibiPMn4g/a3j
+	 V/FYbexkNF5LkwS4D5DYh8Lb4Y4odVfBbZBCSRl08XHUY/LU0c2jQLHuv0v50rMAeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPfx5qD3;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF76606A31D;
-	Tue,  8 Dec 2026 00:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF76606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48924606A68C;
+	Tue,  8 Dec 2026 01:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPfx5qD3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796689084; x=1828225084;
-  h=date:from:to:cc:subject:message-id;
-  bh=PegGUv3+QNiRJdHdL2+3horSe5J88ujy1Z59kSui+I4=;
-  b=dPfx5qD3QY+5TWOiDTFuvc6ijqWt9FY6k57msmUiMWTi/kBhHvgQF6j6
-   vUKvv66oYORca/KyMieFO+6lgEowCVZl+hYl/+Og3zP/LJSVFOmsjYZdT
-   AZzwe64Z0YWra7G3xHZA1SH7l6kO0i5IQqVDC5OAwSpCEftl8UREboGKQ
-   XfSf785sizKdYi79o7rTYG2kKSsLvIbEehmvliewVWVB590rjMcyNhupB
-   ZH6UTQ6/TuFKjmsk994HyRh6EeVoC6lAHlHHHulND6FwFF4a/CQfVEW5R
-   xGsWXQboUzui3JqtSRX/op17cHboXAXrTZJnmtjwxbJXmO+oDGz3thb1y
-   Q==;
-X-CSE-ConnectionGUID: EWH8drUnT/+0rAhQyxpi5g==
-X-CSE-MsgGUID: a/mtI+LyRn2wprFdzd2J3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5533591"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5533591"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:18:04 -0800
-X-CSE-ConnectionGUID: Y8GsdYMUSxidqErlIgtBUA==
-X-CSE-MsgGUID: L7HxGgU2TXyfPQEKqOe6Ow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14710971"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 07 Dec 2026 16:18:02 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaiu8-000000005iO-0Pjz;
-	Tue, 08 Dec 2026 00:18:00 +0000
-Date: Tue, 08 Dec 2026 01:17:20 +0100
-From: kernel test robot <lkp@intel.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>
-Subject: ld.lld: error: undefined symbol: sysfb_primary_display
-Message-ID: <20261208010823.4MPa9ACr-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9EA1F00A11;
+	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796693413;
+	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=nPyRIHVcFnHY5gwxhoERXQ0g/q26vOMYF/KaeGi5S15IW19eDGv5P3ESc4ZB8JjPu
+	 +e67wiYTY2yNjPysRN5mRe3iEoROE1o2lyjwvBZwxQeEfTspzH/3YFzSXzCE0Md04a
+	 QOa3v3AHEEJ6FieHavIra5eGdXv/hTXPJSXeBs3ws4VvE4f+VLnIu4sO4+cIfwCbnm
+	 6ECUXYYiaqhItUoqUNNvHFexEDyCRn1n+QcKUB6Q8vD9jqnccOXxGfzHbuJtNEpV6p
+	 AQXAbl3O2X4vypQwAgsKATdav5BoyMVBzdAwPg2FCNH+tyRcrgYm+AJ+Xp1nD8GxNl
+	 kV81udlDDT3zA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C733800466;
+	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,39 +52,48 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
+ request
+ fails in xmit
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179669341239.393359.13532549709589429022.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:12 +0000
+References: <20261201174325.1434854-1-irogers@google.com>
+In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: horatiu.vultur@microchip.com, daniel.machon@microchip.com,
+ UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
-Hi Thomas,
+Hello:
 
-FYI, the error/warning still remains.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   36727e33dc6a7655d52370afb22696a0b418d70c
-commit: c5a8f13f1e476c90f4bc184a58751d3e7ff88f2b efi: Support EDID information
-date:   12 months ago
-config: loongarch-randconfig-2000-20261207 (https://download.01.org/0day-ci/archive/20261208/20261208010823.4MPa9ACr-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 41615e87e7aabd6a85e3cb2f1bbfaced36e0f9fb)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208010823.4MPa9ACr-lkp@intel.com/reproduce)
+On Tue,  1 Dec 2026 09:43:25 -0800 you wrote:
+> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
+> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
+> skb, and lan966x_port_xmit() returns that negative errno directly from
+> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
+> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
+> is never freed or requeued, leaking the sk_buff and its socket
+> sk_wmem_alloc accounting (which can eventually stall the sending PTP
+> socket once its send buffer fills).
+> 
+> [...]
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: c5a8f13f1e47 ("efi: Support EDID information")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208010823.4MPa9ACr-lkp@intel.com/
+Here is the summary with links:
+  - [net,v2] net: lan966x: Free skb when PTP TX timestamp request fails in xmit
+    https://git.kernel.org/netdev/net-next/c/a0e707594f4e
 
-All errors (new ones prefixed by >>):
-
->> ld.lld: error: undefined symbol: sysfb_primary_display
-   >>> referenced by fbmon.c:1508 (drivers/video/fbdev/core/fbmon.c:1508)
-   >>>               drivers/video/fbdev/core/fbmon.o:(fb_firmware_edid) in archive vmlinux.a
-   >>> referenced by fbmon.c:1508 (drivers/video/fbdev/core/fbmon.c:1508)
-   >>>               drivers/video/fbdev/core/fbmon.o:(fb_firmware_edid) in archive vmlinux.a
-
-Kconfig warnings: (for reference only)
-   WARNING: unmet direct dependencies detected for CAN_DEV
-   Depends on [n]: NETDEVICES [=n] && CAN [=y]
-   Selected by [y]:
-   - CAN [=y] && NET [=y]
-
+You are awesome, thank you!
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
