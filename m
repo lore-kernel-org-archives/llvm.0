@@ -1,74 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694407;
-	b=aQi3x2+hnuzhAc8LnLWI2ME1DhqnQhPFQXTE7GzdsX6AW9Wk/G7yzY754LP5nz+IdtWw
-	 HAlqwBk8QK2yyXt+xhNm9zJULsWXRhTIO6rElpyoAMoNMB4gbIqbVyyyh+n40QT0O4PJg
-	 HakX0jr6k1v541XjbNoM9MGlQB3haXu31Txx2zd0tSYNbRdNVDn5Q6B6SuwWTaCeeKPu+
-	 Ep4W8TiU5yDsnQQenwLBbqvicAAK5CGThPBbhIBQy3/RN5GajuJutfHzXriZKho/xVgFk
-	 G8UBaQxWA59Bo8W7p3fwwW2YTWZs9A2UI1qF6c9zYr1LSpePjAhkwBW93jY7O28HWpQ==
+	t=1796697456;
+	b=SIZ7ln3P9NxmipuomYszU/tDvjyK1WWXfy9JnsEoG+p5vhIY4EWK/w2yHBZ/2jPoUAHk
+	 kKEuhyCIzNhms7okTAXrrrvrUlWoksJGRb5uZPRTZxHzk34omxwkdyVTOvqntqvIvhkV0
+	 PmvO2XW8xUq1z+nboQApE7alanubC6Zm7YN4ARh0rQ7KpjM3Q5VhX81nhOT0kuPhK5+El
+	 y+n87WgtZRsCudNPJ7xKJuTQDMO3s7jmNefVzwooJdl15phO9T23bnjjR4TCvkUzsNB/t
+	 2IZLCcwEBqS5aWCGFlxSv3/lKbGNxv6j+dtmxk2gZ9AMAQsjynOh6NXUMYhSSxJ18mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
-	bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-	b=1g7lDAqvQzMc68iFLRfMNtk0PlSSStLwq/BFY95l45IugwOSZGMLkhBLi660lRdqENj0
-	 o+nW0LFuOclXIf55CPYqc12nxJgyJPhwLFl4z4yNqOwAAHFH/wZ6K+ZIbO8lv4ZErkm1/
-	 04FmC7pomuUx/FCYkkjed4degRGDNXhZ95RF2CL/HKzFCuExl4JtQvgFiOC9x8RtXjCZd
-	 c2yRDfpi1kEfwpZjP7XEjXUnh6C5GsHEwRSPChZDJdbkKUq/FZaQBlHBTIOqhHdaiVixb
-	 MxyX2/sd3Uc4rvr+1zLOT/DsdK0qonOAvH9DLA5XUqXCRcZ70lwkG37LgXeszdGOYbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697456;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=P7B8HV/kEP9ktN8lZfKmYTD99uOvAJdLB6pqC5MONYE=;
+	b=dTDxa0uud3lKhsQ0bX281swted3SByB/jbEjT127B3GpwtioWQpb1aqtv2wuGbX2GJvA
+	 WcvCvsEJJsBJlKG4BO05agePegYfxplFMJwqTJuRI9978p8SU0Wm82ClSCCrwxtHiKbIY
+	 27oJxm3qSBtmXQKkqw9gkXCVvTGgLbXxt83SzoieZgDsnWRO95m2oSktGvCbNOHd5uZ7V
+	 c/Z0AYMlMRCJRx3sL3CrdHqzjt0JO72rKl/RFUJYGxgacZRt1xbCBIQIrtJ6wJJ6H2Xd1
+	 2DoIuE1I3pM63s9s36q8jMa7J6rwWQ5x8w16R2/gox8ZPBV/LN0ONxRJvW0eVbANHUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FpbfZXIK;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SOm//JB4";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F9B606A32F
-	for <llvm@lists.linux.dev>; Tue,  8 Dec 2026 01:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F9B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93557606A32D;
+	Tue,  8 Dec 2026 02:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93557606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FpbfZXIK
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921db6a9009so71106636d6.3
-        for <llvm@lists.linux.dev>; Mon, 07 Dec 2026 17:46:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SOm//JB4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796694406; x=1797299206; darn=lists.linux.dev;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-        b=FpbfZXIKofx3+GYeV4jBAIYJFDtBgeBBHHNTp398TThYxVt5oltRyFUuOaHgaSHSCg
-         vWDIS8tOvOl380N2Nly65APQy3+xXR4zecv6x8+w7Nk87vQYiMXTo91PbSJWM0WhtfTg
-         6KZ6ZtV6vc65x+GjiAwltvm7pnrtYTgHjowIqBvqPJniRe2R6ESjx/TkvTotuboVO/L+
-         L2EHBk2e++yGPu9WwHqG5Y2e0MVutisZ+nTv6xNw60yajJ/gTtsX5uCvsdSYCG6x/3ku
-         Hg++ct3aF+UisRcUAEpwKnrqQEHtx2+R8fj7oUbjnrvQDffuZ5PlPHzQAAeXGHaYW4ir
-         P4jA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796694406; x=1797299206;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yDCIsqxm0dFBJgX8KMnOntOdsnt3hW48dsR0LG8PzQA=;
-        b=ffPcL28X0wSzuLlV7UCsF0vni92z96MGwZmLpDiMYCrpg90T8XpvsiI5k3dGUMS+NW
-         3SeAoBs2Yqv2DDZ+jSRidb+Xj+YQGZWbDO4mqN8DDbh3/uj7W8z+R+odWKTRu9yS2CuS
-         6oM4LloZSskEpe9ax3dq7FokStCRnxh5dtmliKhKANKxIfkuLTMKaP74cqugQ0Sau3as
-         4N1Rjm2zpuLKV1EWuOfvZ4ho0JpTwFYB66mkzLaK12sgllqx/0iK+YzfFSUMWvIcyzYt
-         HPMgjJNNfoRtomStVXSCIzxtH+tHtDpJrqJHEMUnB/WNl3bsWWFtR5r72cGx90Vr426Z
-         jOPA==
-X-Forwarded-Encrypted: i=1; AL+hErHTFOEltCG2UP52gmMGgzmRHnhcYqOLZPBVVpdsfD/0H/CejrlfgBBEmDPH6hsvCA7hEfot@lists.linux.dev
-X-Gm-Message-State: AB4q+uE6lOJdCummI8tO9WQ64LtywKmxOAcF20zzQJLNnwpWHmMk6GOG
-	VPCdqkKceyumfZlgIkrcMOQLPgIR03D3Nn+SbhSJ1Xi/iU1xnNjc2bd3U56HNggqi7uTYptgYJB
-	1bzEMRUFUVA==
-X-Received: from qvbqz15.prod.google.com ([2002:a05:6214:406f:b0:920:f726:dc37])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:8592:10b0:921:f099:cc93
- with SMTP id 6a1803df08f44-921f099d4c7mr91490446d6.35.1796694405662; Mon, 07
- Dec 2026 17:46:45 -0800 (PST)
-Date: Mon, 07 Dec 2026 20:46:45 -0500
-In-Reply-To: <20261129230558.612526-1-ansuelsmth@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796697455; x=1828233455;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=P7B8HV/kEP9ktN8lZfKmYTD99uOvAJdLB6pqC5MONYE=;
+  b=SOm//JB4DjxBwyXKlMgduYqSIsoZptGvCR5/Xcg9DeBGZx1yiAy34R86
+   2tpZmtJ+HMKA45teSEDgHhlDUUPLXtIlT1/KXDNRIT/rMo2shcjrI4eeb
+   HmgWCIaqUdqn5GJUU5Zn6Rn51r2AkbHC5J/WxS4d3tCnjhY37hLWF8TCU
+   bcaWNjvOwSr6+uBvBjhQ1OJTm5YQ2YF/By8chzN3WjDl2STvtZQYsdAPX
+   Il2Ry0hdfiqJfUg69r286E6li9O4TfE29odXuiD8O0Ok8Sr7UaEaCV3l4
+   CEjEqjqMzaaHo7TBvCnQXC40NuC4438KRVZlrWIBhXbthZuKkKY9ltG/m
+   Q==;
+X-CSE-ConnectionGUID: qs1l9ZRYR36Rh2jD0w06Qg==
+X-CSE-MsgGUID: nQ3uV2cRTfGCA8PLtMy6GA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5567389"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5567389"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 18:37:34 -0800
+X-CSE-ConnectionGUID: Hl7LU6MASKO/ErdkshsEmw==
+X-CSE-MsgGUID: xFNsHv6HTj+gz2ZFQtKM1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14723353"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 18:37:30 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xal55-00000001qzv-1SfW;
+	Tue, 08 Dec 2026 02:37:27 +0000
+Date: Tue, 8 Dec 2026 10:36:57 +0800
+From: kernel test robot <lkp@intel.com>
+To: Siva Reddy Kallam <siva.kallam@broadcom.com>, leonro@nvidia.com,
+	jgg@nvidia.com, davem@davemloft.net, edumazet@google.com,
+	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org, vikas.gupta@broadcom.com,
+	ajit.khaparde@broadcom.com, dharmender.garg@broadcom.com,
+	sachin.holla@broadcom.com, Raqib Jones <raqib.jones@broadcom.com>,
+	Siva Reddy Kallam <siva.kallam@broadcom.com>
+Subject: Re: [RDMA v2 02/13] RDMA/bng_re: Add MPC, XID management, doorbell
+ infrastructure
+Message-ID: <20261208103456.ylGSt7Tm-lkp@intel.com>
+References: <20261204155249.1002019-3-siva.kallam@broadcom.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,148 +89,109 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129230558.612526-1-ansuelsmth@gmail.com>
-Message-ID: <willemb.53e17db4a3b1@google.com>
-Subject: Re: [PATCH net-next v23 00/15] net: pcs: Introduce support for fwnode PCS
-From: Willem de Bruijn <willemb@google.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, 
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204155249.1002019-3-siva.kallam@broadcom.com>
 
-Christian Marangi wrote:
-> This series introduce a most awaited feature that is correctly
-> provide PCS with fwnode without having to use specific export symbol
-> and additional handling of PCS in phylink.
-> 
-> At times there were 2 different implementation (this and the one
-> from Sean) but Sean agreed that this can be picked and used in favor
-> of his implementation as long as his case with race condition is
-> correctly handled.
-> 
-> ---
-> First the PCS fwnode:
-> 
-> The concept is to implement a producer-consumer API similar to other
-> subsystem like clock or PHY.
-> 
-> That seems to be the best solution to the problem as PCS driver needs
-> to be detached from phylink and implement a simple way to provide a
-> PCS while maintaining support for probe defer or driver removal.
-> 
-> To keep the implementation simple, the PCS driver devs needs some
-> collaboration to correctly implement this. This is O.K. as helper
-> to correctly implement this are provided hence it's really a matter
-> of following a pattern to correct follow removal of a PCS driver.
-> 
-> A PCS provider have to implement and call fwnode_pcs_add_provider() in
-> probe function and define an xlate function to define how the PCS
-> should be provided based on the requested interface and phandle spec
-> defined in fwnode (based on the #pcs-cells)
-> 
-> fwnode_pcs_get() is provided to provide a specific PCS declared in
-> fwnode at index.
-> 
-> A simple xlate function is provided for simple single PCS
-> implementation, fwnode_pcs_simple_xlate.
-> 
-> A PCS provider on driver removal must call fwnode_pcs_del_provider()
-> to delete itself as a provider.
-> 
-> ---
-> Second PCS handling in phylink:
-> 
-> We have the PCS problem for the only reason that in initial
-> implementation, we permitted way too much flexibility to MAC driver
-> and things started to deviate. At times we couldn't think SoC
-> would start to put PCS outside the MAC hence it was OK to assume
-> they would live in the same driver. With the introduction of
-> 10g in more consumer devices, we are observing a rapid growth
-> of this pattern with multiple PCS external to MAC.
-> 
-> To put a stop on this, the only solution is to give back to phylink
-> control on PCS handling and enforce more robust supported interface
-> definition from both MAC and PCS side.
-> 
-> This series introduce handling of PCS in phylink and try to deprecate
-> .mac_select_pcs.
-> 
-> Phylink now might contain a linked list of available PCS and
-> those will be used for PCS selection on phylink_major_config.
-> 
-> MAC driver needs to define pcs_interfaces mask in phylink_config
-> for every interface that needs a dedicated PCS.
-> 
-> These PCS needs to be provided to phylink at phylink_create time
-> by setting the .fill_available_pcs and .num_possible_pcs in phylink_config.
-> Helpers to parse PCS from fwnode are provided
-> fwnode_phylink_pcs_count() that will return the count of PCS entries
-> described in the firmware node and fwnode_phylink_pcs_parse() that will
-> fill a preallocated array of PCS pointer with the actual available PCS
-> (ignoring the one that still needs to be probed).
-> 
-> phylink_create() will fill the internal PCS list with the passed
-> array of PCS. phylink_major_config and other user of .mac_select_pcs
-> are adapted to make use of this new PCS list.
-> 
-> The supported interface value is also moved internally to phylink
-> struct. This is to handle late removal and addition of PCS.
-> (the bonus effect to this is giving phylink a clear idea of what
-> is actually supported by the MAC and his constraint with PCS)
-> 
-> The supported interface mask in phylink is done by OR the
-> supported_interfaces in phylink_config with every PCS in PCS list.
-> 
-> PCS removal is supported by forcing a mac_config, refresh the
-> supported interfaces and run a phy_resolve().
-> 
-> PCS late addition is supported by introducing a global notifier
-> for PCS provider. If a phylink have the pcs_interfaces mask not
-> zero, it's registered to this notifier.
-> 
-> PCS provider will emit a global PCS add event to signal any
-> interface that a new PCS might be available.
-> 
-> The function will then check if the PCS is related to the MAC
-> fwnode and add it accordingly.
-> 
-> A user for this new implementation is provided as an Airoha PCS
-> driver. This was also tested downstream with the IPQ95xx QCOM SoC
-> and with the help of Daniel also on the various Mediatek MT7988
-> SoC with both SFP cage implementation and DSA attached.
-> 
-> Lots of tests were done with driver unbind/bind and with interface
-> up/down also by adding print to make sure major_config_fail gets
-> correctly triggered and reset once the PCS comes back.
-> 
-> The dedicated commits have longer description on the implementation
-> so it's suggested to also check there for additional info.
-> 
-> It's worth to mention that OpenWrt is currently using this on
-> Mediatek SoC and QCOM ipq807x/ipq60xx/ipq50xx and Airoha are
-> already ported in staging tree for testing.
-> 
-> Also realtek is using this and proved to correctly work.
-> 
-> ---
-> Due to the introduction of Sashiko and the introduction of
-> the notifier, a major reorg of the different scenario and capabilities
-> parsing was needed. This is to make the bot happy (in theory, but
-> it never is) and try to improve the state of the code by
-> moving the capabilitis parsing to a centralized place trying to
-> address all the scenario in one place.
+Hi Siva,
 
-Please address or respond to the high and medium sashiko findings.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on rdma-rdma/for-next]
+[also build test WARNING on linus/master v7.4-rc6 next-20261204]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Siva-Reddy-Kallam/bnge-Keep-the-RoCE-MSI-X-minimum-for-the-MPC-vector/20261204-074753
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-next
+patch link:    https://lore.kernel.org/r/20261204155249.1002019-3-siva.kallam%40broadcom.com
+patch subject: [RDMA v2 02/13] RDMA/bng_re: Add MPC, XID management, doorbell infrastructure
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208103456.ylGSt7Tm-lkp@intel.com/config)
+compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208103456.ylGSt7Tm-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208103456.ylGSt7Tm-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'root' not described in 'bng_re_xm_rb_insert'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'data' not described in 'bng_re_xm_rb_insert'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'fn' not described in 'bng_re_xm_rb_insert'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'root' not described in 'bng_re_xm_insert_by_id'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'data' not described in 'bng_re_xm_insert_by_id'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'root' not described in 'bng_re_xm_search_by_id'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'xid' not described in 'bng_re_xm_search_by_id'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'root' not described in 'bng_re_xm_insert_by_free_range'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'data' not described in 'bng_re_xm_insert_by_free_range'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'root' not described in 'bng_re_xm_search_best_free'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:169 function parameter 'xm' not described in 'bng_re_xm_reset_pending_ranges'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'xm' not described in 'bng_re_xm_search_best_free_wrapper'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free_wrapper'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'start_id' not described in 'bng_re_xm_init'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_ids' not described in 'bng_re_xm_init'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_active_ids' not described in 'bng_re_xm_init'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'avoid_reuse' not described in 'bng_re_xm_init'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'xm' not described in 'bng_re_xm_alloc_range'
+>> Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'num_ids' not described in 'bng_re_xm_alloc_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'tag' not described in 'bng_re_xm_alloc_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'xm' not described in 'bng_re_xm_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'id' not described in 'bng_re_xm_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'decr_active' not described in 'bng_re_xm_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'xm' not described in 'bng_re_xm_trans_range_by_pointer'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'nd' not described in 'bng_re_xm_trans_range_by_pointer'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'xm' not described in 'bng_re_xm_consolidate_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'prev' not described in 'bng_re_xm_consolidate_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'root' not described in 'bng_re_xm_consolidate_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'xm' not described in 'bng_re_xm_free_node_matching_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'tag' not described in 'bng_re_xm_free_node_matching_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'nd' not described in 'bng_re_xm_free_node_matching_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'xm' not described in 'bng_re_xm_free_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'tag' not described in 'bng_re_xm_free_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'xm' not described in 'bng_re_xm_get_stats'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'stats' not described in 'bng_re_xm_get_stats'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'root' not described in 'bng_re_xm_rb_insert'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'data' not described in 'bng_re_xm_rb_insert'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:26 function parameter 'fn' not described in 'bng_re_xm_rb_insert'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'root' not described in 'bng_re_xm_insert_by_id'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:83 function parameter 'data' not described in 'bng_re_xm_insert_by_id'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'root' not described in 'bng_re_xm_search_by_id'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:95 function parameter 'xid' not described in 'bng_re_xm_search_by_id'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'root' not described in 'bng_re_xm_insert_by_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:129 function parameter 'data' not described in 'bng_re_xm_insert_by_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'root' not described in 'bng_re_xm_search_best_free'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:143 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:169 function parameter 'xm' not described in 'bng_re_xm_reset_pending_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'xm' not described in 'bng_re_xm_search_best_free_wrapper'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:194 function parameter 'ids_required' not described in 'bng_re_xm_search_best_free_wrapper'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'start_id' not described in 'bng_re_xm_init'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_ids' not described in 'bng_re_xm_init'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'max_active_ids' not described in 'bng_re_xm_init'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:241 function parameter 'avoid_reuse' not described in 'bng_re_xm_init'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'xm' not described in 'bng_re_xm_alloc_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'num_ids' not described in 'bng_re_xm_alloc_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:298 function parameter 'tag' not described in 'bng_re_xm_alloc_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'xm' not described in 'bng_re_xm_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'id' not described in 'bng_re_xm_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:385 function parameter 'decr_active' not described in 'bng_re_xm_free_range'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'xm' not described in 'bng_re_xm_trans_range_by_pointer'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:447 function parameter 'nd' not described in 'bng_re_xm_trans_range_by_pointer'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'xm' not described in 'bng_re_xm_consolidate_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'prev' not described in 'bng_re_xm_consolidate_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:511 function parameter 'root' not described in 'bng_re_xm_consolidate_ranges'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'xm' not described in 'bng_re_xm_free_node_matching_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'tag' not described in 'bng_re_xm_free_node_matching_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:542 function parameter 'nd' not described in 'bng_re_xm_free_node_matching_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'xm' not described in 'bng_re_xm_free_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:575 function parameter 'tag' not described in 'bng_re_xm_free_tag'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'xm' not described in 'bng_re_xm_get_stats'
+   Warning: drivers/infiniband/hw/bng_re/bng_xid_allocator.c:606 function parameter 'stats' not described in 'bng_re_xm_get_stats'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
