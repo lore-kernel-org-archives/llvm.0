@@ -1,68 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808465;
-	b=FM7olcRpN/9KRUkK4mICt6vn4vr2+dV8SMtC6KOxbZGLLTNXL/nm5IZEPNz3IKWyP6wV
-	 +WtQuXASBAJC+2TNFeA/zKTKgPgu3bh3uLt1BCqIeDqjHS0YUuoPvWf5gcxIvE59dHtdZ
-	 3MBNCGEjBTMKMnv9ZqcLr39W8CzWGxSmObaBykjbrlc38zE1lvur/hUcv6vzP1VkndqwS
-	 LrKPS1dhoLncPD8zpZKx2/HHIAXpVyudwbl0WZKzwZKbo9qKR8QZEOtNErFHGf7u79xEZ
-	 CvFBkZNPGH7mhEmylGQOMKkIfBCBayYdesSXa/fO/bG7FyJ5tYiAW5h4/aZlJXHXRbQ==
+	t=1796815679;
+	b=R4e5WMtiWtvesiJ6WmsF5kuKvJa9N7HT3byHaftVek+2LXPpHQLGflUA9Lr6oWBMzbqa
+	 +NGgRKnKo+4UzRtJmuqDjmTxyUkqb0/gcS1FM51NFuVhijfKF0WXk1cDgAZMZ5uxi0go7
+	 r5QJz9kDCgSt/nhb8q1zcWEXh+pXkLE+EevxmqyiyB/uYa+rdzluFvxuAfBsZAawmQSh9
+	 91Lrt9CkBTGZODsfKINwmv77pZW77SeMQVRrAxHbTPNI9rrr7lRVe4TAMCr9g+bhHa105
+	 hDPE7OXftjWdvidkSNJcv8jj92q80KZMvqT9iAy9o0r6EykALArpncDugS8SHRyCmJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808465;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=unR8AIPf5yljsakbg1sajc+n66fVv7aOoKXrKYRhSc8=;
-	b=VfRlvPfFYCKBK2oQs+JbNdTS61itn/HTr+UrHG2YMztOccU1lZvyjFL5P3MtxvXlA0jt
-	 BXpfuiauaYT5fryWNS+v5DDb41je4dxqH7lE7eJS74cSd9WpU14idPOMmpbkOyBx4yxuP
-	 5bvfWj3V/+vqIP7AzUa85lI+PiL28J0REJIfCmAWWFPa5Jj3iSnQmhnuGZksC+9gJ3Af8
-	 YsaURJ8o9D8yAIN/TX6ANWubTMUsDErLAmBelxOEpZjbrElL/NqE9YWA24WF2tyHoVi+m
-	 M//j6AIjRV19xrERlGS6lM+a6QYS6vcfAoGSI8JWshNwqmMps5226mLfRlbDukPovWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=d+xG9Bw9mN1i0Z5difGYYhlLTwPeiG95vRbeKjhf/8o=;
+	b=kjLIvuC78wDLbmThmdQyA43h++hpKAd0293gBgYeMjPhR5kZokMyz4U3/IU+L79JTMJ1
+	 jFQjQi9fORT7zbQyZ7vfIbUaZIXTvLhNf4Fh8xuJbd1qa4UGv6c53mW7kBtjsFxOWM31Z
+	 c6Lgj1YhrfuFhvMi7RSrUikTp5SYa2vMGnRFgCE45jB9RkRXsudKQbv2fazd9uVEgHdbB
+	 T5oDCKY+zujBdSW8Psa8ZVx2/6fMr2MHyHnF/PXxp54R7gT7Rd86mM7zuLg6yc3NNv4UN
+	 tvTzhoM7WndHn2q+RXZU0+RcC0Z7mUR0ZQKVsqFJhJ1PFuXi2TamdDccO8UN+SkkLfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PVnHPjJj;
-	arc=none smtp.remote-ip=91.218.175.19
-Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R2B0o+B1;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CEE606A31D
-	for <llvm@lists.linux.dev>; Wed,  9 Dec 2026 09:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2002C606A32F
+	for <llvm@lists.linux.dev>; Wed,  9 Dec 2026 11:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2002C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PVnHPjJj
-X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Jk4gnzgfH/ZGY9MlEqxaDiqOiSfYuo1QiY4FiXw104g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796808462; v=1; x=1797413262;
- b=PVnHPjJjrjk9zYS4Nus6wsuuOmvr340GKVN2qkfjLDf0A79vClHPhxbUFvs9NJgcSzQZfPP/
- WxErnXnbc7dbrodntkbb+amIpuFkt4rqfIiFR0nPHKtf7wzXpX3pkIKPF07xUv559MccjkGLPVw
- dAx6wxSRMX09S+YAGo2mjgbg=
-X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id d627429ef1f74793;
-	Wed, 09 Dec 2026 09:27:42 +0000
-X-Mizu-Trace-ID: d627429ef1f74793
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Fuad Tabba <tabba@google.com>
-Subject: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the compat vDSO
-Date: Wed,  9 Dec 2026 09:27:40 +0000
-Message-ID: <20261209092740.1055831-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R2B0o+B1
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so1030882a12.0
+        for <llvm@lists.linux.dev>; Wed, 09 Dec 2026 03:27:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796815677; x=1797420477; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=d+xG9Bw9mN1i0Z5difGYYhlLTwPeiG95vRbeKjhf/8o=;
+        b=R2B0o+B17NnFVsRrFLT7gF6jjy3UL7KKPEjKtf2vu47j6NCDnP5jHi2ORL+TmOMxvg
+         7HIfuUnRDsYMtPqpzczJ1a713jC6WxwLUj4/dVGivfEqIDDz1umV71p6fUMr/nGGMVhJ
+         5WANyHCFoeU5ixNliSUZF739nm0XeMBbp8myJKdLA+qAtFJH7ABnSz+8vA6Udycsid2C
+         tStpkCc7QJDX6KeMPxUhe3H5U7Y4ewpxljvXxlxw/7cPpAiSqPGCPMfDP+CQ3EfDo1Wa
+         FiRyDTedR9qRRQCQrLlVs1ZPf+EX9j4jgEGpfnP4ASMom/3OHMHW0K90Ux6WspEyV8py
+         3VHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796815677; x=1797420477;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=d+xG9Bw9mN1i0Z5difGYYhlLTwPeiG95vRbeKjhf/8o=;
+        b=Zwg4VI1n11wLYiSFD9MY0gNQlw0Z7MG5E1q90yrtBBx/1Pqp9+tVYuPyeVnx1Ooyln
+         KZ+U1LNHzuKvuSn7QTX74oNNzubwiWoqm5j3lpDeJPwk3os+mTdKFeYUG72ZuC9m5TRn
+         tKXT1or4W7sfK7T7wX8KOWEzukrjeM/xNBFiqUMBRdpmKKPYRjRm/k8YzNwno1TJndeU
+         OpZ4Ah1vjB+Hfc7v8BbXQ1YSkPtmMyjchkXNYCc3M2jEtdtzfDYKjBQy/Vln5MGH3mmP
+         fZO7NOpQ3xkeUuXZo7QHIrAwKmIjZjTaJY7IRfKVCYmoDwCqxLTiy8F+sC6ye8hnPYZC
+         Wohg==
+X-Forwarded-Encrypted: i=1; AL+hErE34ithzNgIVKozvEB+9Vc9lRorguM7iqfraXT7nn/fGnzrp81ddrYlpSlX1cDwnS28iVGP@lists.linux.dev
+X-Gm-Message-State: AB4q+uFTePRQiVXIRyf0Tbcfumu3qoOk5dTplQydZuWIKj+JLV23NfYl
+	cAcUKZP55S4oEH3LjkCpLfYJJQHXanxqiXs+x6OqZgrXQ7qOhJp7dD8yWoRtktPnbEk=
+X-Gm-Gg: AZFdTZfKVQBxGcTVWFtLJBVGLT4LXsvwW6AHeeW+hYtD9QaEEeKp88Lp8J+k2+Lip4B
+	JMg5ZwKPFgGTVpnIkKyNANcdG6Uux2x/Bj+duEKo35XyocnxVgDg6bSZ05sdhMIN4gcLv8R9r0j
+	5v+HDiMfHUBV0VT5qs1KhmVJWILIQlM+9yJi6awMQQVl6SDo9lNofzvz09ZzuqNejcQFF8F5taW
+	vwXG0Na/PksnRVjrctThqd77NLLVwqcW54pibW6hwcHENNkn2KUKjIRZV1VX+Ohu3VLLWsCZsR7
+	w5vHcthDs/Q0XHwMBkpKX/AS0nrcWW+FQ28tDpz+bGiAhWIvQ2Hn4e4wOQYWfDJwHEd09X75Wq8
+	a2uV/Sf7uiv0sGduK2gnJKOA9apuWpPtDjVdBiWSHp13kVcY/DMoIGtMt6n8KmUTkDdfMVDGfrw
+	9nh9XbRQhjMwMD9QU/CvLIrvTQ/46a5fpdyFzqq/S1dt+oklBtjNwPWnEdOLBCBU1AZ3T+F460x
+	C4EAFq+d74UoVOCEcYTB4hvSH1r6dTTJInY2zgVwvVUd+QstdCcFXnuTHCfQfkNmahwDdnpEyQ5
+	uFRNYQw2I7BYXEneqJx5rJMeo7Inbosnd4+s/G/5hqgN7DvUdId+cuhn7bZ97KMjDZndClMxV58
+	vPxdNTfIS9wS4csqCZDQBlQ8U1EFqAhT6Aqs9MXs=
+X-Received: by 2002:a05:6402:42d3:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6be65fd74femr1415924a12.43.1796815677478;
+        Wed, 09 Dec 2026 03:27:57 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be69ce4d38sm609876a12.36.2026.12.09.03.27.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:27:57 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH v2 0/3] phy: samsung-ufs: fix gs101 OOB read and use
+ counted config tables
+Date: Wed, 09 Dec 2026 11:27:51 +0000
+Message-Id: <20261209-gs101-ufs-phy-oob-v2-0-ae799b9ac9a5@linaro.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -72,53 +93,91 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIADc7GWsC/22NQQqDMBBFryKz7pSZJFrpynsUF9FGHShGklYqk
+ rs3Fbrr8j347+8QXRAX4VrsENwqUfycQZ0K6Cc7jw7lnhkUqYpZlThGJsbXEHGZNvS+w5o0aVu
+ VPJgO8m4JbpD30by1mSeJTx+242Llr/3VLn9qKyMhG9ORI9NrWzcPmW3wZx9GaFNKH3yIyIWzA
+ AAA
+X-Change-ID: 20261125-gs101-ufs-phy-oob-80303a651f4b
+To: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-hardening@vger.kernel.org, 
+ llvm@lists.linux.dev, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
 
-Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
-__ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
-that take operands with the "rZ" constraint. The compat vDSO includes
-that header and is built as AArch32 code, for which clang rejects the
-constraint:
+Hi,
 
-  ./arch/arm64/include/asm/barrier.h:118:16: error: invalid input constraint 'rZ' in asm
+Booting a gs101 platform with generic KASAN enabled triggers a
+global-out-of-bounds read during UFS PHY calibration because
+tensor_gs101_pre_pwr_hs_config[] omits the END_UFS_PHY_CFG sentinel.
 
-Rather than drop the "Z", which lets GCC pass a zero operand as xzr,
-define the helpers only when building for AArch64. The compat vDSO
-doesn't use them.
+This series starts with the minimal fix suitable for backporting to
+stable kernels, followed by two hardening patches to prevent missing
+sentinels and out-of-bounds config table accesses in the future:
 
-Fixes: 41503c80bfc1c ("arm64/nospec: implement __ternary_nospec() and __ternary_nospec_eq()")
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+- Fix the global-out-of-bounds read on gs101 by adding the missing
+  END_UFS_PHY_CFG terminator (tagged for stable).
+- Embed the per-SoC config pointer arrays in struct
+  samsung_ufs_phy_drvdata with fixed bounds and move them to .rodata.
+- Replace END_UFS_PHY_CFG sentinel iteration with ARRAY_SIZE()-counted
+  tables annotated with __counted_by_ptr().
+
+On arm64 (non-debug build), the two refactor patches shrink
+phy-exynos-ufs.o by 144 bytes overall (.text -160, .data -176,
+.rodata +192).
+
+Note that exynosautov9_ufs_phy.wait_for_cdr is never called (before or
+after this series), because exynosautov9 defines neither a
+CFG_POST_PWR_HS table nor hibern8 tables - this series preserves the
+existing wait_for_cdr behaviour.
+
+Tested on Pixel 6 (gs101) with generic KASAN and UBSAN_BOUNDS enabled,
+including UFS hibern8 enter/exit cycles.
+
+Cheers
+Andre'
+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
+Changes in v2:
+- commit message typo in patch 3/3
+- rebase onto next-20261208
+- collect tags
+- Link to v1: https://lore.kernel.org/r/20261127-gs101-ufs-phy-oob-v1-0-144b0e04c3a8@linaro.org
 
-Notes:
-    I hit this with clang 23.1.4.
+---
+André Draszik (3):
+      phy: samsung: gs101-ufs: terminate pre_pwr_hs config
+      phy: samsung-ufs: embed cfgs arrays in drvdata
+      phy: samsung-ufs: use counted config tables
 
- arch/arm64/include/asm/barrier.h | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/phy/samsung/phy-exynos7-ufs.c        | 17 ++++------
+ drivers/phy/samsung/phy-exynosautov9-ufs.c   | 14 +++-----
+ drivers/phy/samsung/phy-exynosautov920-ufs.c | 25 +++++++--------
+ drivers/phy/samsung/phy-fsd-ufs.c            | 23 ++++++-------
+ drivers/phy/samsung/phy-gs101-ufs.c          | 26 ++++++---------
+ drivers/phy/samsung/phy-samsung-ufs.c        | 48 ++++++++++++++--------------
+ drivers/phy/samsung/phy-samsung-ufs.h        | 26 ++++++++++++---
+ 7 files changed, 87 insertions(+), 92 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261125-gs101-ufs-phy-oob-80303a651f4b
 
-diff --git a/arch/arm64/include/asm/barrier.h b/arch/arm64/include/asm/barrier.h
-index a81bcdcf12bf1..1f7a4908dca5f 100644
---- a/arch/arm64/include/asm/barrier.h
-+++ b/arch/arm64/include/asm/barrier.h
-@@ -104,6 +104,8 @@ static inline unsigned long array_index_mask_nospec(unsigned long idx,
- 	return mask;
- }
- 
-+/* The compat vDSO includes this header, and clang rejects "rZ" for AArch32 */
-+#ifdef __aarch64__
- /* See ternary_nospec() */
- #define __ternary_nospec __ternary_nospec
- static __always_inline unsigned long __ternary_nospec(unsigned long cond,
-@@ -139,6 +141,7 @@ static __always_inline unsigned long __ternary_nospec_eq(unsigned long x,
- 	csdb();
- 	return res;
- }
-+#endif /* __aarch64__ */
- 
- /*
-  * Ensure that reads of the counter are treated the same as memory reads
-
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+Best regards,
 -- 
-2.47.3
+André Draszik <andre.draszik@linaro.org>
 
