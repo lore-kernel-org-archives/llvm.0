@@ -1,103 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796838123;
-	b=mXi/aIBnc6aQMlqvCJoTcbfaVRHtua6afQdTFtvTzgryfaV9/J8hq4G5HwYneungiztF
-	 bO3cAVfTIiJEce07u/qL4foJbbT3qJpwh9kECX7eXNQlGu8j9KAU3spMOLZKIaL9u0M+3
-	 QY0vQEwHPVbFEvcy2SeiJDj3IbexW1xdQvSoGahyX3XRHSqLDpI2DOG7WzNpYAEcS4jh1
-	 6eEqxH+yIt7HXR9NMZrklmC0z32ekfKu21lI7kVrvlv8+jlCgYyaBZYvHKo/4BJaP9VvJ
-	 7f69CVP7IamYg7+/Bb8O/ICTOqYKKjqa0sMAxJlsg/J60cNE+ymwEjE7gabnPGrf7UA==
+	t=1796838912;
+	b=Rrh1LiDIJOnYvNgoRfZkG8tqfI014aeR31CMhJQPvPZTf3/Dfg6S3ctkt3ZPGx3msyFG
+	 tmyC2+C2QOyDLNK+afBn5NyiidwAFxC3coNhg+1YfVhVVbaO9KfzYrYPrGMYP8Z0kP0yS
+	 vlJyTcRKkxbXXqRtU3SYQ35nyfvoZSRyPLXSyracnUT+mK2pmarSgj857Q3TxH2t7MVd6
+	 wkGjOtPDFAKlzZvunOeCr5K9QzglKxLaY7JCYSYbikoDaAU7dG2UkDJDAi0m8soaAIoLl
+	 lONAA8eBwftsibYnLLLmDx4VRn5xS/Ip0RDGdVWrm53YvGRjlX7oXdEBkU+RogVzZEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2J5sPY59/bwmtKGpIAXk14j6WMg15pQGcgnHta/adwg=;
-	b=fkmVB9jfB6l23jL6kH6p7bMWVXe3/K7t/QYo2hRxgemoqxN2jBsKBV7fb1MTDsj7iJN9
-	 tAgxtULGfTn/AdVK3v777581qtuLW+3kgAZrbRwfG4u1zhvIUyN7LwcnLc3WFLydMbpdv
-	 rR4LTrCbNzuHGWjkUwli4XrGuRXjJiOk4SV0tq2CwF9uqTR3pv2fCRNeW/YGRzJks5p2S
-	 nTx1cteMX2wyeQgO+e4fnkRFBGx2rFYfaXmfjutVkkRG0zakEqRssWKnq6rm4a4+MeN0A
-	 zgmHw9Has2UVR0qsKF8bk88E62V2grpo++zsYNjVV55/hpBeWHiYRFGZ2oY9BTjJE0A==
+	bh=Ax3iugVF45oOePAVo9FqgnWvx03SUlDQRRARZoeS43o=;
+	b=hVD64jHAww5Aq00eGTl6NMGq+T9AFaMQZOO8ezatjw/0svSUS43vk3AHRmeTK/xdEZBa
+	 7+ZctIo+utjQGkxNsDPRDEN+a6sr2OewKZ8X4iZsjrlevJ8qulrVnB0axLDzZF7GgZPsT
+	 WMUkEja6pCisBed1pQyNc9nHhM7QQ0ANBldYumAMLeeUr/EsCL/ePcymdU3t/+LDwjfC+
+	 8fvOsdfYCelZ+WdfU4wGhIWasfEXXQCJDZt6/oBnsAH+lCmM6tlBWya6W4onJdp9NOD+O
+	 MweqrMyXotsg7eFwKNBZDDjqwvCT3Tzw2FzCknaiO94gwXWHFUw5NR8abFrHYr6ZGtw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GCJBvTW7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="THZfR/qu";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EF1606A31D
-	for <llvm@lists.linux.dev>; Wed,  9 Dec 2026 17:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16EF1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D416606A323
+	for <llvm@lists.linux.dev>; Wed,  9 Dec 2026 17:55:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D416606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GCJBvTW7
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so735645f8f.2
-        for <llvm@lists.linux.dev>; Wed, 09 Dec 2026 09:42:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796838121; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=THZfR/qu
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so902736f8f.0
+        for <llvm@lists.linux.dev>; Wed, 09 Dec 2026 09:55:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796838910; cv=none;
         d=google.com; s=arc-20260327;
-        b=bca/4LLFd1jBRjAXjYOVwEUJP6PjMrlzIJLeGjy6X/8I7vpb3Gt0Ii2+wJUECEvqa5
-         PFYmTzZT5uZCzJQ4L8t3uX0fU6+HBvLXW8c8uCMuBNWnzi4RK6tDXFnplZIVVvvd4TF4
-         xopou7QFu1llswxwdKVTHzZHh6GQqbl14BYq2XpxuKm3Td0xq/x8PsHFTwifzOiLY19T
-         U538PmLEQZtcTFK+Oiq8tLXhdYNXFuEp6uovMKzIVCA++pDFus9yVCAr7/o4xTkqmixa
-         6YFLGWYKob6O4XIUa8HUJPy01BoeMqVxskNouRhPqylqjhhrZha7qVGU+QZRGNa1kblR
-         cOmw==
+        b=a8+MWzDb7DXCf62nbne8vGDX803LbnYDAJWekcUh5+a+BZkwVXAdP2vRB63xUi0Vt2
+         StODV4k4ArM8NPd0xtbsq+TC2yycqQkjGtrpaPWW9ptQOQ4EAF73lsL17YdkZ2kmXUT8
+         peYq1/l0HTspfbr/JzKqTP+nqDBINNvqIgf+wf8YohtxZh4aHivrCMwX0h4x9lL9YTkp
+         HO1S6dkLN5dZpFaCWo3sF9X10FUWkRC4cTRYen+FQIHp/AgcIUMfu9ZomwrHUqyrF6Nf
+         DpBm9uBeAW1+NGHL3mCUTqQDLCdxrG7TUE7IS+ia1VJJoEGGeDm9GSbmUVuSmAghonRe
+         +NEw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=2J5sPY59/bwmtKGpIAXk14j6WMg15pQGcgnHta/adwg=;
-        fh=nLAZbPlXuwHNhw09c3Wf2QeDC5oPUGhBLIe55DozQxE=;
-        b=iA3d13dBlgFg82UJ1a258eK5bs0IWOK3djSg3Os+7gY1TZ/EZbKSl0hjk9ByC7ZGfy
-         Jjo+ilQ4io73rSysIlCOiPNYmmTU9OM/x24XDbCznNe4Vi3L8fmF/2sSf1Uu+ZgMCsmh
-         V7FL9H/yGZANluKJuazEh1bzVWWuM9EPAYEa0j7oXR0VhZFVWi16YoUJ49j5VcXFolAx
-         S+eYYpZd/CNqrglf/P86PpIItAkNGiJ8JmgXVA3fGeesT1PHW7RD11wwcDcV/p13IpqY
-         +TMZcKYK1HrO7aogmwG3CuZWtBWVybSbqF56umb7mmdSh+Wav16EjxAECzW3PmubBxtG
-         2kow==;
+        bh=Ax3iugVF45oOePAVo9FqgnWvx03SUlDQRRARZoeS43o=;
+        fh=VZ9UCC3ZWfWGRbuJxEs4jTNB04jmJg2dIBzZ5J5mPSQ=;
+        b=dN+2+XyfaywsfLcolKIJawiiPVaED88HWqjj4r5n2jXKfoFPwnjcHiGkcGlnW93xby
+         5B5MI7TkEWGzfTbx4bRALoziyZYctiQLwO6HK9VHF/v6+lysflhr+88zcT+mhWAIO0UB
+         g3ztt+ZoLoMnE/cj6KzumLXSWvrrHANlIM/ys5ouMgqT3oEnltYr7drz7l5+7VpmQrnZ
+         6l3dCcszw1Ig8SEG1kSXRe3m/h5QirI1bwbnqNDasOVXI8lgz27Z+nJs1+ruJuhdWu/q
+         huqIg0YlIk5S7LKzIOx1UzVK7xKGanlSX+lfnGS9LmY/dgx1DnJyBomWHBq9KGr79Lt0
+         Tusw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796838121; x=1797442921; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796838910; x=1797443710; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2J5sPY59/bwmtKGpIAXk14j6WMg15pQGcgnHta/adwg=;
-        b=GCJBvTW7Q6aLAv/8sifr1PYY+iNVcc/UNESMALyEYWWvTQEdVLxuE+VKTBAlsNvb5a
-         Blqf/JJvFFTRaEUdzylKqW21DmdwPPZF1LzWMf26DMim27LAmctTHV7gPateCgUgPyvK
-         HZ/sVSrse0zX9ly1KUNiEG9MJ+CbnZANplkwA8Cf+BU1r5MMduFQxBgB6jjwFyPT60YJ
-         IRvyrkwAB0PLSJF9geGbenXX7GnJhXajaY95YinDza0eRFyqpsfsWG0RJXczvssrvJbn
-         3JNHaDCrnvuAoL0qYO3kEdxCseWbpkTD+uLP3xvTciWmx8r+kKkF3gfaPuvdU2HIsZ7A
-         XMog==
+        bh=Ax3iugVF45oOePAVo9FqgnWvx03SUlDQRRARZoeS43o=;
+        b=THZfR/quSVdkxrHFqcz/XkfOfD35Th+rIiFmAN/iXusLCAlShPVGi9CASMokn/JG8/
+         RmCvGAuU5SdWBPFLGSIMXVl2iuzBGySM0eD4oHv9Fmrqo7n5bJ4ZqqnW+3LKscqsmTUj
+         Q/3T7T+P7C1vbfVLyl9cwB0l3a7/ArQxoUSfy0QyXw4om5eG+Zx4jcE6sxhK8UVvAPoY
+         G7eqYPk3Nqm2oz2XH07ADeEQXpNvxaG7qJ0GvzjEv1FRReIifIjki1ahXF5a2ledWqfY
+         /xSLLSU0QSaaoYH8wbGfGLdoRdHSOrPZHdshHywOAoto3UQLy0bsbnVNzH3gF7BFSFna
+         1Vgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838121; x=1797442921;
+        d=1e100.net; s=20260707; t=1796838910; x=1797443710;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2J5sPY59/bwmtKGpIAXk14j6WMg15pQGcgnHta/adwg=;
-        b=hDWYHoXBeP4RkSUKkOzQwCCm2LkjbI7sbDvnjVUsAR4aoANwGw1Z23fmH5p5+fF6zw
-         3VEJYTtx98mQW5Nohb/uCUGjRXsjq4RlpqTFjaHKFpcMir/yHSLp5UonmLVW2/FF5g1x
-         oEtWJMRS0eZGHu24KHMiRm3O9SOqsILDEoCypBF2rSfVpfZjW1640c/OkwmiwQwk7aDN
-         mHlBFMqDy+sq55GOHVj7YVKldMuQTeqxuJy57DHA+VT4vRbGUEaqhrMgZ59wywxrIz6G
-         ECEXJ7Sr+5lQ2GiBty5J749M5oJ7FPXaxAdq90Izo28Qo6nq8V4Dfczus3njvWlwsAPq
-         1HjQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1Gn/W0dgaLZ1OOmarciTwVJrKNpjHAZ/+km0XKf/fU1Ig4sGqbltxAkFpCL8oMUb2y79v@lists.linux.dev
-X-Gm-Message-State: AB4q+uGvj44IQj8DovdJfYeKZrpf1+cWOaivFzUsBCRUxWySaH89LU87
-	sAgjWcnKwcN1sFlnpaYYoMLzjFYcig3GjU23igROWXgbn3mzzL/3Ntue0H9bXs1LjLqy8ENK2L7
-	3hvimze0Sm9yokDsUkIavkY5mfNmKlCYiUjLKIlEw
-X-Gm-Gg: AZFdTZc45zpu9eGXZzMVd4Elrv/qCq0BIP27a1o6W6/l5oCFcBOxXb9RM8XWC3IjgZx
-	f5wQgHrnZKMoOMo0DG3kxzAhe44xcQh+WM9j/xlObXFSXZx2fsMrMjqK1DI8GAuGKuDrR67wKOY
-	jJpwjKF7G92Rh+/NIyNJEmx23G09JUI9XBUQp7xUV7geRLZjgTJjt8DECanOZEBwZYc8eLeJTZJ
-	/uQXUwaYZy4Dxex5PwdjUPeD1StTsUX/0cPPQFEvVqOE9rdLIkH8EZcpHYg/Bv8ZobfcPh1eyfa
-	/LhM3EIrdj53R344U1l+4d6J4QYIS6cxXO+GbVk4nkvximXVqIHRNJ/zk2YPrcyz/gSLzXe39LL
-	HJOD9wEItoxoq/bGbS0ZvX1O9cJcAnyYRDAfVEqFkre59KvF12m+/A1fTgmIst1fQyauEblVGaO
-	KaY4VELPK1HoCa8u9fAAZj7PjHosM0JCb1+vRPNiTEhLp+rH1T/jI8C0CPNKxavFbGdMLmqDKRF
-	Ao8Oi8jocMF56VvER1ZeJmfmnczjlAhQl31fEcF8XlLjiuwiG8YtL8ADJFWW8O4KFI79mCREWdt
-	IFZO+cIr
+        bh=Ax3iugVF45oOePAVo9FqgnWvx03SUlDQRRARZoeS43o=;
+        b=MaQX+DfgSyY5r+cDb3qlc2aNBa7FiZmrpHajKEQ/om/OlAXzXTjVVGsQ4QC3gEeb4s
+         hzy3KjDWxMHJOucu31mVX7xi0OjEkW2smDU0nUmt6KpS513zJVWarQcHDRZwuVVhxwY/
+         OjvdC6pJ2iiG9UwbilpAwWcd9C+mcOGVG+YnyB9FJFU8s29t+0T0BrV/AKoEMCJhEYwK
+         hVpJNAd9OK/ObddIFHQ4NEo1HQk7MeSWkKj9ImNYIZM+n+2JWvALPWKSWnlboA8ky+BH
+         v85PPpBVIFSCItDUPjUx4WZH2Vg1+mNPkcwO1BjuVoBQ7/x+8RCmSVhXtUe6vL/NZrv6
+         7W0A==
+X-Forwarded-Encrypted: i=1; AL+hErGS0dez4xG3cNSkobfIQzhYr6zQZVpvNdoHcJtYyqZQt9z1wvLLSk2I8CsAMQisN1ZUhxlq@lists.linux.dev
+X-Gm-Message-State: AB4q+uFRKZ5hvS+pa064k0x8EDggmMoJze+/XZpQmSlsJ4t7hTbXoCDC
+	iaE5JiuRO3p7F4lO4BtJ9/lumgDO6OgU2HoeNUby+eGoVRrIm9s3QLYVdMOjoqIP5AVqEl2lFEo
+	u8VKJbgoj0DRbystrdtP2JllulxBQumdWjdh1K3Yz
+X-Gm-Gg: AZFdTZeo6oqnDKfpH8KeHiIkEOjAuvX1s6JRPY6vg12tJ1IF5S8NOllqYHiA6vIDilj
+	Xt1SpL+i1EVFE9wovlhKE3I1p7De5JA/jocBrU6UN6tSepnc9eCMTF7HlMy+l+pD1EAs0LYjBcw
+	QJCvgQedoPXHP5g34YjKzBBEW63/8f5/W9iItoP1+L7CcTOJYADBpny5rL9MypyhD5sdBY2J6so
+	FTh6kdsXNy4x33omM6nWGPfqQwinMWP9yvrXFHrf40vTVwgqbkCC/kjTdpBIO4XOLvj/GNGpjzJ
+	EdtoBPcQZxGX36jyysOzPV/AVQD5p/A7+DukeZtx+uXPtd7upqM9hwuoKbCgDWOZ0WzpYR0J1p7
+	oSkBqt1XVgnsLA04KOCYbxI0iGSg4tf0QByaWai3MnT2rNvxiWvHOlbKLATuMiUXbMGJ8uGvLn2
+	V03NCmH2jiuf2vvzHvfUkckGsuzBeS9NKRbJ6Ac2yQd+kWcDN2Z7c9mRhqVSq61Olb2fsty75Y/
+	cZ08GuuR5parii/BUwdfVwVc6KavUJH9HtqU6DeWoT4qit100MlXOTFZDQwzA==
 X-Received: by 2002:a5d:5958:0:b0:48c:4f6f:62e3 with SMTP id
- ffacd0b85a97d-4e04879880fmr4645298f8f.18.1796838120936; Wed, 09 Dec 2026
- 09:42:00 -0800 (PST)
+ ffacd0b85a97d-4e04879880fmr4679264f8f.18.1796838909501; Wed, 09 Dec 2026
+ 09:55:09 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -107,98 +106,99 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
-In-Reply-To: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
+In-Reply-To: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
 From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Wed, 9 Dec 2026 09:41:49 -0800
-X-Gm-Features: Aa3M54oRYoAGNvQrV-JWZk00_6pQWKhE6FQBM87VtBxF7qjoopDovLmIxf5yaYE
-Message-ID: <CAKwvOdnfxExr5EAuy6Hc7hoodUBY30w3SyYKJ8oJd==ZiEB9wg@mail.gmail.com>
-Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
- compat vDSO
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Mark Rutland <mark.rutland@arm.com>, 
+Date: Wed, 9 Dec 2026 09:54:58 -0800
+X-Gm-Features: Aa3M54o7liwidqvVlmLzTuyzQ9kqHXxlQFTdE3GvoBYtyVvGWXBJNXbXh7zKPl4
+Message-ID: <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
+Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
+To: Janne Grunau <j@jannau.net>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
 	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, linux-arm-kernel@lists.infradead.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Fuad Tabba <tabba@google.com>
+	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org, 
+	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	llvm@lists.linux.dev, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 1:27=E2=80=AFAM Fuad Tabba <fuad.tabba@linux.dev> wr=
-ote:
+On Wed, Dec 9, 2026 at 6:37=E2=80=AFAM Janne Grunau <j@jannau.net> wrote:
 >
-> Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
-> __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
-> that take operands with the "rZ" constraint. The compat vDSO includes
-> that header and is built as AArch32 code, for which clang rejects the
-> constraint:
+> rust-bindgen fails with "use of undeclared identifier" if the counter
+> field is declared after the field annotated with "__counted_by_ptr". This
+> became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
+> attribute to channels in struct iio_dev") added
+> __counted_by_ptr(num_channels). The num_channels declaration follows
+> channels and results in following error:
+> ```
+> include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_=
+channels'
+> Unable to generate bindings: clang diagnosed error: include/linux/iio/iio=
+.h:663:56:
+>     error: use of undeclared identifier 'num_channels'
+> ```
 >
->   ./arch/arm64/include/asm/barrier.h:118:16: error: invalid input constra=
-int 'rZ' in asm
-
-Ack, Mark _did_ report this to us. Would be helpful to have this in
-the commit message.
-
-Link: https://github.com/ClangBuiltLinux/linux/issues/2127
-Link: https://github.com/llvm/llvm-project/issues/162567
-
-It looks like someone sent a patch for this in LLVM, but it never
-crossed my desk and the author never responded to feedback in code
-review.  I'll follow up here.  Even if we landed support today, you'll
-still want a story for clang version N minus one.
-
-https://github.com/llvm/llvm-project/pull/166022
-
-(Ideally, when folks hit issues like this, they take the time to file
-a bug about it; even if it's a duplicate).
-
+> This is not the only occurrence of __counted_by_ptr annotations followed
+> by the counter field declaration in include/linux/. Work around this by
+> expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
+> does not seem to make use the attribute.
 >
-> Rather than drop the "Z", which lets GCC pass a zero operand as xzr,
-> define the helpers only when building for AArch64. The compat vDSO
-> doesn't use them.
+> Reported as bindgen issue in [1].
 >
-> Fixes: 41503c80bfc1c ("arm64/nospec: implement __ternary_nospec() and __t=
-ernary_nospec_eq()")
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Link: https://github.com/rust-lang/rust-bindgen/issues/3570 [1]
+> Fixes: 150a04d817d8 ("compiler_types.h: Attributes: Add __counted_by_ptr =
+macro")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Janne Grunau <j@jannau.net>
 > ---
+> This seems to be the least obtrusive workaround for the bindgen issue.
+> If __counted_by_ptr had a #ifndef guard it would be possible to override
+> it without source code modifications with `-D'__counted_by_ptr(x)=3D'` in
+> bindgen's CFLAGS.
 >
-> Notes:
->     I hit this with clang 23.1.4.
+> This currently not a problem since the problematic pattern is not used
+> in any of the headers bindings are generated for. There are downstream
+> drivers which use bindings from linux/iio/iio.h and there have been iio
+> related changes submitted to rust-for-linux recently.
+> ---
+>  include/linux/compiler_types.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
->  arch/arm64/include/asm/barrier.h | 3 +++
->  1 file changed, 3 insertions(+)
+> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_type=
+s.h
+> index c5921f139007..99c1c24e03b2 100644
+> --- a/include/linux/compiler_types.h
+> +++ b/include/linux/compiler_types.h
+> @@ -388,7 +388,7 @@ struct ftrace_likely_data {
+>   *   gcc: https://gcc.gnu.org/pipermail/gcc-patches/2025-April/681727.ht=
+ml
+>   * clang: https://clang.llvm.org/docs/AttributeReference.html#counted-by=
+-counted-by-or-null-sized-by-sized-by-or-null
+>   */
+> -#ifdef CONFIG_CC_HAS_COUNTED_BY_PTR
+> +#if defined(CONFIG_CC_HAS_COUNTED_BY_PTR) && !defined(__BINDGEN__)
+
+Why aren't these guarded by a __has_attribute guard?  (Guessing the
+kconfig check guards buggy initial implementations?)
+
+>  #define __counted_by_ptr(member)       __attribute__((__counted_by__(mem=
+ber)))
+>  #else
+>  #define __counted_by_ptr(member)
 >
-> diff --git a/arch/arm64/include/asm/barrier.h b/arch/arm64/include/asm/ba=
-rrier.h
-> index a81bcdcf12bf1..1f7a4908dca5f 100644
-> --- a/arch/arm64/include/asm/barrier.h
-> +++ b/arch/arm64/include/asm/barrier.h
-> @@ -104,6 +104,8 @@ static inline unsigned long array_index_mask_nospec(u=
-nsigned long idx,
->         return mask;
->  }
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261209-bindgen__counted_by_ptr_fix-12d0a13be21d
 >
-> +/* The compat vDSO includes this header, and clang rejects "rZ" for AArc=
-h32 */
-> +#ifdef __aarch64__
->  /* See ternary_nospec() */
->  #define __ternary_nospec __ternary_nospec
->  static __always_inline unsigned long __ternary_nospec(unsigned long cond=
-,
-> @@ -139,6 +141,7 @@ static __always_inline unsigned long __ternary_nospec=
-_eq(unsigned long x,
->         csdb();
->         return res;
->  }
-> +#endif /* __aarch64__ */
->
->  /*
->   * Ensure that reads of the counter are treated the same as memory reads
->
-> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> Best regards,
 > --
-> 2.47.3
+> Janne Grunau <j@jannau.net>
 >
 
 
