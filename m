@@ -1,102 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.111
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796915338;
-	b=EXf9X8HX1Jcy6/ddjjoWkJJGNQTrysx5DajkvOWd+bStQ5iQ7pC57bkWbpOtrTBVTAOX
-	 HVMsD5SIEzpgqtUaY+4DyPjNRf+do44JhtP02Jx7Q63R414XwujjzM+1q9+zs13O2i/ZU
-	 6lppK6XMwdrUjJ0vfTM/hkst12X9oc6br4RCvvO+5K62KY1z0hdi1sjHBvxFfu59i9MKV
-	 BxwIc47OZeBgPbeXq5XaA5ZRTcCdDC0RfDNI284392h5ebatsvhNHkWNREdC6Rvfk0wU+
-	 zqBvCBB4n9CHcy5SUshnumwI8kJCPuB2qRv8m55ewPZrKtwr+SsLk2BwbQpuMDGiTAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915338;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iGAxJH9Yf7johzPDGjTc/pWLdiPdrb54omfenp7sfYU=;
-	b=qIaYWqrbwUPZgMpGlLk3Yaa+qi/Ghn2wzdp1f/HwQpj2AFG31eyQXbelxY8TsPKgZYvK
-	 ac/jmLSxSnchiWqTd7bo5h6qAziXptSixUj0eHQzU79k2xiUJ9zoke5/MyEdLVL9nucdN
-	 j/De7r/D+SlKZFOwlpQOqgdIVHOUPsm1EKirUWRTNJKYMt54eP8Eab7gPnoeKmxvBpkeY
-	 7rwcVJ5bsywyOcP+S/j4VRrRQeRTJ0jgwC/yrzr1JWlByl0n20+oZJChAsLtDQag2DMQ5
-	 frTvlPcQybggdufw2i8NtL8EoYpDdSZ4EbnO0EF6aMyjnIhk4oafPRh1ekYBuE5W1OA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=HBGWyuo+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.111
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022111.outbound.protection.outlook.com [52.101.101.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796918762;
+	b=nfanQTNVCgAKvgXoOt7jNB5JFCyg9A47SuLiJHerGUmWjDuP57FD21DYVbsMIBUnW0St
+	 MT48T2Zx6rkXTnlQeTdzpZjrYMc37CVx9o/lRqYsXhukWlqbJwJann+FYgCzYNb488pr+
+	 8e/qelS8pYAXwpB6NnnSWbmhA8zIvIlfet45M1KjE0cUZqINxZ+9Of8BEnG/DHyre1F2p
+	 irqehB7E9xiUU3Zu598UCZ8IDRm1EVIEJDdwwQoZQyWluPnWt6TWv7MaL9G3MMNzKgZfc
+	 Dcfdo3Jo40YikIFQkQTbkBv6/vTwhc6TeGEBPtRalIDjdHucXi0IR8Ve7VPHR/ei7ZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918762;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=axjljXwaNCWSkAgY8QPmROjzxdMbAdSlG7KydbJiBig=;
+	b=JZaj/1hEjsACoOj8cXYdE9OLywKDhwPD1cZMiocWJJpdhBBQaQu/XN63X7kNDFo5yyiA
+	 c7hMiEcPgblMc58PHfhZeYn2RXGkyft36kBQVNvUtr+SubBL9gELZuQvJdC/0nFTgocfj
+	 UMgExCMoCcv+E9UhE8u1XBy6wvvW4LNkhhy0ZL3zKP74sstJjHhI4lPcrvcc7mDQxqOXE
+	 q9YwxUibwwSw9q9Ltk/yG+OFfiRiC2/6s2CFaRV3VjLKRrfgftQopA1Cs1nxNYgLZmKtC
+	 /FGVsC55z6H0++uRTlpJTBOZ5ekjlrlPErt88zl52iU8WrsZqiS8ttB8g1ZVVbbJCeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Giws3dVI;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFA2606A325;
-	Thu, 10 Dec 2026 15:08:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EFA2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B336606A331
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 16:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B336606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=HBGWyuo+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ipk1i344PNfWp6jQA5lFtI3kcCrNP5GZAI1DicbwREhqzjsS9BpH5sNs+k7uRzG6OcBJvNIhbsqhW78RmyFNrxOLZsEj8dXUV/OW6uKb8q6IeCGrJjGkaWLX+8GEy+dPBT+8veX6yenlIjjQnuiEyNsxKgOxLrI6VqrXpTarswUL73jJmZvn2a01CzXBgh44ytzHtJvUHh7ykEFleLlamp1xsdazAipvfgR8bOCwiSAE8W28v9rl3+MyaSQOkzoi0bv7xGr2NBGCpsB8NMurOxW1W0HkvBNw+fmQuifpWa1LwzfqzNveuZBQV71CKWIfgyzpmXB11Y3d/Wzsp+2Vwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iGAxJH9Yf7johzPDGjTc/pWLdiPdrb54omfenp7sfYU=;
- b=tuCnDegClleuc9wKcALjAw9B8uvI1P52NhqfG+lTScqpDPhuF4rd/fKbFmf/h061cWM/mO+V5LQjeDfWco+J1RvZMWjR0sGJCOvrux8DPPQEgcTq8wDrvakpWEQeGz1LbqD5qXmUpRZs0MazQCWHrF5wb5wtAS798CJ3rz7d5Wo2Kf0L6AzEbj41gfOjpQTCzvxby5UWMtctB8vq7BeqX7xYuYU6kfcaC9LSpEgowapsgj+oNxPpOpwkixE7/K97wUfmeQ/DKLXQvJ3wbtsk9nNG+UEI2u8rD6ZpDqNPAyAjEWb7vFCNxoTdwSqmtwPEpP7u8zCd6Px2Ci2YKXKvJA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iGAxJH9Yf7johzPDGjTc/pWLdiPdrb54omfenp7sfYU=;
- b=HBGWyuo+xfWkRH18V1BS5fGBAdQq8rIFHfqoTlyWAasx7SgKHfNnYfzyvdv7tMFDbkA+DdMXYzl6jzqVZ7/qzJJ1dasuKwBxw0+BBUTNnG+AqAMHLeJBIsHpY+dYJOXi8Ecl5K0OaWeu+04TRwFguc98MgY2aF66qMlqcbjAfiU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO2P265MB5109.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:250::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
- 2026 15:08:55 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 15:08:54 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 15:08:53 +0000
-Message-Id: <DNH5BOA6V8ZI.8EJ9YD9H4F0W@garyguo.net>
-Cc: "Daniel Almeida" <daniel.almeida@collabora.com>, "Boqun Feng"
- <boqun@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
- <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <llvm@lists.linux.dev>
-Subject: Re: [PATCH] rust: io: register: assert RegisterArrayLoc index bound
- in offset()
-From: "Gary Guo" <gary@garyguo.net>
-To: "Gary Guo" <gary@garyguo.net>, "Alice Ryhl" <aliceryhl@google.com>,
- "Danilo Krummrich" <dakr@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
- <DNH5A8FI7BK7.334NPS8DS17NI@garyguo.net>
-In-Reply-To: <DNH5A8FI7BK7.334NPS8DS17NI@garyguo.net>
-X-ClientProxiedBy: LO4P123CA0186.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:1a4::11) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Giws3dVI
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so751536f8f.3
+        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 08:06:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796918760; x=1797523560; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=axjljXwaNCWSkAgY8QPmROjzxdMbAdSlG7KydbJiBig=;
+        b=Giws3dVIf4GhmeTSqxycJauRHTxxQUPP1bVTq4UAM8jOH5x+kTi6/xun0mxEfSBVdS
+         aqJJzVRLzVtA6kTGZz3eyxXFY4CgN5oIehTh9G30FvaWc1sWQS7QhQ9l1VeFaA3arR2t
+         c6ZjoOpQZ+KOLiiZ8onwUyzNlcGhxZhyf2umsOtZ25dlWMeWm2to9t26933/YpSjFwVh
+         14GnmLFw1N5YYRl9x/YKI6MOEmr9pSSY56UXzNxAIs+zPElgJWMgw8UDRBx1pLlIKFIF
+         kblwFXSO9PbmyKTAwZMtyTv3eJrd+tRBtSjLNnTm+q/X1RlpPdJpchNWCDMNCSCuhFz2
+         kogQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796918760; x=1797523560;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=axjljXwaNCWSkAgY8QPmROjzxdMbAdSlG7KydbJiBig=;
+        b=FO5G7RUJ54Dfuvz4JSTWPbUTgvYc1EyfTvB/9H7+f87SWvcg59H6D1XXOWHcqQHh2w
+         Hw6z1iaG+P9vUCTgy8s8kQqYFm4Q/8Xkqz545EXhPQIlK4NuI8dCx4flhLrXnBgbmvKP
+         p5VTv5kcvV/xa/D4jTH2bW19to6DvW2n3CN08UYrwstJmT9CfnCMzWSjXy8fZk0gvKAK
+         D7MBDNy4EGb2+4ffgjb+M6yjdB1WTVmLx5y93f6A6IQEgoNbPzRMEP/O+V36d/adhV2w
+         OOmZG7zjrEBRwC68sUgpN3Km8fm2eWeLmBWWvp0WMw6+A3lJhM0AfmLcn0nopxr1VSvz
+         xcLg==
+X-Forwarded-Encrypted: i=1; AL+hErGQt8QjNXtiYciNiLd3LmkjVhYcG4UlhETAHQ9tQzLmT4KuDM1NYJZ4VElJHt7YihXQYcdG@lists.linux.dev
+X-Gm-Message-State: AB4q+uGc49KYIwUR3QEiUTPIhf3vSh2LwQOj4tOiKKlqeOq1MZZkCXfd
+	U5uBb9Mv7nSSTyZ6kRiuyZf4ji+kw/4hhuR/H9s05DH6z0cIKvUeXX/O
+X-Gm-Gg: AZFdTZfpubK3BaJPYr0NM14xTC/bMTMgUIkF/kIj/1LqftosQ7SgI2OLMQiPdKycOjm
+	MLalGZUoJTYdT4R2Bij3ejUR2os1tKw0H6Q6qzsyxmvYwHLdo27JI1lVMumQaeqXq4gLe1prrWe
+	cePWhqtcT6fVg8YHHe6W7tC1FKpfUI9z+Qor4epQW0tbfc2kMM8t0WZpkrR03uZJul8D+ExcSBa
+	QPS/vRtHKiu+3MooSI52sWrk3dh5HwRR8xOWiuKH0D3Trk/GfnKI0+/ZfnGXlbWsW0FPmxuJSXV
+	GoPzbZ3TWOJpIYzWXoL+A4o1Nm+YK70S1itomFnpEZY2za26xVwF65CthJWgwMu0iXgU84OIpTR
+	vhtpZP1g8haVrzquvmX3wsYnHi8fsimM+GmyJMHnCj0aQFRGnU6Rnu4YYQtCSONrv9ZaZ2NJAqk
+	PIDxR1z0o87A+b8jrmTdd3UnEj/GOmi7QFh+RsNp0CWgK/G0j5sOKOsR5s2m35CfaWuX4qopje/
+	LknZgem3wPm26UyXYmgsRXuYvBmMo3qmyQHl8BdTSz7dWdHLbhOH6uJXcodG6yvPat+oLnWg5u7
+	UhlaA/ym/SLrm2dmM3y9xHDEtzzuDh0AEHD4VLjS8u7DGiolBtnfZ5xuVzKHm+ECpg==
+X-Received: by 2002:a05:6000:2906:b0:49d:7e8c:e8a2 with SMTP id ffacd0b85a97d-4e048983f12mr10518623f8f.33.1796918760312;
+        Thu, 10 Dec 2026 08:06:00 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm14257149f8f.40.2026.12.10.08.05.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:05:59 -0800 (PST)
+Date: Thu, 10 Dec 2026 16:05:57 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>,
+ linux-mm@kvack.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael
+ Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
+ Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Zi Yan <ziy@nvidia.com>, "Kiryl Shutsemau (Meta)"
+ <kas@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, Usama Arif
+ <usama.arif@linux.dev>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH v2 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261210160557.3ffb5001@pumpkin>
+In-Reply-To: <20261210134202.1595683-2-nysal@linux.ibm.com>
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+	<20261210134202.1595683-2-nysal@linux.ibm.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,107 +109,247 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB5109:EE_
-X-MS-Office365-Filtering-Correlation-Id: cf875609-6466-4a4c-7add-08df56cf81a9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|10070799003|18002099003|22082099003|10067099003|261022105027099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	sniZDTkL3dwxkyq79f2WDvY3CrzEy3lXPls0B9bRpvYHbtyEmQtxxMjnvfh0x3VvUN/1dAOF2FPcoSEnwno3y31t8PReab9KqCt5uspp7X6WDWHrNFEQoszE2ZAKkg6AaBFhXC+6VFUV0ThWqh9dEbZJW9W3rjxukS0Ddsj8EkcwhuRHey5QAmkQKdT/pCH5W6u9hRYOSLcp9MbPL4R6f8cvI/o1h0sI1lx94AQRzqOS1WiO+yq9Dr4wMJDulZMlJXmgczvuq9JTCfv93Cox7/Zwa7RDqY2dGwBg9ntuaFH8q1FCPP649jiukh3AoMyu15Jzckd+60onevYpaAJy6le1JbtRlGlnIs59uCU2IcwCv+fR/XUyowBhgrzcMUIqPua6TwvxBW/qNGUVdv6shKxm7VLr8C3XW5k3MxiGZU0FygxgvXhFFF18jOhC0Up3v1NN4t+9RU0+xoegFrG2b2/JmvzAh3JE1nEBmIOULodm7HKhwk2Xj7uAKH/sOUoth3WouCs3h/izhXCrQqCQGT3Hp8VuDyLnUfC/Una0a5XNiEgmHK7ieB1IdTSG3rJCt8Tw2f64xslIspIokUgAhhrtKNufq9kK+owfZGSUyMFloxZ6Zyoagg5KLg0pCO4zGkCU/TDt3IEOkHeChFIypkuci2JllEGfV/A2AQLDruE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(10070799003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Yk9LV3QwQjFHR0pMdWwvZTJ3QzB3aDBxNHFzLzVLSGQySU1Fc0ZIQnlrb1pT?=
- =?utf-8?B?UHpod3JkSEk5bHBxNCt5Vm1ld20wdEFKNDdoRWZuZERqOHlyMkh5MEh5Z0Fs?=
- =?utf-8?B?V1NRcWVxa0ZDTTJkUCsxbUFXMjBtcnM2UVI2TnpXZjdvUGFMVXRpYWVWYThZ?=
- =?utf-8?B?K09BaHVqRklyOHlKYllrU1ZwZnFOWm5kOVBpWHNpa0JUNzM4WE9HTkE2NHdl?=
- =?utf-8?B?VFQ2M25wdUhqNDV1czZ3cWVZd2ZUWU5LSW95czhSSjIxWFpUeFF0dkdYVllS?=
- =?utf-8?B?dW9VM3E3b1VzYUZ4czEzSEViQzB4WEJka01nZEpVVERtdFYvTlhMNUZMNWtR?=
- =?utf-8?B?RDF1SVdJRU43UXcxVVhnSVlMYmJnWWxyTHh2VGJHbVI5SnZvblBKK1FqRnhD?=
- =?utf-8?B?RDdZZ2pxUU9xVDdFQUtFSndDdlpYWWRKb01WaUtGZ0k3azhoUS96SjFlYitt?=
- =?utf-8?B?R1d1aE9EcURleWo1Y0J2NjNQazFEdjBaSENuTSsvTGxhK3JWTlkzSEZ0U3NR?=
- =?utf-8?B?ZEFRemFDaUNQd2grc1dtbVNBdXEvSytZNTdLMU1xTThBaUtrNlpsbmw5eDU3?=
- =?utf-8?B?L0ZTeWk2elJLZC9Jem4rZmV0WXF3eEFVZFRsWHVrbUdWUzJQcys1WmdZcGgz?=
- =?utf-8?B?MVhZMXNjQ2N0S1ZVc1d6ZVRtY1F5WlR2MHEzUVdPYzdjTmc4RVlxck5vREhJ?=
- =?utf-8?B?ZzBDeWR1WUx3VlB5czN2eVZOUGFGZ1h6MkN4ZmU3M1k3WG1uL0lMRU9VUGJP?=
- =?utf-8?B?NitoeSswdG5wc2o2RGRpVlpZbStOcVJzSW9UU0NLOUhmZE1mWGN3enh1cEIy?=
- =?utf-8?B?WHpkS1Y2SCtTQkJJTmU1dVV1K3RLS2wrRzNwamZrS2lPSTQzUGFOK2RaLzc1?=
- =?utf-8?B?aWcrMXpFS1JpR05oajZSblZFY09HNGpTNWNtVUVmdldhSmE0MUR2UjJoTWpq?=
- =?utf-8?B?YmFkZ2paMzV3anQ5dkVoQVE1T0Z0QU9wM1B5aDAzK1MrRjZ2R2hoUzhRNDF5?=
- =?utf-8?B?RG9PSHJnQTZPdFBRdVB4dld5MnluOXNVSm1mNmxCRTVUVXZHM2pyQ3hkZFFK?=
- =?utf-8?B?TFg3cnZRSEpZc2o0K2h4bjhNRjlzbm9HZDk5VW1rbjdsSGNEWDZndDBsRUhT?=
- =?utf-8?B?a1BGam51NkxIanJPektLRWFHS0dXT3V3MFVMdmNPZjF4Z0orblo3RitNM2xh?=
- =?utf-8?B?cTR0VGFFaXRoaFM3cFR1clBwcWoyaWs5ZlgrOUpBQmUvay9PQlFyQ0gzcEp5?=
- =?utf-8?B?M3ROMGIvNDJ0dzhROUJuaWtTbHdMWVg0VlBHejBlZ1pRa05aVFArdDFuTVBR?=
- =?utf-8?B?UFluVzVqY05SemxqK2lVSndmV3daUllFWStHdmZ0eUozei9kM0lEUlJHWDA5?=
- =?utf-8?B?L0pvTnZZeWNyMGg4RE5kZkh4TFExa3VHUGJ3ZElxbVVmZ24zQ1JrRDFaN3dn?=
- =?utf-8?B?VjBGTmYyaTJlYkxEcmZ3WU9nM0NOM2llRkxJbFZrTFdGQUhUTEgySTg1TlI5?=
- =?utf-8?B?U3MwY2RFYy9BMDkyR0FzS3hBQVFUSU52b2FCbHB1aWdLd1ZoVHJXMWFRSWFy?=
- =?utf-8?B?ZGIwN2o4YVlxMHFGd1lpL29wZEVvUFJnTUdENEp6YUVQcWVrdlN3TUM5SFpJ?=
- =?utf-8?B?L1BVUXhVdWp0SmlmRzNQcXV4UlBseDUvN3FmWEIzQmw3cFFHRENiTitQY0tN?=
- =?utf-8?B?bVNoMHR2WEQ3R3NyT2ljU3BLZVJuL1FMdEMvNFMzQitFRHR3bVp1T1BaU1Bk?=
- =?utf-8?B?OXVKZzZ2RC9mTWQ3NmRHZmJKYlRBWWt4cHg5eFE0N3NxcW51cW9jdEFERzRI?=
- =?utf-8?B?R3ZLbWhOUkszSmZMSlVNVTNtaHQwYjdEUnNCRWVQdkxndGJwRjIwQVRRL0xq?=
- =?utf-8?B?N0ttOUdrSXBHMmt5K2E0WlhtaExxZUxJU2RvZFNjWU1qVzlpYkY1SVBEV01B?=
- =?utf-8?B?dXVHZU1hQmtQNFYyWE5QSnE5anhqRzZYMUg5ZW42aTN0MlVDMlNDYm52UDZy?=
- =?utf-8?B?ZlN0OWFjaFhTemxzS3lQOTdXKzYyOEFpdENsL0NPeXI0UjNNK0FDT3dUK3hO?=
- =?utf-8?B?SWtZSVd6V05JbmgrSEpQNkFOS3ZDUkxPaVR4NEJyZHBjWkRsbG5PTG80T3pQ?=
- =?utf-8?B?V01nNHRvc2c1ZjVpTGxBcU15ejNnTlNFbDFjOFluTDkvMzhWdUNOUWRmQ2Fa?=
- =?utf-8?B?MEdwOW5FbTlIR3NLWjE3QkFsVE02clJITUdqYzlGa2lKR0V3ZHROR3p0R2VJ?=
- =?utf-8?B?djlDMll6YkZJRGdxYmw2d1p5RzBSZFhLNVpBRDdHM3pQUEtUdXNHT2lzV0hW?=
- =?utf-8?B?NTVpNWlNNE84ZXB2SWlHamF5U3crMTFUN2IyS21MMndsOUY1S2t6QT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: cf875609-6466-4a4c-7add-08df56cf81a9
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 15:08:54.4440
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YhjT9zXf0V4oq4PKxoySFaJ6XST+DzBVCKfLpfiIcAd4DHq033gy1jEi7NEL7EN+ltlXoN+PJM2PyfYuVdCQ2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB5109
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu Dec 10, 2026 at 3:07 PM GMT, Gary Guo wrote:
-> On Thu Dec 10, 2026 at 2:30 PM GMT, Alice Ryhl wrote:
->> On 32-bit ARM with Rust 1.85.0 and CLIPPY=3D1, building Tyr with
->> CONFIG_DRM_TYR=3Dy fails to link with an undefined reference to
->> rust_build_error in AddressSpaceManager::as_start_update().
->>=20
->>     ld.lld: error: undefined symbol: rust_build_error
->>     >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/addres=
-s_space.rs:0)
->>     >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_spac=
-e::AddressSpaceManager>::as_start_update) in archive vmlinux.a
->>=20
->> In most other cases where bounds-checks have failed in this
->> manner, it was because the index came from the caller, so if the
->> function is not marked #[inline(always)] and doesn't get inlined, the
->> bounds check is not optimized out. But this isn't the case for
->> as_start_update(), as the relevant bounds check occurs within the
->> function, rather than in the caller.
->>=20
->> For some reason, marking as_start_update() with #[inline(always)] seems
->> to fix it anyway, but as far as I can tell, this is a matter of ordering
->> of optimization passes and seems quite fragile.
->>=20
->> However, a much more direct fix is to add the bounds information that
->> the compiler needs to optimize this out as an unchecked assertion. Thus,
->> add a call to assert_unchecked() to RegisterArrayLoc::offset().
->
-> Make sense to tell compiler the information close to where it's turned in=
-to
-> actual offset.
+On Thu, 10 Dec 2026 19:11:47 +0530
+"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
 
-Having said that, we should actually make CLIPPY to just do a check and sto=
-p
-influencing the codegen. It disabling certain optimization is causing too m=
-any
-troubles...
+> Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
+> little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
+> instructions.
+> 
+> This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
+> __update_freelist_fast() path and provides kmalloc_nolock() required by
+> BPF task-local storage and arena allocations.
+> 
+> Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
+> page as required by quadword load/store instructions.
+> 
+> The lqarx and stqcx. instructions require a consecutive even/odd
+> register pair, with the most significant 64 bits in the even register
+> and the least significant 64 bits in the odd register. Leverage GCC's
+> PTI mode variable attribute to allow the compiler to allocate suitable
+> register pairs. On little-endian, the halves are swapped to match the
+> memory layout.
+> 
+> Link: https://github.com/linuxppc/issues/issues/463
+> Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+> Link: https://github.com/llvm/llvm-project/issues/246292
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> ---
+>  arch/powerpc/Kconfig                   | 11 ++++
+>  arch/powerpc/include/asm/cmpxchg.h     | 78 ++++++++++++++++++++++++++
+>  arch/powerpc/platforms/Kconfig.cputype |  4 ++
+>  3 files changed, 93 insertions(+)
+> 
+> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> index c3b6cd655606..fc6350c733d2 100644
+> --- a/arch/powerpc/Kconfig
+> +++ b/arch/powerpc/Kconfig
+> @@ -15,6 +15,12 @@ config CC_HAS_PCREL
+>  	# do pcrel yet.
+>  	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=power10 -mpcrel)
+>  
+> +config CC_HAS_PTI_MODE_VAR_ATTR
+> +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __attribute__((__mode__(PTI))); }' | $(CC) $(CLANG_FLAGS) -x c - -c -o /dev/null)
+> +	# gcc: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895 - first fixed in
+> +	# 17.0.0, backported in 16.2.0, 15.4.0, and 14.5.0
+> +	# clang: not supported - https://github.com/llvm/llvm-project/issues/246292
+> +
+>  config 32BIT
+>  	bool
+>  	default y if PPC32
+> @@ -214,6 +220,7 @@ config PPC
+>  	select GENERIC_PCI_IOMAP		if PCI
+>  	select GENERIC_SMP_IDLE_THREAD
+>  	select HAS_IOPORT			if PCI
+> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>  	select HAVE_ARCH_AUDITSYSCALL
+>  	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+>  	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> @@ -234,6 +241,7 @@ config PPC
+>  	select HAVE_ARCH_SECCOMP_FILTER
+>  	select HAVE_ARCH_TRACEHOOK
+>  	select HAVE_ASM_MODVERSIONS
+> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>  	select HAVE_CONTEXT_TRACKING_USER
+>  	select HAVE_C_RECORDMCOUNT
+>  	select HAVE_DEBUG_KMEMLEAK
+> @@ -341,6 +349,9 @@ config PPC_BARRIER_NOSPEC
+>  config PPC_HAS_LBARX_LHARX
+>  	bool
+>  
+> +config PPC_HAS_LQARX
+> +	bool
+> +
+>  config EARLY_PRINTK
+>  	bool
+>  	default y
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+> index dbb50c06f0bf..f57478ccdfff 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -6,6 +6,7 @@
+>  #include <linux/compiler.h>
+>  #include <asm/synch.h>
+>  #include <linux/bug.h>
+> +#include <linux/types.h>
+>  
+>  #ifdef __BIG_ENDIAN
+>  #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_BYTE)
+> @@ -617,6 +618,83 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+>  }
+>  #endif
+>  
+> +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> +
+> +union __u128_halves {
+> +	u128 full;
+> +	struct {
+> +		u64 low, high;
+> +	};
+> +};
+> +
+> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> +static __always_inline u128					\
+> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> +{								\
+> +	/*							\
+> +	 * lqarx/stqcx. require a consecutive even/odd register \
+> +	 * pair for the operand, where the most and least	\
+> +	 * significant 64-bits are in the even and odd		\
+> +	 * registers respectively (Big-endian register layout). \
+> +	 * PTI mode attribute gets us a register pair that	\
+> +	 * meets these conditions.
 
-Best,
-Gary
+That isn't really right. Maybe:
+	 * lqarx/stqcx require an even/odd register pair with
+	 * the least significant 64 bits in the odd register
+	 * (on both BE and LE).
+	 * So the hardware does the swap for you.
+	 * Gcc's PTI mode allocates an even/odd pair but, on LE,
+	 * with the low 64bits in the odd register.
+	 * This is backwards (from the hardware point of view).
+	 * Resolve by defining a union (that only ever exists
+	 * as a pair of registers) that has the u64 fields swapped.
+
+>    The field names in the below	\
+> +	 * union refer to the register pair view, not memory	\
+> +	 * order.						\
+> +	 */							\
+> +	union {							\
+> +		u128 full __mode(PTI);				\
+> +		struct {					\
+> +			u64 high, low;				\
+> +		};						\
+> +	} tmp, ret;						\
+> +								\
+> +	__asm__ __volatile__ (					\
+> +	entry_mb						\
+> +"1:     lqarx   %[ret],0,%[ptr]\n"				\
+> +"       xor     %L[tmp],%L[ret],%[old]\n"			\
+> +"       xor     %[tmp],%[ret],%L[old]\n"			\
+> +"       or.     %[tmp],%[tmp],%L[tmp]\n"			\
+> +"       bne-    2f\n"						\
+> +"       mr      %L[tmp],%[new]\n"				\
+> +"       mr      %[tmp],%L[new]\n"				\
+
+I think you'll get better code if the above are done in C.
+(The compiler should be able to pick the correct registers earlier.)
+So in the 'PTI' union definition add (say):
+	new_pti = {.high = new >> 64, .low = new }
+
+Then 'tmp' doesn't need to be 'pti', not even adjacent registers.
+Indeed reducing register pressure by using two cmp and two bne
+instead of tmp may be overall faster.
+I'm pretty sure you want the bne to be predicted not-taken.
+
+> +"       stqcx.  %[tmp],0,%[ptr]\n"				\
+> +"       bne-    1b\n"						\
+> +	exit_mb							\
+> +"2:\n"								\
+> +	: [ret] "=&r" (ret.full),                               \
+> +	  [tmp] "=&r" (tmp.full), "+m" (*p)                     \
+> +	: [ptr] "r" (p),					\
+> +	  [old] "r" (old),					\
+> +	  [new] "r" (new)					\
+> +	: "cc", "memory");					\
+> +								\
+> +	union __u128_halves retval = {				\
+> +		.low  = ret.low,				\
+> +		.high = ret.high				\
+> +	};							\
+> +	return retval.full;					\
+
+Just:
+	return (u128)ret.high << 64 | ret.low;
+should work and may well generate better code.
+(It is certainly smaller in the source file.)
+I've had a feeling that 'hi << 64 | lo' can stay as two registers
+rather than being converted to a 'register pair'.
+In this case that might completely remove the register swap.
+
+David
+
+> +}
+> +
+> +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> +__CMPXCHG128(_local, ,)
+> +
+> +#undef __CMPXCHG128
+> +
+> +#define system_has_cmpxchg128() 1
+> +
+> +#define arch_cmpxchg128(ptr, o, n)				\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128((ptr), (o), (n));			\
+> +})
+> +
+> +#define arch_cmpxchg128_local(ptr, o, n)			\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128_local((ptr), (o), (n));			\
+> +})
+> +#endif
+> +
+>  static __always_inline unsigned long
+>  __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+>  	  unsigned int size)
+> diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+> index f0adbf7ecb7f..f9b5e22dba36 100644
+> --- a/arch/powerpc/platforms/Kconfig.cputype
+> +++ b/arch/powerpc/platforms/Kconfig.cputype
+> @@ -129,6 +129,7 @@ config POWERPC64_CPU
+>  	select ARCH_HAS_FAST_MULTIPLIER if CPU_LITTLE_ENDIAN
+>  	select PPC_64S_HASH_MMU
+>  	select PPC_HAS_LBARX_LHARX if CPU_LITTLE_ENDIAN
+> +	select PPC_HAS_LQARX if CPU_LITTLE_ENDIAN
+>  
+>  config POWERPC_CPU
+>  	bool "Generic 32 bits powerpc"
+> @@ -163,12 +164,14 @@ config POWER8_CPU
+>  	select ARCH_HAS_FAST_MULTIPLIER
+>  	select PPC_64S_HASH_MMU
+>  	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>  
+>  config POWER9_CPU
+>  	bool "POWER9"
+>  	depends on PPC_BOOK3S_64
+>  	select ARCH_HAS_FAST_MULTIPLIER
+>  	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>  
+>  config POWER10_CPU
+>  	bool "POWER10"
+> @@ -176,6 +179,7 @@ config POWER10_CPU
+>  	select ARCH_HAS_FAST_MULTIPLIER
+>  	select PPC_HAVE_PREFIXED_SUPPORT
+>  	select PPC_HAVE_PCREL_SUPPORT
+> +	select PPC_HAS_LQARX
+>  
+>  config E5500_CPU
+>  	bool "Freescale e5500"
 
