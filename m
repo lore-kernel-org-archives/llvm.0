@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869830;
-	b=VOwqs4rYn/E92iJjHNAA61DcW8m+5gdBPsr1iBXNRj151D4PsFsh2/fNg00B9SoXd2oD
-	 MbC7SMrppRSjyYoy0QheSrHL3oE6urVakyxAOw7MWK53mUdd4FwLa8lPeJO148lEHey+n
-	 rRxt+umWpdBur9jmf5I4uWUAYaOWtWGy9BDZg719iCuZaE+rk+Z47sXlvOySRw6VZATKZ
-	 eAg3WenQmt1o+e5m3BCg2N6wheZ58mmalHQpyHYP2jI/EQW1c0P49nTPELDpt1DFb1rYa
-	 Ov7sldqMJ6hyG+zNTU+OjFjhCZYOZogUY2DkM4t17qonPz5b1qDy9Nn7VIpgJA4u6Wg==
+	t=1796871612;
+	b=hMdm96rH5YowB3OXsu3vLgidn0cFZ7K/OXQfthwFNzOxdQlgNaRGZIgXoYM1CJLEr454
+	 lEtJQrZyAXSg7WF2YjNeYStYVMZZLZ7tXgGCcZ6r7FIwOi7JfvxpZl88n4DGSOOvYhpTF
+	 /IMpfvYg5Dci03230P9F5oMrBPhCLbf+PrPGYMIg3NV5MExdUXY9oaLdrNtmexmB7ELTv
+	 VgTM+5pdlYSdD9QjoTczdhPfpYtfEvpKuKWzy5qZ7uTtbKH/BvftJ8JQdeyVDhwPhK/yg
+	 J2pYpkUbQpQw0M9sfC6XZ+xB5A4iTmVVuqKfmlUM+YMVgsVmqXLOMQFpoAhMexJpD7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871612;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
-	b=X/9SSmhVTp0YEo11dPdf1365sl9FGJjyv9GiOo3tmRndb9S9uJyXcIDNMq/mv4Jx//cp
-	 8nxAO5q97MwhJN5odjWJPBvuBV231zvJkPdJbESU8TdjKB9s9/jUhcvwdgrg4zXcbqlZo
-	 tjGdRwhcVZ14rp6EbqX8OcRjDUHcNkGUxLBCe7tEx8uHc0GTq2xitcEzIenLAO8tf7Ot2
-	 f1dgZeXQRGChi8L7E/WSF7BAVjsMLl9rtQHqj0uzw73A0KUZ07gzek0XVqFqO5FbPSjz8
-	 Br8YDgRRtEPmP39oh114POvlyRTmzGj5CfQNIk+8MH1ERe2bwjQNc9aEe+Z+kCCVFCA==
+	bh=b1OXG3C1LV+hx7LvIxuklZtAyDv/N+TpPc7+k5wdsrE=;
+	b=J4HWT7UrvB8dXI+2nJ0qhoJLxBKVzPF54b9SeDxHw3RNNhc+EiAD6KrMAQmcI0Ax0W8N
+	 KejT+ISYxuKIc6ESCTkPW1zjKStzFrvVIfjvzrZnQ8+e9/lQ4DBPJ8xrcbfBeYhR9Kb3T
+	 Q6FNmoUHA4t/w8WcfkC1wikW2BkYaVcBOm+0iXHnC+P5SIAHRwITUN+ZqwL8kOLCfAsSf
+	 mi55RDdj+Ib90O2xgipPLMU/ffN6rpNKdg9/Rxan7axAlyOnlcbSKP5c6Dufd18Y68DyG
+	 yTChqvQfs79Y5pijmSJ2zudWHp7yCl45YOXV/K2ZGt8QKw5TDj51/RatHHHfrNYTTOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYMvWhG+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961FE606A33A;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12CF606A329;
+	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2874F1F00A10;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYMvWhG+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31831F00A17;
+	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869830;
-	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
+	s=k20260515; t=1796871611;
+	bh=b1OXG3C1LV+hx7LvIxuklZtAyDv/N+TpPc7+k5wdsrE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cV2OyiH++/rKVPeUgWg/yTDtXpCXhiwDfaqWsxld2oClH1aKHErd9h+D6WEjmFmQN
-	 DvdN7Njd1MKq7ocPJqA4trKNXHp2xHYgq7S3qJZMMKtAqaW7FPPOmxo2z0ModK4kmv
-	 bpM9Yh8TqMKbr/XHGjDvwNV3c3Hg0e4dR708S5XaEqNZOJ7ULAiR5ogd0bTo/tVZXR
-	 HBtUKXqC2hfOCug+BSYOEngBA99SmZZGrWTzGKaEnlPZ6K9Gr29/vqc2kwFeC8/29Z
-	 /+/JJrrLF1WeQFxov1ynRRG2+28uMg8OBybtKYl7dZbIzqbk3YWVnHs2qQt1jqGazn
-	 ekyFEh/NmNgTw==
+	b=NYMvWhG+LG6ITbv82bO35+knktH4T9khgIR5wVDVRPH/72RgzsBl+0RwWcEtAwgSB
+	 U+HhW/2i0armtYJS08je614eyBgtRh4DHv9Tvd/Nzs9DzwiTaF9058Akri/2ff8tvC
+	 Rva5OFqsbjN5+hAiETJ9YKmz1NQNl8FJtgV7E4shXc+w3gxrcjk4CZNQwUkvBC8tAO
+	 O65IBdJK9pO5Bz1Zo+73PB1LcFxJQDxicJJRDnNtqRMjTo5tbLRxvCmKbR8nWDhEz6
+	 7vqVZDdKDi+O4JzwRbB5u5xGZjL02F/cB+vv+64YoYI5wBpFoMPY9CfS7u1sNX7H18
+	 O6Ql/mH6RngNw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CC64380AA5D;
-	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B58380AADC;
+	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -54,42 +54,41 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] eth: funeth: Include FEC stats in
- fun_free_stats_area()
- DMA free size
+Subject: Re: [PATCH net-next v2] net: pse-pd: pd692x0: Return
+ FW_UPLOAD_ERR_RW_ERROR
+ on I2C send failure
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179686982866.2773679.17105959830360551984.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 02:30:28 +0000
-References: <20261203170126.408134-1-irogers@google.com>
-In-Reply-To: <20261203170126.408134-1-irogers@google.com>
+ <179687161014.2786819.12844263831857885573.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 03:00:10 +0000
+References: <20261204211837.4039719-1-irogers@google.com>
+In-Reply-To: <20261204211837.4039719-1-irogers@google.com>
 To: Ian Rogers <irogers@google.com>
-Cc: dmichail@fungible.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- daniel.machon@microchip.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
+Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 09:01:26 -0800 you wrote:
-> fun_init_stats_area() allocates coherent DMA memory for
-> (PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
-> 64-bit counters (632 bytes), whereas fun_free_stats_area() omits
-> PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
-> triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
+On Fri,  4 Dec 2026 13:18:37 -0800 you wrote:
+> pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
+> but return the raw negative errno from i2c_master_send() on two error
+> paths (sending "RST" and sending 'P'), unlike the other I2C error paths
+> in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
 > 
-> Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
-> to unsigned int to avoid cross-enum arithmetic) and use it in both
-> fun_init_stats_area() and fun_free_stats_area().
+> Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
+> receives a valid enum fw_upload_err and reports "read-write-error"
+> instead of logging an invalid error code and reporting "unknown-error".
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] eth: funeth: Include FEC stats in fun_free_stats_area() DMA free size
-    https://git.kernel.org/netdev/net-next/c/00ca5ba5d50e
+  - [net-next,v2] net: pse-pd: pd692x0: Return FW_UPLOAD_ERR_RW_ERROR on I2C send failure
+    https://git.kernel.org/netdev/net-next/c/96b92684c46c
 
 You are awesome, thank you!
 -- 
