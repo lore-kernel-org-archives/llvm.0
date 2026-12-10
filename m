@@ -1,62 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936722;
-	b=g+mzM83EFO8XgsxxV9PsHk/5jVGp5s5lE+QN/OcPc+gZxPt1D55p6I4NgOwB6EGNh5Dm
-	 amCJIKYjdg1nGqQ43hL/u94DSgjSfomUnldabK7w2QU9KFWqoLGNqK0+VAf9VOat81K1g
-	 ZOxaXQQorYlhChglCZVmpEe0Sw3XjlX6BGk9sS0n0vR5c7x/tp37yyK6+wAsSn7RqCBRw
-	 TyXHC2Du5/JbrwqZ24iecH4snW6LOJondqyktQW43aVoTfUlxxvCB64sftE8DeGUb5JqO
-	 H2HvclmkkGLkdH1KwqQC2JJRXEZ2HzwDhzx/VpWgdAhpg9qJObEAaqvMP0LPeMBYyQA==
+	t=1796937331;
+	b=NE+UQvAy293JMbn0vL9Rp9idYIImZ5Krv5wM3c3QZC9Hda+CBES2mwXqnyuVe/duC/DH
+	 MNR6HPj+kcLVoh4b/26nO0DtqnCRKnzAOcv4NJUkyJ7i564FCu/2YzSiOvjQsqXym/dW6
+	 m/YUWktyfgaTAt3IVbAqGbQi7E6S23q7KkfnmzzIAC9QjhGOM9b/7FVoWVdcUYXuZoNrU
+	 xqF+K2RC1u00+XCJGUckTojUButkQGvSG3555FdkdL/UUz9524/pVGeGWebB/yVH+sbOx
+	 1FJAW47XUsDnLlZ34JpSQ7Gwei5b2q2VowUxIpB4XD13J2gfGDHWkelYDNqW+3jKR9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936722;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=G6WC+kPOd2ch9DjsleOESBG5TKKMkR89+c5yeQns/1A=;
-	b=OMFM0+Kq1IIJOxVlx5XULfHRxIwOksayyUpMWTpURr/5UUioft9o4D8fKACMDUSxkjdZ
-	 dt3KSpXjO/CxSMTrxAEs6S7qtUWJvkGmpsE0NmdOXwNo6C5w3opNLze1sAOYd++EAsQ6N
-	 x4fQLqJA/sELb4ZdVZUINusBqe6oJlYy1p696ZhVancDu2yNo8aarvRoXmoKASXt1zoGc
-	 S1Auivjqajx3uRUCGOJ58Gx410uYIVlzi/AifubO7iZREIHvXh25E2XLVplj2aRfAJdyh
-	 2OrKG5zWfT+cGmj02YcEyMydhsL4gZPNT3fZAN11uMDOiN9Ulj/bfucAObW/2dK8GNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937331;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rGJ8R4mxhYhcm1QvWBGHHvTtgCLZfkqX9BN2CXDFYD0=;
+	b=oRHb8Nmn+AjX6n9g9wZRLT9BTrh6ENVRGlHzW5nQXienQAzhR0qG7ks170E0zBsxpQV/
+	 YoRrfkHGuM+9BxGEwcxGSk8+aJuwMUnCT0xfTEULn2fLwleVd1cZPiMmBgR49yy+CR6vz
+	 uJZpvL+VxgmDyz6zhckxd/BtNUtu9PA1TPHxJ0Hll1KvHefXq1iJ25XI/AhL8E/IlNtBB
+	 SWwYv0mb4v07nDIwPk41r1Y4ml+mHo4aWz26pwR9ZeILl8OBoZBoGQh/qotJlWoVG2cL8
+	 8QKBxM9xgABgtbHRE9yU6HbutXkR+4Ncg49oJBIHnTbL04ugGDeiLQUf6S20wsi4Ntw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Bi4gVQHA;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mktRuqMt;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA15760A3809
-	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 21:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA15760A3809
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E9C606A325;
+	Thu, 10 Dec 2026 21:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E9C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Bi4gVQHA
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210501euoutp01fb2ffd6405dea61c21e69b76a4c092f9~wAGi4dRAX2042420424euoutp01J;
-	Thu, 10 Dec 2026 21:05:01 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210501euoutp01fb2ffd6405dea61c21e69b76a4c092f9~wAGi4dRAX2042420424euoutp01J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936701;
-	bh=G6WC+kPOd2ch9DjsleOESBG5TKKMkR89+c5yeQns/1A=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=Bi4gVQHAeBQZq4IYL6qMxt+B1O8kUNtNL4p8HdWD+aZHI+Fe+FaQAa1xsQbgvslVq
-	 Ux6xiJLC5x9ItVBMSC+FJXHC125uCcheMGU3Db2gowfBvpORPBXCe0iK4YM8DKtC9g
-	 39XsO4bQgczbKBLL0D5nxHRhQL9IGA3T1ywO8Ntg=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad~wAGhx0LDf1822218222eucas1p1S;
-	Thu, 10 Dec 2026 21:04:59 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210457eusmtip2e6c4f46dec1331ecbef1365e5189c636~wAGf6u_Eo0680006800eusmtip2H;
-	Thu, 10 Dec 2026 21:04:57 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:36 +0100
-Subject: [PATCH v4 12/18] arch: boot: put the LZ4 freestanding headers on
- the decompressor path
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mktRuqMt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796937332; x=1828473332;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rGJ8R4mxhYhcm1QvWBGHHvTtgCLZfkqX9BN2CXDFYD0=;
+  b=mktRuqMtSfgST7rw5+wVKoXiQfwwo/ro4IE3u0TdV1ZBNnIrFksDUJDU
+   vaboopM6wodESnZtwwx0/vhVdSu5/PfFXvwxXImz94N2RKhPRocYIQsJC
+   nu/sU61uQEBNCcrPWvXmpiMulznNOTVIgAQvhRhuFuJjQVtoIOzzTyR13
+   BtEab++WtStvmKkHgTxUrOqxlBxcIK9l4lLQTy7Yewuic4C2KxoSfUlvA
+   NyD3JwaJeuuAyTeRhWzT+GTAtTIsitAvzOj2Ca6IjHgqZ+LBed4Fc1Ztx
+   emoc6zm3LDtXTxkPU8gaD9OnwkbMFyZ4Ds/otJBBWFeMHxfH5VqQvogrT
+   Q==;
+X-CSE-ConnectionGUID: WA/m6OTXRLqD68+vluTGew==
+X-CSE-MsgGUID: iQWmrLrWSVqEX2ftmewXAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5829455"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5829455"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 13:15:31 -0800
+X-CSE-ConnectionGUID: II9vtFTpTvOCeYrzF5fG3A==
+X-CSE-MsgGUID: 3Jnndw7vS++3Vb+UAxFx4Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15851490"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa009.fm.intel.com with ESMTP; 10 Dec 2026 13:15:26 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xblU3-000000007Il-3RdN;
+	Thu, 10 Dec 2026 21:15:23 +0000
+Date: Fri, 11 Dec 2026 05:15:13 +0800
+From: kernel test robot <lkp@intel.com>
+To: pip-izony <eeodqql09@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	Benson Leung <bleung@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	Johan Hovold <johan@kernel.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>,
+	Prashant Malani <pmalani@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Kyungtae Kim <Kyungtae.Kim@dartmouth.edu>,
+	Seungjin Bae <eeodqql09@gmail.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the
+ data role capability
+Message-ID: <20261211050429.LCFLVIm2-lkp@intel.com>
+References: <20261210080721.219855-3-eeodqql09@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -66,162 +95,239 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-12-3e06db958eee@samsung.com>
-In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
-	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
-	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
-	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
-	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
-	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
-	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>,  Chao Yu
-	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>,  Eric Biggers
-	<ebiggers@kernel.org>,  Herbert Xu <herbert@gondor.apana.org.au>,  David
-	Laight <david.laight.linux@gmail.com>,  Sungguk <sungguk.na@samsung.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>,  Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5612;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=bsU+P7yDKHnHCy4+ZxSQTDOJqsi+3G5ixsli4D4CWtA=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC98v5tPxDfPcek5McW/ExMVVnRpGTbXX+56fEHeur
-	A8UT1/bUcrCIMbBICumyHJ2Y7SR5D+Gp+XHH/+CmcPKBDKEgYtTACaSkcnIsNA12/9qwMfT0ju1
-	WcqFNnmc7xUsUJI6b/bRxSrwdmjXU4b/9YUKMbOT3pfPWnwpVFPPWe0O99S0G/2mCs3MH0PDjJ9
-	wAQA=
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad
-X-EPHeader: CA
-X-CMS-RootMailID: 20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad
-References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad@eucas1p1.samsung.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210080721.219855-3-eeodqql09@gmail.com>
 
-lib/decompress_unlz4.c pulls lib/lz4/lz4_decompress.c into the pre-boot
-decompressor on alpha, arm, mips, parisc, s390 and x86. A later patch
-makes that file include the vendored LZ4 sources, which include ISO C
-headers that -nostdinc does not provide, so put lib/lz4/freestanding on
-the include path first.
+Hi pip-izony,
 
-Only the one object that includes decompress_unlz4.c gets it, so the
-rest of each boot directory keeps -nostdinc's view.
+kernel test robot noticed the following build errors:
 
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
----
- arch/alpha/boot/compressed/Makefile  | 3 +++
- arch/arm/boot/compressed/Makefile    | 3 +++
- arch/mips/boot/compressed/Makefile   | 4 ++++
- arch/parisc/boot/compressed/Makefile | 3 +++
- arch/s390/boot/Makefile              | 3 +++
- arch/x86/boot/compressed/Makefile    | 3 +++
- 6 files changed, 19 insertions(+)
+[auto build test ERROR on usb/usb-testing]
+[also build test ERROR on usb/usb-next usb/usb-linus linus/master v7.4-rc6 next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/arch/alpha/boot/compressed/Makefile b/arch/alpha/boot/compressed/Makefile
-index 16119a13e53a3556ac5de3759f1e18d33c8a901e..804539143e1730e029bdb8da9baeda4d82da1f4e 100644
---- a/arch/alpha/boot/compressed/Makefile
-+++ b/arch/alpha/boot/compressed/Makefile
-@@ -23,6 +23,9 @@ KBUILD_CFLAGS += -pipe -mcpu=ev4 -mno-fp-regs -ffixed-8
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING -D__DISABLE_EXPORTS
- KBUILD_CFLAGS += $(CC_FLAGS_DIALECT)
- KBUILD_AFLAGS := $(KBUILD_CFLAGS)
-+# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
- 
- # The stub has no sanitizer or coverage runtime. arch/alpha/lib/lib.a is
- # built with the kernel's instrumentation and -mcpu=, so build private
-diff --git a/arch/arm/boot/compressed/Makefile b/arch/arm/boot/compressed/Makefile
-index 43cef718d3162d04307f19b54a0fbe439ff5e9b9..8c223d73274559c97913ae8d9e2579b856d008c1 100644
---- a/arch/arm/boot/compressed/Makefile
-+++ b/arch/arm/boot/compressed/Makefile
-@@ -76,6 +76,9 @@ targets       := vmlinux vmlinux.lds piggy_data piggy.o \
- 		 head.o $(OBJS)
- 
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
-+# decompress.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_decompress.o += -I$(srctree)/lib/lz4/freestanding
- 
- ccflags-y := -fpic $(call cc-option,-mno-single-pic-base,) -fno-builtin \
- 	     -I$(srctree)/scripts/dtc/libfdt -fno-stack-protector \
-diff --git a/arch/mips/boot/compressed/Makefile b/arch/mips/boot/compressed/Makefile
-index a892aa1e1b31eecbb64f5d7250754eced7a02cab..f36ffe4b512003fcf605eddbfff4c7e5cda45c55 100644
---- a/arch/mips/boot/compressed/Makefile
-+++ b/arch/mips/boot/compressed/Makefile
-@@ -30,6 +30,10 @@ endif
- KBUILD_CFLAGS := $(KBUILD_CFLAGS) -D__KERNEL__ -D__DISABLE_EXPORTS \
- 	-DBOOT_HEAP_SIZE=$(BOOT_HEAP_SIZE) -D"VMLINUX_LOAD_ADDRESS_ULL=$(VMLINUX_LOAD_ADDRESS)ull"
- 
-+# decompress.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_decompress.o += -I$(srctree)/lib/lz4/freestanding
-+
- KBUILD_AFLAGS := $(KBUILD_AFLAGS) \
- 	-DBOOT_HEAP_SIZE=$(BOOT_HEAP_SIZE) \
- 	-DKERNEL_ENTRY=$(VMLINUX_ENTRY_ADDRESS)
-diff --git a/arch/parisc/boot/compressed/Makefile b/arch/parisc/boot/compressed/Makefile
-index a7fc7d424c00e2cf0cc0a62504d96c9438c6020e..f5396f804a704c5b5d5a6d1fbf938e868c8bec0a 100644
---- a/arch/parisc/boot/compressed/Makefile
-+++ b/arch/parisc/boot/compressed/Makefile
-@@ -12,6 +12,9 @@ targets += $(OBJECTS) sizes.h
- 
- KBUILD_CFLAGS := -D__KERNEL__ -O2 -DBOOTLOADER
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
-+# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
- KBUILD_CFLAGS += -fno-strict-aliasing
- KBUILD_CFLAGS += $(cflags-y) -fno-delete-null-pointer-checks -fno-builtin-printf
- KBUILD_CFLAGS += -fno-PIE -mno-space-regs -mdisable-fpregs -Os
-diff --git a/arch/s390/boot/Makefile b/arch/s390/boot/Makefile
-index e8e43ae80dd52a734a30bb7d16a66ae56ff1dd9b..63aa62bcbf05a495dafe05b7701554460623b2eb 100644
---- a/arch/s390/boot/Makefile
-+++ b/arch/s390/boot/Makefile
-@@ -21,6 +21,9 @@ KBUILD_AFLAGS := $(filter-out $(CC_FLAGS_MARCH),$(KBUILD_AFLAGS_DECOMPRESSOR))
- KBUILD_CFLAGS := $(filter-out $(CC_FLAGS_MARCH),$(KBUILD_CFLAGS_DECOMPRESSOR))
- KBUILD_AFLAGS += $(CC_FLAGS_MARCH_MINIMUM) -D__DISABLE_EXPORTS
- KBUILD_CFLAGS += $(CC_FLAGS_MARCH_MINIMUM) -D__DISABLE_EXPORTS
-+# decompressor.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_decompressor.o += -I$(srctree)/lib/lz4/freestanding
- KBUILD_CFLAGS += $(call cc-option, -Wno-default-const-init-unsafe)
- 
- CFLAGS_sclp_early_core.o += -I$(srctree)/drivers/s390/char
-diff --git a/arch/x86/boot/compressed/Makefile b/arch/x86/boot/compressed/Makefile
-index e73ef522496e13ca926e6184a6d2b2265b3d3380..92c0303c8e05c8a3d8e24f836032b1f4c77d75d6 100644
---- a/arch/x86/boot/compressed/Makefile
-+++ b/arch/x86/boot/compressed/Makefile
-@@ -30,6 +30,9 @@ KBUILD_CFLAGS += -fno-strict-aliasing -fPIE
- KBUILD_CFLAGS += -fno-jump-tables
- KBUILD_CFLAGS += -Wundef
- KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
-+# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
-+# sources; they include a few ISO C headers -nostdinc drops.
-+CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
- cflags-$(CONFIG_X86_32) := -march=i386
- cflags-$(CONFIG_X86_64) := -mcmodel=small -mno-red-zone
- KBUILD_CFLAGS += $(cflags-y)
+url:    https://github.com/intel-lab-lkp/linux/commits/pip-izony/usb-typec-ucsi-Use-the-Swap-to-DFP-UFP-bits-for-the-data-role-capability/20261210-030723
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git usb-testing
+patch link:    https://lore.kernel.org/r/20261210080721.219855-3-eeodqql09%40gmail.com
+patch subject: [PATCH] usb: typec: ucsi: Use the Swap to DFP/UFP bits for the data role capability
+config: x86_64-buildonly-randconfig-1003-20261210 (https://download.01.org/0day-ci/archive/20261211/20261211050429.LCFLVIm2-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211050429.LCFLVIm2-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211050429.LCFLVIm2-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/usb/typec/ucsi/ucsi.c:1874:15: error: use of undeclared identifier 'UCSI_CONCAP_SWAP_TO_UFP'
+    1874 |                 cap->data = UCSI_CONCAP(con, SWAP_TO_UFP) ?
+         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/typec/ucsi/ucsi.h:455:35: note: expanded from macro 'UCSI_CONCAP'
+     455 |         ucsi_bitfield_read((_con_)->cap, UCSI_CONCAP_##_field_, (_con_)->ucsi->version)
+         |                                          ^~~~~~~~~~~~~~~~~~~~~
+   <scratch space>:127:1: note: expanded from here
+     127 | UCSI_CONCAP_SWAP_TO_UFP
+         | ^~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/usb/typec/ucsi/ucsi.c:1877:15: error: use of undeclared identifier 'UCSI_CONCAP_SWAP_TO_DFP'
+    1877 |                 cap->data = UCSI_CONCAP(con, SWAP_TO_DFP) ?
+         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   drivers/usb/typec/ucsi/ucsi.h:455:35: note: expanded from macro 'UCSI_CONCAP'
+     455 |         ucsi_bitfield_read((_con_)->cap, UCSI_CONCAP_##_field_, (_con_)->ucsi->version)
+         |                                          ^~~~~~~~~~~~~~~~~~~~~
+   <scratch space>:149:1: note: expanded from here
+     149 | UCSI_CONCAP_SWAP_TO_DFP
+         | ^~~~~~~~~~~~~~~~~~~~~~~
+   2 errors generated.
+
+
+vim +/UCSI_CONCAP_SWAP_TO_UFP +1874 drivers/usb/typec/ucsi/ucsi.c
+
+  1829	
+  1830	static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+  1831	{
+  1832		struct typec_capability *cap = &con->typec_cap;
+  1833		enum typec_accessory *accessory = cap->accessory;
+  1834		enum usb_role u_role = USB_ROLE_NONE;
+  1835		u64 command;
+  1836		char *name;
+  1837		int ret;
+  1838	
+  1839		name = kasprintf(GFP_KERNEL, "%s-con%d", dev_name(ucsi->dev), con->num);
+  1840		if (!name)
+  1841			return -ENOMEM;
+  1842	
+  1843		con->wq = create_singlethread_workqueue(name);
+  1844		kfree(name);
+  1845		if (!con->wq)
+  1846			return -ENOMEM;
+  1847	
+  1848		INIT_WORK(&con->work, ucsi_handle_connector_change);
+  1849		init_completion(&con->complete);
+  1850		mutex_init(&con->lock);
+  1851		lockdep_set_class(&con->lock, &con->lock_key);
+  1852		INIT_LIST_HEAD(&con->partner_tasks);
+  1853		con->ucsi = ucsi;
+  1854	
+  1855		cap->fwnode = ucsi_find_fwnode(con);
+  1856		con->usb_role_sw = fwnode_usb_role_switch_get(cap->fwnode);
+  1857		if (IS_ERR(con->usb_role_sw))
+  1858			return dev_err_probe(ucsi->dev, PTR_ERR(con->usb_role_sw),
+  1859				"con%d: failed to get usb role switch\n", con->num);
+  1860	
+  1861		/* Delay other interactions with the con until registration is complete */
+  1862		mutex_lock(&con->lock);
+  1863	
+  1864		/* Get connector capability */
+  1865		command = UCSI_GET_CONNECTOR_CAPABILITY;
+  1866		command |= UCSI_CONNECTOR_NUMBER(con->num);
+  1867		ret = ucsi_send_command(ucsi, command, &con->cap, sizeof(con->cap));
+  1868		if (ret < 0)
+  1869			goto out_unlock;
+  1870	
+  1871		if (UCSI_CONCAP(con, OPMODE_DRP))
+  1872			cap->data = TYPEC_PORT_DRD;
+  1873		else if (UCSI_CONCAP(con, OPMODE_DFP))
+> 1874			cap->data = UCSI_CONCAP(con, SWAP_TO_UFP) ?
+  1875				    TYPEC_PORT_DRD : TYPEC_PORT_DFP;
+  1876		else if (UCSI_CONCAP(con, OPMODE_UFP))
+> 1877			cap->data = UCSI_CONCAP(con, SWAP_TO_DFP) ?
+  1878				    TYPEC_PORT_DRD : TYPEC_PORT_UFP;
+  1879	
+  1880		if (UCSI_CONCAP(con, PROVIDER) && UCSI_CONCAP(con, CONSUMER))
+  1881			cap->type = TYPEC_PORT_DRP;
+  1882		else if (UCSI_CONCAP(con, PROVIDER))
+  1883			cap->type = TYPEC_PORT_SRC;
+  1884		else if (UCSI_CONCAP(con, CONSUMER))
+  1885			cap->type = TYPEC_PORT_SNK;
+  1886	
+  1887		cap->revision = ucsi->cap.typec_version;
+  1888		cap->pd_revision = ucsi->cap.pd_version;
+  1889		cap->svdm_version = SVDM_VER_2_0;
+  1890		cap->prefer_role = TYPEC_NO_PREFERRED_ROLE;
+  1891	
+  1892		if (UCSI_CONCAP(con, OPMODE_AUDIO_ACCESSORY))
+  1893			*accessory++ = TYPEC_ACCESSORY_AUDIO;
+  1894		if (UCSI_CONCAP(con, OPMODE_DEBUG_ACCESSORY))
+  1895			*accessory = TYPEC_ACCESSORY_DEBUG;
+  1896	
+  1897		if (UCSI_CONCAP_USB2_SUPPORT(con))
+  1898			cap->usb_capability |= USB_CAPABILITY_USB2;
+  1899		if (UCSI_CONCAP_USB3_SUPPORT(con))
+  1900			cap->usb_capability |= USB_CAPABILITY_USB3;
+  1901		if (UCSI_CONCAP_USB4_SUPPORT(con))
+  1902			cap->usb_capability |= USB_CAPABILITY_USB4;
+  1903	
+  1904		cap->driver_data = con;
+  1905		cap->ops = &ucsi_ops;
+  1906		cap->no_mode_control = !(con->ucsi->cap.features & UCSI_CAP_ALT_MODE_OVERRIDE);
+  1907	
+  1908		if (ucsi->version >= UCSI_VERSION_2_0)
+  1909			con->typec_cap.orientation_aware = true;
+  1910	
+  1911		if (ucsi->ops->update_connector)
+  1912			ucsi->ops->update_connector(con);
+  1913	
+  1914		ret = ucsi_register_port_psy(con);
+  1915		if (ret)
+  1916			goto out;
+  1917	
+  1918		/* Register the connector */
+  1919		con->port = typec_register_port(ucsi->dev, cap);
+  1920		if (IS_ERR(con->port)) {
+  1921			ret = PTR_ERR(con->port);
+  1922			goto out;
+  1923		}
+  1924	
+  1925		if (!(ucsi->quirks & UCSI_DELAY_DEVICE_PDOS))
+  1926			ucsi_register_device_pdos(con);
+  1927	
+  1928		/* Alternate modes */
+  1929		ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_CON);
+  1930		if (ret) {
+  1931			dev_err(ucsi->dev, "con%d: failed to register alt modes\n",
+  1932				con->num);
+  1933			goto out;
+  1934		}
+  1935	
+  1936		/* Get the status */
+  1937		ret = ucsi_get_connector_status(con, false);
+  1938		if (ret) {
+  1939			dev_err(ucsi->dev, "con%d: failed to get status\n", con->num);
+  1940			goto out;
+  1941		}
+  1942	
+  1943		if (ucsi->ops->connector_status)
+  1944			ucsi->ops->connector_status(con);
+  1945	
+  1946		switch (UCSI_CONSTAT(con, PARTNER_TYPE)) {
+  1947		case UCSI_CONSTAT_PARTNER_TYPE_UFP:
+  1948		case UCSI_CONSTAT_PARTNER_TYPE_CABLE_AND_UFP:
+  1949			u_role = USB_ROLE_HOST;
+  1950			fallthrough;
+  1951		case UCSI_CONSTAT_PARTNER_TYPE_CABLE:
+  1952			typec_set_data_role(con->port, TYPEC_HOST);
+  1953			break;
+  1954		case UCSI_CONSTAT_PARTNER_TYPE_DFP:
+  1955			u_role = USB_ROLE_DEVICE;
+  1956			typec_set_data_role(con->port, TYPEC_DEVICE);
+  1957			break;
+  1958		default:
+  1959			break;
+  1960		}
+  1961	
+  1962		/* Check if there is already something connected */
+  1963		if (UCSI_CONSTAT(con, CONNECTED)) {
+  1964			typec_set_pwr_role(con->port, UCSI_CONSTAT(con, PWR_DIR));
+  1965			ucsi_register_partner(con);
+  1966			ucsi_pwr_opmode_change(con);
+  1967			ucsi_orientation(con);
+  1968			ucsi_port_psy_changed(con);
+  1969			if (con->ucsi->cap.features & UCSI_CAP_GET_PD_MESSAGE)
+  1970				ucsi_get_partner_identity(con);
+  1971			if (con->ucsi->cap.features & UCSI_CAP_CABLE_DETAILS)
+  1972				ucsi_check_cable(con);
+  1973		}
+  1974	
+  1975		/* Only notify USB controller if partner supports USB data */
+  1976		if (!(UCSI_CONSTAT(con, PARTNER_FLAG_USB)))
+  1977			u_role = USB_ROLE_NONE;
+  1978	
+  1979		ret = usb_role_switch_set_role(con->usb_role_sw, u_role);
+  1980		if (ret) {
+  1981			dev_err(ucsi->dev, "con:%d: failed to set usb role:%d\n",
+  1982				con->num, u_role);
+  1983			ret = 0;
+  1984		}
+  1985	
+  1986		if (con->partner && UCSI_CONSTAT(con, PWR_OPMODE) == UCSI_CONSTAT_PWR_OPMODE_PD) {
+  1987			ucsi_register_device_pdos(con);
+  1988			ucsi_get_src_pdos(con);
+  1989			ucsi_check_altmodes(con);
+  1990			ucsi_check_connector_capability(con);
+  1991		}
+  1992	
+  1993		trace_ucsi_register_port(con->num, con);
+  1994	
+  1995	out:
+  1996		fwnode_handle_put(cap->fwnode);
+  1997	out_unlock:
+  1998		mutex_unlock(&con->lock);
+  1999	
+  2000		if (ret && con->wq) {
+  2001			destroy_workqueue(con->wq);
+  2002			con->wq = NULL;
+  2003		}
+  2004	
+  2005		return ret;
+  2006	}
+  2007	
 
 -- 
-2.34.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
