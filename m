@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871612;
-	b=hMdm96rH5YowB3OXsu3vLgidn0cFZ7K/OXQfthwFNzOxdQlgNaRGZIgXoYM1CJLEr454
-	 lEtJQrZyAXSg7WF2YjNeYStYVMZZLZ7tXgGCcZ6r7FIwOi7JfvxpZl88n4DGSOOvYhpTF
-	 /IMpfvYg5Dci03230P9F5oMrBPhCLbf+PrPGYMIg3NV5MExdUXY9oaLdrNtmexmB7ELTv
-	 VgTM+5pdlYSdD9QjoTczdhPfpYtfEvpKuKWzy5qZ7uTtbKH/BvftJ8JQdeyVDhwPhK/yg
-	 J2pYpkUbQpQw0M9sfC6XZ+xB5A4iTmVVuqKfmlUM+YMVgsVmqXLOMQFpoAhMexJpD7w==
+	t=1796885786;
+	b=JBY237ey+qdPa0QA7sWPN+n3A7uUupyG9zZYdjwIlcjb/eE9cjkf0Rwviv+h/nvKZHOW
+	 umAWe4q24lVQtxLqHPlTDmOQAYQOz/EDAl01QWem7BHiHVFlHt+FsK22P7y2plxSdJH0D
+	 oHuo0Me6vlEl5n+o8PA/PWGGfvAn8lZ2tv3ubV5aSHtWr3lbOtA1NWNtSkYqnuvrGnYVp
+	 il360GlPia9iDbdXhuTy0sfvciYp97C1ILgMs06WqEffOgJYL58uQu9NKxdFX4vRGjPnk
+	 etF4tPoKYuwusNqgZRICxHaCkmF/KtwiLyWZ7N+rD/S5bKnvN7Yoq8/7eIMBHWCTcaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871612;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=b1OXG3C1LV+hx7LvIxuklZtAyDv/N+TpPc7+k5wdsrE=;
-	b=J4HWT7UrvB8dXI+2nJ0qhoJLxBKVzPF54b9SeDxHw3RNNhc+EiAD6KrMAQmcI0Ax0W8N
-	 KejT+ISYxuKIc6ESCTkPW1zjKStzFrvVIfjvzrZnQ8+e9/lQ4DBPJ8xrcbfBeYhR9Kb3T
-	 Q6FNmoUHA4t/w8WcfkC1wikW2BkYaVcBOm+0iXHnC+P5SIAHRwITUN+ZqwL8kOLCfAsSf
-	 mi55RDdj+Ib90O2xgipPLMU/ffN6rpNKdg9/Rxan7axAlyOnlcbSKP5c6Dufd18Y68DyG
-	 yTChqvQfs79Y5pijmSJ2zudWHp7yCl45YOXV/K2ZGt8QKw5TDj51/RatHHHfrNYTTOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885786;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=wwZXPZouCL6YpT+U/pYxMSHo+yKAKvHBryqGSY1B3xw=;
+	b=AHfW0QvZjzn9lF31DGVWnSxNOYeQ0dJ70Ijng7Eq8c5y0juoPSZE0YVtVS2RmQDxYYco
+	 /hT9U5JbMSMUOMeWCZaXCtfEKAa+AftVLqieyICQ74GwUX1ww2NaWlTrt1X9ABbNvT/RI
+	 retrRDI0AXYRD3Zlr4OESms3D1LCsZiXVKui9Zp13Ii2rWnNP0VCHPoAYwaPg8XUnnisy
+	 UMfK2wX0uouH+ZNpak7Z54nQa8E7XSJ3iwCQwpyKaySjiRUe66gmDzCTM+POabdCMa77W
+	 uMXGFOrJFNi0ZG6+xzPKQ8X3sHlEcq1CP4eDQzDgk1g3VGnObrgeiDGJBw0Tl+lptXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYMvWhG+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cViV9xiQ;
+	arc=none smtp.remote-ip=95.215.58.77
+Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12CF606A329;
-	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F212606A31D
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 06:56:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F212606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYMvWhG+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31831F00A17;
-	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871611;
-	bh=b1OXG3C1LV+hx7LvIxuklZtAyDv/N+TpPc7+k5wdsrE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NYMvWhG+LG6ITbv82bO35+knktH4T9khgIR5wVDVRPH/72RgzsBl+0RwWcEtAwgSB
-	 U+HhW/2i0armtYJS08je614eyBgtRh4DHv9Tvd/Nzs9DzwiTaF9058Akri/2ff8tvC
-	 Rva5OFqsbjN5+hAiETJ9YKmz1NQNl8FJtgV7E4shXc+w3gxrcjk4CZNQwUkvBC8tAO
-	 O65IBdJK9pO5Bz1Zo+73PB1LcFxJQDxicJJRDnNtqRMjTo5tbLRxvCmKbR8nWDhEz6
-	 7vqVZDdKDi+O4JzwRbB5u5xGZjL02F/cB+vv+64YoYI5wBpFoMPY9CfS7u1sNX7H18
-	 O6Ql/mH6RngNw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B58380AADC;
-	Thu, 10 Dec 2026 03:00:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cViV9xiQ
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=wwZXPZouCL6YpT+U/pYxMSHo+yKAKvHBryqGSY1B3xw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796885784; v=1; x=1797490584;
+ b=cViV9xiQkFywJKuY4VcTMBBTGNl2u7oID4KfOnMXnVGqRZEskWiEudZW2ZK6f3DAQZZwgLKr
+ 7LZ/mUY/jqTQpUa4M84joy039g0GPyfJCtijMhjl+tYf4Dq2qefRMzU2uKnidKYuJjTcaI1y20k
+ DIdB6OtY4V46T9Bq2AXrCLD8=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 98e6de961d8df2ef;
+	Thu, 10 Dec 2026 06:56:24 +0000
+X-Mizu-Trace-ID: 98e6de961d8df2ef
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso3993e87.1
+        for <llvm@lists.linux.dev>; Wed, 09 Dec 2026 22:56:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF945FTxxreUg4WLSwLgcncuy1MxhmnnyWjDWlgJpmf16qJ1nu8TiOnzewgEPmPTQp4lZ5/@lists.linux.dev
+X-Gm-Message-State: AB4q+uFGaHs3N6ez3dJB6Paz+aDHNZmVHXgriWxoukoqW4SpSBOXXYYN
+	kEa+oGHqw2nPeSjflFmE0l8/gU5a2/GFppedY9yFq8K2l8ZBIuVPBr4VLwGeUjLjt3JWBPQvCfj
+	AixLGX81t91Ejsgt2LVNFWvxrHLrSMcB10LutXKDx
+X-Received: by 2002:a05:6512:2313:b0:5c3:9bc3:cd29 with SMTP id
+ 2adb3069b0e04-5c472a4318bmr66613e87.6.1796885779236; Wed, 09 Dec 2026
+ 22:56:19 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -53,46 +66,38 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: pse-pd: pd692x0: Return
- FW_UPLOAD_ERR_RW_ERROR
- on I2C send failure
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179687161014.2786819.12844263831857885573.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 03:00:10 +0000
-References: <20261204211837.4039719-1-irogers@google.com>
-In-Reply-To: <20261204211837.4039719-1-irogers@google.com>
-To: Ian Rogers <irogers@google.com>
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- elkin@google.com
+References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+ <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com> <axmg3oYcGYkp9Z0w@arm.com>
+In-Reply-To: <axmg3oYcGYkp9Z0w@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Thu, 10 Dec 2026 06:55:42 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTx2FZWr8Swg4s5_pWaRPhtGBKu6e86TLjjP1YB9_76CGg@mail.gmail.com>
+X-Gm-Features: Aa3M54peRuMMUDEpws11YUSbQx4B9L_ZE3N9dCqk48U4qF3jzpauH2bDP9wGgsU
+Message-ID: <CA+EHjTx2FZWr8Swg4s5_pWaRPhtGBKu6e86TLjjP1YB9_76CGg@mail.gmail.com>
+Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
+ compat vDSO
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, linux-arm-kernel@lists.infradead.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hello:
+Hi Catalin,
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+On Wed, 09 Dec 2026 18:41:34 +0000, Catalin Marinas
+<catalin.marinas@arm.com> wrote:
+[...]
+> I think we should limit how much we include in the vdso, or at least the
+> compat one. Something like below (claude helped crafting it and
+> testing). Not a fan of the guard in asm/barrier.h but we could introduce
+> a generic vdso/barrier.h and include that instead of asm/barrier.h in
+> the vdso code. Anyway, the quick hack, without dedicated vdso/barrier.h:
 
-On Fri,  4 Dec 2026 13:18:37 -0800 you wrote:
-> pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
-> but return the raw negative errno from i2c_master_send() on two error
-> paths (sending "RST" and sending 'P'), unlike the other I2C error paths
-> in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
-> 
-> Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
-> receives a valid enum fw_upload_err and reports "read-write-error"
-> instead of logging an invalid error code and reporting "unknown-error".
-> 
-> [...]
+FWIW, I built your diff with clang 23.1.4 on top of mainline, which
+now has this patch, and again with this patch reverted. The compat
+vDSO builds both ways, and its disassembly is unchanged from mainline.
 
-Here is the summary with links:
-  - [net-next,v2] net: pse-pd: pd692x0: Return FW_UPLOAD_ERR_RW_ERROR on I2C send failure
-    https://git.kernel.org/netdev/net-next/c/96b92684c46c
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Cheers,
+/fuad
