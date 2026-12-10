@@ -1,88 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932219;
-	b=2/ki3xnmPc2G9r3xgbOBWDnquRQB0Wmfa7wJ1IqAA45L+jO4QH77w291GuX+HBH9FVht
-	 RYgmWJj+x/0kGk9qgpbnjBfeNIMMiNN4mbSzkE0tlwQDAVZYayrD3ucy6gt+r9MPfAzFC
-	 cSHANnmbQPtU9qld/a32TmZ2V6vN5rQuqqZc4FBjcpizbe+cv6TF616S9Zsl+AX4jq/LL
-	 /x96cT2KdulPrpQAy4ZFcuXqrJCi91F8QXkIJw1pi05/P4fFNNaGuxLpLcRoyMKgGoAGH
-	 vOIu9t+xhD1IXGdXr5CMma5yvqUdix/hmmM8a6zrWS+UAIq2SslVKhOWVEjxJkKK26Q==
+	t=1796933115;
+	b=kRxzIUTHwy4JHhBMsrNdx6n8hO81ub7Y31SZe35AC46CJ8ihJB5bTVqwRZzYiaPiIVID
+	 3xfk04sIHNKafAU2rg1zNAyUOxJ4/xvh81OD6sHfwulBOPMI9QZX4MJS6ysF6CQ9zAyhu
+	 HvF7xKSaWnkcM2KD8SFUAOO2auRPU1fu6+KdV28GkBIF1q34xU69NX5F0LyJO7gjeVwS3
+	 x8I+nORpQfGgJYJmPqDUl9yD3mj4BNgb1ylXboUizQvnyUYweQ/9MOdVOZB9HboAK2s2n
+	 eyYkmguAZPBYIRjEQtulaGGataeT/kAeOfzE/vOVV7nEACP1wzoy4OiscjZkYBq2LnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932219;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=;
-	b=IX8URZqzJg6Ts2BrF/GW2LQsQzaUs+Q+7rszwlzLuoRM0e5YBf7lBmrUpdAstqG/T2d3
-	 0nAMI798atkG/37S/hFgq0/nCCFIGQhImWzM1Dcs9mWNay5TW4DzlOD3nsbOwLzf+37Xw
-	 M71jg66Fn36BIurGv+jSOKNU4mgt34x+m6Wi1bWk+DxOVE2Tl2kAKJxApt/iWGINm6zWa
-	 W2yt9sYI3hdbnmRVLNxQBY7sxhxboXEI7xn97fqTStdsiZa9wLHjuAKhRJL8G9y126SHI
-	 jJu/Lr+i7BQKcpkwEUc7G3GuK5K1drkAIHpW2wZ84CkdURIaN0NCfDVpQ08+coskGsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=VuVlLIWJd0BJeMdoWSvQ6NftkBn+M/qCPPWF0jQO3pU=;
+	b=1RdDyZoXDL9faJRoOnI2bszu7LxBLvZUgO0qTD6uCbh2zoooBYFv8yYG39Dkr5YRpDfo
+	 eZJLzuRX5sato5Sa28pWRZJ8Ml1CsdcbLnSnDCDL5eSZ7EBk2xI/jUyujrezsK4YACMyw
+	 nHUtbvv5jhBwceP3OhlFCRgBhjZMZhCmt1KkxrzZ/N2M03sZDG0XvosuFVPm/oc3vfbhO
+	 WiTX/7xWA/G2qvttmmCvJqR18zGr8GMwh/FfwqrvKKLWNimKS5y4OEklGqKwaVrG+BVDZ
+	 DIC2Lj4TTEMmN/Fc3c1vy33HmWk9ombLS+Wu76aC6aZKDLOy+vP0F/XqNGq/LKqb8Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8pbDPSH;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=T8WgOveA;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6804606A31D;
-	Thu, 10 Dec 2026 19:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6804606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963A2606A33C
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 20:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963A2606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8pbDPSH
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=T8WgOveA
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ccca948203aso126971a12.3
+        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 12:05:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796932218; x=1828468218;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=;
-  b=Q8pbDPSHXMRqFf7zRQCb3+2uXFt1bgUjz8VS4mnT6JDtiSAmDxF4eJeA
-   bHmlTe+L8i/VnT1hKhlFGFxE70yMpE3PTojjcp1mBzcyn2QScTTmEvvrp
-   KC4DHxmFr0lgNP/KVWZ1V4IRK7skFHb5FDIXJKdZ5CsMTkwrVal730pXR
-   SnXQCVBKoBJOaeQ0Mf444Sbo7MRVKatPQcVC5yDYTDY5DoWl03RuXL0HL
-   4HZpevKnmjbbfasRPkvhUz15wLeSem+41yYXtl6NStCi8kJ8X8d9o/sqv
-   0PTwV53+N5pZN3SnmJTFfVsKI713JUNoNgLgGvR2FZPfxW8ZQTh5eW+hi
-   A==;
-X-CSE-ConnectionGUID: aeck+TFdRM6b4lVESiuFJA==
-X-CSE-MsgGUID: 2TSR1L+7RjOCvIgxE1hFpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6064752"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6064752"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:50:17 -0800
-X-CSE-ConnectionGUID: h7zuqFwlSz+sXLkmm5TGmA==
-X-CSE-MsgGUID: XUL3AHs1QmOQ5SZkQZ73ew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15797298"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 10 Dec 2026 11:50:13 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbk9a-0000000074t-0iZH;
-	Thu, 10 Dec 2026 19:50:10 +0000
-Date: Fri, 11 Dec 2026 03:49:35 +0800
-From: kernel test robot <lkp@intel.com>
-To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
- register access after bus hang
-Message-ID: <20261211034003.OiurIU4k-lkp@intel.com>
-References: <20261210001619.110708-5-rosenp@gmail.com>
+        d=baylibre.com; s=google; t=1796933114; x=1797537914; darn=lists.linux.dev;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VuVlLIWJd0BJeMdoWSvQ6NftkBn+M/qCPPWF0jQO3pU=;
+        b=T8WgOveAgCxHk1LDd/k/jVwXqIe2C6mlWQGKNxbm3UAr3wPVy0CHNqszNgO72PJbBn
+         iQDDRG2izN9DxUqobd+cEmpTENlVaREwGRfnr4XjcqBJEZd80f9pNX/g6LSpXyHJK1zc
+         +rl/8EbGPhTnJSHsOPFZ8aj0Gxt7f6dHyFALI7HcnBQd4Vv5cbSsGSW7aK8bajYDxyPF
+         9hwDg/b6LNspS61nrxKc+mPLAJBtVrGGItrVET7b+fBqZDzHGKWb6Go58bz/gAxL9YjH
+         bMx51Ury/Jt4bYE9FZODaeflT8wrqhy1R19LVPKOZw7Xu0eci0Litd5jKQxWLZtBzyMD
+         LmgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796933114; x=1797537914;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VuVlLIWJd0BJeMdoWSvQ6NftkBn+M/qCPPWF0jQO3pU=;
+        b=JQYvtw5iECrs17hMzZ7gnI5o5LTfyBhOhopIBtxwh1ULqpPwgrHw9KEXhZESKUKHTp
+         oEWoEy7A1UENLMB0owRPaKz5Mx8EUH3IjzndtFj0kb0Sdmax5Ro0GocnL6ppn8oGkmQj
+         Lpq0qbE7ercbsfk5pzxvKMZ2BdMAbMtKRosQxEtz6FYNF/X2sw5GQtQPCfgGKx58Zq0N
+         08x5m037hIbDBOKK4g4VsducLue2SW7ZHNXlnENyqt/1c/ipV8rH6w35o3HZQk1zD6hK
+         ykSrKtGP7LYUyol5ID1Ip+19YfPtHLpm2/gvAbOdJ87Z6oy8J8yl3lheNtFu1Pkok5gc
+         tVbA==
+X-Forwarded-Encrypted: i=1; AL+hErHTqj4Lkrr7M+wtV45M6Nq3Dl9eZKkaYFr8IRouAGRTdnVkCLG1H+WoqwyTV2Xx4c4cro9o@lists.linux.dev
+X-Gm-Message-State: AB4q+uH29KfP7Xg/DPyRWJFd9UUr3Glsm+BLizV++Ggh+J5D7r9yScmM
+	+l/ZPq82AfWBQi2295QyBk8z26PZ4X4huzb/hN2I2ao9Af0uaeTu4hwhVsYGpRJ0NJs=
+X-Gm-Gg: AZFdTZe+7oJzw777Jey4YS3M/z8V1Qxzg02YDIYHOLF07DuT6yF5NsRRLEO8OW1edca
+	pa7qWd3NqXfWTIKjNswr8Oo8F6yQEJoJQAiwLwZbdMPb3lEN3SgJunvhmKroW6gqIzITbjHliyA
+	G7r+WpjMjKDbpgLiCOyZ8AUK+ybGc56FSkcAOWsgRlohvLwc5CrvOyjGpDiGroN7QpKaHhGvaf1
+	m4yJnKiIgOYKxqj6EHgsKmgtWN+eKt6wIzXHNV+CI1xpNicAb9Hzhzji0ryAHkFBuTWdo3hH5ae
+	wq7zxZejALmjEWUFFn+bmyOr6OWfi25gGpfou9NQVYzazCS6pSOJ4MqHxxwdGFOZ9SCCoOwoxAG
+	Pz3IoAz07WcPpQH2hx1UXH7Jxy8sGYkqw13xFH+xXSUMe/z1bx1XqyHLGIF2GXYZ320/Yv5PDAH
+	PdQVREc/qcqOI5TGduglSs/XC7D4f616sjHwKYMxAMVjXds1bYclxZXbeWLSfdVcsziR3KMfSwg
+	wpWx5a7GMchRXZ3iIh7ORcsWUbuhNSYIj5P20DOgO6icXOU/A5YdPJ7pbynsyf8DmQpkZnIxFQm
+	VhnnGezCWdhEtE+YILxFRHwb8A==
+X-Received: by 2002:a17:90b:3147:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b8ba855b90mr118640a91.47.1796933113869;
+        Thu, 10 Dec 2026 12:05:13 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b8bc41bbcbsm45245a91.4.2026.12.10.12.05.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:05:13 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Yao Zi <me@ziyao.cc>
+Cc: Han Gao <rabenda.cn@gmail.com>,
+	Han Gao <gaohan@iscas.ac.cn>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	kexec@lists.infradead.org
+Subject: Re: [PATCH 0/5] riscv: kexec: fix kexec_file with CMA-backed segments
+In-Reply-To: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
+References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
+Date: Thu, 10 Dec 2026 12:05:12 -0800
+Message-ID: <7ho6asnbpj.fsf@baylibre.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -92,75 +113,49 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
+Content-Type: text/plain
 
-Hi Rosen,
+On Fri, 23 Oct 2026 15:33:13 +0800, Han Gao <gaohan@iscas.ac.cn> wrote:
+> I ran into these while doing kexec_file reboots in a loop on a Zhihe
+> A210 board. Things mostly worked, but every few rounds the next kernel
+> would hang or purgatory would spin, depending on where the segments and
+> the DTB happened to land. Most of it goes back to segments now being
+> allocated from CMA, which exposed a few assumptions that no longer hold.
 
-kernel test robot noticed the following build errors:
+FWIW, on my boards (no CMA reserved at all) it's not intermittent: with
+riscv for-next (v7.4-rc4-15-gb06114f8e746) built with LLVM 22, every
+kexec_file reboot hangs right after "Bye...", with nothing from the
+second kernel even with earlycon, while 'kexec -c' (kexec_load) works.
 
-[auto build test ERROR on wireless/main]
-[also build test ERROR on linus/master v7.4-rc6]
-[cannot apply to wireless-next/main next-20261210]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+> Patch 1 lets the RISC-V relocation code turn the MMU off even when the
+> entry list has no indirection page, which is the normal case with CMA.
+> Patch 2 fixes the purgatory relocations, which assumed a PC-relative low
+> part always sits right after its high part.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
-patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
-patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/reproduce)
+Patch 2 is the one that fixes it here: on the K3, patch 2 alone is
+enough (patch 1 alone is not).  It's clang-specific: the same for-next
+built with GCC 14 kexecs fine without the series.  Since kexec_file is
+completely broken with clang without it, maybe patch 2 deserves a
+Fixes: tag and Cc: stable?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211034003.OiurIU4k-lkp@intel.com/
+> With all five applied, the board survives repeated kexec_file reboots,
+> including the layouts where every segment comes from CMA.
 
-All errors (new ones prefixed by >>):
+With patches 1-4 on top of for-next (patch 5 is already in next), built
+with LLVM 22 (defconfig + CONFIG_KEXEC_FILE=y + CONFIG_KEXEC=y), 'kexec
+-s -l' + 'kexec -e' from a buildroot initramfs into the same kernel
+works on:
 
->> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:2: error: use of undeclared identifier 'mdev'; did you mean 'dev'?
-     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-         |         ^~~~
-         |         dev
-   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:115:22: note: 'dev' declared here
-     115 |         struct mt76x02_dev *dev = usb_get_intfdata(intf);
-         |                             ^
->> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:8: error: no member named 'usb' in 'struct mt76x02_dev'
-     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-         |         ~~~~  ^
-   2 errors generated.
+  - SpacemiT K3 Pico-ITX
+  - SpacemiT MusePi Pro
+  - StarFive VisionFive 2 v1.2A
 
+A SiFive HiFive Unleashed A00 still hangs the same way with the series
+when built with clang, but works with GCC, and also works with the
+clang-built kernel when its purgatory.ro is swapped for the GCC-built
+one.  So there's something else in the clang-built purgatory that the
+FU540 doesn't like; still looking into that one.
 
-vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+For patches 1-4:
 
-   112	
-   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
-   114	{
-   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
-   116		int err;
-   117	
-   118		err = mt76u_resume_rx(&dev->mt76);
-   119		if (err < 0)
-   120			goto err;
-   121	
-   122		err = mt76x2u_init_hardware(dev);
-   123		if (err < 0)
-   124			goto err;
-   125	
- > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
-   127	
-   128		return 0;
-   129	
-   130	err:
-   131		mt76x2u_cleanup(dev);
-   132		return err;
-   133	}
-   134	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Tested-by: Kevin Hilman <khilman@baylibre.com>
