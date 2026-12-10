@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935015;
-	b=Ua39tMnGA/pQ4rlIzqpDJyYdUQiuxDa0/E4OIyIb75DsSL24I29+6uoOf92zsGkm56Mw
-	 /XD550a41ppTOCnwRISCLQ2+/reO5kXX5bExbues90G6vE4bCAvQkpoCtFqWdkUMDeyML
-	 LtWjQapnjevM8IJfTJtqCwMIm0TAbzEsnhcCgwzHtN1GW4SaU9qY3nbHkU4Q/aVCl1lqq
-	 K5JqaKnOUCNZNY7JDT+YxWxNZUnnW4NIxXv3lY+6/JGYkltsbbW8W2fsUGgqLf68SvZdy
-	 ke49FQXJ0dzfgZztSgB0Agbl3GitBLI4wB1Q0fZL1XTtpI8RxF4wS0ciAhVrbmgk1Vw==
+	t=1796936689;
+	b=0FPrT7ScikaVOiaT9o5adJSU9OJco6yJVPTegPAOkMPdE0a+YQev9iDNfNpEXWAFrVRB
+	 D6JO2lymeTVO3Z6HmvAam7aiZbQ/X4HONEDWZhRBJdGxcm3vPgGtx/XdcFOp9oc/CYmDA
+	 McSCBp+FnVXMUVglqvMcTHavEVw2IGETSy38oZKeUc1y+SZATDv6PsBGeEpZxfpyYzajy
+	 oarq8IRr0/B5YAW86pU/s9ph7IZb2hIshK+28OGnT87Kr0DAiNtIpMU1bS8n+Nj0jmfcJ
+	 TykUIq5A0a8kQwa7YdTEKzhgMeAITZcqYmfn5GGlIcNP+cBljw6Eyq+wsB+oi65NJVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935015;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-	b=axNYbZrVV1cU5aIrKOu+xxaKzVKMeOcuFAU4Rdsi0r3PNrFUhRDWws8nTyBUrmsilhCB
-	 u8/z5lG3Qu7UuqSylOWFVf7SYIoZSrECi/ZR8gXQX8oz+8tEGK/RqW9rV3eULYGdmtrgh
-	 hQMhL5kJQIYPXT7iKYIt10VGtpGUr1bAMPrY6kGta86ErAlBE8GYsuii6F1Yl62FZz5zq
-	 f4WWXJ2VeIR4y2b5FOVr/ZrTFROFGlovgjnjFZA5ssgENWcuHmXIxRf0c1PVNp/RrhYO7
-	 HYHXwF5KhxKilHRpHqwYLmy/79XGqPrCYtwO4eC56gqE+n4vOBrX6p5KFWhbA2PEdGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936689;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+	b=ruxeQ1CjzgrtDUx/uu5q88RGeCb1Xb6fWVtMq/R5dLkZjdGeptjmH7f8L1hZhgENwEbJ
+	 h+3IxQHUrTBIWZLe47U4z88L+eQ/wvWkzRM2/iAJOCVEP0KnGcW7G6mCGd82WhX+NFXGV
+	 TBCxF7NjWFgt64VipcLmowGUcUDDB7gPzrhhjVxd9Jp3+IuH4667rz5iO7o8DTX0FY5YQ
+	 ITskzFqi6v27HhtKCtRbM/xKEg9dHYhTG9IBHYtsg5e1sDicpWmUBH50Ou9c1vhiuT4ri
+	 6k++ZV+685jYiK6rFYgRr/vTUJRtAFoVwQ1/iTV6VFj5uJET8boBFbUVvpbSJYbhE5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="X/j+I2+o";
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qjNa30dy;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9FC606A325
-	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 20:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC9FC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEB3606A685
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 21:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEB3606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=X/j+I2+o
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce150734d53so165244a12.0
-        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 12:36:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796935014; x=1797539814; darn=lists.linux.dev;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-        b=X/j+I2+obcnLdyGBl0hzqFdYEcdvWnMw90VUJYfIVgZ/fDYnvu+dl6yyd0u8KGWuHR
-         obmP6XvGxNVprJqsLLkDeGGbauwE7JbFyeJwC25rGA9b10BKqO3m1tZXRw8cagsgvMvv
-         PIc0aqF+mB66fabHW9EFs9YItfIru41ys/8l9JDZZFNw9xPDYqPQs76bNMyWl3L/8hL1
-         UjepWdYR9BTnGGSpzbm0NsETySJOr8zuwLegCafECbEu9LRQMnKjYQfTzrtw60ttS5Lo
-         eWRPXMbJ0P6RC/aESl9Xp+bMUTzrMCocK8sMrCW46wJGB2k4K/wUUx91NlZLxEJj+VzZ
-         sHEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796935014; x=1797539814;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0D9LJks15/rVpCHs7kka1UqcABXXuDzxrmvkfFskTB0=;
-        b=Yx0CUIQm5xGtWyHSZjtsZWgfgWX1gTuwp/bLp6rIWghTObPM++6VFvdbriRXcZ08Me
-         dN+f7a3sCPtO9K3Y/hDcGPmfxP6L/LnNS21//SrfGQXGcQsXZiVJAmnSXYWYwPP9ilBy
-         +uFNIV1DHNUq8GRj/5VgHIq10scL/QW1fefvIR4dc48uZ/ZfJQ9nKc/7vOUBQ/mlIY+c
-         y9wDQyN+6wmdCJPfitzp4AOXpfOJf6oCOo7fWw24qqmnAH+i+lZuY8S6uF9UpyaoExW5
-         K2nhEtJV5qYfW6VLLCdHpiSLKmWIbW0I3OVA9E75uSKMik8plwdOYPOdSwlfWdJImAVk
-         12nQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2Q4eIOX9jAb7WfRDonqsL5vPUNZhhKjoIZAYmhHUOwpXLlZvzU6yZ55SnbcwE8CjJM81D@lists.linux.dev
-X-Gm-Message-State: APuU4Z9paScKneuhTpR9VE5pkGVv7jVWP/YTYdr5169sU7cT684RJspG
-	wl6wAJLwS9qDPlfr/jBUYod0UPZ1PWsnMe1XOE82hM+N0/1dsuQDb9HZhmZtlUW3B6Y=
-X-Gm-Gg: AZFdTZdZs+/qX6pwMdFJ+XgWuQDpZGeYKbHiAcm8SCkKpHrjX0oKD8WP81ygDUbEmQ/
-	MASXSRuwV7ZJEOHT0sxvRQPQWHjfswm7nTlqK/5i8WVFdJGFFUsZv92+XARv0ocrQzhKbVYhRP0
-	9NKFtHsrWaqL1wtcQS5fxRcW/vNJCpPT48h2kOgwUfvD0QsPzOxSD6TBIdNivjkay+VFSW24vcf
-	uxgYGDhOk3u8DlP7apQA9s7bvQyplbBP+2vkV+mCC/yUZlX43LuZJC0zzS4tT7cgebDOFCCVrm7
-	yTGS0mvrlEK9lhIqK1h6jQp95Aa3kA7kR8p5jZnuLUIjgQwriDhhobr2McQue2xJ9gpTfpGsiZW
-	u/QkRdL5GdQkfTUfPAjzy2q9IwQiP+sbJO60uV7RBk5McT2Hy6v9HqvY9sik/5SwHBI8EYYzm6J
-	EzrxSUqqdtgSqWOmKw4aYxZwbQxMsPA1jH+oH0HxYfb5Cr/DNmDPtmLPkAfdnfP/DgvN47juFoF
-	b2YIMY9hDVoasE5GVpEH9w2EaeM67L3NJZW3xnlu0irhtAEJol3R2e+wLxesm1/Jz6a5qncaA3S
-	BrPUtEt+IGDKbZ5uHAUJeIMA0A==
-X-Received: by 2002:a05:6a20:c903:b0:400:3d5a:46c3 with SMTP id adf61e73a8af0-41f336cdbe8mr375392637.70.1796935014126;
-        Thu, 10 Dec 2026 12:36:54 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce195be3b29sm98336a12.3.2026.12.10.12.36.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:36:53 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Yao Zi <me@ziyao.cc>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH 0/5] riscv: kexec: fix kexec_file with CMA-backed segments
-In-Reply-To: <7ho6asnbpj.fsf@baylibre.com>
-References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
-	<7ho6asnbpj.fsf@baylibre.com>
-X-Rvlab-Draft: True
-Date: Thu, 10 Dec 2026 12:36:53 -0800
-Message-ID: <7hik10na8q.fsf@baylibre.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qjNa30dy
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210437euoutp018496978e9f3dcd2d869494004489a527~wAGNGTZar0418804188euoutp01K;
+	Thu, 10 Dec 2026 21:04:37 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210437euoutp018496978e9f3dcd2d869494004489a527~wAGNGTZar0418804188euoutp01K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796936677;
+	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=qjNa30dy8OQUnt9Y2nB/cJt9FQshUhoqifE8n+XLS26oo9cav3+/eMgYjphOvcaMi
+	 ohqNUIDvljHdyFdv62JsdJYmc1NnXdY4rGxuJeNdOmJLlu2EjczuNvNaSrX3IpZumi
+	 gwJkYqM/ADYV4QCSIkkwA04e8nbSZxiwE4NWbuEc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943~wAGMBUU2O3131531315eucas1p1v;
+	Thu, 10 Dec 2026 21:04:36 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210434eusmtip2f2d91440a3a8591cc8da63b6ac670bcb~wAGKIa-Wf2245122451eusmtip2i;
+	Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Thu, 10 Dec 2026 22:04:25 +0100
+Subject: [PATCH v4 01/18] lib/decompress_unlz4: use LZ4_decompress_safe()
+ before boot
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -115,32 +66,114 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-lz4-vendor-upstream-v4-1-3e06db958eee@samsung.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
+	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
+	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
+	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
+	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
+	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>,  Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>,  Eric Biggers
+	<ebiggers@kernel.org>,  Herbert Xu <herbert@gondor.apana.org.au>,  David
+	Laight <david.laight.linux@gmail.com>,  Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,  Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1908;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=S2UWHcSgaAX71pb2+4hjD0+sLmUM/o2lpjf0h09YJPM=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+XCt2+ZgNzudwWM/lPj97e/x4xdy+f14z1RaUr+
+	yUnVryt7ihlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQAT8Q5mZHgsfvV5W/SO7cs/
+	dAvds/jlfoLD5Mh34d0t3Db35rjVuxkwMiy9I2Gorsz4VCfz1NIth3gyOvc95pt2y2nN2SCHhR+
+	7pfkA
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943
+References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+	<CGME20261210210436eucas1p1ef810af3d2b253d4d7e87220b9dd6943@eucas1p1.samsung.com>
 
-Kevin Hilman <khilman@baylibre.com> writes:
+The pre-boot decompressor is the only in-tree user of
+LZ4_decompress_fast(), which upstream has deprecated since v1.9. It
+never checks the input against the chunk length in the header.
 
-[...]
+Decode with LZ4_decompress_safe() instead, bounded by the chunk length
+and by the output expected of the chunk. Count every chunk against the
+size the image ends with: fail a chunk that decodes to any other size
+or comes after that size is reached, and an image that ends before it.
 
-> A SiFive HiFive Unleashed A00 still hangs the same way with the series
-> when built with clang, but works with GCC, and also works with the
-> clang-built kernel when its purgatory.ro is swapped for the GCC-built
-> one.  So there's something else in the clang-built purgatory that the
-> FU540 doesn't like; still looking into that one.
+x86 decompresses in place; the margin arch/x86/boot/header.S reserves,
+(output >> 8) + 128K, is well above the safe decoder's overshoot.
 
-Correction: it's not a hang.  The clang-built purgatory on the HiFive
-Unleashed is just very slow: verifying the sha256 of the ~42 MB of
-segments takes about 3.5 minutes, vs. under 15 seconds with a
-GCC-built purgatory
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+---
+ lib/decompress_unlz4.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-It looked like a hang because my boot test was only waiting 60 sec.
-With a longer timeout, kexec_file works there too with patches 1-4, so
-add the SiFive HiFive Unleashed A00 to the list of boards tested.
+diff --git a/lib/decompress_unlz4.c b/lib/decompress_unlz4.c
+index 86e9aaec04f6d3b7c49e5ad113a172779884149a..fa8d0615dd290b1a93ceb1f4325f38400e5c9adc 100644
+--- a/lib/decompress_unlz4.c
++++ b/lib/decompress_unlz4.c
+@@ -155,14 +155,16 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+ 			}
+ 		}
+ #ifdef PREBOOT
+-		if (out_len >= uncomp_chunksize) {
++		if (out_len >= uncomp_chunksize)
+ 			dest_len = uncomp_chunksize;
+-			out_len -= dest_len;
+-		} else
++		else
+ 			dest_len = out_len;
++		out_len -= dest_len;
+ 
+-		ret = LZ4_decompress_fast(inp, outp, dest_len);
+-		chunksize = ret;
++		ret = LZ4_decompress_safe(inp, outp, chunksize, dest_len);
++		/* A chunk once the image's stated size is reached is corrupt. */
++		if (!dest_len || ret != (int)dest_len)
++			ret = -1;
+ #else
+ 		dest_len = uncomp_chunksize;
+ 
+@@ -197,6 +199,12 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+ 
+ exit_3:
+ 	ret = 0;
++#ifdef PREBOOT
++	if (out_len) {
++		error("data shorter than its stated size");
++		ret = -1;
++	}
++#endif
+ exit_2:
+ 	if (!input)
+ 		large_free(inp_start);
 
-The slowness is unrelated to this series.
-
-Why the clang-built sha256 is so slow on the FU540 needs further
-investigation.
-
-Kevin
-
+-- 
+2.34.1
 
