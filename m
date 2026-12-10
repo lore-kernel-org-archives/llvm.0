@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936702;
-	b=dI6qCk74jVccwl4XvaFAfAOf9/nWaKW8iu+xAQwC/uBTgQRJA6dV0+teL8FIu3EKXnyP
-	 sZTi1d1OSbJVymTs1wcpQBhCNZTYtKcEL+w4zIUl89QPZ6R471vUL69uEgj1COnNa7JE7
-	 WaRduRzVQyctPzI0c1ySM5TwB+o31XoBzYgRL4jAWTw3YvvgzO0Qi0NtLBY+wyiNIyWN5
-	 ZygVOx97YK6akg/FFaz+0BUZ7m/xiy5thqqerW6L7SPEgmyKT+NU6KSl0c62epm/k2Xck
-	 kxoA+VevXCCrAd/C6pgPRY3AuzK3J8EVUfgDK1Iig581OwFFffkgaP0JtXFGRu89UFQ==
+	t=1796936699;
+	b=b3cwr+6+HR7HZiSMqmDu4eFzTZtEIX9X0dZ4Vsf2eh7ckW/FRI61EqCBX1iqIAPRXwht
+	 IL2UI36SKUKFQEqjne5X/UxLtYWSrf2U3Vd+QRLUamNDGyfSN4I24qAGLh/m3GTpdmKQ0
+	 zYUdoEPX+1YyQFl/RAblSLMw774xZAVeP1HxG2GQQon72BcSkneKi8JllhL80dq7ODXa9
+	 uAkJ6KCZ2+7JG0myAVNnP/HbP/OOfczfKCFP2hy9Wmh+HYcULCeYXRs83CO2ycWuHCQKs
+	 8b8atW2/NN49A8F1tlWulGp8VBvvOykOQWorkLryX9WabgwFes7zN3M4Dg1FF9uN/FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936699;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=z0cVJLi+tB4ljwH/h+L54K4g8pkYidMtJPqzDIuUywY=;
-	b=3SCBs3GaSLwurG2kr1ij54NAjtJzDFgPAI5ealCHArJNMbx2rsjJiAJ8GBZ0RMJyrFyk
-	 bGU5DZc/Sww54S6urMv6fsdTmR1LytgZT6BeCcKvponrncFS1O3DlgF79beijJGEH8baV
-	 2AFt3qKhH2l5fq3qnUEPSIBAeULPUdbhO3uU67dNV4aGYBkkubSj7wHqFmFSeaPYk1NT5
-	 y0xw7v86bs7is3qagZDhToi7/zb9wOWAb/waBY/O5RZqCIB5N99TAXkaxCitPAjhVX5xU
-	 Pb7MAQAkOlCo6Wyf3f8UAsnsjbyr3Wx99WslPHVu4kjgRYTQLOw1Vc734DlJHXtzbgw==
+	bh=OvbwtH45qc1XVjHOaq4EjlWXAoabrtBWG7rNfRyGSiA=;
+	b=rFE0PHlizqw3WpQJDMeBRjyVN2cazN0PUqPeUdd4c/rHvQjylr440oexsdbmXnbb7zC1
+	 kMKC/zERX7tjzlIHyWC3p+Md1SbtqKYWrXAtV7QzdCS0lfZOmovSeaKj0XG0pqytToF6v
+	 iV7Cx2gUC3wcdVb1RGwLDLfYSIwuGU4E4N6KuSeINhVGNhhFo6wNOXsrTkOzZx1CZ1LJo
+	 xVt1+hKK+qrXV/iAkyvsbDso1oFhPSBxI95O8uJ6mdyVZYYIVyFJQGQnVnoWOasqRtj6F
+	 shUiUExbIgW2o3FQnJVKcAcienO8qFkD9iGbzafOgPQG75m0ubbIfYws9OEigIZOtPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=G1l473lW;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ORkDRQie;
 	arc=none smtp.remote-ip=210.118.77.11
 Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF3760A6F41
-	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 21:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF3760A6F41
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D74660A383A
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 21:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D74660A383A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=G1l473lW
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210458euoutp014ee2291c8c8af728aed770b702a75330~wAGgMtJtd2393123931euoutp01-;
-	Thu, 10 Dec 2026 21:04:58 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210458euoutp014ee2291c8c8af728aed770b702a75330~wAGgMtJtd2393123931euoutp01-
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ORkDRQie
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210453euoutp012bee9014dcdeda7ec8779e6eac8d9fed~wAGcNc-pv0172801728euoutp01Y;
+	Thu, 10 Dec 2026 21:04:53 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210453euoutp012bee9014dcdeda7ec8779e6eac8d9fed~wAGcNc-pv0172801728euoutp01Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936698;
-	bh=z0cVJLi+tB4ljwH/h+L54K4g8pkYidMtJPqzDIuUywY=;
+	s=mail20170921; t=1796936693;
+	bh=OvbwtH45qc1XVjHOaq4EjlWXAoabrtBWG7rNfRyGSiA=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=G1l473lW3kFrL8FXjI3Yp4yydJoB4J2NVwBV0O9VHcSWNDsGKOHqOXuZimlEfGzjP
-	 5bj3nBxGegu+g+cYNCTvBrw9or8ahjEuDRjbQcaRMp7ZRmsDg437oBuGvLYmVAHhn1
-	 mjwtYjiNd5lWYGcqn+yU3r3TrpjGU3hnyvyJ95Qc=
+	b=ORkDRQieGHRnPV6g5SWGN5lIypEIzW56ZmWls+fYKDntcpuWGGrf/5OOqoLhmVzws
+	 20jxn2IZpZ2Obn6g2zrsGyKpPJ2gTljUgaLQ7TvH5r+aOYRRRYPSR77TwpDoCAoUbx
+	 DjDL54g+BkasEPmfMIUGguR3jkPTp6om83lTCWik=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210457eucas1p2578a36b838587a86181a901050e80721~wAGf21mAf1771217712eucas1p2W;
-	Thu, 10 Dec 2026 21:04:57 +0000 (GMT)
+	20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d~wAGb8gu-b1766817668eucas1p2V;
+	Thu, 10 Dec 2026 21:04:53 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210455eusmtip2c7a9ae2e1be23c06eba555c30a8acb10~wAGd8fCeD2762327623eusmtip2W;
-	Thu, 10 Dec 2026 21:04:55 +0000 (GMT)
+	20261210210451eusmtip28c93b64e9386c3b603033709474972ba~wAGaEg9a-2762327623eusmtip2V;
+	Thu, 10 Dec 2026 21:04:51 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:35 +0100
-Subject: [PATCH v4 11/18] lib/lz4: add the build environment for the
- vendored sources
+Date: Thu, 10 Dec 2026 22:04:33 +0100
+Subject: [PATCH v4 09/18] lib/lz4: take upstream's lz4hc pattern analysis
+ rework
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -67,7 +67,7 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-11-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-9-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -99,364 +99,232 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13827;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11910;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=QSb49+rsDiwdfvj29C1qOhxbv8dXXHshrMyXV+ZU8/k=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+f/nv2ZkedbWz1eQXzBN+V7Cyd+36jHfvdMAEWU
-	SW9KOF/HaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAiZYkM/2smX/WaeUlQVo1D
-	hveX/KlfbwyaYx40uHCv2BphvPbkIUaGv3JPZ/eU/L3Swt/tJfQtfMuJmI7bPlcmPZN1vr5ay0x
-	pJisA
+	bh=e3rHxThLCJGxcqwnV/9hn/c7/fd27Hrgq+03nh4UCU0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC99X/vD739G/i1I8p4nFGIfWTvJnMjCcIVayPfRFY
+	V7wzsPuHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAi2r8YGaZcXmqRNlXnRS5/
+	gszbo9tq4/4Ful3asUzBvmiagOTEl8GMDM0CX4xaNafrHGd+2evPp6RoZ385sCDRl/PfqoNHq1d
+	85AYA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210457eucas1p2578a36b838587a86181a901050e80721
+X-CMS-MailID: 20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210457eucas1p2578a36b838587a86181a901050e80721
+X-RootMTR: 20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210457eucas1p2578a36b838587a86181a901050e80721
+X-CMS-RootMailID: 20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210457eucas1p2578a36b838587a86181a901050e80721@eucas1p2.samsung.com>
+	<CGME20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d@eucas1p2.samsung.com>
 
-lz4_deps.h makes the vendored upstream sources build in the kernel. It
-gives every upstream entry point internal linkage, so an object carries
-only the codec it forwards, selects heap mode with failing allocators so
-LZ4HC's ~64K optimal-parser buffer stays off the stack, and renames the
-entry points the kernel re-exports so the kernel's own definitions can
-use the real names. LZ4LIB_VISIBILITY carries __maybe_unused for the
-functions an object does not use.
+lz4hc levels 3 to 9 spend most of their time in the hash chain search
+of LZ4HC_InsertAndGetWiderMatch(). In v1.11.1, levels 3-8 carry the
+code of the level 9+ pattern analysis in that loop, selected at run
+time, and at level 9 pattern analysis runs on every short run of a
+repeated byte, such as the zero high bytes of integers in program
+memory. On the 4K pages zram compresses, v1.11.1's lz4hc is 2-7%
+slower than the fork at levels 3 and 6, and with a dictionary about a
+third slower at level 9.
 
-freestanding/ forwards the four ISO C headers upstream includes to their
-<linux/> equivalents. lz4_kernel_api.h undoes the renaming; it carries
-its own copy of the exported prototypes until a later patch can include
-<linux/lz4.h> instead.
+Take upstream commit e04b4e2a86fa ("lz4hc: pattern analysis compiled
+out of levels 3-8, and only for long runs at levels 9-10"), lz4 PR
+#2230 by Yann Collet, on upstream's dev branch after v1.11.1, applied
+to upstream/lz4hc.c unmodified; its NEWS entry is left out. Levels 3-8
+get a search without pattern analysis, and at levels 9 and 10 it
+starts only on runs of at least 24 bytes. Output is unchanged except at
+levels 9 and 10, where it grows by up to 0.2% on 4K pages. Nothing
+builds upstream/ yet. The next re-sync to a release that has the
+change replaces this patch.
 
-Two settings upstream leaves to the build:
-
- - Unaligned access goes through memcpy() where the architecture has
-   efficient unaligned access, and through packed structs, as
-   get_unaligned() does, elsewhere. Left alone, upstream uses plain
-   misaligned loads on ARMv6 and on RISC-V with Zicclsm.
-
- - On ppc64le, lz4.c marks functions __attribute__((optimize("O2"))) for
-   GCC, which drops command line options such as -fno-strict-aliasing
-   for them; see commit 080b6f407635 ("bpf: Don't rely on GCC
-   __attribute__((optimize)) to disable GCSE"). lz4_deps.h defines
-   optimize() to nothing for upstream's sources.
-
-Nothing includes either header yet.
-
+Link: https://github.com/lz4/lz4/pull/2230
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- lib/lz4/freestanding/limits.h |  14 +++++
- lib/lz4/freestanding/stddef.h |  15 ++++++
- lib/lz4/freestanding/stdint.h |  14 +++++
- lib/lz4/freestanding/string.h |  14 +++++
- lib/lz4/lz4_deps.h            | 119 ++++++++++++++++++++++++++++++++++++++++++
- lib/lz4/lz4_kernel_api.h      |  90 ++++++++++++++++++++++++++++++++
- 6 files changed, 266 insertions(+)
+ lib/lz4/upstream/lz4hc.c | 57 +++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 39 insertions(+), 18 deletions(-)
 
-diff --git a/lib/lz4/freestanding/limits.h b/lib/lz4/freestanding/limits.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..0d1cafbc77eb5d2f564b51feaa911748446abf60
---- /dev/null
-+++ b/lib/lz4/freestanding/limits.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * Freestanding <limits.h> for the vendored upstream LZ4 sources; lz4.c needs
-+ * UINT_MAX and lz4hc.c needs INT_MAX.
-+ */
-+#ifndef __LZ4_FREESTANDING_LIMITS_H__
-+#define __LZ4_FREESTANDING_LIMITS_H__
+diff --git a/lib/lz4/upstream/lz4hc.c b/lib/lz4/upstream/lz4hc.c
+index b394c3961d35d80a8e89a4b0838ff8eea42adfe6..647fa752cbf8ecf838c0808759f7c08e8bdf2b61 100644
+--- a/lib/lz4/upstream/lz4hc.c
++++ b/lib/lz4/upstream/lz4hc.c
+@@ -978,6 +978,15 @@ static int LZ4HC_protectDictEnd(U32 const dictLimit, U32 const matchIndex)
+ 
+ typedef enum { rep_untested, rep_not, rep_confirmed } repeat_state_e;
+ 
++/* Pattern analysis : a run of a repeated byte (or 2 alternating bytes) is measured,
++ * so the search jumps over it instead of following the chain through it, one position at a time.
++ * pa_longRuns : only when the run at ip is at least LZ4HC_PA_RUN_MIN bytes long :
++ * runs of a few bytes are common (ex: zero high bytes of integers), and on them,
++ * following the chain costs less than measuring segments.
++ * Levels without it compile it out : its code slows down the search loop. */
++typedef enum { pa_off, pa_longRuns, pa_all } patternAnalysis_e;
++#define LZ4HC_PA_RUN_MIN 24
 +
-+#include <linux/limits.h>
-+
-+#endif
-diff --git a/lib/lz4/freestanding/stddef.h b/lib/lz4/freestanding/stddef.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..aaafd2413849210fa4ec4fa03ba0e9453a9fe026
---- /dev/null
-+++ b/lib/lz4/freestanding/stddef.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * Freestanding <stddef.h> for the vendored upstream LZ4 sources; -nostdinc
-+ * drops the compiler's copy, and lz4.h needs size_t and NULL.
-+ */
-+#ifndef __LZ4_FREESTANDING_STDDEF_H__
-+#define __LZ4_FREESTANDING_STDDEF_H__
-+
-+#include <linux/stddef.h>	/* NULL, offsetof */
-+#include <linux/types.h>	/* size_t, ptrdiff_t */
-+
-+#endif
-diff --git a/lib/lz4/freestanding/stdint.h b/lib/lz4/freestanding/stdint.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..923db05b19f23fb4051d16e5df2bf134cd5ac11e
---- /dev/null
-+++ b/lib/lz4/freestanding/stdint.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * Freestanding <stdint.h> for the vendored upstream LZ4 sources; forwards to
-+ * <linux/types.h>.
-+ */
-+#ifndef __LZ4_FREESTANDING_STDINT_H__
-+#define __LZ4_FREESTANDING_STDINT_H__
-+
-+#include <linux/types.h>
-+
-+#endif
-diff --git a/lib/lz4/freestanding/string.h b/lib/lz4/freestanding/string.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..8f3ea3b63013608a780a52fe9c33bf5df557584e
---- /dev/null
-+++ b/lib/lz4/freestanding/string.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * Freestanding <string.h> for the vendored upstream LZ4 sources; lz4.c
-+ * includes it for memcpy()/memset(), which must resolve under -nostdinc.
-+ */
-+#ifndef __LZ4_FREESTANDING_STRING_H__
-+#define __LZ4_FREESTANDING_STRING_H__
-+
-+#include <linux/string.h>
-+
-+#endif
-diff --git a/lib/lz4/lz4_deps.h b/lib/lz4/lz4_deps.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..4d8bd5dbd3b6f91314192219523e5e0e52933b49
---- /dev/null
-+++ b/lib/lz4/lz4_deps.h
-@@ -0,0 +1,119 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-+/*
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * Build environment for the vendored upstream LZ4 sources.
-+ *
-+ * upstream/ is LZ4 v1.11.1, plus four commits from upstream's dev branch
-+ * not yet in a release: 3d5c81017890, 6f4ce6b867f6, e04b4e2a86fa and
-+ * 8ea12870852f.  Replace it with a later release rather than patch it.  The
-+ * three entry point files include this header first.
-+ */
-+
-+#ifndef __LZ4_DEPS_H__
-+#define __LZ4_DEPS_H__
-+
-+#include <linux/build_bug.h>	/* static_assert */
-+#include <linux/compiler.h>	/* __maybe_unused */
-+#include <linux/string.h>
-+#include <linux/types.h>
-+
-+/* Static so an object carries only the codec it forwards.  Each object
-+ * forwards only some of them, so mark them __maybe_unused rather than turn
-+ * off -Wunused-function, which the pre-boot builds would not see anyway.
-+ */
-+#define LZ4LIB_VISIBILITY static __maybe_unused
-+
-+/* Route upstream's "static linking only" entry points through
-+ * LZ4LIB_VISIBILITY too.
-+ */
-+#define LZ4_PUBLISH_STATIC_FUNCTIONS
-+
-+/* Heap mode only: the stack mode puts LZ4HC's ~64K opt[] in a frame.
-+ * Allocation goes through the failing stubs below; upstream handles
-+ * NULL by returning 0.
-+ */
-+#define LZ4_USER_MEMORY_FUNCTIONS
-+#define LZ4_HEAPMODE 1
-+#define LZ4HC_HEAPMODE 1
-+
-+/* Failing stubs; nothing in the kernel reaches these. */
-+static void *LZ4_malloc(size_t s) { return NULL; }
-+static void *LZ4_calloc(size_t n, size_t s) { return NULL; }
-+static void LZ4_free(void *p) { }
-+
-+/* Left alone, upstream reads unaligned words through packed structs, and
-+ * on ARMv6 and RISC-V with Zicclsm through plain dereferences.  Use
-+ * memcpy(), upstream's documented default, where unaligned access is
-+ * cheap, and packed structs, as get_unaligned() does, where it is not:
-+ * there GCC builds a memcpy()'d word through a stack slot.
-+ */
-+#ifdef CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS
-+#define LZ4_FORCE_MEMORY_ACCESS 0
-+#else
-+#define LZ4_FORCE_MEMORY_ACCESS 1
-+#endif
-+
-+/* On ppc64le GCC, lz4.c marks its decompression entry points and every
-+ * LZ4_FORCE_INLINE helper optimize("O2"), which makes GCC forget command
-+ * line options such as -fno-strict-aliasing for those functions (see commit
-+ * 080b6f407635).  Expand the attribute to nothing; lz4_kernel_api.h undoes
-+ * this.
-+ */
-+#define optimize(level)
-+
-+/* Upstream's default spells the attribute out, and the kernel's noinline
-+ * macro expands again inside it.
-+ */
-+#define LZ4_FORCE_NOINLINE static noinline
-+
-+/* lz4.c sets this before including lz4.h, since its own code calls
-+ * deprecated entry points.  lz4.h is included below, ahead of lz4.c.
-+ */
-+#define LZ4_DISABLE_DEPRECATE_WARNINGS 1
-+
-+/* Rename upstream's entry points out of the way; four of them take a
-+ * trailing wrkmem argument in the kernel.
-+ */
-+#define LZ4_compress_fast		__lz4_compress_fast
-+#define LZ4_compress_default		__lz4_compress_default
-+#define LZ4_compress_destSize		__lz4_compress_destSize
-+#define LZ4_resetStream			__lz4_resetStream
-+#define LZ4_loadDict			__lz4_loadDict
-+#define LZ4_saveDict			__lz4_saveDict
-+#define LZ4_compress_fast_continue	__lz4_compress_fast_continue
-+
-+#define LZ4_decompress_safe		__lz4_decompress_safe
-+#define LZ4_decompress_safe_partial	__lz4_decompress_safe_partial
-+#define LZ4_setStreamDecode		__lz4_setStreamDecode
-+#define LZ4_decompress_safe_continue	__lz4_decompress_safe_continue
-+#define LZ4_decompress_safe_usingDict	__lz4_decompress_safe_usingDict
-+
-+#define LZ4_compress_HC			__lz4_compress_HC
-+#define LZ4_resetStreamHC		__lz4_resetStreamHC
-+#define LZ4_loadDictHC			__lz4_loadDictHC
-+#define LZ4_compress_HC_continue	__lz4_compress_HC_continue
-+#define LZ4_saveDictHC			__lz4_saveDictHC
-+
-+/* Upstream declares these bare, so both entry point objects would define
-+ * them.  Declaring them static first gives them internal linkage (C11
-+ * 6.2.2p4): this one in lz4.h, the three below in lz4.c.
-+ */
-+static __maybe_unused int LZ4_compress_destSize_extState(void *state, const char *src,
-+		char *dst, int *srcSizePtr, int targetDstSize,
-+		int acceleration);
-+
-+#include "upstream/lz4.h"
-+
-+static __maybe_unused int LZ4_compress_forceExtDict(LZ4_stream_t *LZ4_dict,
-+		const char *source, char *dest, int srcSize);
-+static __maybe_unused int LZ4_decompress_safe_forceExtDict(const char *source,
-+		char *dest,
-+		int compressedSize, int maxOutputSize,
-+		const void *dictStart, size_t dictSize);
-+static __maybe_unused int LZ4_decompress_safe_partial_forceExtDict(const char *source,
-+		char *dest, int compressedSize, int targetOutputSize,
-+		int dstCapacity, const void *dictStart, size_t dictSize);
-+
-+#endif /* __LZ4_DEPS_H__ */
-diff --git a/lib/lz4/lz4_kernel_api.h b/lib/lz4/lz4_kernel_api.h
-new file mode 100644
-index 0000000000000000000000000000000000000000..de75e5d976eb9dd318da5318a26b91d7aed81042
---- /dev/null
-+++ b/lib/lz4/lz4_kernel_api.h
-@@ -0,0 +1,90 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-+/*
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * lz4_kernel_api.h -- the LZ4 API this directory exports
-+ *
-+ * lz4_deps.h renames upstream's entry points to __lz4_* so that the kernel's
-+ * own definitions can use the real names; this header undoes that renaming
-+ * and the optimize() override, and declares what lib/lz4 exports.
-+ *
-+ * The same functions are declared to callers in <linux/lz4.h>, in terms of
-+ * opaque stream types.  We cannot include that header here -- it and
-+ * upstream's lz4.h describe the same library and collide -- so the
-+ * declarations are repeated, expressed in upstream's own types.  Keep the two
-+ * in step; <linux/lz4.h> is the one callers compile against.
-+ *
-+ * Include after upstream/lz4.c or upstream/lz4hc.c.
-+ */
-+
-+#undef LZ4_compress_fast
-+#undef LZ4_compress_default
-+#undef LZ4_compress_destSize
-+#undef LZ4_resetStream
-+#undef LZ4_loadDict
-+#undef LZ4_saveDict
-+#undef LZ4_compress_fast_continue
-+
-+#undef LZ4_decompress_safe
-+#undef LZ4_decompress_safe_partial
-+#undef LZ4_setStreamDecode
-+#undef LZ4_decompress_safe_continue
-+#undef LZ4_decompress_safe_usingDict
-+
-+#undef LZ4_compress_HC
-+#undef LZ4_resetStreamHC
-+#undef LZ4_loadDictHC
-+#undef LZ4_compress_HC_continue
-+#undef LZ4_saveDictHC
-+
-+#undef optimize
-+
-+/*
-+ * The objects that do not build lz4hc.c never see this type, and it is only
-+ * ever used through a pointer here.  Upstream declares it the same way.
-+ */
-+typedef union LZ4_streamHC_u LZ4_streamHC_t;
-+
-+/* Compression.  wrkmem is LZ4_MEM_COMPRESS bytes, supplied by the caller. */
-+int LZ4_compress_default(const char *source, char *dest, int inputSize,
-+			 int maxOutputSize, void *wrkmem);
-+int LZ4_compress_fast(const char *source, char *dest, int inputSize,
-+		      int maxOutputSize, int acceleration, void *wrkmem);
-+int LZ4_compress_destSize(const char *source, char *dest, int *sourceSizePtr,
-+			  int targetDestSize, void *wrkmem);
-+
-+/* Streaming compression. */
-+void LZ4_resetStream(LZ4_stream_t *LZ4_stream);
-+int LZ4_loadDict(LZ4_stream_t *streamPtr, const char *dictionary,
-+		 int dictSize);
-+int LZ4_saveDict(LZ4_stream_t *streamPtr, char *safeBuffer, int dictSize);
-+int LZ4_compress_fast_continue(LZ4_stream_t *streamPtr, const char *src,
-+			       char *dst, int srcSize, int maxDstSize,
-+			       int acceleration);
-+
-+/* Decompression. */
-+int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
-+			int maxDecompressedSize);
-+int LZ4_decompress_safe_partial(const char *source, char *dest,
-+				int compressedSize, int targetOutputSize,
-+				int maxDecompressedSize);
-+int LZ4_setStreamDecode(LZ4_streamDecode_t *LZ4_streamDecode,
-+			const char *dictionary, int dictSize);
-+int LZ4_decompress_safe_continue(LZ4_streamDecode_t *LZ4_streamDecode,
-+				 const char *source, char *dest,
-+				 int compressedSize, int maxDecompressedSize);
-+int LZ4_decompress_safe_usingDict(const char *source, char *dest,
-+				  int compressedSize, int maxDecompressedSize,
-+				  const char *dictStart, int dictSize);
-+
-+/* HC compression.  wrkmem is LZ4HC_MEM_COMPRESS bytes. */
-+int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
-+		    int compressionLevel, void *wrkmem);
-+void LZ4_resetStreamHC(LZ4_streamHC_t *streamHCPtr, int compressionLevel);
-+int LZ4_loadDictHC(LZ4_streamHC_t *streamHCPtr, const char *dictionary,
-+		   int dictSize);
-+int LZ4_compress_HC_continue(LZ4_streamHC_t *streamHCPtr, const char *src,
-+			     char *dst, int srcSize, int maxDstSize);
-+int LZ4_saveDictHC(LZ4_streamHC_t *streamHCPtr, char *safeBuffer,
-+		   int maxDictSize);
+ /* LZ4HC_sparsestChain() :
+  * A longer match must also match at every position of the current one (at @matchIndex, @longest bytes).
+  * Finds, among these positions, the chain jumping farthest back (sampled, with acceleration).
+@@ -1053,7 +1062,7 @@ LZ4HC_InsertAndGetWiderMatch (
+         const BYTE* const iLowLimit, const BYTE* const iHighLimit,
+         int longest,
+         const int maxNbAttempts,
+-        const int patternAnalysis, const int chainSwap,
++        const patternAnalysis_e patternAnalysis, const int chainSwap,
+         const dictCtx_directive dict,
+         const HCfavor_e favorDecSpeed)
+ {
+@@ -1140,7 +1149,7 @@ LZ4HC_InsertAndGetWiderMatch (
+         }   }
+ 
+         {   U32 const distNextMatch = DELTANEXTU16(chainTable, matchIndex);
+-            if (patternAnalysis && distNextMatch==1 && matchChainPos==0) {
++            if ((patternAnalysis != pa_off) && distNextMatch==1 && matchChainPos==0) {
+                 U32 const matchCandidateIdx = matchIndex-1;
+                 size_t forwardPatternLength, backLength;
+                 /* may be a repeated pattern */
+@@ -1148,8 +1157,8 @@ LZ4HC_InsertAndGetWiderMatch (
+                     if ( ((pattern & 0xFFFF) == (pattern >> 16))
+                       &  ((pattern & 0xFF)   == (pattern >> 24)) ) {
+                         DEBUGLOG(7, "Repeat pattern detected, char %02X", pattern >> 24);
+-                        repeat = rep_confirmed;
+                         srcPatternLength = LZ4HC_countPattern(ip+sizeof(pattern), iHighLimit, pattern) + sizeof(pattern);
++                        repeat = ((patternAnalysis == pa_longRuns) && (srcPatternLength < LZ4HC_PA_RUN_MIN)) ? rep_not : rep_confirmed;
+                     } else {
+                         repeat = rep_not;
+                 }   }
+@@ -1242,7 +1251,7 @@ LZ4_FORCE_INLINE LZ4HC_match_t
+ LZ4HC_InsertAndFindBestMatch(LZ4HC_CCtx_internal* const hc4,   /* Index table will be updated */
+                        const BYTE* const ip, const BYTE* const iLimit,
+                        const int maxNbAttempts,
+-                       const int patternAnalysis,
++                       const patternAnalysis_e patternAnalysis,
+                        const dictCtx_directive dict)
+ {
+     DEBUGLOG(7, "LZ4HC_InsertAndFindBestMatch");
+@@ -1267,11 +1276,11 @@ LZ4_FORCE_INLINE int LZ4HC_compress_hashChain (
+     int const maxOutputSize,
+     int maxNbAttempts,
+     const limitedOutput_directive limit,
+-    const dictCtx_directive dict
++    const dictCtx_directive dict,
++    const patternAnalysis_e patternAnalysis
+     )
+ {
+     const int inputSize = *srcSizePtr;
+-    const int patternAnalysis = (maxNbAttempts > 128);   /* levels 9+ */
+ 
+     const BYTE* ip = (const BYTE*)src;
+     const BYTE* anchor = ip;
+@@ -1446,7 +1455,8 @@ static int LZ4HC_compress_optimal( LZ4HC_CCtx_internal* ctx,
+     int const nbSearches, int const nbSearchesSeq, int const targetLength,
+     const limitedOutput_directive limit,
+     const dictCtx_directive dict,
+-    const HCfavor_e favorDecSpeed);
++    const HCfavor_e favorDecSpeed,
++    const patternAnalysis_e patternAnalysis);
+ 
+ static int
+ LZ4HC_compress_generic_internal (
+@@ -1481,15 +1491,23 @@ LZ4HC_compress_generic_internal (
+                                 src, dst, srcSizePtr, dstCapacity,
+                                 limit, dict);
+         } else if (cParam.strat == lz4hc) {
+-            result = LZ4HC_compress_hashChain(ctx,
++            /* 2 instances : levels 3-8 without pattern analysis, level 9 with it */
++            if (cParam.nbSearches > 128)
++                result = LZ4HC_compress_hashChain(ctx,
++                                src, dst, srcSizePtr, dstCapacity,
++                                cParam.nbSearches, limit, dict, pa_longRuns);
++            else
++                result = LZ4HC_compress_hashChain(ctx,
+                                 src, dst, srcSizePtr, dstCapacity,
+-                                cParam.nbSearches, limit, dict);
++                                cParam.nbSearches, limit, dict, pa_off);
+         } else {
+             assert(cParam.strat == lz4opt);
++            /* level 10 : pattern analysis only for long runs, like level 9 ;
++             * levels 11-12 : their longer searches need it on short runs too */
+             result = LZ4HC_compress_optimal(ctx,
+                                 src, dst, srcSizePtr, dstCapacity,
+                                 cParam.nbSearches, cParam.nbSearchesSeq, (int)cParam.targetLength, limit,
+-                                dict, favor);
++                                dict, favor, (cLevel <= LZ4HC_CLEVEL_OPT_MIN) ? pa_longRuns : pa_all);
+         }
+         if ((limit == fillOutput) && (result > 0) && (*srcSizePtr < srcSize)) {
+             /* fillOutput : compression stopped before the end of input.
+@@ -1946,12 +1964,13 @@ LZ4HC_FindLongestMatch(LZ4HC_CCtx_internal* const ctx,
+                        const BYTE* ip, const BYTE* const iHighLimit,
+                        int nbSearches,
+                        const dictCtx_directive dict,
+-                       const HCfavor_e favorDecSpeed)
++                       const HCfavor_e favorDecSpeed,
++                       const patternAnalysis_e patternAnalysis)
+ {
+     LZ4HC_match_t const match0 = { 0 , 0, 0 };
+     /* note : LZ4HC_InsertAndGetWiderMatch() can extend a match backward (md.back < 0),
+      * but not here, since iLowLimit == ip */
+-    LZ4HC_match_t md = LZ4HC_InsertAndGetWiderMatch(ctx, ip, ip, iHighLimit, MINMATCH-1, nbSearches, 1 /*patternAnalysis*/, 1 /*chainSwap*/, dict, favorDecSpeed);
++    LZ4HC_match_t md = LZ4HC_InsertAndGetWiderMatch(ctx, ip, ip, iHighLimit, MINMATCH-1, nbSearches, patternAnalysis, 1 /*chainSwap*/, dict, favorDecSpeed);
+     assert(md.back == 0);
+     if (md.len < MINMATCH) return match0;
+     if (favorDecSpeed) {
+@@ -2041,6 +2060,7 @@ LZ4HC_compress_optimal_internal(LZ4HC_CCtx_internal* ctx,
+                                 const limitedOutput_directive limit,
+                                 const dictCtx_directive dict,
+                                 const HCfavor_e favorDecSpeed,
++                                const patternAnalysis_e patternAnalysis,
+                                 LZ4HC_optimal_t* const opt)
+ {
+     const BYTE* ip = (const BYTE*) source;
+@@ -2076,7 +2096,7 @@ LZ4HC_compress_optimal_internal(LZ4HC_CCtx_internal* ctx,
+         int lastSeqPos;         /* position of the last sequence to encode */
+         LZ4HC_match_t lastSeq;
+ 
+-        LZ4HC_match_t const firstMatch = LZ4HC_FindLongestMatch(ctx, ip, matchlimit, nbSearches, dict, favorDecSpeed);
++        LZ4HC_match_t const firstMatch = LZ4HC_FindLongestMatch(ctx, ip, matchlimit, nbSearches, dict, favorDecSpeed, patternAnalysis);
+         if (firstMatch.len==0) { ip++; continue; }
+ 
+         if (firstMatch.len > sufficientLen) {
+@@ -2111,7 +2131,7 @@ LZ4HC_compress_optimal_internal(LZ4HC_CCtx_internal* ctx,
+                 nbS = nbSearchesSeq;
+             }
+ 
+-            newMatch = LZ4HC_FindLongestMatch(ctx, curPtr, matchlimit, nbS, dict, favorDecSpeed);
++            newMatch = LZ4HC_FindLongestMatch(ctx, curPtr, matchlimit, nbS, dict, favorDecSpeed, patternAnalysis);
+             if (!newMatch.len) continue;
+ 
+             if ( (newMatch.len > sufficientLen)
+@@ -2188,13 +2208,14 @@ static int LZ4HC_compress_optimal ( LZ4HC_CCtx_internal* ctx,
+                                     int const targetLength,
+                                     const limitedOutput_directive limit,
+                                     const dictCtx_directive dict,
+-                                    const HCfavor_e favorDecSpeed)
++                                    const HCfavor_e favorDecSpeed,
++                                    const patternAnalysis_e patternAnalysis)
+ {
+     LZ4_STATIC_ASSERT(LZ4_STREAMHC_EXTSIZE == sizeof(LZ4_streamHC_t) + sizeof(LZ4HC_optimal_t) * (LZ4_OPT_NUM + TRAILING_LITERALS));
+     if (ctx->hasWorkspace) {   /* extended state : the buffer follows it */
+         LZ4HC_optimal_t* const opt = (LZ4HC_optimal_t*)(void*)((BYTE*)ctx + sizeof(LZ4_streamHC_t));
+         return LZ4HC_compress_optimal_internal(ctx, source, dst, srcSizePtr, dstCapacity,
+-                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, opt);
++                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, patternAnalysis, opt);
+     }
+   { /* plain state */
+ #if defined(LZ4HC_HEAPMODE) && LZ4HC_HEAPMODE==1
+@@ -2202,13 +2223,13 @@ static int LZ4HC_compress_optimal ( LZ4HC_CCtx_internal* ctx,
+     int result;
+     if (opt == NULL) return 0;
+     result = LZ4HC_compress_optimal_internal(ctx, source, dst, srcSizePtr, dstCapacity,
+-                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, opt);
++                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, patternAnalysis, opt);
+     FREEMEM(opt);
+     return result;
+ #else
+     LZ4HC_optimal_t opt[LZ4_OPT_NUM + TRAILING_LITERALS];   /* ~64 KB, which can be a bit large for some stacks... */
+     return LZ4HC_compress_optimal_internal(ctx, source, dst, srcSizePtr, dstCapacity,
+-                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, opt);
++                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, patternAnalysis, opt);
+ #endif
+   }
+ }
 
 -- 
 2.34.1
