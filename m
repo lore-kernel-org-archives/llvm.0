@@ -1,103 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796898001;
-	b=5mpIYqrUhOsIRrsfxEks97t0zefYtGn7kr75WAI4acj50wpo3WU/WviU2XPA1dx9vAKF
-	 pAFKmTj847mt9XBAM7f56uB0l08d3GuQv3EGxYt2jXIYbxxjOY0xHaW3qiRJmvW1iwZa/
-	 pOOu02Bbr/jQjMI/N/9ksJ30QRxim96+EaWk0XN1geZ+2jAftQD4+JcmT0Sag1xxzWIfJ
-	 e4V5sG+o2EEcqvfGX5+DkrzuRFziTCDLj0M9Ye/NYIMdgnEX+Z9m2YbqEPw+m+ymejRUd
-	 ryfrncjh8BMQh4LdNbXmDUTcbaVNIF0ZQpsMFJ3Y2YEs52Y+CSs/IExznQ1z61Qk2eA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YRG11DwKlX/nUqgJ56xiSBJC54SIADJOLcNcLxfT/w0=;
-	b=pZtvdi98diVHPv71AWFn4dh6j7agcediB4GsCwNXD+rg2eMbdyrPVwHUV2uH/LZMjLBM
-	 UwLFOao3Pnm+GtTpzHhDW8405IMY0q3a/JH+3+Vrz05Vzf49fMNStzV4mrhCK9nM2givJ
-	 qTP0br4W9WHWiRrhpYU3jyvvvp/5b4q1XcE63lT/HuNL1EUQpzL2KemCVaCkq+B0bZnTK
-	 xsCcY3xNTU9WsS/4ABJbP1diGh10fpKKJZ5nymnoFh6PbEEHhjhD2HzcUL8uHdFZXuUaI
-	 0y7SZLgn6DVc04nmfUsxkEoIuiMe+MhVlxA4xksl4YgDJHSsHRGEXA5vDZvjrG8lAuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wMqbI/e5";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796898533;
+	b=vNOv+kp7vSD+HjptPOA/RVF4c1dzV+fiCGDy8Pq42ZUvjIVO8IvcBJ7bJuxeVKtyvmgD
+	 L9+2iG1WIp87ozdZB3gN/YWsslj0XoiO6+Y+U3xPLz4BACQVgrOcv5bL6nvO2X/sNClHo
+	 T6OkkcF2vrV+WAwGc7VOZFrGGlEm6xXY+4m2e1qb54yXkPGFlS9+myclAMo517R4/QVy5
+	 eEjdGYNalbfD3GRvrZ01IfHVBWSFjAvGYUedS3Y3WTs6Hfw/7QD8aPaE631rp9a8UH2jv
+	 iYZPx6jG38K2AZD/8DnT/aQXRnkCZ5QwjBB8H8D9EiIP4/v6kuAgsIUk93HVfQzhVQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898533;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=bs8UdvzQKQb5IrCIccW6jJwIQKa3BzeEnD2TDBINqts=;
+	b=iibgGMkexAPO57Slt0hrRygF95DC0ozDhaTjcsd61aPl5J1HmX262sNaWUyiVTdgvexb
+	 8ls4lfBLCDCo9ba8wGt3huYuIL+kyPjMOW7Og8EHlKnGneafRVHhn/3ewEOYYdkAxKYAf
+	 zm0v3pHpHjbwenSddK5ruF3ARFPqtShxz+jtJU+Y8gvvSO4Glw9yt2RYGgUNR+4rVgkB4
+	 5qjBnnbyTN6SMeXuJpXJlE9k9gMoIewS1XVIqCHDx/cgPobh17EfbOwzwgJ9ujxp6fsa0
+	 QMM/Kj2oXno+09rSj4gGJHcANatVORNKWjMX5qrANkd36kM78GZWFWTtAyIgsolEtaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=5baVLjr3;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="IARr/eUh";
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB307606A6AB
-	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 10:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB307606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE785606A327
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 10:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE785606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMqbI/e5
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b022afe9ecso2135731fa.3
-        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 02:19:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796897993; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mHfSYWu7XuxBO3dkjl7fSBZLsAbIHABcjpFIgzLhUgBHafMnHlrW2913rIl+VY6Tim
-         ste/D0NT2sf5fNuB4qRPOAUR9BLZ23NVIGA1NwfD+kD7l8woChXQkr0FUlYmlfcNYa6P
-         1eN+DpIt+2Kg4R0c8+IjMGSsFi6a1JMNhQ1aoyKRsSkOVtBxNkb6D9AkeaSqOPTG8sPd
-         5QaDQp4EZgTSRkpYwhi7wQXtjYr9OGK3yl5O5yyw8MC24yPX8bUJwwG2riesWmuI3NHC
-         qBJBAt532JKaMX6ZlI6NW6CLo6ECt0bT/wgAs99xhdnwYqR5WcugWVAYE4KtVHZonrM7
-         q2Og==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YRG11DwKlX/nUqgJ56xiSBJC54SIADJOLcNcLxfT/w0=;
-        fh=GPAzvJY7PyD1xUiSOHeA17IdpEzCRdnc5C+BP0m++j4=;
-        b=SQLSJYkj+g3Et48Z2fD6jjSJCWekExrnQdWZunHmMwGHqrdrJBWcMR2bT4jv5KvY2T
-         PIQkYigD9MM6lJ02LaQuuXXYhNx2RXlw15Nk0yCBEc/So58T/JRnCp4/3XUQ6bCAObJO
-         TjeVt+nurMNH1PantBpRv8PjCjisSQWVXmUUwzPSg8ZcxRPSo/fFGulcwVgxqn6dRw7O
-         GmBG8AGlnfJLJjzIz8JTqkL6RHj/v+LbhcY5/QiVq8ouaFnA/aJg9sXoVgdwdf20Y2Y7
-         y3xIoQ/Vin5qha4etD4NIreyIdS+Wl05irwyk74fWPgf679cQJHQc1OW6ppqcthlDDTl
-         H0Gg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796897993; x=1797502793; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YRG11DwKlX/nUqgJ56xiSBJC54SIADJOLcNcLxfT/w0=;
-        b=wMqbI/e5Vf099xrNAIBtaHx5VcDXCP4u1WOpzzXg0JHVEZn5dD+Vq0r8cVbqG0XOD/
-         wVHG6Oi36tUaK+JeoflhbVImoN7iil/xlf7pdKy3Db1KB4gE+HLd/CGMpj46UAnOm7HN
-         kf045lNVX2BlPljCgB3hdNyxWNcNWtGk1zGhmjw1/+Jn0DDu89ZP5Wm3RkYPJJHZhITd
-         PxoiSaDF8ZnShp11TvyfaQz0sCYWrVCAwuTKb/n4wEhXr7MPvKCL/kAIogUfIkkay0Xq
-         ej+9PaVpOX65gwGZ9l09nM38mwrIDTXurlfZs7miH/EXah2eeWxTVwWm9VbLb375+pSG
-         13Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897993; x=1797502793;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YRG11DwKlX/nUqgJ56xiSBJC54SIADJOLcNcLxfT/w0=;
-        b=eX4FjvyFY8kF0gYxBmFBADNpK1UmV3b4U6DZ3dipukvuOJtymKonrfoYlgW9P5H73r
-         7wfY1EVWeDhjxLo9laEvf4nYmLNo8NUwefh2HFNenxAwlG7/C6V7cuxKDm1vCXzJPbP0
-         Js1TazCVLVV2A2ludIEZmiK0t1WbFfJoqRQTl2wWK1gndyWUB1WvTOpaM/EVy8uYYT2L
-         9ODKx1u5nXNOf+N+q0kakO3uIfkQ9LN72YRRj+5ISSjCA2qaWPjOxyURvC4j/2VDIw4J
-         7+vH/nFaiCqyhB3z9QjjM7EhAA9aX5f0EMDRNRqp8bNLYasnJ+fs0YzIbjwiAO9l6HSa
-         G8GQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjdpU+9iaeloZUp5BANIZNWdHTN5LTDU+Vur51gtRqpkDYkpb32H8Bx8EBWsHlWAbNHhRW@lists.linux.dev
-X-Gm-Message-State: AB4q+uFJ8+DueD7QztuDHwUsk3jke35TVvCv0ZNG/oB6aOP7lw48siQA
-	WBawHD5KgI5Yg6arZAKl2r9H3U2QdChb6v7aLD/9dh5fOlvMMcZnLeWbbHh+Pz9cjWvgkHcgcdS
-	GfB/rhmIh4iZvnEMWXMf91UE/DmZiXHM=
-X-Gm-Gg: AZFdTZeyeuBz979rAFZWNnnKbyQF8bBhTWwopcuMFzJI7QxlLZBIKmnHvY5wZtl8jmq
-	4sKJje31T+JEhDN2rN6FwCM29nKRHX6xqniWD4IVYZO4I3qDg7xH13PVpZSCEKRyeTRW9cIy62u
-	M9VsEeKlmWzRN9B7QL2R9gKHzXf4oLCKfH2HII+xx/degJcPmH9Q4yECPA9xoPSpur3ix1O5TfC
-	0suzeVsqaWv1lhI8YxVB+FRG9LtUxCeHPBdiiW9FxBGvws+iw0Tv/PvXVJGxdImFx/wTCjfZVKK
-	v4va5t8wE3y7OkOXxbJlfaI+dF8EV6i+GDYCAm1/NZBxouBOry/qvi9756MxQXP3owRrxgDF8rl
-	SS+YDaxcXSmjqxUlOGX6boa1Ov4eDlG6oWE4ACsG8xR6gFKAmhhxHuXBY0FboN2xmtonc0H5IPz
-	SH+6+5vZG+Y21Wg7qkz4FRX/Td2LURSrqXPitFJPnyxdKQFaH951dHZXnR7v8GBQjFdZImM9zTW
-	cE8kz0wqxwKIqFvYkQkkZDDgEwXIDMVw8o5dpzvugfKRxiipN8Fmz2XdiPuXACFV+Yy7JSoly99
-	nRHg0CCqIgPN9pSXtM4=
-X-Received: by 2002:a05:6512:1095:b0:5c3:9e05:140 with SMTP id
- 2adb3069b0e04-5c3b8577f7dmr1246676e87.3.1796897992690; Thu, 10 Dec 2026
- 02:19:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=5baVLjr3;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IARr/eUh
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id EC2CDEC04BF
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 05:28:51 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Thu, 10 Dec 2026 05:28:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796898531;
+	 x=1796984931; bh=bs8UdvzQKQb5IrCIccW6jJwIQKa3BzeEnD2TDBINqts=; b=
+	5baVLjr3kThX7Hk7hpQvBmtd/cQmL2HIHzYQ8PWhI/f9h+pROcL4bepShIuACcD8
+	VCNTwbUJz85s/GS0zfFaZADTfRf7bjHN5yzxp2UngZKYVkciHcN//WFKQ7UxN1ij
+	llZP9YBT2WOMZs8BB1ly9PUPJr800GtkQeXawFf/S42eAzTZgfk17BNXLP0V/2ne
+	dEl3b/s4DN2GBE6DBxoV86A3OlsXFiblMP99imYSGPMdAEUwBMEmRpgafvdw+S+D
+	SgeqnFIqU3yvP5hrr52V5B99GKoF+0/+yMYy/eLCBmKwAgong6tPM6PuDMimzXFA
+	T5/7qopAE/zk+wJyGs5cjw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796898531; x=
+	1796984931; bh=bs8UdvzQKQb5IrCIccW6jJwIQKa3BzeEnD2TDBINqts=; b=I
+	ARr/eUhVqC/8SyjwxzQpmgiMZ1KdpTt+rEScKuiSE960xAAn81IRvXjc+0xpWPIg
+	mF/lgG2WphC3w6KiuCTN0d0qopBp8Brk01W+oqv/InAsQ4daQ/5Y61ThfrthkvDR
+	c9OTjwnD+zt36B1ra6/I4BKWFuHC1uWALDwOZb+3pUoJgBAPAOvCMjjzTkY0hkm2
+	XXHjuUEuSxFMCjA5o6BU1wqT8YwqUUTbV3xBw0fmR5/AKvZncqGp2i6GNLFALs3V
+	qbahsgoxk8UfI8HZHzbduYzod5MLDd4DRRAf0vh/fgJtdA/EqT6v8s6wVLs3FhrQ
+	WJvyYxntxrzMqSdpCFTIQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796898531; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PGxsdm1AbGlzdHMubGludXguZGV2Pg==;
+	s=fm2:rsa-sha256:tt5xmsRzNcBIOlmCfjfugeMl7wSDoOjrb3RJquaRAnBSayg
+	QuKFCb1Uwhw48uTTpZUP3WX95pImJPa30EoSJwEaPR28G4Dz3vsi1GvUxddWSGCg
+	Bz1c12nMmoo4J40hwUgXuIV4w8gS6CMta1iuHSfGagn0FAI/BCFo4WkZg7rOsxwN
+	1nEbzzd8ChBoMaPWj+Vtzj+tOZilySaNgeY/bMH83/dLAITOJi7rqNQ6/D78l4M0
+	WL6qcW91TcDmmFmp1V0ywmcPe0rg5fDn/t8yjoQeVTbH5QPsjTNqYXuFemFBemSj
+	JoBvgRhNoOLximJ/zU5DgBQiU7rRfKE8i9zC77A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:M6VM/FldsFryYz6Bqwn3oa96JEyNirFnWFHS3K412dY=:LEcEqan/lTAH4hMTqOdx+pJ9+kVPCKgHVypFT5C2hIQ=;
+X-ME-Sender: <xms:434aa-FUXh2qAso47P1ywQjzJkaoASW14Z4QuzDp-qOsNrDo-MlDgA>
+    <xme:434aa6VatBDvd_4ie4D7_gOrCdxaEnavR1MvsUFVPWKJXnrMvvVJNXNRp0wi6fy4f
+    07-9nySwwZS_T6T1R103KnNzOMyyswsKrYdTCLNFcC40JAcXBuLrg>
+X-ME-Received: <xmr:434aa-woH5vMhOrwVHxfLXYTyTtdQj-99qQAg-TIti4QcE7QEq2L3P_HNZBWQUn4pyDYtj8Mf8f4M5x93XQaUUukhqngHYl32w>
+X-ME-Proxy-Cause: dmFkZTEnu37HSGlvF2O1C+X6V3YWNXJepu3817jBwntYJ6GB+2WBCC0TG0cGDDlszK3Tew
+    VHhUdmZI1TnWvswc56uIo1GNlPzln4siOMvCTuiGBozWkkufQ03LuLzwQHB9F+WyNgSqnU
+    HUvlQaAGCxOgGZuQJah0nPOrtVstDKSBprufVy0vOoV9JAQp1/gawLX+0cF6ERRielZVBL
+    MNOaE/COs9AnpHgjQlolBo8e/PHswYS4hyK9yRlW9CuiNO6RzOMy2U3LKYqAwZJIR1gZ3q
+    KaRw34U7dqPES75OD43hz5xKjHKZr5bt1EkWkW3k+8W2MN+5Y28JmXUnjs263+kz8x+hB2
+    woZYs30Nzk8TxvU2zPDymYcfwGXqq0L5HLLhJIsEUy9GRjAfxWsJ2J3cch/1UL+miMMUQ4
+    wMwf+L3RXejwtKuc4t3IVYmpBcMkmZdSFJkZLEhEakk4dlhn1hiQ9vA9sSxArcyVcfldev
+    tQi94al+CF0MP6yFAfe0v5sfNWnTqtUDDAB591kYaX4ZX2S3pXGhDKYmy1SvyzWpkbbG4k
+    bvq5caZvuFbbijjJuTk+1A+389dPqz7VSjZYX7uQZUPKskWkAN8WLyQ9B+udBGKzjCOQqR
+    jgmKKIR3VVPgMwtKWVESDBiuzSss5LYZ7fyKfx9MLAYUvSRUesGrytTAY5Iw
+X-ME-Proxy: <xmx:434aa1uG4WsStzw8AZXf_HNeXAa3dhri2KXpgc6fcvhMQ9aAPPvNPw>
+    <xmx:434aa_AckaPeT6m3FawVHXOtBgvgJj8gQbAwxeHljxEQaDmT0NKmEA>
+    <xmx:434aaxohqypqFoUirO2LITQrkWEDISdWfx08dKCKVyal0SyJ4s7nFA>
+    <xmx:434aa2bA3CKN4YykZOQikuVZr8ICuZlh0cmiUAtPwDi-IXiHiRUeig>
+    <xmx:434aa5-b9Dj2Ca4GGr5LZV4Dg_V4XAH_QFo8RUnFlT9wknhzeCEMfzEZ>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 05:28:50 -0500 (EST)
+Date: Thu, 10 Dec 2026 11:28:48 +0100
+From: Janne Grunau <j@jannau.net>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, Kees Cook <kees@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
+Message-ID: <20261210102848.GD998229@robin.jannau.net>
+References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
+ <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
+ <20261209205805.GA795583@ax162>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -107,41 +141,59 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
- <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com> <20261209205805.GA795583@ax162>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 In-Reply-To: <20261209205805.GA795583@ax162>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 10 Dec 2026 11:19:41 +0100
-X-Gm-Features: Aa3M54ofvRIwf7oVpB0H632lMSYyDEZHYqAT752kf6_hiWbaO03tBVtElcNx-h8
-Message-ID: <CANiq72kotKAMxXH7bMZpDvxerZXDw=jYFJ0=QF4sDVA7ViE2xw@mail.gmail.com>
-Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, Janne Grunau <j@jannau.net>, Kees Cook <kees@kernel.org>, 
-	Miguel Ojeda <ojeda@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 9:58=E2=80=AFPM Nathan Chancellor <nathan@kernel.org=
-> wrote:
->
+On Wed, Dec 09, 2026 at 01:58:05PM -0700, Nathan Chancellor wrote:
+> On Wed, Dec 09, 2026 at 09:54:58AM -0800, Nick Desaulniers wrote:
+> > On Wed, Dec 9, 2026 at 6:37 AM Janne Grunau <j@jannau.net> wrote:
+> > >
+> > > rust-bindgen fails with "use of undeclared identifier" if the counter
+> > > field is declared after the field annotated with "__counted_by_ptr". This
+> > > became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
+> > > attribute to channels in struct iio_dev") added
+> > > __counted_by_ptr(num_channels). The num_channels declaration follows
+> > > channels and results in following error:
+> > > ```
+> > > include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
+> > > Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
+> > >     error: use of undeclared identifier 'num_channels'
+> > > ```
+> > >
+> > > This is not the only occurrence of __counted_by_ptr annotations followed
+> > > by the counter field declaration in include/linux/. Work around this by
+> > > expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
+> > > does not seem to make use the attribute.
+> > >
+> > > Reported as bindgen issue in [1].
+> 
 > Yeah, it seems like bindgen would need to implement the equivalent of
 > '-fexperimental-late-parse-attributes' to make this work?
 
-I see Janne tried to pass it to `bindgen` and it seems to work, so that is =
-nice.
+Passing '-fexperimental-late-parse-attributes' in bindgen's CFLAGS fixes
+the error already. 
 
-I added the entry with a couple references to our `bindgen` list:
+This has the potential problem that CONFIG_CC_HAS_COUNTED_BY_PTR is
+based on the gcc/clang version but bindgen could use libclang < 22.1
+which doesn't support this.
 
-  https://github.com/Rust-for-Linux/linux/issues/353
+For clang it's an non-issue as rust_is_available.sh ensures the version
+matches. For gcc we could add a check which requires bindgen using
+libclang 22.1 or later with gcc 16 and later but I'm not sure if that is
+too limiting.
 
-Cheers,
-Miguel
+Alternative would be to get bindgen's libclang version into Kconfig and
+make the CC_HAS_COUNTED_BY_PTR check for gcc + rust builds take it into
+account.
+
+In any case rust/Makefile needs to add
+'-fexperimental-late-parse-attributes' to bindgen's CFLAGS when using
+gcc-16.
+
+I'll see what I come up with for v2.
+
+I closed the bindgen issue as this is a kernel build system issue.
+
+Janne
