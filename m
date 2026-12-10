@@ -1,90 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869069;
-	b=FfwkRsaxZMLM8TRa+F2XyatHH39LRokqT5/Xi68uSOcPtkUBnUXav5HgXItyOVq1J/Q7
-	 p8UBjWVbbrnzK1nTqgUqMigO6fYDvcGcL9gVlfGYFG08MzkOrHC66lOL5wVEHlgnjGOYE
-	 LVT5UhYo2IdfBjbuDeNhE4BU+f3dI7PgMUtwue16DQ8tsSfUR0ZlzO/Mun5IGbMcF/pAb
-	 /pYoOTYOzsoYmJMy66B3Cx8W1Jpt/V6ozH8tvUjLo8s67/3WJDmid2PBJCfdayWSX5IjQ
-	 NS4ND0zX9q2L53rKbV8PC3ltA71ySBEsKb4ZKWb8+rTfUpZQ5JmwSQMz/UFmIrwpFsQ==
+	t=1796869830;
+	b=VOwqs4rYn/E92iJjHNAA61DcW8m+5gdBPsr1iBXNRj151D4PsFsh2/fNg00B9SoXd2oD
+	 MbC7SMrppRSjyYoy0QheSrHL3oE6urVakyxAOw7MWK53mUdd4FwLa8lPeJO148lEHey+n
+	 rRxt+umWpdBur9jmf5I4uWUAYaOWtWGy9BDZg719iCuZaE+rk+Z47sXlvOySRw6VZATKZ
+	 eAg3WenQmt1o+e5m3BCg2N6wheZ58mmalHQpyHYP2jI/EQW1c0P49nTPELDpt1DFb1rYa
+	 Ov7sldqMJ6hyG+zNTU+OjFjhCZYOZogUY2DkM4t17qonPz5b1qDy9Nn7VIpgJA4u6Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869069;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iH36DIALvnuHIffonvF7UwNZzsNWA/7FmCIxVaTPyVw=;
-	b=FIWsUNgiHgRv9p3dv5nY6kvxm/H5KrO7rQlu82PQAMG38KN6+KRsuBi5XYY2E8145hNL
-	 i4c+EFdj2h6vEUlrCiQraZ9nKz9D4t4wtX/lzdw7fET9OZUu7UjRaRJMbrbYVud4xrS8Q
-	 QEMC92Zh/Bf3xyx+T2ddU9IbYvzNW7LqZBmXZwj+O9eMVnfqwtIfhBfE1tBR+PksI7SiP
-	 r8SU8xdnUJBqdpn4tsqmuXx1GvoywpdAfuLdsXmqx6wVTOg4ZnAfYq9U5hjW4urbg5tHV
-	 /7NNcco6vlzfXHy9/j1agBVdSN2RzP4BZb4sfl3+dLiSt54WMtNvS0zxG+rwKfbkBHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869830;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
+	b=X/9SSmhVTp0YEo11dPdf1365sl9FGJjyv9GiOo3tmRndb9S9uJyXcIDNMq/mv4Jx//cp
+	 8nxAO5q97MwhJN5odjWJPBvuBV231zvJkPdJbESU8TdjKB9s9/jUhcvwdgrg4zXcbqlZo
+	 tjGdRwhcVZ14rp6EbqX8OcRjDUHcNkGUxLBCe7tEx8uHc0GTq2xitcEzIenLAO8tf7Ot2
+	 f1dgZeXQRGChi8L7E/WSF7BAVjsMLl9rtQHqj0uzw73A0KUZ07gzek0XVqFqO5FbPSjz8
+	 Br8YDgRRtEPmP39oh114POvlyRTmzGj5CfQNIk+8MH1ERe2bwjQNc9aEe+Z+kCCVFCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3GKCDfG;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9D1606A31A;
-	Thu, 10 Dec 2026 02:17:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F9D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961FE606A33A;
+	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3GKCDfG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796869068; x=1828405068;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iH36DIALvnuHIffonvF7UwNZzsNWA/7FmCIxVaTPyVw=;
-  b=e3GKCDfGHKXbcdSKhfzSlzvazDOjWXT71zJlfBPvSfHHO9JYhjuIWAvN
-   6k4HOrsDk6ZJIfTZIXWyN9bClDYIyy/V2dWj/et6jPEFEhOoXkhvCnRax
-   +1a3wg6wUHrquhDF45emGYp2ZqKa0s2KQ2BbtSsUR8CB6llL3hFjJ3Ibq
-   MbcQZrm8CvB1o58nabKEYxoZ+ryVGIdLxmfX+iL2dF58w/gGxExhkqHwf
-   AczNjhpPDM8mN2p0raKZB4/SwDOX2ohsoCKSuMYzLPvsyYVFv1JswO6Gd
-   o/GVV2yZ2gKN75Ls8Kp7mUUnHq49rlIMSkuziOhxAFoL2K7VT3ZJc925R
-   A==;
-X-CSE-ConnectionGUID: mESCWiF6SuqsrgWOPaGrRg==
-X-CSE-MsgGUID: pHWAq71KTpy85ZbazQjm6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5875720"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5875720"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:17:47 -0800
-X-CSE-ConnectionGUID: JwNwz11ZSRGLtU9M10cPWg==
-X-CSE-MsgGUID: jhJag02hSxC3MtONrrWj8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15668875"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 09 Dec 2026 18:17:43 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbTj1-000000004VH-2LpG;
-	Thu, 10 Dec 2026 02:17:39 +0000
-Date: Thu, 10 Dec 2026 10:17:06 +0800
-From: kernel test robot <lkp@intel.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <20261210100239.wTsbEqh2-lkp@intel.com>
-References: <20261209165525.3433580-7-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV2OyiH+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2874F1F00A10;
+	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796869830;
+	bh=btxY5XX8+ZC1XvVg4D7eAPrTwYCJo8U9OtNFY71ltPs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=cV2OyiH++/rKVPeUgWg/yTDtXpCXhiwDfaqWsxld2oClH1aKHErd9h+D6WEjmFmQN
+	 DvdN7Njd1MKq7ocPJqA4trKNXHp2xHYgq7S3qJZMMKtAqaW7FPPOmxo2z0ModK4kmv
+	 bpM9Yh8TqMKbr/XHGjDvwNV3c3Hg0e4dR708S5XaEqNZOJ7ULAiR5ogd0bTo/tVZXR
+	 HBtUKXqC2hfOCug+BSYOEngBA99SmZZGrWTzGKaEnlPZ6K9Gr29/vqc2kwFeC8/29Z
+	 /+/JJrrLF1WeQFxov1ynRRG2+28uMg8OBybtKYl7dZbIzqbk3YWVnHs2qQt1jqGazn
+	 ekyFEh/NmNgTw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CC64380AA5D;
+	Thu, 10 Dec 2026 02:30:30 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -94,35 +53,47 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209165525.3433580-7-shakeel.butt@linux.dev>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] eth: funeth: Include FEC stats in
+ fun_free_stats_area()
+ DMA free size
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179686982866.2773679.17105959830360551984.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:28 +0000
+References: <20261203170126.408134-1-irogers@google.com>
+In-Reply-To: <20261203170126.408134-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: dmichail@fungible.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ daniel.machon@microchip.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
 
-Hi Shakeel,
+Hello:
 
-kernel test robot noticed the following build warnings:
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-[auto build test WARNING on 84e7509ec95215c0b1de8318a69a3800e7f91581]
+On Thu,  3 Dec 2026 09:01:26 -0800 you wrote:
+> fun_init_stats_area() allocates coherent DMA memory for
+> (PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
+> 64-bit counters (632 bytes), whereas fun_free_stats_area() omits
+> PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
+> triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
+> 
+> Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
+> to unsigned int to avoid cross-enum arithmetic) and use it in both
+> fun_init_stats_area() and fun_free_stats_area().
+> 
+> [...]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Shakeel-Butt/cgroup-kill-a-child-forked-while-cgroup-kill-runs/20261209-085518
-base:   84e7509ec95215c0b1de8318a69a3800e7f91581
-patch link:    https://lore.kernel.org/r/20261209165525.3433580-7-shakeel.butt%40linux.dev
-patch subject: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261210/20261210100239.wTsbEqh2-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210100239.wTsbEqh2-lkp@intel.com/reproduce)
+Here is the summary with links:
+  - [net,v2] eth: funeth: Include FEC stats in fun_free_stats_area() DMA free size
+    https://git.kernel.org/netdev/net-next/c/00ca5ba5d50e
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210100239.wTsbEqh2-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: kernel/cgroup/cgroup.c:2772 function parameter 'src' not described in 'cgroup_subtree_migrated'
->> Warning: kernel/cgroup/cgroup.c:2772 function parameter 'dst' not described in 'cgroup_subtree_migrated'
->> Warning: kernel/cgroup/cgroup.c:2772 expecting prototype for cgroup_migrate_execute(). Prototype was for cgroup_subtree_migrated() instead
-
+You are awesome, thank you!
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
