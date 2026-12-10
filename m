@@ -1,106 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910257;
-	b=JvQinrytAcdNIu7lYTliDQ9UE6WMOzUOltIdZ3bgFuFxRjPaaKzU9Ht+VJ2DEl3aewlT
-	 C7nvKmYcd9v/kVOjTmBikwRNoWF2CgmkfLIPN3NqyJ9IVZVeO6xntAUgnshrUlxyT7BDV
-	 2O7E9WTmR16NfGLmd4BYkLtigj+S4+kXzZvJM2uPTaz3L0I4z3N07kY3e7uUqgsK53zDp
-	 Sev3YdcQULmBmFDJhrCcSLbm6u6uxLbxpnHG4D3UoRQ/Y+QTiUFDMSTmKDaqfOamoJoSE
-	 vzb+xxn9sM+scmOQU9jxRweE7hhjg3LZueqRLW1PR2TFgq/e5Ox+iRrbY3F/HhJ/CSg==
+	t=1796913051;
+	b=CU/YfxjMIX1iOBUKUoFPZl7nU6iCb5V7mZqTl1/UhzMX1IN3Rwgf912vAEnXTiauKxie
+	 Hl0DJphEazsdkFV6z25lPVU/WlLyi6auTLfRft0B3H1GqBDLdRlr+anqtOXfOo4OBKMA+
+	 gOrRfOyIdK20uKHUBuauzZDbVP228SA1DewiEQE7JmbnO9p2oI9wx5RQQvGZDfEJH5bcH
+	 Plq0jlUuzjln+FsPQnCFg/NXUvRUAcIC9KYDlhlk7j+yu5i1q61OKB//XgzHDigTtYu2+
+	 1S4gO70+RkDsYG/Ye7g6HbNWlQ4Qvp0Bj8Utpb9st+Klso1DNWuthYI3UYsk/usPeyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910257;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=B7NFduOiaEfdaHmPWc5GotFpSmKKX5/daxKfbWyjKKU=;
-	b=1J3LZTD2pXI1YcEsnGefiodFIkYjpaFUuz4N5Yl7qKtHJrv8PZWHo5EAZt4QWLo/ibOu
-	 Hk9eqwXoB4N49sDM9Wfbbzouailpw1X1aHhOda/twPHNE4dWrmRvJPYpHY/6QgtQ9PdUc
-	 AO9mG75LRr+a5yuCncS2vb9H5+HWA2jR7+ZbkbsDLccEAWuHWiz/qfPxR+OijGnK7OSzD
-	 QsM5pFuKDa1VrtF+eBbsAAdccO7Fh2IGJQu5HbE7zIsHLrwNVsgqsqII9FhwrKQmuZDzp
-	 MY54ve32d6otNmTS/1JZVMm04Gvcyll8yK/gcLnpj0n1HHMYlw4+PcMSU+8FsJ/x9Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=viQaEtdH117iNxB21PE4ztADohkkaUqrwEV7OSHFDcA=;
+	b=flI22VYYSkjZmwP6w3zKhFc4Ds1HL2kjGz2KWkKmmfhWA17OiAXfN3BiuLTmYoY/tyGo
+	 ujSmjB8JxhLtBPf71zNDNKCFj9yfG1PDV9sz02hIvAezbQ5y6FmkxmWAKUWgNkF5fazUj
+	 S+q+P2ghoipMPBLscDr33Z9mtbIk+YojVk6xt7ho0EhBAkceXWvcX50/jdL1qXP4jtc5W
+	 sL6pscd+1s3zjOgzDZXQ29j8Bn1BuEFKUsOaHbWeY8Sd28ldH/jwrmj7WRIPH/UPn7ah0
+	 +mzABZcONNwUWZV+UlSomw2DoxWElMCKtJtvgxgucZWAPV+3y18Tu3/uvlKAH6qmIAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g7vj9FUx;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mALX1XXi;
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6BB606A330
-	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 13:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E6BB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4027606A31A
+	for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 14:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4027606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g7vj9FUx
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADYW6N3495317;
-	Thu, 10 Dec 2026 13:44:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=B7NFduOiaEfdaHmPW
-	c5GotFpSmKKX5/daxKfbWyjKKU=; b=g7vj9FUxEY6PCx620dVT4h0n42GvZBeSG
-	fLBsaHgnsAbYLUwztz2dt5NHcjNyyZD72wa81wCg2mgfesRr+UPTOUgtcryBBEfO
-	G8gIrbEow0ADM2SW4H9EIWOmeC9PmYyPnSQMUq1ozVSLMwJXTsFlr/tjFxuEx+Uf
-	dg3S9pzeyKcYIr6hZb1GUjGhQOsb/MQY51OxhPCKTRwFwB7W0fIfjFR7PXIoVXjv
-	Gziytde41kQHmCIVXmPEFRfGugCG5ehsNRSbU9vDoIEiRKjmsZZ7rES4mu7suUxT
-	4op8qCIFV2Q0daKzPWoKTUn2eeyYcMIilaf/DVwq2MzAlynnPhf9w==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78unek3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 13:44:01 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABvsRJ1803881;
-	Thu, 10 Dec 2026 13:44:01 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6se24-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 13:44:01 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BADh5iZ31064602
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 13:43:06 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 10D1858063;
-	Thu, 10 Dec 2026 13:43:59 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 710F858058;
-	Thu, 10 Dec 2026 13:43:50 +0000 (GMT)
-Received: from li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com.com (unknown [9.43.84.74])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 13:43:50 +0000 (GMT)
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        David Laight <david.laight.linux@gmail.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
-        "Nysal Jan K.A." <nysal@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>, SJ Park <sj@kernel.org>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-Subject: [PATCH v2 3/3] powerpc: Enable lbarx/lharx for Power10
-Date: Thu, 10 Dec 2026 19:11:49 +0530
-Message-ID: <20261210134202.1595683-4-nysal@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
-References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mALX1XXi
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c557d82fab2so89051866b.1
+        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 06:30:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796913047; x=1797517847; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=viQaEtdH117iNxB21PE4ztADohkkaUqrwEV7OSHFDcA=;
+        b=mALX1XXiprOWLDsUjHgtG/iwGkm6+kEnl0382cw4ARdUuyJE8QZzcViaK/+3VYuYsz
+         8vemKyZeCbXS3Lx9eUCyggEeHKcYTGRVCEy+z1A9eWUJLKsWW0un0cRG5k4J6TUm3mRF
+         W/akUlYu/7OXhwsgwYk/egM2AHpsbSZFr6lkHyl2+Q3mWXUm/WjiChzXioK93PKquxi9
+         PRamfJ8UlQra1JblSJYvdgL02IqSmtn3MOkmXoPRtbneeLFXR/M88Y77ko/1Q5VXZoxn
+         AKwKt8r+1/pC40BDmm+mTXgeM1c+WKUZDTATW19w4YRcDSmcZZxeglh9Vp+rLyLvjZTm
+         8svw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796913047; x=1797517847;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=viQaEtdH117iNxB21PE4ztADohkkaUqrwEV7OSHFDcA=;
+        b=wSR0Ej/FS8SHMp5098Vl5heKD9A28iE+qlq+lBvReYsetSp9SSq9MiLs5eiizd39rx
+         4u9Zh40e15xWHrg2a+grEXxQZuA2imuc+AYjWIFr437Db8A+PtqmzQzsrUGehv3cqOub
+         /pn5vfLTzpZ0WHqFceQANbhiKWvU35GHGYpvzzyHVFHPdCcvrs4Qzrn6SXnqIbFZUaCx
+         HpNO3zN1J/E5kPcCYXr14Fm//QYJL208YXDbl/7PCHWSbCN1ALBDK9KxNFhaXUP/p1DD
+         iwaOZPhGWzgaOPlcyf7PCKZ5Dz+r6MMCmZXxX6vvxHHUyyIBln6ZSIsKI2co8HkOfA9c
+         TrnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHELB6g3o4QFs9frO8Fe55r2Tj4NUCOE1jrZEXAESJejRLWUxXYOB/XtOnzhgHfYueQtnFp@lists.linux.dev
+X-Gm-Message-State: AB4q+uHWwJINzBhuwevUrK8tQUoepC/ko3uBQ2CgxMrt2oIDRjO1M69M
+	1ZyTJRdNWBNjSNLXZj4aUVFGuNV2nQpcSW0alhATOFMbdaSzfzjwwn9pnW3ll+ts2OldVbgOsKY
+	z7RzRtzrd6P/vpi8jyw==
+X-Received: from edsw14.prod.google.com ([2002:aa7:da4e:0:b0:6bb:9d61:a5c4])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:7951:b0:c25:5159:6a25 with SMTP id a640c23a62f3a-c55ac46586bmr206379266b.6.1796913046928;
+ Thu, 10 Dec 2026 06:30:46 -0800 (PST)
+Date: Thu, 10 Dec 2026 14:30:36 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -109,58 +76,118 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX9A2jXDh8UkiJ
- kwEeICb6XkBGX2c61HQDIwbiLUfa3U4Zz7aR3zoPE/K3+Tl7R05t9vweJcZ1qFujl99DWxgaunv
- zKBTuigWts/PfwR2uYkGroOmi4kEOgNs00AaKiEQ3huphJi35UdIQgObqthvP78DjYs9JtWm5jt
- j9gghm/PLQTJfPWASD4x9xLtRDDERZlV4xPzdM/j7ButqrV+ZBCh4UxIX3Dgw2tonexuqqfKCld
- +8p6F/dEA7kSXvvnSVutytrUh6xfSWS0QSKDCLlmrGio/h3U1fCW2Ra0+JJM6EDR1qlC7GhIiHw
- mWsI73/qyzN3BjvXw0v9N+9lY72GNhaFb9/0a3spS0VHj0iQKFlyggNn7lVyr/GgdMD2K/e1oCa
- jaaYmn++31CIW76Ko5UcyqvUGqXeEIrTzT1nfc+mPP8YOSEHx+iQNZUfXtNlmuZtRZKEIZsMQdG
- tCSXQxI53ojXeOWHcrg==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1aaca2 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Evex6xRZPpu2fT-j4YAA:9
-X-Proofpoint-GUID: wd9pczMeuf-nTI-LQFU0Yx1ahecIutwK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX9Yx2HBODEtr4
- tha6N0xrYILW9yq3c1TnxtGaaLlTFTntMOJGNeW7HeCk1Qx9ADGw9Kex6Ogr6XlByttA61SXgkx
- S0pya7n5WGNNha5qpNZeaK5eYhFc6mo=
-X-Proofpoint-ORIG-GUID: rvwexTzwcqUHQND6s-7OlTnZF-C6IBSP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100053
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAIu3GmsC/x2MSQqEQAwAvyI5G+iFUfAr4kE7GQ24kXYGRfrvN
+ h6roOqGyCocoSluUP5LlG3NYMsCwtSvI6NQZnDGVdZZg8el2OviHQ4/mQm/cuKHazKBgiHvIZe 7ctbvte1SegCIjEgdZQAAAA==
+X-Change-Id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3100; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=SeU3lHS6Dtg5APCj//sSZBfBH+FeS1fkuEsSyI8MFIs=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrGreRCma8NmxSTkF00cLTx/h32sNausw1CvwJd
+ c7O/QQfpO6JAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxq3kQAKCRAEWL7uWMY5
+ RvJrEACqo/qKXJTXQs3wz7cfOFW2tqvpdPxiJ/P8aGpnxVpO+ydVDv4vzXe4Jt8WAoEusYrmNQ3
+ bpGBY/15xVXP15WqhlpQ4uhPxFSbKo2khzHfPa1QTabHZjY5LFWT+fX/khm1W8GzEdGHoUKsCsG
+ N/Ps9QZztWiZkCG/e9RU5xZRQeSt6cq7g6azpK/ag4PdmUN4Ps9UjxBqoj136HJ6pM+q0IGCstt
+ e9sFJzoBVW9yHopKMr/0a+/4hebNrLwdKZ7wmG0YN/P2I5NbUMAVpXHV4UXb+aY9lBdgut6jrmv
+ Op/ohJaFu4HzwAT3+io4ptOpE50C/lY7qBjaxsWz7c7N55ZwI6NUpMOkB5NxLtVmJ9CIh96wqqb
+ Ns49Pqt/lxnAP/N22oA6L/Zek+c8n4j9yAY539DMVB4oJNge7pivDDVFBrQ5QtogrR1LP0ChduZ
+ FRAf6/AEl1y5sSowxWjWK6wEDuv+KUJupWY1zL+ZtIY8Y9lnv7lDKbfQB06Y7OPPds1Jjqhgtlp
+ Q/LXJRlNnUVad7yhTAzUeVUOg2PZbsviC/ewLjEUJ5oQYUAna06s5Ho7mkRPc9e3wUJ5bMhtaGN
+ PaVUQnbdjFdiDa+eQKzOFCq960lIpOiMojDMmbucvn1WyqbInHTe7nXrz9pWWba3KVsrEYu8jjp MFOm5mZkkQ3Yi3w==
+X-Mailer: b4 0.14.3
+Message-ID: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+Subject: [PATCH] rust: io: register: assert RegisterArrayLoc index bound in offset()
+From: Alice Ryhl <aliceryhl@google.com>
+To: Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, dri-devel@lists.freedesktop.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	driver-core@lists.linux.dev, llvm@lists.linux.dev, 
+	Alice Ryhl <aliceryhl@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-Byte (lbarx/stbcx.) and half word (lharx/sthcx.) atomic instructions
-were introduced in Power ISA 2.06 and are implemented on POWER7 and
-later CPUs. Select PPC_HAS_LBARX_LHARX for Power10 as well.
+On 32-bit ARM with Rust 1.85.0 and CLIPPY=1, building Tyr with
+CONFIG_DRM_TYR=y fails to link with an undefined reference to
+rust_build_error in AddressSpaceManager::as_start_update().
 
-Fixes: 4b2a9315f20d ("powerpc/64s: POWER10 CPU Kconfig build option")
-Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+    ld.lld: error: undefined symbol: rust_build_error
+    >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
+    >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
+
+In most other cases where bounds-checks have failed in this
+manner, it was because the index came from the caller, so if the
+function is not marked #[inline(always)] and doesn't get inlined, the
+bounds check is not optimized out. But this isn't the case for
+as_start_update(), as the relevant bounds check occurs within the
+function, rather than in the caller.
+
+For some reason, marking as_start_update() with #[inline(always)] seems
+to fix it anyway, but as far as I can tell, this is a matter of ordering
+of optimization passes and seems quite fragile.
+
+However, a much more direct fix is to add the bounds information that
+the compiler needs to optimize this out as an unchecked assertion. Thus,
+add a call to assert_unchecked() to RegisterArrayLoc::offset().
+
+Reported-by: Miguel Ojeda <ojeda@kernel.org>
+Closes: https://lore.kernel.org/r/20261210082013.12462-1-ojeda@kernel.org
+Fixes: 20ba6a1dbcb9 ("rust: io: add `register!` macro")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
- arch/powerpc/platforms/Kconfig.cputype | 1 +
- 1 file changed, 1 insertion(+)
+ rust/kernel/io/register.rs | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
-index f9b5e22dba36..a99264ccb2e0 100644
---- a/arch/powerpc/platforms/Kconfig.cputype
-+++ b/arch/powerpc/platforms/Kconfig.cputype
-@@ -179,6 +179,7 @@ config POWER10_CPU
- 	select ARCH_HAS_FAST_MULTIPLIER
- 	select PPC_HAVE_PREFIXED_SUPPORT
- 	select PPC_HAVE_PCREL_SUPPORT
-+	select PPC_HAS_LBARX_LHARX
- 	select PPC_HAS_LQARX
+diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
+index 08129e20698d..ec76a0fc69bf 100644
+--- a/rust/kernel/io/register.rs
++++ b/rust/kernel/io/register.rs
+@@ -172,6 +172,10 @@ pub trait RegisterArray: Sized {
+ }
  
- config E5500_CPU
+ /// Location of an array register.
++///
++/// # Invariants
++///
++/// `self.0 < T::SIZE`.
+ pub struct RegisterArrayLoc<T: RegisterArray>(usize, PhantomData<T>);
+ 
+ impl<T: RegisterArray> RegisterArrayLoc<T> {
+@@ -180,6 +184,7 @@ impl<T: RegisterArray> RegisterArrayLoc<T> {
+     pub fn new(idx: usize) -> Self {
+         build_assert!(idx < T::SIZE);
+ 
++        // INVARIANT: `idx < T::SIZE` is checked by `build_assert!` above.
+         Self(idx, PhantomData)
+     }
+ 
+@@ -187,6 +192,7 @@ pub fn new(idx: usize) -> Self {
+     #[inline(always)]
+     pub fn try_new(idx: usize) -> Option<Self> {
+         if idx < T::SIZE {
++            // INVARIANT: `idx < T::SIZE` was just checked above.
+             Some(Self(idx, PhantomData))
+         } else {
+             None
+@@ -209,6 +215,9 @@ impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
+ {
+     #[inline(always)]
+     fn offset(self) -> usize {
++        // SAFETY: By the type invariants, `self.0 < T::SIZE`.
++        unsafe { core::hint::assert_unchecked(self.0 < T::SIZE) };
++
+         T::OFFSET + self.0 * T::STRIDE
+     }
+ }
+
+---
+base-commit: 34a06dc40a08a7e85cb1a4cb4325f197a43bc035
+change-id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
+
+Best regards,
 -- 
-2.52.0
+Alice Ryhl <aliceryhl@google.com>
 
