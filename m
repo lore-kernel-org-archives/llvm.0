@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796924327;
-	b=ERQqJuN4H/XA2iMIXbXL9N+xSvSiMWUd4PTtq79+bKUmXOrr+c3BVtw/JiUD6sggkGvt
-	 O53PzDUEq3iDtc2CNAQvGmhigo6eEL/c0BXSxVgeL3ABnQ0aZj3cfkDV59ksp7+hXtEQX
-	 Hok9ywuO9x77KfvP9cbRpeZcPhxzb9xLRSyMnK22NhGWtdkINj1N6ghaKXIDdXx7U7hZr
-	 SMdZx6cGU+VviaOcbOJc2l9Sc4u3MoSG/+gdDOS3Kegg/19bKPO5iM6y9M7C3MaycBRcn
-	 ukADjbbsMxQBrVjNIjUICMmsdqvoaF9SqYYQ+cPkjrOMXqtuo95Sh43L+t0b3A4a9Ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924327;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
-	bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=;
-	b=kWz3z3NPMNR6qvq2zszGSH8NN7LFX+e+UU7aLLrzTebSzr6aQJJs+Po6/IPFsV0aaQGI
-	 YazJZ7OQbfXc5VIsvMsiNWLrKq7mGrXqIQYiqy6OFyreu8tGtNqkKXo8XUa4ctSIH2jXh
-	 Z2gLLPizFmQs57UA9k1GkbwuSP7PnqeW3KAH5z5webiy+8X5InqkOxIiGIqLy8mNqrJl7
-	 jFoH70sXT+b8OVIRw17Nit0rZDLsNtpRYw2ZHBMOlTJK5XEXXKdczdWkyUpLHp6TZ2uTr
-	 ENc+UX2/MV61tJKhk2im+BNvXoDFJENE/kFz1KXodY9+lg4ASQEN0pH90MWyZlpL4Iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="L/eF9qA3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796932219;
+	b=2/ki3xnmPc2G9r3xgbOBWDnquRQB0Wmfa7wJ1IqAA45L+jO4QH77w291GuX+HBH9FVht
+	 RYgmWJj+x/0kGk9qgpbnjBfeNIMMiNN4mbSzkE0tlwQDAVZYayrD3ucy6gt+r9MPfAzFC
+	 cSHANnmbQPtU9qld/a32TmZ2V6vN5rQuqqZc4FBjcpizbe+cv6TF616S9Zsl+AX4jq/LL
+	 /x96cT2KdulPrpQAy4ZFcuXqrJCi91F8QXkIJw1pi05/P4fFNNaGuxLpLcRoyMKgGoAGH
+	 vOIu9t+xhD1IXGdXr5CMma5yvqUdix/hmmM8a6zrWS+UAIq2SslVKhOWVEjxJkKK26Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932219;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=;
+	b=IX8URZqzJg6Ts2BrF/GW2LQsQzaUs+Q+7rszwlzLuoRM0e5YBf7lBmrUpdAstqG/T2d3
+	 0nAMI798atkG/37S/hFgq0/nCCFIGQhImWzM1Dcs9mWNay5TW4DzlOD3nsbOwLzf+37Xw
+	 M71jg66Fn36BIurGv+jSOKNU4mgt34x+m6Wi1bWk+DxOVE2Tl2kAKJxApt/iWGINm6zWa
+	 W2yt9sYI3hdbnmRVLNxQBY7sxhxboXEI7xn97fqTStdsiZa9wLHjuAKhRJL8G9y126SHI
+	 jJu/Lr+i7BQKcpkwEUc7G3GuK5K1drkAIHpW2wZ84CkdURIaN0NCfDVpQ08+coskGsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8pbDPSH;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC60C606A31A;
-	Thu, 10 Dec 2026 17:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC60C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6804606A31D;
+	Thu, 10 Dec 2026 19:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6804606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=L/eF9qA3
-ARC-Seal: i=1; a=rsa-sha256; t=1796924315; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ijFSGmxfVGDcW6m5mvgE3allW2O+fDIjOkNrmpAt9KMKUvT62kqEacypsQ7yohZuonPm7KxDOfxfC5gcjc8vd8VxRGdQ8HS1a7RdVWmmEYDRLBTuQTxfsbzbKHa6iJlmaWsf5ImHb2Lm4BxmCV/robEqiimqffjoFac8DwRcTws=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796924315; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=; 
-	b=Wf51aYGcbBq/G+s2rMRs8FQ6f0a+XgsFGoLL2PSEb7K/Gd3uoF62aqVqZ3yKi7q4I4DqnEYaXCKhR29FqBe9sOR6ZESL08Yx3uOoaIDwmiVL2yP7fV+myIGNKnHivjilmb0kFmXAhPVNZDDoxgSmePoeKIYRHEldfs31dqoe0pU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=L/eF9qA3j345hcvMvZnYdUVoXgEUVrD9LG6mJI4JnASfhxJPNppTGz8p5J8cGpSk2MEv89feVPED4mj34+IXX3cI0L18sboWGDb/1gimESLqwyS3RJ8JkkUaoLb/d25YOxh0P1pFwnOBRZ6PIE36KkPKQrro/WgcieSajiNWCq8=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796924313930542.8927015893585;
-	Thu, 10 Dec 2026 09:38:33 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:38:33 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH] rust: io: register: assert RegisterArrayLoc index bound
- in offset()
-Message-ID: <axrjmbJRNXLSk_2d@um790>
-References: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8pbDPSH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796932218; x=1828468218;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FQ1v6ulHaMq4fmo6UzRxrqzwBlwtWT6LdVoxlKanI44=;
+  b=Q8pbDPSHXMRqFf7zRQCb3+2uXFt1bgUjz8VS4mnT6JDtiSAmDxF4eJeA
+   bHmlTe+L8i/VnT1hKhlFGFxE70yMpE3PTojjcp1mBzcyn2QScTTmEvvrp
+   KC4DHxmFr0lgNP/KVWZ1V4IRK7skFHb5FDIXJKdZ5CsMTkwrVal730pXR
+   SnXQCVBKoBJOaeQ0Mf444Sbo7MRVKatPQcVC5yDYTDY5DoWl03RuXL0HL
+   4HZpevKnmjbbfasRPkvhUz15wLeSem+41yYXtl6NStCi8kJ8X8d9o/sqv
+   0PTwV53+N5pZN3SnmJTFfVsKI713JUNoNgLgGvR2FZPfxW8ZQTh5eW+hi
+   A==;
+X-CSE-ConnectionGUID: aeck+TFdRM6b4lVESiuFJA==
+X-CSE-MsgGUID: 2TSR1L+7RjOCvIgxE1hFpg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6064752"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6064752"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 11:50:17 -0800
+X-CSE-ConnectionGUID: h7zuqFwlSz+sXLkmm5TGmA==
+X-CSE-MsgGUID: XUL3AHs1QmOQ5SZkQZ73ew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15797298"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 10 Dec 2026 11:50:13 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbk9a-0000000074t-0iZH;
+	Thu, 10 Dec 2026 19:50:10 +0000
+Date: Fri, 11 Dec 2026 03:49:35 +0800
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
+ register access after bus hang
+Message-ID: <20261211034003.OiurIU4k-lkp@intel.com>
+References: <20261210001619.110708-5-rosenp@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,99 +94,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.908.91
+In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
 
-On Thu, Dec 10, 2026 at 02:30:36PM +0000, Alice Ryhl wrote:
-> On 32-bit ARM with Rust 1.85.0 and CLIPPY=1, building Tyr with
-> CONFIG_DRM_TYR=y fails to link with an undefined reference to
-> rust_build_error in AddressSpaceManager::as_start_update().
-> 
->     ld.lld: error: undefined symbol: rust_build_error
->     >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
->     >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
-> 
-> In most other cases where bounds-checks have failed in this
-> manner, it was because the index came from the caller, so if the
-> function is not marked #[inline(always)] and doesn't get inlined, the
-> bounds check is not optimized out. But this isn't the case for
-> as_start_update(), as the relevant bounds check occurs within the
-> function, rather than in the caller.
-> 
-> For some reason, marking as_start_update() with #[inline(always)] seems
-> to fix it anyway, but as far as I can tell, this is a matter of ordering
-> of optimization passes and seems quite fragile.
-> 
-> However, a much more direct fix is to add the bounds information that
-> the compiler needs to optimize this out as an unchecked assertion. Thus,
-> add a call to assert_unchecked() to RegisterArrayLoc::offset().
-> 
-> Reported-by: Miguel Ojeda <ojeda@kernel.org>
-> Closes: https://lore.kernel.org/r/20261210082013.12462-1-ojeda@kernel.org
-> Fixes: 20ba6a1dbcb9 ("rust: io: add `register!` macro")
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Hi Rosen,
 
-I reproduced the build failure on ARM32 with Rust 1.85.1,
-CONFIG_DRM_TYR=y and CLIPPY=1. Adding #[inline(always)] to as_start_update() did
-fix the failure but it was fragile as you say because adding more inlining
-on the other register writes actually made it worse. 
+kernel test robot noticed the following build errors:
 
-With this patch applied vmlinux builds successfully.
+[auto build test ERROR on wireless/main]
+[also build test ERROR on linus/master v7.4-rc6]
+[cannot apply to wireless-next/main next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
+patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211034003.OiurIU4k-lkp@intel.com/reproduce)
 
-> ---
->  rust/kernel/io/register.rs | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-> index 08129e20698d..ec76a0fc69bf 100644
-> --- a/rust/kernel/io/register.rs
-> +++ b/rust/kernel/io/register.rs
-> @@ -172,6 +172,10 @@ pub trait RegisterArray: Sized {
->  }
->  
->  /// Location of an array register.
-> +///
-> +/// # Invariants
-> +///
-> +/// `self.0 < T::SIZE`.
->  pub struct RegisterArrayLoc<T: RegisterArray>(usize, PhantomData<T>);
->  
->  impl<T: RegisterArray> RegisterArrayLoc<T> {
-> @@ -180,6 +184,7 @@ impl<T: RegisterArray> RegisterArrayLoc<T> {
->      pub fn new(idx: usize) -> Self {
->          build_assert!(idx < T::SIZE);
->  
-> +        // INVARIANT: `idx < T::SIZE` is checked by `build_assert!` above.
->          Self(idx, PhantomData)
->      }
->  
-> @@ -187,6 +192,7 @@ pub fn new(idx: usize) -> Self {
->      #[inline(always)]
->      pub fn try_new(idx: usize) -> Option<Self> {
->          if idx < T::SIZE {
-> +            // INVARIANT: `idx < T::SIZE` was just checked above.
->              Some(Self(idx, PhantomData))
->          } else {
->              None
-> @@ -209,6 +215,9 @@ impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
->  {
->      #[inline(always)]
->      fn offset(self) -> usize {
-> +        // SAFETY: By the type invariants, `self.0 < T::SIZE`.
-> +        unsafe { core::hint::assert_unchecked(self.0 < T::SIZE) };
-> +
->          T::OFFSET + self.0 * T::STRIDE
->      }
->  }
-> 
-> ---
-> base-commit: 34a06dc40a08a7e85cb1a4cb4325f197a43bc035
-> change-id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
-> 
-> Best regards,
-> -- 
-> Alice Ryhl <aliceryhl@google.com>
-> 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211034003.OiurIU4k-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:2: error: use of undeclared identifier 'mdev'; did you mean 'dev'?
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ^~~~
+         |         dev
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:115:22: note: 'dev' declared here
+     115 |         struct mt76x02_dev *dev = usb_get_intfdata(intf);
+         |                             ^
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:8: error: no member named 'usb' in 'struct mt76x02_dev'
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ~~~~  ^
+   2 errors generated.
+
+
+vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+
+   112	
+   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+   114	{
+   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
+   116		int err;
+   117	
+   118		err = mt76u_resume_rx(&dev->mt76);
+   119		if (err < 0)
+   120			goto err;
+   121	
+   122		err = mt76x2u_init_hardware(dev);
+   123		if (err < 0)
+   124			goto err;
+   125	
+ > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+   127	
+   128		return 0;
+   129	
+   130	err:
+   131		mt76x2u_cleanup(dev);
+   132		return err;
+   133	}
+   134	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
