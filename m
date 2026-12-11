@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981320;
-	b=PMKZOvafreaxwfbAgqL2XNprnwzs0YglWJ0QSA2LACZjHfCdHDU8yS/BBvOYx8ncaRMe
-	 0M8zKPPy9B7vGlYQbcY2iClZjWyUJPvvRBXa2rkcVN229gwrR5UBnlIbWI4QF2Ys4lPqy
-	 9OWuzK0tEmvVeZd//uk1CmGlrkJo8u7Z91MIuqMV+7iKFp67C4x8q5SRLflmmzQttjk3o
-	 XjT2csIpHLDhSuUU9CLRIJmIysIlCFubqX8KL4jRdwvC4MctedL2+xSn2Nkvh8ohI0Nv4
-	 jGhLz/JXnvUFdwkAw69fII6kGa6NAkj/0ulFAWvIWpvs0kaViaahGAZlwDInMERCSQQ==
+	t=1796988494;
+	b=kGsnkMNNKpV0FyxmeY0VHrG9YGTgLPXDBb5RbICUnRYrEQYzIke/QJmjzRjwIH/yBxMV
+	 tot0SoOTco8wBvkXScWCDvinwpCBf/lYdpdg+86m5/O/WarPu/33Izo30IU6yJxoz72rk
+	 qTPalOskaqsLeC2jBjM8gwAO/RwM/InKUVDaSCl88m+SwPuLTOVLhYhPg5dCQKi3HmHON
+	 1p9YWZYpYf5Rf6w4PyPVylaQbza2op0ztyCA5O9m6F6Y1zbCcSyGd5Q/0niaOeamtju4V
+	 CkX2l5Jc1rmK0cI/x9bWUwhgXVflSjEUJ+QDAJUJRF34OnLRgjRuirpQpm28CrFkTIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981320;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=D12wOb3NlCoZutL9lPt46FyKeEu6TwWZd1/nKM+QUk8=;
-	b=LVEzR5Z+xxeg5XWS2JOeuIHt0JJ2VasPGs8Oeus5pcao/Q4wxxaJj0n3zX1fURImW2GT
-	 FJNda67sI4WPwg3LzhwhOyAHceqXePAEI0RQr3v2VNxnCRBt6BWF5mJxweotFusDEFvJu
-	 8tGKwbxFbZwdk9R27TapvEsbTOheeRU/Rc+mdcXN+swV0VAbxxJU0QYQZEXSReWpUbQhf
-	 t+p6eTXKxN12BcR91+kuU8f8sx2TYXuydLvXk49VZ/ivLwQS+8FGMyRwgK7Fa16Z0KTKt
-	 NkIYBg9H1gNWlHtKOsi5uePiTNPbKF+AU52yh2j5afNkV//DFQVC/OVlfuUpEbTUY8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988494;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=t+Ms7OH7Yz+RgUw2x4QqUz7jj6Scmp2vVSuf0Zlw9fM=;
+	b=2aeBDXbvsRlWqEbq1A0uwyayrSfnPeBSRpjAp5FcbxxIpYxWYpyWXAVY9md/8dq565iK
+	 Q65lsrTGUST6uHe19yvS2MKhKy4tMql6Pm3ZOxjGJURP3vYJ39kSELQCq3/NyLUU1BS7j
+	 rCcbw33xoUL6MJM1Iw9HRpulGjCJ/GDPSt5HK/Nc8a6Mb8Ft7l3L1UUQtto5yCmV8A0B0
+	 gh4rSjBmls3pq8KyW/8aUO9IFsp280BzU0haiR6B9rvKjBq2J+lYIpSn4CbyzLlM74xdp
+	 dFuZnqr5F5tCrmeF1bSjq9wwxMAH+s0PLiftoBzZc4wZ5ztsf0SKz5wZ+6qQ0qwsNNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pjY5gekX;
-	arc=none smtp.remote-ip=95.215.58.4
-Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="lttn/rPo";
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E26A606A31A
-	for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 09:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E26A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80426606A32F;
+	Fri, 11 Dec 2026 11:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80426606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pjY5gekX
-X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=hFk2aLj9Hu6MO6sKgFeWhNuqsLfXAIOpfeGpD4RxAMc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796981317; v=1; x=1797586117;
- b=pjY5gekXOIHPKO8VP3YZ6/55ZBQrRNi32/mYa+JUT4et3re4TjgaOV8z6VTiagkmVbj7QxO1
- RZNU1T6GkvkG7WPMMbv+byuQ1kHjou211q8pAlms28+Bpdl1yLQTGpy9HED4L2HnCJf3PAWbcRq
- jmPofddizcjlA2ibjsJnWsBY=
-X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 68036b9430307d9e;
-	Fri, 11 Dec 2026 09:28:36 +0000
-X-Mizu-Trace-ID: 68036b9430307d9e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1ff6f4f1-3fbb-48be-a319-c013416cb572@linux.dev>
-Date: Fri, 11 Dec 2026 17:28:26 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lttn/rPo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796988494; x=1828524494;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=t+Ms7OH7Yz+RgUw2x4QqUz7jj6Scmp2vVSuf0Zlw9fM=;
+  b=lttn/rPoNO7anCTE5HbRRTIEtrDswEKEWeSGeGrBeygm3u56v4BtJ6ht
+   uoOK8awL0GamIlLgMv2IMybkqWIFcXigejXAcUhExdCavsPi8h4ZkUkuk
+   NpS/iVgtAiTcAk/f/V77At3P2rFFQiRQSjGk08qCf8sNXNkSi61p/+C6O
+   B2dYizEfXv0NBuQzsN5Pa5eibe115hs1H2OVsH9yxCB+msRxo+yavRZFI
+   cVoLvbgA5SSNIlMPESurxkHCD8oAMonB5BCjYlNFlxqWPWwBSQr6Lkymr
+   zXK4GwFuScDoFWo7XEROxcvOWll9iDnKGF98wv9NhC/8bes88uSjU0ubs
+   A==;
+X-CSE-ConnectionGUID: DIhTqPj3QRO5jgnbR9f55Q==
+X-CSE-MsgGUID: wowR/6ubQNan9kV+R9bdtw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6055286"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6055286"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 03:28:13 -0800
+X-CSE-ConnectionGUID: EntQaNh2S269lvohYk89VQ==
+X-CSE-MsgGUID: 2PEJkVHxT5+qUsl6rxOJ0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15611573"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 11 Dec 2026 03:28:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbynI-0000000097r-0wfj;
+	Fri, 11 Dec 2026 11:28:08 +0000
+Date: Fri, 11 Dec 2026 19:28:04 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yu Kuai <yukuai@kernel.org>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md/raid1: use core discard handling
+Message-ID: <20261211191333.Ry6c24E6-lkp@intel.com>
+References: <20261210085356.413116-21-yukuai@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -58,85 +84,156 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/memcontrol: migrate lru_gen mm for every task in the
- taskset
-To: Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Muchun Song <muchun.song@linux.dev>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
- Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
- <suleiman@google.com>, "Jan Alexander Steffens (heftig)"
- <heftig@archlinux.org>, Brian Geffon <bgeffon@google.com>,
- linux-mm@kvack.org, cgroups@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
-References: <20261211071357.3145640-1-ridong.chen@linux.dev>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261211071357.3145640-1-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085356.413116-21-yukuai@kernel.org>
+
+Hi Yu,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on linus/master]
+[also build test ERROR on song-md/md-next v7.4-rc6 next-20261210]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Kuai/md-raid1-use-core-discard-handling/20261210-165351
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261210085356.413116-21-yukuai%40kernel.org
+patch subject: [PATCH] md/raid1: use core discard handling
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261211/20261211191333.Ry6c24E6-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211191333.Ry6c24E6-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211191333.Ry6c24E6-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/md/raid1.c:3228:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    3228 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:22: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                             ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+>> drivers/md/raid1.c:3228:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    3228 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:48: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                                                       ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+   drivers/md/raid1.c:3429:3: error: field designator 'map_sector' does not refer to any field in type 'struct md_personality'; did you mean 'bitmap_sector'?
+    3429 |         .map_sector     = raid1_map_sector,
+         |          ^~~~~~~~~~
+         |          bitmap_sector
+   drivers/md/md.h:798:9: note: 'bitmap_sector' declared here
+     798 |         void (*bitmap_sector)(struct mddev *mddev, sector_t *offset,
+         |                ^
+   drivers/md/raid1.c:3429:16: error: incompatible function pointer types initializing 'void (*)(struct mddev *, sector_t *, unsigned long *)' (aka 'void (*)(struct mddev *, unsigned long long *, unsigned long *)') with an expression of type 'sector_t (struct mddev *, struct md_rdev *, sector_t)' (aka 'unsigned long long (struct mddev *, struct md_rdev *, unsigned long long)') [-Wincompatible-function-pointer-types]
+    3429 |         .map_sector     = raid1_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   4 errors generated.
 
 
+vim +3228 drivers/md/raid1.c
 
-On 12/11/2026 3:13 PM, Ridong Chen wrote:
-> From: Ridong Chen<chenridong@xiaomi.com>
-> 
-> mem_cgroup_lru_gen_attach() only looks at the first thread group leader
-> in the taskset and moves its mm to the destination memcg's lru_gen
-> mm_list.  This assumes a taskset contains a single process, which holds
-> for writes to cgroup.procs but not for writes to cgroup.subtree_control
-> on cgroup v2: cgroup_update_dfl_csses() migrates every process in the
-> subtree with a single taskset.
-> 
-> The other mms stay on the old memcg's mm_list, and mm->lru_gen.memcg
-> keeps holding a css reference to it:
-> 
->   - "echo -memory > cgroup.subtree_control" offlines the child memcgs,
->     but all of them except the one of the first leader remain dying
->     until their processes exit.
-> 
->   - "echo +memory > cgroup.subtree_control" leaves the new child memcgs
->     with empty mm_lists, so their aging never walks the page tables of
->     the processes they own.
-> 
-> Reproduce with 8 children of a cgroup, each running one sleeping
-> process:
-> 
->    # echo -memory > p/cgroup.subtree_control
->    # grep dying_subsys_memory p/cgroup.stat
->    nr_dying_subsys_memory 7
-> 
-> and after "echo +memory", aging through debugfs lru_gen walks page
-> tables for only one of the 8 new children.
-> 
-> The mm owner is not necessarily the thread group leader either, e.g.
-> after the leader exits mm_update_next_owner() hands the mm to another
-> thread.  Visit all tasks in the taskset and let the mm owner migrate the
-> mm, so the check against mm->owner keeps each mm migrated once.
-> 
-> This was the only user of cgroup_taskset_for_each_leader(), remove it.
-> 
-> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-> Signed-off-by: Ridong Chen<chenridong@xiaomi.com>
-
-Hi all,
-
-Sorry, this duplicates a patch Aveline Noir sent earlier for the same
-issue, which I didn't notice:
-https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
-
-Please review that one instead.
+  3154	
+  3155	static int raid1_run(struct mddev *mddev)
+  3156	{
+  3157		struct r1conf *conf;
+  3158		int i;
+  3159		int ret;
+  3160	
+  3161		if (mddev->level != 1) {
+  3162			pr_warn("md/raid1:%s: raid level not set to mirroring (%d)\n",
+  3163				mdname(mddev), mddev->level);
+  3164			return -EIO;
+  3165		}
+  3166		if (mddev->reshape_position != MaxSector) {
+  3167			pr_warn("md/raid1:%s: reshape_position set but not supported\n",
+  3168				mdname(mddev));
+  3169			return -EIO;
+  3170		}
+  3171	
+  3172		/*
+  3173		 * copy the already verified devices into our private RAID1
+  3174		 * bookkeeping area. [whatever we allocate in run(),
+  3175		 * should be freed in raid1_free()]
+  3176		 */
+  3177		if (mddev->private == NULL)
+  3178			conf = setup_conf(mddev);
+  3179		else
+  3180			conf = mddev->private;
+  3181	
+  3182		if (IS_ERR(conf))
+  3183			return PTR_ERR(conf);
+  3184	
+  3185		if (!mddev_is_dm(mddev)) {
+  3186			ret = raid1_set_limits(mddev);
+  3187			if (ret) {
+  3188				md_unregister_thread(mddev, &conf->thread);
+  3189				if (!mddev->private)
+  3190					raid1_free(mddev, conf);
+  3191				return ret;
+  3192			}
+  3193		}
+  3194	
+  3195		mddev->degraded = 0;
+  3196		for (i = 0; i < conf->raid_disks; i++)
+  3197			if (conf->mirrors[i].rdev == NULL ||
+  3198			    !test_bit(In_sync, &conf->mirrors[i].rdev->flags) ||
+  3199			    test_bit(Faulty, &conf->mirrors[i].rdev->flags))
+  3200				mddev->degraded++;
+  3201		/*
+  3202		 * RAID1 needs at least one disk in active
+  3203		 */
+  3204		if (conf->raid_disks - mddev->degraded < 1) {
+  3205			md_unregister_thread(mddev, &conf->thread);
+  3206			if (!mddev->private)
+  3207				raid1_free(mddev, conf);
+  3208			return -EINVAL;
+  3209		}
+  3210	
+  3211		if (conf->raid_disks - mddev->degraded == 1)
+  3212			mddev->resync_offset = MaxSector;
+  3213	
+  3214		if (mddev->resync_offset != MaxSector)
+  3215			pr_info("md/raid1:%s: not clean -- starting background reconstruction\n",
+  3216				mdname(mddev));
+  3217		pr_info("md/raid1:%s: active with %d out of %d mirrors\n",
+  3218			mdname(mddev), mddev->raid_disks - mddev->degraded,
+  3219			mddev->raid_disks);
+  3220	
+  3221		/*
+  3222		 * Ok, everything is just fine now
+  3223		 */
+  3224		rcu_assign_pointer(mddev->thread, conf->thread);
+  3225		rcu_assign_pointer(conf->thread, NULL);
+  3226		mddev->private = conf;
+  3227		set_bit(MD_FAILFAST_SUPPORTED, &mddev->flags);
+> 3228		assign_bit(MD_FAST_DISCARD, &mddev->flags,
+  3229			   !mddev_is_clustered(mddev));
+  3230	
+  3231		md_set_array_sectors(mddev, raid1_size(mddev, 0, 0));
+  3232	
+  3233		ret = md_integrity_register(mddev);
+  3234		if (ret)
+  3235			md_unregister_thread(mddev, &mddev->thread);
+  3236		return ret;
+  3237	}
+  3238	
 
 -- 
-Best regards
-Ridong
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
