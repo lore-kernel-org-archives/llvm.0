@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796967479;
-	b=jq1snnnfkdeW0FdgtXjXbpWfWnzkg+oz41CSXzhvElxN2YZSSLnZQGgVkfn6r2WkYCEb
-	 4V1+gytYY3PN03h+QhErTMGbpjwKuqnjwSn6UogmV3ur/CnmkHNIhFuRW95INvunMIA6D
-	 LW/0kR0f6V6hjxPfLJkuuqVDNPoyrZhI/jT7E+Nx5nsdKLvK14XAk+OjxRX/pODd1077m
-	 jkOl0wOPzIpMHcPGxz6p/LzhUiFSAh4ACIf9r+M923VfsI01mqR9yj/s6A1sSUx2lu89r
-	 dbnUGB9/p1sYhm571qY5wzbS7ml8x42B3SudQWYHOmvrs4chJtlM7EEIm0K6g5/Zmnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796967479;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Uyj2ict1O/MLFl7QzEJUIEm9nm2ZH6Ov2V0rxAnLVME=;
-	b=ZR5C2KZij6ky6qlP8j28mJX6VON1r/xKZVFcrJ8XYFvl9dDRwYunqpkc2oHs1zeOXfyi
-	 0LCcOy5+0eLQzid5HFvagUGuT5/RI0El+b2Ys26UDZ79uW9eaeMBX3ngFhSccJdcvWUgq
-	 k26QnHHdATrtsXlY6r/o0tf6zr6bD/7Rcp5JvqR4uzD/xGwdQ+HQd5ZuT+fLHZfIr48t/
-	 oqz2f3vCDZpDbXcDIgf8rl7pZ2pGrtUNR1B2VLEr6LKyynHHT01M5tOC0/1hdC8g4hvWQ
-	 lDdCGR72NOyOHGWOG/SVV2V/FJp4Dkbi+q//yCEt51xGZAOjXrgkV16CjKMUHCRfNlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mxbDc5cv;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796969836;
+	b=ptMCfPcJhOm9bPJ/hinHh+TApD+XZ/vqT3ta1bH6O00QSqJSGXVVjl7kYo3ZgJTDcc7K
+	 v9Ka5xxK2yS9truCorkYKesbwhg8hA4TWem/OsCookQdBs0rMkW4BmTeAsCyJh+7dH1r9
+	 eWUeNsCfGa/iYn5Ks1+KomCh7wdYwmwi63AByTepK1WBKTSEAyF22CUVoXE9YyylVOwy5
+	 8Igz+X+XptK76d/qt1CYDYh+FUTh4Vxvac6p1TGHbApd7TW0VHgmxJYD7kDp+rnvSuXov
+	 noscJLsFcjJAKka9nO6tuJmoCfjIXJ3RoSfEC12zh2ohQVl/EikqipUCsr9mVcq5AWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969836;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HsafgIjOPPWgDIq6Qu8YiSRsVzUJkSmAcSWa+B9Wqmo=;
+	b=jRS0x8hosNG8MYVT7u56WoXgOu2lhLHcgoj6ThVx9smUq/+5bn8MEAT5j+BX61FKyIN+
+	 +ranPqTN0+zMelRBhwXdxPTWR9WovOLG2d5gBlFHzELrZK3wvPrvP00CY1qmt3053kXgl
+	 Tm8jeIjo1LiT616vKXxKlwse608QEEWoQ7W31x7ZRDU+QEZab4/ypfmUGSpt66m3skDU3
+	 SaARyB7gNdpx5G+jiW/cuoDECoBI2hsgNyY9uOZViuwHzr5q5L75aVsqTbU/fMSS23Hs6
+	 Bv1CiAqwm+wxh9VKzUf0i4EcKkfKJfR/2US+8geTkqGDFsfVfUMVhyiPCFrtGsXJrYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJsorCs5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1353C606A682;
+	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJsorCs5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796969835;
+	b=rU3tprSwiHBQg8OJy5XmW65I7cnpGOKPJFocRqItgC75GeD8T9XGoQT6gHEoyW3NLls1
+	 3R42aVhhi2ChHLZNOg/+UNvUagFMLi575UgXBjSVNM2rKNJzUSEZlJ0hiK7LF9ZnDO33T
+	 SYGXy529DOega8MEaGkDeqIg8KbG6y+vtJbe+Oq6ZTK1jmDZ7obveG9zZwb1Ytn5UdA6Y
+	 la3/+CLjzwFe0PhTnzoobH3d6JmZqzQQSPZMM8Dusqb4AwScqWgLKSYJTSUw0MPqAWfDD
+	 EoBmRcVEzExyALUpE2Od7t0Bu+9ENTpBDXDmQBTYwgoDcrn/3zW8v8e6Ke32lErEnWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796969835;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HsafgIjOPPWgDIq6Qu8YiSRsVzUJkSmAcSWa+B9Wqmo=;
+	b=Iev541uvtyNdm+lbt9+KTzRenzX1xyI6dasLbVLOMTeyK/Bg07oJSRmnBweyMb/RR1PY
+	 M8M1c6Hgo1WHcDeHK/OedLA6ti8YcUrvnUcd+CnpYBC/r/gOsrDjy/hRWljDCJszQpZ+J
+	 XrZ169B7ZJS9gxiu1DG7UmTQDHF8mm0sA/xphRykVRIUis7uJSfbq7uERyN4S8wl6eRSO
+	 gEIDfa3OXf1EIh3gxlZpq9A7V70ZR1bzxvgp6dnqlK+jm4Jdgg1EaotqE7YIWI6vLZlV5
+	 v0EkBtxfQiU8OryJNJ0dzJ7ZopMIjH335lokTj7YyLfCRHLRnp2J5pU3QiVr4/Pvaig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54934606A32E
-	for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 05:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54934606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mxbDc5cv
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5f48795so2088994c88.0
-        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 21:37:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796967478; x=1797572278; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Uyj2ict1O/MLFl7QzEJUIEm9nm2ZH6Ov2V0rxAnLVME=;
-        b=mxbDc5cveqX9+vU8cMXuBwIrvhKz2zzlmZIq1QvrealHoI/upF4CkACx980uyRo3eX
-         LQy/amXdlPPQ3SYUIKsquzjJitU+DSpmgWDD54WvD3FYs6o2iMxIk5bWo8Feej0MJHNN
-         Iuxms1zq3H1a2eOeFaEjNdDL+xCQGnWu3A1EcsDe3JsE5bCtHhH/ftV5cwJjBOr6+59l
-         m7qQ3cowco9yGVTJR5S1vI47afLxmW0mSznHE0PdWk/qOGPnYUCCPNBihECaF3tYRvJC
-         pYugnQs8b793co5Wdo9cqxJYwlQyRwvw5KD1QSyynuUQvhzuRPWabbld3kTAbs4ZN9Cl
-         UkXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796967478; x=1797572278;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Uyj2ict1O/MLFl7QzEJUIEm9nm2ZH6Ov2V0rxAnLVME=;
-        b=Xnn+AbkzBK2fUoSdI+e1gBOxov29tpaYDc872lk6ad61Ds9lya/hNqGQ1HN4NEDbs5
-         E3EgQ5yXgOwJ0SuREO98NL5QSoR+zSAdhmjkYHfxC/CENT3Zzo9nTXXssRN7z8HVAe+B
-         BVQcWY8ndPi+5oIN+xqCAWQ4OYPO6Noy/6HKf6QLdHJBht4A4HRkT7drrcgqmw7HfGMz
-         ny9hk4myH0Wyd7bOL00lK4gmKtEwUR2UqyPIyRJy+bc6+sa2XYAXahsWbcYBbgH38HjQ
-         2cb0sDVniUg5Jha/wNQw8TRJbiXDgdpLR8GjGtHaeJVroqK0wxXQfGNeYM5DZ3XLn4BC
-         ntzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEml3RqiYIq9dcTE88kXFz8pR0ld0BMPMtYkMKNOGlPQtK/Pap1H2h6cjL/sdJyjo+w5n8g@lists.linux.dev
-X-Gm-Message-State: APuU4Z8jFP7THT425o55Qdj4Ho96Hi8I36BuZRGkHJJKRvGdZnoYbzUu
-	Xlju92Xb/9XBi1Qy9lZuDpJbX0Cbj7iq8Suq6HD/TuZwC0JHfdOPU/y8cC/dYv6i28gQssfnxSY
-	VLdfoMuzvkQ==
-X-Received: from dldnz14.prod.google.com ([2002:a05:701a:ca0e:b0:184:6cc9:b13c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc55:10b0:1b6:15cc:b7ef
- with SMTP id a92af1059eb24-1b615ccbe27mr990355c88.25.1796967478075; Thu, 10
- Dec 2026 21:37:58 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:37:31 -0800
-In-Reply-To: <20261211053731.819146-1-irogers@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 29E441F0092B;
+	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796969835;
+	bh=HsafgIjOPPWgDIq6Qu8YiSRsVzUJkSmAcSWa+B9Wqmo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AJsorCs5JznA/yacUqx0ZVp8Hf23OGs4nmrSIg/Jm2UyJ2PwOLPlrbOR3mRH31olI
+	 BzysNEE8t2RZJuuRykWrTnAOULL93F5owpdADCYdyEZSUww1X1i3VMG1Q4IF4WotIK
+	 ZlBR1WZXu7wpf5CUOxxo+3n5vOzVQIIcL0U/LeOAkHBu6b79Dz8Ehe9OSf3zb/aIS4
+	 TD4ovo3nJyNP7EddHO/DxujuFaePOa/xhYVU7u/bYJdFE5suV7nqlL3N+jvpHc6Kej
+	 OjxRl9uaFlttngkhOOjYYfAxIYJFLC9YHZoiY7xYahFVDuPADI15DejNm2MNsVNOfJ
+	 NcCie87Swfx+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A35F25255B;
+	Fri, 11 Dec 2026 06:17:14 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Fri, 11 Dec 2026 14:17:05 +0800
+Subject: [PATCH v2 1/2] riscv: kexec: Disable the MMU before walking the
+ entry list
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,156 +82,110 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211053731.819146-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211053731.819146-3-irogers@google.com>
-Subject: [PATCH v2 2/2] scsi: qla2xxx: Fix stack buffer overflow in qla2xxx_print_sfp_info()
-From: Ian Rogers <irogers@google.com>
-To: Nilesh Javali <njavali@marvell.com>, GR-QLogic-Storage-Upstream@marvell.com, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-riscv-kexec-cma-fixes-v2-1-839d5393018f@iscas.ac.cn>
+References: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+In-Reply-To: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Andrew Morton <akpm@linux-foundation.org>, Alexander Graf <graf@amazon.com>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Li Zhengyu <lizhengyu3@huawei.com>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Yao Zi <me@ziyao.cc>
+Cc: linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
+ Kevin Hilman <khilman@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969833; l=2537;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=Hd6yoP5xmwpUMhFgKB/wNOxdIeh5/nnyNJWh46VZU+8=;
+ b=oZvHyXdicSbd4SBl6Inc63Bh8cARJAnqKo82zqfF/n5zPripcF8Xo/XYI1E47qr7e14Ci38ZU
+ vJrndtP7iQaCfzmaeT6rnVLPsYEF6UPUbMJxkkDIHVH2EabRQnmAKc/
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-In qla2xxx_print_sfp_info(), PRINT_FIELD() appends "|"-separated flag
-names into a 64-byte stack buffer (u8 str[64]) using strcat() and
-snprintf() while decrementing a signed leftover counter by snprintf()'s
-return value and advancing ptr by the same amount.
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Because snprintf() returns the length that would have been written rather
-than the truncated length, two blocks exceed the 64-byte buffer when all
-flags are set in SFP EEPROM data:
+riscv_kexec_relocate() only switches satp to Bare when it meets an
+IND_INDIRECTION entry. Since segments may be allocated from CMA at their
+destination, an image can have no indirection pages, and its list then
+holds only IND_DONE. The relocation code jumps to the physical entry
+point with the MMU still enabled and loops on instruction page faults.
 
-- The media block (a0->fc_med_cc9, 7 flags) totals 83 characters plus the
-  NUL terminator (84 bytes). The sixth PRINT_FIELD() drives leftover
-  negative (-8) and advances ptr past str[64], so the seventh
-  PRINT_FIELD()'s strcat(ptr, "|") writes out-of-bounds on the stack (or
-  panics under CONFIG_FORTIFY_SOURCE=y) and snprintf() passes a negative
-  size to vsnprintf().
-- The FC Link Tech block (a0->fc_ll_cc7 and a0->fc_tec_cc8, 5 flags)
-  totals 76 characters plus the NUL terminator (77 bytes), truncating
-  "Long Wave (LL)" to "L" and leaving leftover negative (-12) and ptr
-  past str[64].
+Switch to Bare mode before reading the first entry, converting the list
+pointer from its linear-map address.
 
-Enlarge str to char str[128] and rewrite PRINT_FIELD() to append with
-scnprintf(str + pos, sizeof(str) - pos, "%s%s", pos ? "|" : "", _str),
-which always returns the number of bytes actually written (strictly less
-than sizeof(str) - pos), keeps str NUL-terminated, and cannot overflow
-even if additional flags are added later. Undefine PRINT_FIELD after
-qla2xxx_print_sfp_info().
-
-The media block overflow was flagged by Sashiko AI review on v1; Gemini
-assisted with auditing the adjacent blocks, drafting the fix and
-changelog, and writing the QEMU KUnit test harness. Verified before and
-after via a local KUnit harness calling qla2xxx_print_sfp_info() in QEMU
-with CONFIG_KASAN=y, CONFIG_KASAN_STACK=y, CONFIG_FORTIFY_SOURCE=y, and
-CONFIG_STACKPROTECTOR_STRONG=y:
-- Before: setting all FC_MED_* bits hit "strcat: detected buffer
-  overflow: 2 byte write of buffer size 0" and __fortify_panic() (kernel
-  BUG at lib/string_helpers.c:1044) inside qla2xxx_print_sfp_info();
-  setting all FC Link Tech bits truncated output to "...|Short Wave
-  (SL)|L".
-- After: all four KUnit cases (format strings, all media flags, all link
-  length and FC link tech flags, and empty flags) pass with zero KASAN,
-  FORTIFY, or WARN reports and emit the full 83-character SFP Media and
-  76-character SFP FC Link Tech strings.
-Build-tested with LLVM=1 W=1 and -Wformat-security; not tested on QLogic
-Fibre Channel hardware.
-
-Fixes: e4e3a2ce9556 ("scsi: qla2xxx: Add ability to autodetect SFP type")
-Signed-off-by: Ian Rogers <irogers@google.com>
+Fixes: 07d24902977e ("kexec: enable CMA based contiguous allocation")
+Cc: stable@vger.kernel.org
+Tested-by: Kevin Hilman <khilman@baylibre.com>
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- drivers/scsi/qla2xxx/qla_init.c | 43 ++++++++++++---------------------
- 1 file changed, 15 insertions(+), 28 deletions(-)
+ arch/riscv/kernel/kexec_relocate.S | 29 +++++++++++++----------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/scsi/qla2xxx/qla_init.c b/drivers/scsi/qla2xxx/qla_init.c
-index c231b6bac95c..c516e66ae99f 100644
---- a/drivers/scsi/qla2xxx/qla_init.c
-+++ b/drivers/scsi/qla2xxx/qla_init.c
-@@ -4093,26 +4093,17 @@ qla2x00_alloc_outstanding_cmds(struct qla_hw_data *ha, struct req_que *req)
- 	return QLA_SUCCESS;
- }
+diff --git a/arch/riscv/kernel/kexec_relocate.S b/arch/riscv/kernel/kexec_relocate.S
+index de0a4b35d01efcc6b904fadb29eb8ae25da3df7c..419b566005507656deaec0f1a63c060fb6f5d590 100644
+--- a/arch/riscv/kernel/kexec_relocate.S
++++ b/arch/riscv/kernel/kexec_relocate.S
+@@ -34,24 +34,22 @@ SYM_CODE_START(riscv_kexec_relocate)
+ 	csrw	CSR_SIP, zero
  
--#define PRINT_FIELD(_field, _flag, _str) {		\
--	if (a0->_field & _flag) {\
--		if (p) {\
--			strcat(ptr, "|");\
--			ptr++;\
--			leftover--;\
--		} \
--		len = snprintf(ptr, leftover, "%s", _str);	\
--		p = 1;\
--		leftover -= len;\
--		ptr += len; \
--	} \
--}
-+#define PRINT_FIELD(_field, _flag, _str) do {			\
-+	if (a0->_field & (_flag))				\
-+		pos += scnprintf(str + pos, sizeof(str) - pos,	\
-+				 "%s%s", pos ? "|" : "", _str);	\
-+} while (0)
+ 	/*
+-	 * When we switch SATP.MODE to "Bare" we'll only
+-	 * play with physical addresses. However the first time
+-	 * we try to jump somewhere, the offset on the jump
+-	 * will be relative to pc which will still be on VA. To
+-	 * deal with this we set stvec to the physical address at
+-	 * the start of the loop below so that we jump there in
+-	 * any case.
++	 * Switch SATP.MODE to "Bare" before reading any entry. An image
++	 * whose segments were allocated from CMA at their destination has
++	 * no indirection pages, so its list may hold only IND_DONE.
++	 *
++	 * pc is still a VA here: set stvec to the physical address of the
++	 * loop below, so that we get there even if the next instruction
++	 * fetch faults. The entry list starts at image->head, in the
++	 * linear mapping.
+ 	 */
+ 	la	s6, 1f
+ 	sub	s6, s6, s4
++	sub	s0, s0, s4
+ 	csrw	CSR_STVEC, s6
+-
+-	/*
+-	 * With C-extension, here we get 42 Bytes and the next
+-	 * .align directive would pad zeros here up to 44 Bytes.
+-	 * So manually put a nop here to avoid zeros padding.
+-	*/
+-	nop
++	csrw	CSR_SATP, zero
++	sfence.vma
++	jr	s6
  
- static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- {
--#define STR_LEN 64
- 	struct sff_8247_a0 *a0 = (struct sff_8247_a0 *)vha->hw->sfp_data;
--	u8 str[STR_LEN], *ptr, p;
--	int leftover, len;
-+	char str[128];
-+	size_t pos;
+ 	/* Process entries in a loop */
+ .align 2
+@@ -70,8 +68,7 @@ SYM_CODE_START(riscv_kexec_relocate)
+ 	andi	t1, t0, 0x2
+ 	beqz	t1, 2f
+ 	andi	s0, t0, ~0x2
+-	csrw	CSR_SATP, zero
+-	jr	s6
++	j	1b
  
- 	ql_dbg(ql_dbg_init, vha, 0x015a,
- 	    "SFP: %.*s -> %.*s ->%s%s%s%s%s%s%s\n",
-@@ -4139,10 +4130,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 	    (int)sizeof(a0->vendor_pn), a0->vendor_pn);
- 
- 	/* media */
--	memset(str, 0, STR_LEN);
--	ptr = str;
--	leftover = STR_LEN;
--	p = len = 0;
-+	str[0] = '\0';
-+	pos = 0;
- 	PRINT_FIELD(fc_med_cc9, FC_MED_TW, "Twin AX");
- 	PRINT_FIELD(fc_med_cc9, FC_MED_TP, "Twisted Pair");
- 	PRINT_FIELD(fc_med_cc9, FC_MED_MI, "Min Coax");
-@@ -4154,10 +4143,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 	    "SFP Media: %s\n", str);
- 
- 	/* link length */
--	memset(str, 0, STR_LEN);
--	ptr = str;
--	leftover = STR_LEN;
--	p = len = 0;
-+	str[0] = '\0';
-+	pos = 0;
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_VL, "Very Long");
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_S, "Short");
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_I, "Intermediate");
-@@ -4166,10 +4153,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 	ql_dbg(ql_dbg_init, vha, 0x0196,
- 	    "SFP Link Length: %s\n", str);
- 
--	memset(str, 0, STR_LEN);
--	ptr = str;
--	leftover = STR_LEN;
--	p = len = 0;
-+	str[0] = '\0';
-+	pos = 0;
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_SA, "Short Wave (SA)");
- 	PRINT_FIELD(fc_ll_cc7, FC_LL_LC, "Long Wave(LC)");
- 	PRINT_FIELD(fc_tec_cc8, FC_TEC_SN, "Short Wave (SN)");
-@@ -4198,6 +4183,8 @@ static void qla2xxx_print_sfp_info(struct scsi_qla_host *vha)
- 		    "SFP Distant (OM3): %d m\n", a0->length_om3_10m * 10);
- }
- 
-+#undef PRINT_FIELD
-+
- 
- /**
-  * qla24xx_detect_sfp()
+ 2:
+ 	/* IND_DONE entry ? -> jump to done label */
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.47.3
+
 
