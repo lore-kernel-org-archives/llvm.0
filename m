@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997384;
-	b=4TtbtYeLqrM+YnhFyUcyOkaPSCCyGvdCCA9BqTjVvMSXUSVwoqWs1/k3zQ7v5sysZnnV
-	 m1YdyLUknPjQ0aMQa7ABWjdtNyw9E7QNv5oCszsejYPO3F3e9/45cbYIHvElkW94MQLZS
-	 wM1xhWzOSA0zJKyOh08MHo6hc3d13U76v3Ng6/4Hyuw9Kvbw0ZSbnGtz6aWfdx+0gDCuk
-	 vtB1Di0vmYFAxyfNr99sQKhSYx0P9dLv3VI+5tFostEjYacrjbWbCFgaCtrH+qmyf4h8G
-	 AWa8KdJzYEf3Qw4fozXoJGK1tyL0f9fQ/583i8nAvAARvLD4QjCqqkUI/kwPglMXvoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997384;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797000311;
+	b=WMoSPyjEy8kbVFScUM61AaoRbZBDkWMn29vfc2RU0MlO1xjL1Fif1Ds8fO539IV1jadF
+	 I0j39rEN0zvhRY3X5DQz5jcKxvZWFfWfrzPo/Tvc5mDjxmBUM7G+8SBP4683j24jHdAly
+	 AsIdVkLM3F+oEQqN3SOQ6rx0yNnZwSfV7I2l6x4FEJid5SqJ6HK0V30Kum5bW95Ul+1c9
+	 Gf5IU/EiqvQeFy8Ovwt1dD935Wb9EXvFnXxKNkWAR6hRdOquCyNVDNn0J1R8gxZZY/1x3
+	 ZRQyzZYbyZOpFZIstB1ZZGlvEuWIVQYaSdg8ztLg0fCCsTst21hGeb20naOVjGhSyig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=kzSyh5U73d+flDTGwd7lqphr/pqW+z06y2Zsy9XpYB4=;
-	b=lC+t5NVRyCtfShnUfloT687IGGPtJkwk+T/dnRFt6ThZfihelZCVtY9s8cDNW1hU201l
-	 W0cVj3j+R5buv+hFlC27SN0wi21h35jRU+6+6b0gQ1IR41c3mbZKszuePdM0mP9aUGzG9
-	 Wq05JOIvhceGL4/oTjdaF6CO/ND0XrEY3FsjI5UBPvKGYTlnC3vJAvSJwx4hEvnBF2lr4
-	 TujOX4GboiryL814hUzbAFb9sCbOYOT+M4JiiKNFu3hLxsEuoTfScUETxVsvV7SKC1cJ/
-	 m/NkYrTh5qgalwD7W7D5zsYPgtTNkQkyNfud3ohPcIV5xoVizDpXCJ+H9DzKrAAMu1w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+	b=oSLDhrxozh7D1zqHLqmgpubsST5Nhvt+ZdgJG7zowlJqaWZJmcvEthP1nnSukG1cBB1T
+	 TZ57A+UZpWxLyjmQuxv5H8++cpllU7yPiVzsNJrPGedYC7nFuPLtTiy1ERJI6koXcFDGH
+	 HU2G4yKwCeIHghw3IRlIMDDKW7He6YgzdjuDCnB89RR+Q/ianQbQ4gPnkJijWPHq0XbEp
+	 UEIsU4N/ML/5uSVmIw1UeDdzmfdBjiUO+rSu0H3jmVBi+KdcVfQ7EgwqdmYpSzpm2NCSw
+	 iE3ZZIDoGa4ScHjfNAn2kewEIRVL2LJg+Z/6JhfJ31iyafbLY7B4m8oFTvpEbryeZSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SfCuFFGS;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYNtGou8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71A6606A325
-	for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 13:56:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71A6606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EF7606A32D
+	for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 14:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01EF7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SfCuFFGS
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so206480a91.1
-        for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 05:56:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dYNtGou8
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so10128505e9.1
+        for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 06:45:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797000308; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EJvTL/vMFq/lsV+7G5Nm5b6SlJA5TFXIan8XvIvOhxTzMPT9UwbG7qM57pDwBL9Iku
+         hRbIDlhOv9tr5KT+Tm+psnC7ELCxmQRbp5r/lUc+EodDHgFUX6Tfi9Unpd1lK93q0wXc
+         1dHgn5cxtHOs9YVN9msSuIwNFJPstbBPrTnC70Ax1evj7i49hIGQ24Tw8fPQPj5oR7i5
+         v3scuIzQ11yMkRMyPvm60UiFp9byMO4NbKDkjF+kxNq3N7GQbQ8HbU0rAq/IYN8NeZi6
+         BrtExX6KletPRARwKvxMlXs+K17lEY9qVKJqNQcA0WDavK47kW9wVBHtfTIg3FAoYmCn
+         v3vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+        fh=p+lbXP8tlAp8r3J8ZzGI0+wXAMQMTuMLaiB99PM1ujk=;
+        b=FPuyPFTwqpJr5MTjAwikzjQXMugCb83gwYqvTF4iBTMTlo1v8j1y3KlzVEKO3wzvi6
+         u1Q9NL2sXJDLnqZ6clw3j6OQksklm6gx9HqF+aPD1mgNuE6w35DmN/K7MFULNjaQiGZZ
+         PkNywD8KPPFOo/DmxEkNabLJPnVDSzpiUsdEAV8ts704UMm9hH96+j6FU4THj50NTHyU
+         OyDKUiLlNq8gEr/PEUyGgtOeOLpbRyCJS06rq0eodv2oVnYqI+czk8lEtYz2jcY2lrP6
+         0qXVqglZEcku7sUr7Xd5in7cpH28ZS9JkyCoue+EiQsKxm0fpTZiJQCDQ6Wa/gfwrFBP
+         GQfg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997383; x=1797602183; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kzSyh5U73d+flDTGwd7lqphr/pqW+z06y2Zsy9XpYB4=;
-        b=SfCuFFGS9A0dIEIdKtOhVXq6zpZjUdC4obc3EPl+dC5uquElJ545JnBUDioQbk+BqF
-         Rd9DEHaSENIKVPmHqKacNQtTegUoPauIYSu2CXrQaCd0BoYIPqYzOJDdHCMAtDoPCq9U
-         aUH4UG7gKSu8u5aRVyxioujycomqLE+WPlh80HomOu9jo7JUA2xoUidNH0el2HSsUG2d
-         IIVmHXLpaB8l4q9vgYArm27BDbv7PRFqWhG5Mj4CjGyC6uzFYUXqdsq/PeLuaqOGF/Pk
-         g+kYwv1myks0yabOwkCBa8p8eby3iozQkcExCjfCe8jNZkzVxc/t3GinF1l/QM7pAVpb
-         AA5Q==
+        d=gmail.com; s=20260707; t=1797000308; x=1797605108; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+        b=dYNtGou8T2zJ8eUU1oXLoO4ZHlrU2akYHsccSpmB8C1RTsHFuM7kUojRJsB5Z2BxDj
+         bSvX8hZ16OYgDLuFel1sXWEf5yn+bZR27Hmrmt1a/RCo0POdFBfxnTQvhgpFSDteBMhr
+         tBMzPbMAwqOYfCbhw6hNJLPJHPi6CYBz4N9IizYLn86TKpmmAGWf2NFscxsm8jwjzh0q
+         T3yn5i9SADBrbfcudiCbTzhyoMGZ3Y+mzozCzl4row+wDGvNuUohabBRpMUJeO1Wv9vm
+         fKlS56V/opEtX68WE1ZSx3reF9nNbULhCjk5XZqCbL9HudLOI30G8Scm5jtRO8UCppz8
+         JVtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997383; x=1797602183;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kzSyh5U73d+flDTGwd7lqphr/pqW+z06y2Zsy9XpYB4=;
-        b=y9jsKIrQasIYokzISTdeX1yhj661fmKZjZMxju6pqQf+/cxDjgIzjkN3MS+d/3PTc6
-         vDUnNhiGj15ldtXwQhzdPqhGO02E3HrH8O40cdmiCB4lOpMUFEvDBA0kULnz+DzT8DSG
-         I4ZZmCSshRpvU1vdM/hja6PkYSeFd5fbwOXhq7pg8a4QGFdVIxLTu0/eHNcDDgX3iZ5z
-         8+lQr9QyvhEA+yRtV0E+o+sL2rtKmB+tMfolxKnUgq4LJGEgO4vkuIi99Mo63CvgpdB1
-         Mc9wUclvQz3vzUvScQby8W34UsCIwl8U9QGar2oJTULuQ09ggV7M9qpMCJLCpSqOrQA9
-         18zw==
-X-Forwarded-Encrypted: i=1; AL+hErFjtPiUlMR9CREXQdJZMgFBsR3U4opVSy5ClV2mMDgSo/DzNESoE2pDzI58XuzUP4DDdZW9@lists.linux.dev
-X-Gm-Message-State: AB4q+uFiCJW8gA5c66/J13w/d2grvxgrFrzrO9iOg9/dFtfWPZ4xw2iw
-	SEkpbauzU0dskoVayoZZZ9yNWUfC0WFMrtei2jG/pNm/lxXsiPIDxzTU
-X-Gm-Gg: AZFdTZcNsYOy2k9B0x4sYrKBLJjLwSVbxP4R5POA/E2z601KN20uFXlSjvZE9fCBKK2
-	t5f2PlM+rcVQ1HVW69Hw7u//XTzbvJueIIzvliMxdxOS9QsJHyL1OuaTH2/bS9qu9sy3dnsl6ln
-	JV9AKQoCQ4DtkOdzhBeIcZRKInh5Sh5TrB91PXfzdR8ng17IzdcUySTu+HdxWyL8kEeud4du7r4
-	h+OBsqu6+uPHGZACNpzJ39deAmA2pIKv2Ht+/xfLktJll1GF67/JRisVhszXq7d41J7KBT7LKCe
-	R6QB2MXoYioCntyTo3gH1UGZfqXOIx8ME+llIwaTguPVHaVGZDUaRwKcYClCo3BzwlQfZb9hDJm
-	9afcEkiTqUgnd2CeEPGdmMMrEgt0qNy8HnAb4SaEO7ccNRtHdpGYEzWWtSEG0lFWBqcynvc7HPG
-	wKYQN5mV+JC+0/YDAYhhrL+fl+KhXtNbGbIgPPgkHAksCXKG1f54o7UtbqB0AoQXkhH61ltDJwH
-	QJJS0O7NqAlKETLlE+/TCC5Zs9/S40KOuFvIm09ezMMQFKcQgWuzuDSwZG6vwSRfBWfltsp1G9T
-	g1bEEPLA41FiGbLj/Df0a0hoVXa0nsbOU8CIRMO+Br4PR1eK/CsmHWn3z8t5VKPZ+iMPYgx1lky
-	K2Q3osZget6CkadxcWXtQX4SK3k9RPilHWDiTDAXXv+C8EhURww85Oz162fWRJg==
-X-Received: by 2002:a17:90b:35c7:b0:3b0:b35e:b373 with SMTP id 98e67ed59e1d1-3b8ba1c56bcmr2258673a91.4.1796997382962;
-        Fri, 11 Dec 2026 05:56:22 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf00470fsm3929780a91.5.2026.12.11.05.55.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:56:22 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sat, 12 Dec 2026 00:49:44 +1100
-Subject: [PATCH v2] mm: multi-gen LRU: migrate every mm owner on memcg
- attach
+        d=1e100.net; s=20260707; t=1797000308; x=1797605108;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Os1AdrtDWJan0tZ+d6IhVyg9DKh2UORzMQsDkoP9b/w=;
+        b=cB35HfnPCEqD5Ttx3Tee1a2CvLz1dS9kG5rfBGRmLt/40DfV1yPRtuhwRK79i9WjFd
+         vTRqFwWm5CBp08d4syxVprqB6hBqdMFg8fEe7jpb3P0dADL7ybXnjFEreu4CA+U9aMCs
+         vDG+c3HjqTPMeV5zN8mVf9dFuWXXUe3XYArRkBe/DhSQix3FLMKWk9AgUkTLMFHg121J
+         EBiYw9ybxhjg8fXcZiAh1fLNtDDAcCFfRevAs+HbEHwK+S+nJJuipAvpmmbRIxSirfHU
+         PfQxent93ac3jtCHmb9HTZYe0G23L4cFN1Rr6UTNYJXEAwgwCoq0Zrc8TgwjPeIwX/SY
+         +XXg==
+X-Forwarded-Encrypted: i=1; AL+hErGpByuW+2L3py+WDSjJLutIS2Ct8gX9hlRNM3y7WD9wdOMdC0OutnIEqDjg8nieM9kCR/ev@lists.linux.dev
+X-Gm-Message-State: APuU4Z8dR74020p1FUdJBoz4RW2dDq6Jn9oDRbGllCZOw0Z9QWcjVZ4U
+	lHMCrUY+2etp9ZsBlIUopWb+B8VV3tZMDsTKqUNQj83f+Au/eWXoORewGAuJJUj5dIqKPuPZkbi
+	Tmg3dntVtrM5QMZa7whjBmfNP2U1gAx8=
+X-Gm-Gg: AZFdTZcTTZSBcmbda00EpT269kQs40W6givU9RZ/Vpam+CbxXwt42YZeEh0Dkpb8DwE
+	K5TFHgjt4jTHKduWG7sGzBUmzRrHlimbDxfRxh/tHUbgP2wTANhDVQGyV6Ncxobp75cdgvzvssl
+	x1U0KCAcgWlkTp20pOv8VAREQ/M4kG0lgUyhk2TjHdJ7lNEOsBycTDbuNZ5Gfu6c/D3SQS2vox/
+	dmp3vCDETItN1usB1a2/J8g6tMbBgF8HqbmzJRBdqiR5YOOzqDj4kKh3GXnieuVH+3/MWXFYxLZ
+	UJ1x6KrqTfvsmSJ1vHb99KKMkX1O0vJdCOA2LslD6D5Y7FAxDAuugJ0WRuN8Bhms3Yuz0Y0/dUP
+	Z8TwiLKziBYKPnmZlBTC1t/yJhmNQ9oZ2yUHWe+G+UyuH+IvcQ5fP1Zmd44Jon/1UwedsQ2U2Cw
+	==
+X-Received: by 2002:a05:600c:8117:b0:4bb:e751:e04d with SMTP id
+ 5b1f17b1804b1-4bc27a20138mr54464405e9.13.1797000308078; Fri, 11 Dec 2026
+ 06:45:08 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -92,171 +105,121 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NwQrCMBBEf6Xs2YUmFFv9FfGw2axNxERJ0iKU/
- ruJgsc3M7zZIEvykuHcbZBk9dk/YwV96IAdxVnQ28qge31USmkM8yMtGCTwjFQKscObf+O/Hy0
- PJzsNYz8xVMsrSe2/D5frj/Ni7sKladvCUBY0iSK7FgXKRRLs+wdn6QArnAAAAA==
-X-Change-ID: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Brian Geffon <bgeffon@google.com>, 
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
- Oleksandr Natalenko <oleksandr@natalenko.name>, 
- Steven Barrett <steven@liquorix.net>, 
- Suleiman Souhlal <suleiman@google.com>, cgroups@vger.kernel.org, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Xueyuan Chen <xueyuan.chen21@gmail.com>, 
- Ridong Chen <ridong.chen@linux.dev>, Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- llvm@lists.linux.dev, Ridong Chen <chenridong@xiaomi.com>, david@kernel.org, 
- rppt@kernel.org, vbabka@kernel.org
-X-Mailer: b4 0.16.0
+References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com> <2026121152-glamour-hunger-82ae@gregkh>
+In-Reply-To: <2026121152-glamour-hunger-82ae@gregkh>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Fri, 11 Dec 2026 22:44:56 +0800
+X-Gm-Features: Aa3M54qayM6tmYNIvRg8wBOxEvdvYOTyg9zGVSllMdZvfLmfmYeCVm3Zz53WjHI
+Message-ID: <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
+Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+	Carlos Llamas <cmllamas@google.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Matt Gilbride <mattgilbride@google.com>, Wedson Almeida Filho <wedsonaf@gmail.com>, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When a task moves to another memcg, MGLRU should move the mm it owns to
-the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
-first thread-group leader in the taskset, though.  A taskset can have
-several processes, e.g., when +memory is enabled on a parent, or no
-leader at all if the leader has exited.  An mm missed this way stays on
-the old list, so the new memcg's aging doesn't walk it, and it keeps the
-old memcg alive after its memory controller is disabled.
+Hi Greg,
 
-Walk the whole taskset and migrate each mm on finding its owner.  As
-Xueyuan suggested, cache the thread group of the last owner found so
-that later tasks in that group can skip task_lock().  Compile the walk
-only when MGLRU supports page table walks, since lru_gen_migrate_mm()
-is empty otherwise.
+Thank you for your feedback. We are sorry for the confusing submission
+and the extra work it has caused you and the other reviewers.
 
-Remove cgroup_taskset_for_each_leader(), which now has no callers.
+We're a university research team studying Linux kernel drivers written
+in Rust. Our research builds on the work that has gone into Rust for
+Linux, especially the reusable kernel abstractions that make it
+practical to write drivers in Rust.
 
-In an x86_64 QEMU/KVM microbenchmark, moving a 256-thread process via
-cgroup.procs took 27.36 us, up from 25.41 us on the unpatched kernel
-(7.7%).  For a single thread the increase was about 52 ns (2.8%).
+Rust Binder has been particularly valuable to us. It shows how Rust's
+memory-safety guarantees can benefit a driver that handles much of
+Android's interprocess communication while preserving the existing
+userspace interface. Thank you for helping bring the driver into
+mainline and for taking the time to give us feedback.
 
-Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-Suggested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-Tests passed on x86_64 QEMU/KVM.
+We have limited experience contributing kernel patches, and our patch
+management and submission were poorly organized. We will read the
+submission guidelines and b4 documentation, organize the patches into a
+single series, and resubmit as you requested.
 
-Changes in v2:
-- Cache the thread group after finding the mm owner, as suggested by
-  Xueyuan Chen. This reduced the 256-thread cgroup.procs write latency
-  from 32.44 us in v1 to 27.36 us in the same run (15.7%).
-- Drop the unused cgroup_taskset_for_each_leader() macro and its
-  .clang-format entry, as suggested by Ridong Chen.
-
-v1:
-https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
----
- .clang-format          |  1 -
- include/linux/cgroup.h | 17 -----------------
- mm/memcontrol.c        | 25 +++++++++++++------------
- 3 files changed, 13 insertions(+), 30 deletions(-)
-
-diff --git a/.clang-format b/.clang-format
-index 395292ab2ac6..f468d47affe5 100644
---- a/.clang-format
-+++ b/.clang-format
-@@ -123,7 +123,6 @@ ForEachMacros:
-   - 'btree_for_each_safel'
-   - 'card_for_each_dev'
-   - 'cgroup_taskset_for_each'
--  - 'cgroup_taskset_for_each_leader'
-   - 'cpu_aggr_map__for_each_idx'
-   - 'cpufreq_for_each_efficient_entry_idx'
-   - 'cpufreq_for_each_entry'
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 2afb4cb2bb4f..a847ccf49422 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -364,23 +364,6 @@ void css_task_iter_end(struct css_task_iter *it);
- 	     (task);							\
- 	     (task) = cgroup_taskset_next((tset), &(dst_css)))
- 
--/**
-- * cgroup_taskset_for_each_leader - iterate group leaders in a cgroup_taskset
-- * @leader: the loop cursor
-- * @dst_css: the destination css
-- * @tset: taskset to iterate
-- *
-- * Iterate threadgroup leaders of @tset.  For single-task migrations, @tset
-- * may not contain any.
-- */
--#define cgroup_taskset_for_each_leader(leader, dst_css, tset)		\
--	for ((leader) = cgroup_taskset_first((tset), &(dst_css));	\
--	     (leader);							\
--	     (leader) = cgroup_taskset_next((tset), &(dst_css)))	\
--		if ((leader) != (leader)->group_leader)			\
--			;						\
--		else
--
- /*
-  * Inline functions.
-  */
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 84f4a8fd4d16..6879dffa783a 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -4762,27 +4762,28 @@ static void mem_cgroup_exit(struct task_struct *task)
- 	task->objcg = NULL;
- }
- 
--#ifdef CONFIG_LRU_GEN
-+#ifdef CONFIG_LRU_GEN_WALKS_MMU
- static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
- {
- 	struct task_struct *task;
- 	struct cgroup_subsys_state *css;
-+	struct signal_struct *last_signal = NULL;
- 
--	/* find the first leader if there is any */
--	cgroup_taskset_for_each_leader(task, css, tset)
--		break;
--
--	if (!task)
--		return;
-+	cgroup_taskset_for_each(task, css, tset) {
-+		if (task->signal == last_signal)
-+			continue;
- 
--	task_lock(task);
--	if (task->mm && READ_ONCE(task->mm->owner) == task)
--		lru_gen_migrate_mm(task->mm);
--	task_unlock(task);
-+		task_lock(task);
-+		if (task->mm && READ_ONCE(task->mm->owner) == task) {
-+			lru_gen_migrate_mm(task->mm);
-+			last_signal = task->signal;
-+		}
-+		task_unlock(task);
-+	}
- }
- #else
- static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
--#endif /* CONFIG_LRU_GEN */
-+#endif /* CONFIG_LRU_GEN_WALKS_MMU */
- 
- static void mem_cgroup_kmem_attach(struct cgroup_taskset *tset)
- {
-
----
-base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
-change-id: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
+Again, we apologize for the confusion. Thank you for your patience and
+guidance.
 
 Best regards,
---  
-Aveline Noir <jm5905938@gmail.com>
+Shengqiang Zeng
 
+Greg Kroah-Hartman <gregkh@linuxfoundation.org> =E4=BA=8E2026=E5=B9=B412=E6=
+=9C=8811=E6=97=A5=E5=91=A8=E4=BA=94 21:40=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Fri, Dec 11, 2026 at 09:05:20PM +0800, Shengqiang Zeng wrote:
+> > Rust Binder registers its filesystem as "binder", but sets s_magic to
+> > RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
+> > BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
+> > Consequently, statfs() and fstatfs() return an unexpected f_type for a
+> > Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
+> > recognize it.
+> >
+> > Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
+> > The source already includes linux/magic.h.
+> >
+> > Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> > ---
+> > Local patch ID: 0013
+>
+> What is that?
+>
+> Come on, this isn't how you do this, you know better.
+>
+> Look at how your patches showed up here:
+>
+>
+>  Dec 11 Shengqiang Zeng (1.8K) [PATCH] rust_binder: report BR_FAILED_REPL=
+Y when reply fd fixups fail
+>  Dec 11 Shengqiang Zeng (3.3K) [PATCH] rust_binder: report EPROTO for tra=
+nsaction-stack protocol errors
+>  Dec 11 Shengqiang Zeng (4.4K) [PATCH] rust_binder: report oneway spam on=
+ce per low-space episode
+>  Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: record extended error=
+ for failures without errno
+>  Dec 11 Shengqiang Zeng (2.0K) [PATCH] rust_binder: do not send a freeze-=
+state notification for a dead node
+>  Dec 11 Shengqiang Zeng (5.2K) [PATCH] rust_binder: check freeze notifica=
+tion state before allocating
+>  Dec 11 Shengqiang Zeng (1.6K) [PATCH] rust_binder: return EINVAL for ove=
+rflowing transaction sizes
+>  Dec 11 Shengqiang Zeng (2.1K) [PATCH] rust_binder: report death notifica=
+tion allocation failure via BR_ERROR
+>  Dec 11 Shengqiang Zeng (2.5K) [PATCH] rust_binder: return EINVAL for fai=
+led ioctl argument copies
+>  Dec 11 Shengqiang Zeng (0.9K) [PATCH 0/2] rust_binder: use stable thread=
+-group membership checks
+>  Dec 11 Shengqiang Zeng (2.0K) =E2=94=9C=E2=94=80>[PATCH 2/2] rust_binder=
+: use same_thread_group() for process membership checks
+>  Dec 11 Shengqiang Zeng (2.1K) =E2=94=94=E2=94=80>[PATCH 1/2] rust_binder=
+: use same_thread_group() in mmap authorization
+>  Dec 11 Shengqiang Zeng (2.4K) [PATCH] rust_binderfs: use the UAPI BINDER=
+FS_SUPER_MAGIC
+>
+> What order is that supposed to be applied in?  Do we guess?  Where is
+> the overall explaination for what you are doing here?  Why are you doing
+> it?  Where is the "root" commit you are based this on?
+>
+> Please start over, make this all a single patch series, and use a tool
+> like 'b4' to correctly manage the whole series and then resend.
+>
+> I'm deleting them all from my inbox now, sorry.
+>
+> thanks,
+>
+> greg k-h
