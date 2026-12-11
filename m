@@ -1,80 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969836;
-	b=HpuQMm64WHlnYwG4ccQxI2w7TgqzzY3gceE+43RFI3P2u/1jgEVf01ur+dkV5DcqW8wS
-	 T2kvZQXb018Uia75Km+4I3FI6Sqk1kuZZfA09BtZHJBOsUIsM1aVOID/TC7HDQcw+/rF2
-	 cFYzU305yUpwoqV1r01C2RBBzmI+MXvZkgAGZuvtWoPB+i+qsvr6bamWi0NGUCMncKgT5
-	 ozWTm6dVr4OPM+M91qcQrr8Z/Ts7cwT2b5/Z1eoznHhcJKQJAjr3fONQdTjLtvvh37AER
-	 oYVTsgjKJXTB44j4x0rtminqs3XGqKBR/Gnz+7B6gms3tvRMgKFa7CMi+B1Lm27zEXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969836;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
-	b=yd3QiN832jo4CtC6EJb2Gogx382zJMQFNpWOFevfTWjBdXcmBAWbDwkQF45OalJIbT0R
-	 iS7GoifpTity57cBJ+Yl4NTJLrlts7QEGy2ooeB04Koorwzxd7sRa2IZ3Mh+XTf6dF6Cv
-	 hvtMD8vtvKcNboc/ro77s2gBiLdoOrLnBq0tTF/t/QHEVbM7isXaMPFZmDXrfPHf7rB58
-	 yVqypC4+AiIcxxxe7ha88BG/cRNpcUQScC6/98zRBcA7UpwkndJxNOJDNQthxcC1sHHQA
-	 Lb3LAD6ciDQ1n6VWqF0K7hzTUyh4KcKhZVJrf9pKEGIoQt4dVgbqniK5onDlJdS46NQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pmt0rCN4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135F8606A688;
-	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pmt0rCN4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796969835;
-	b=ug4Jm65CWkc84K0DKaznbvLc8ZXf8I7/al7ffAAOTDeTo819VUVLC9l5oiM5TsEf5bWp
-	 Vh99riZivBsAvB9HO6U9pBE6jF19/qthEK7DinAyJ+dhTzo9M4d9aeD3Vpzwn4/xX5xi/
-	 DzpN8FHJA3dDH1ez7YNV2rjZj0e7VOKR3p+PRPYHlboR/vAs1Gkbt0iaX3Mhs7dStcD8v
-	 RWXFvWgmJGUxfSlTQmTFda8pD14jlBXZpnXNc42lmvh3LO1X6kwltqSx2ikG/wieT11nY
-	 S4IPzRYkJhMAfCZCYMMkg0ZkzEyDqWDV85HTjM+tgKYXpbI1A764HSbSsWbE3yxlKdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796969835;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
-	b=kSwG65a6/pA4ZYaJxW+jdplll5VBXZLwLRYf49HB5MbEpAzMRJFcyuwTyaa66s1AHojy
-	 N6x/wKnCUacXVf14qlCE8KnDHKI+mP5mGIULxXWRyjKChzxOYvayRplT053X6PZcWIod9
-	 OLXzJGpWkQTgZn0OsNoAH+7Z7hpFflwjDw54rSB4cPJy7TUSN0wAuR2LTDavjdhc6AduU
-	 Fv03jaUTaahjp6DQBwXdU0cF/YP9y1fUbu0xYVQ5qTqj5T1avUi77KCi4yLSP1w4bX1zv
-	 90DBAki82c/bpCMiWlrk5MMHyjIsyCS/tOwVnpVm1PKloxPscFD2BD4tpLvNKNBHOkA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796973259;
+	b=cWesvpA/gqaLyZtSHA81NlLXFo9S97TOcYvsxXLPAgBbqqNvy1xZgDoVwhlyn0gVzzy/
+	 YoUhTcam7DswLyq+FJHEGQwIDmnhkfhexWHFThGAB1WaRDjPmKaQCcJQWX1Ikc2oM19PN
+	 +XDr8sAw2Ya2y5WFUmj+v10xuT3N02tnsLWcjfkNE7ZW0wM/MhzrGRk7ZFHEHLa/1/aax
+	 NjbejnV6S7aC3gDkiGK8XpqJEqowpEzADPtkvS+PfMsslMrZIV0bB0XXRfZZDJK9baQMG
+	 oUVRTMW71v08M8taG09JEPL5T3kXEip8mmHUuKdWFT4oGZ01pwAyijMHe0dehc2PMmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973259;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=B8KL6QqQVsOCEM083LkOj2+0zftFrkk+w9TFivV6AAc=;
+	b=z7QmmEUTsLod1P10yu2SZRcSP1/K8weoP/qGjMu8afJKRnm4U/fpXebVmFcI8jiJsCtx
+	 awWp08qfjB3+5UkkpA9i1xlE4Lb6ekviGkzKZ0ptqD6iYMyhBM1LAi54rRaTVZB7Qckn6
+	 z98wzDYnq5xqhVBtwT288+KqLxou4rxMazu7Ez07rPrHt1N/TSQOJhNdurlqDShQ6rCnF
+	 Nbk5YcjkhD9uM1/GK11VimHKH99SOVt9M/VZ0hKzpkQ5+AJt6GsCeTRxpz2aOo3iUUZ8f
+	 cFMnzbN+yOQVu/zUgeIuGx7gyOvqgCildy8HPViwk4iNo5W0w5KYmOh37mjwb1IlLJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UgUXt8yI;
+	arc=none smtp.remote-ip=91.218.175.19
+Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 063C51F00A04;
-	Fri, 11 Dec 2026 06:17:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969835;
-	bh=PyWeZ4tAjV1LLCRGh5bbS/NbW0yv9yPqXMXiQWSkpaE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Pmt0rCN4/iARhMvZ9d+Oz1eodgJ2Krx8UVzZTf8yr0WB/EYGGF9nNGPp5517qBk6I
-	 nfV2h64ahZldLnkNPBJKJpdq+Iq3OxRsjXtaOMQPCi9rRTAKZAjriO5oOXAedksOTT
-	 9279usXCw+W0oFwlAQ3FcAYx4BGNo/1f2xzAvykv3VGwAmuSLOrPoiWiOKw1Jn1Pq0
-	 gdEl9RkljsCjGNWakTAL6PE4WqGL/JeGouqaS1CLqSGPZN56B8JrYdUX2IFvFKbeHk
-	 IEyzqE4AVaMIaF5jPLkpTNHv9mNvffg6jl2XsesxsHQyKKNC9w9Q2aF8HzZoO09WAF
-	 WCgoK7RGZsG8g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7383B52557;
-	Fri, 11 Dec 2026 06:17:14 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Subject: [PATCH v2 0/2] riscv: kexec: fix kexec_file with CMA-backed
- segments
-Date: Fri, 11 Dec 2026 14:17:04 +0800
-Message-Id: <20261211-riscv-kexec-cma-fixes-v2-0-839d5393018f@iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E19606A325
+	for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 07:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E19606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UgUXt8yI
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=9e1nE8O5cReqjHC/E4OHEHRBI/vlpJaP/E1jot/ydHo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796973255; v=1; x=1797578055;
+ b=UgUXt8yIyTkHAcHXTPQPQHZHZX5bI06O7yznuQmQRq2TEc4kzwj2GTc4owKf+/jfgENycgh6
+ 06a2r489Ok2Zs9lY/zxnf7H9OOYtrxqfh2v4G8s/9YMn3wrp4w2RvbpTjdH5y2ztoz8iXtp3dLu
+ br+0INy3PNr3QG8FzFdaNuOI=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 86e8e30ebdfc9a1e;
+	Fri, 11 Dec 2026 07:14:15 +0000
+X-Mizu-Trace-ID: 86e8e30ebdfc9a1e
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Yu Zhao <yuzhao@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Steven Barrett <steven@liquorix.net>,
+	Suleiman Souhlal <suleiman@google.com>,
+	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+	Brian Geffon <bgeffon@google.com>,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH] mm/memcontrol: migrate lru_gen mm for every task in the taskset
+Date: Fri, 11 Dec 2026 15:13:57 +0800
+Message-Id: <20261211071357.3145640-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -84,80 +92,127 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGCVG2sC/yXM0QqCQBCF4VeRuW5ANzLXVwkv1umYk2ixoyKI7
- 95Wlx+H/+xkiAqjOtspYlXT15TgThlJH6YHWO/J5HJXFrk7c1STlQdsEJYxcKcbjH0rpb/6Kly
- ko9S+I35DSm/N37a0T8j8PaPj+AC0/2OweQAAAA==
-X-Change-ID: 20261023-riscv-kexec-cma-fixes-9bc69798a5cf
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Andrew Morton <akpm@linux-foundation.org>, Alexander Graf <graf@amazon.com>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Baoquan He <baoquan.he@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Li Zhengyu <lizhengyu3@huawei.com>, Mike Rapoport <rppt@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Yao Zi <me@ziyao.cc>
-Cc: linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
- Kevin Hilman <khilman@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796969833; l=1827;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=JavIJcK1fT1SpZ/bvr1Tl5ooUHXh5PPsLpDMWhllF1Q=;
- b=K+ILK+ZhcUbApJo8PVGNFNe1oF0Ox8w3FWzr9PZbmXeeDafFrf8Bo6VdvNt8+w9I8sbmsP2Ln
- 9hxBtrRUp8AA/pzfqpYzHPqLT/P70Ek1OEmv2KxYkeBFXP/Lgs56zEr
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 8bit
 
-I ran into these while doing kexec_file reboots in a loop on a Zhihe
-A210 board. Things mostly worked, but every few rounds the next kernel
-would hang or purgatory would spin, depending on where the segments and
-the DTB happened to land.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-Patch 1 lets the RISC-V relocation code turn the MMU off even when the
-entry list has no indirection page, which is the normal case now that
-segments can be allocated from CMA. Patch 2 fixes the purgatory
-relocations, which assumed a PC-relative low part always sits right
-after its high part. Without patch 2, kexec_file is broken on every
-reboot with a clang-built kernel.
+mem_cgroup_lru_gen_attach() only looks at the first thread group leader
+in the taskset and moves its mm to the destination memcg's lru_gen
+mm_list.  This assumes a taskset contains a single process, which holds
+for writes to cgroup.procs but not for writes to cgroup.subtree_control
+on cgroup v2: cgroup_update_dfl_csses() migrates every process in the
+subtree with a single taskset.
 
-The generic kexec patches from v1 have been applied to the kexec tree,
-and the DTB reservation patch is in mainline, so v2 only carries the
-two RISC-V patches.
+The other mms stay on the old memcg's mm_list, and mm->lru_gen.memcg
+keeps holding a css reference to it:
 
+ - "echo -memory > cgroup.subtree_control" offlines the child memcgs,
+   but all of them except the one of the first leader remain dying
+   until their processes exit.
+
+ - "echo +memory > cgroup.subtree_control" leaves the new child memcgs
+   with empty mm_lists, so their aging never walks the page tables of
+   the processes they own.
+
+Reproduce with 8 children of a cgroup, each running one sleeping
+process:
+
+  # echo -memory > p/cgroup.subtree_control
+  # grep dying_subsys_memory p/cgroup.stat
+  nr_dying_subsys_memory 7
+
+and after "echo +memory", aging through debugfs lru_gen walks page
+tables for only one of the 8 new children.
+
+The mm owner is not necessarily the thread group leader either, e.g.
+after the leader exits mm_update_next_owner() hands the mm to another
+thread.  Visit all tasks in the taskset and let the mm owner migrate the
+mm, so the check against mm->owner keeps each mm migrated once.
+
+This was the only user of cgroup_taskset_for_each_leader(), remove it.
+
+Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
-Changes in v2:
-- Drop "kexec_file: Honor the segment alignment for CMA allocations" and
-  "kexec_core: Clear the unused part of CMA segments", applied to the
-  kexec-7.5 branch of liveupdate/linux.git.
-- Drop "riscv: mm: Reserve the DTB before scanning reserved memory",
-  merged as fc91dacd0c2b.
-- Add Cc: stable to both patches.
-- Collect Tested-by from Kevin.
-- Rebase onto riscv for-next.
-- Link to v1: https://lore.kernel.org/r/20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn
+ .clang-format          |  1 -
+ include/linux/cgroup.h | 17 -----------------
+ mm/memcontrol.c        | 23 ++++++++++++-----------
+ 3 files changed, 12 insertions(+), 29 deletions(-)
 
----
-Han Gao (2):
-      riscv: kexec: Disable the MMU before walking the entry list
-      riscv: kexec_file: Pair PC-relative low parts with their high parts
-
- arch/riscv/kernel/kexec_relocate.S     | 29 ++++++------
- arch/riscv/kernel/machine_kexec_file.c | 84 ++++++++++++++++++++++++++--------
- 2 files changed, 79 insertions(+), 34 deletions(-)
----
-base-commit: cdd490c34b760202b36e0d855a5aaa847a036431
-change-id: 20261023-riscv-kexec-cma-fixes-9bc69798a5cf
-
-Best regards,
+diff --git a/.clang-format b/.clang-format
+index 395292ab2ac6..f468d47affe5 100644
+--- a/.clang-format
++++ b/.clang-format
+@@ -123,7 +123,6 @@ ForEachMacros:
+   - 'btree_for_each_safel'
+   - 'card_for_each_dev'
+   - 'cgroup_taskset_for_each'
+-  - 'cgroup_taskset_for_each_leader'
+   - 'cpu_aggr_map__for_each_idx'
+   - 'cpufreq_for_each_efficient_entry_idx'
+   - 'cpufreq_for_each_entry'
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index f3c65991acac..aa64f3af499a 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -364,23 +364,6 @@ void css_task_iter_end(struct css_task_iter *it);
+ 	     (task);							\
+ 	     (task) = cgroup_taskset_next((tset), &(dst_css)))
+ 
+-/**
+- * cgroup_taskset_for_each_leader - iterate group leaders in a cgroup_taskset
+- * @leader: the loop cursor
+- * @dst_css: the destination css
+- * @tset: taskset to iterate
+- *
+- * Iterate threadgroup leaders of @tset.  For single-task migrations, @tset
+- * may not contain any.
+- */
+-#define cgroup_taskset_for_each_leader(leader, dst_css, tset)		\
+-	for ((leader) = cgroup_taskset_first((tset), &(dst_css));	\
+-	     (leader);							\
+-	     (leader) = cgroup_taskset_next((tset), &(dst_css)))	\
+-		if ((leader) != (leader)->group_leader)			\
+-			;						\
+-		else
+-
+ /*
+  * Inline functions.
+  */
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index a05d9a8baa1b..4269908be6a3 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -4763,17 +4763,18 @@ static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+ 	struct task_struct *task;
+ 	struct cgroup_subsys_state *css;
+ 
+-	/* find the first leader if there is any */
+-	cgroup_taskset_for_each_leader(task, css, tset)
+-		break;
+-
+-	if (!task)
+-		return;
+-
+-	task_lock(task);
+-	if (task->mm && READ_ONCE(task->mm->owner) == task)
+-		lru_gen_migrate_mm(task->mm);
+-	task_unlock(task);
++	/*
++	 * The taskset can contain many processes, e.g. when the controller
++	 * is enabled or disabled in cgroup.subtree_control. Migrate the mm
++	 * of each of them. Check all tasks rather than only the leaders,
++	 * as the mm owner can be another thread after the leader exits.
++	 */
++	cgroup_taskset_for_each(task, css, tset) {
++		task_lock(task);
++		if (task->mm && READ_ONCE(task->mm->owner) == task)
++			lru_gen_migrate_mm(task->mm);
++		task_unlock(task);
++	}
+ }
+ #else
+ static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
 -- 
-Han Gao <gaohan@iscas.ac.cn>
-
+2.34.1
 
