@@ -1,108 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955855;
-	b=b9i82EZkVqWzt7Zz3O2fLHUe/JE1ceWqClxzl4ci3Z7l7qLpkiU5d+3lW2OEvjHcyZ8o
-	 YXGwlRPHkZE/DKI5YEUQtpD+Fa/HDk7Xg8JVYMiBRDzJFfmVb9Gu1QZF15qQ1IIYK6k82
-	 ZykVR3WwYok9cMWjx5dsD3KWwH9wz+jbdLKHbqc6hQSDKTs3Bdt98uVv1OPgbH5T/7l7h
-	 K+TxVB/CTpmJGbKf7hUJz01S2BdzmUMblm0Y2eqJrJZQ8z+37lPKw2PRtW5UBXkCqUn1f
-	 qJJ6nsES6X4EqvkmEhEQqfnmONzCEAv54jr7zm/pKM1CGo9DvM0pkKyqpnbmqOrU35w==
+	t=1796964996;
+	b=1bKLg9gfXHg70Ru9HnNhELZj9FPrEmrleJodEg2X/lcip4YHmntnF+gzNeoRtdTmm6Gp
+	 W8eNDqrEdBRZK6YuH3UBaUy86ypnctl/P6bnmw99zn/4jv4StcxYcHwLNNO/qWHP/gum5
+	 mXMRPuJ8hsRYWvPIvshK+t/qDTZD9olTPC6Z46hStp96gKZL0jjvLRCZTLHdhYpHoRIY7
+	 JgFrcskQ/GUOks8PBVuI+m8urFrJcxtfv/y7rscNGyxRhFdHnuX7URCQS4YZpbqAYG34A
+	 QtOrpPxSyH6ihqtcRbnqOwx1z/M+3+RyVeUUOHlg/owQ80hQo6kDASAybEgatWPI0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-	b=Cy6aXIMGXt7VtHHvP8Sxx2gFBSpJ8eiyB21BAUjaB0Or/K2KXERKv4wHES+tZNAL8HF8
-	 FOV2D8SqhK42HCuaAXYzR5VLJ60uehzLZoyNd/bh/lUz6FLzouzAI/la4QoA1BCXN4Orp
-	 UH7qkP4ocUBi++dIdAleUpmwQ1g22tzm1ruDWgee1nfCtUZke3E3dbkjcdZiZKePY3Aau
-	 DeHl4j4hHRV3MXZcsR6a84py2eKBfgF3S4pzXdhTAsuqlmnc4aZcOUU0FtxoyZFQFU/fm
-	 RuEn0go6nknrjw36w9vv0FTegh+RgN1wXsVqHLWbOeZXb0xPYucHsWVyX+T08x0lh8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964996;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=s8ZWAlYXkDQL/T1YuRg3YMO3/VBWRtpb1xqzHi6imV8=;
+	b=uCYaZAem5zI+1j7PlhEgFM4Adc76QH9yltJNmHw4Qo3RG9weCjcVzggtNb5ajKZFqGON
+	 rjZYbf3V959qiUpE71PodfradTObFGhGH9OQvmGw9ezLC0036M2ywpolSet0+21R/pdhL
+	 rlHPo64mdVA2cEGGBs/UnDB322FXBUcrXVvgtvP53qccpxvsQa8+6ZmFTFmKEVpMxQenO
+	 4Jw3vxjRmUiLWrCCfczgPkEFmGQMAeNw39+tWb8z1G/ORftoWAkAN1eHB56oysBsRcwXx
+	 di1fHkqDUso35WGZF8ls6iHlV70ZIv4EQHtx6xdoanRLKhvq+gZ3bQxKF2jBVFqYjEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roThPC3E;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fNLZRwGk;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61B5606A33A
-	for <llvm@lists.linux.dev>; Fri, 11 Dec 2026 02:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E61B5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A02606A31D;
+	Fri, 11 Dec 2026 04:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A02606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roThPC3E
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1059758c88.1
-        for <llvm@lists.linux.dev>; Thu, 10 Dec 2026 18:24:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fNLZRwGk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796955854; x=1797560654; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-        b=roThPC3EM+sxXP747Zx4IQxzVwuagPhjVfLgW/acZ2zwYAI5Tpp1xukCdmUE5homvX
-         u2TNoCuXn6zFsGIcluV6WdpfYQs1AvKBKoQ7jtzfp1q137qWqyYZEguRZ4CY6MjgCPXG
-         fgTEkYhZSq5tggqFs4hEkT4jXbYgbcOUFVqSFWDeG8qU6+yZfIdWqWz/4iQACL/P48lq
-         Ow04P5W7xE4VAdG5YHub6z13Q2TWNrqDg1tFUZJY3AzlCAhDTJ6ZpN41et3UTMAEO+tD
-         g5E81b3bItipGvVR5UsLyugwtqLCRKsb1eGPjb+30rDEdOR9Rc3N4XLoubur9xhptdPc
-         26KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955854; x=1797560654;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-        b=FNwYprPSIx4an/dcj+UKBn6/PP55pcpqnvEkrTRPr60g97q/NkJ2tu22HE6nWg5gur
-         GSCiul/1Ea31rOJTdAFkPOjnY9C7FF0XIl4tXFkafTJcg5Ie7bdW3/0ak1nUbM1TnbXL
-         /tv9LP1sYbGQzmA7NuiHo1cYRqtEAR9MA45MGbfSDbGH9m8iCMtMVquYGOXNCNSFI+vD
-         G5A3Mh4U32rROzRiK6YKm4xZBif+Qm0HW8YxUoJMgj7ScBR7YzxE8CKBpk98ebZNmg0Q
-         nT4PPGMs8D38NOFcjcytPzlz/beXddTKaxskWVveIOL5e/XQb0WmKzsr/ftY7RqSrTxi
-         mUpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGUmasGqFxtOjWJqHM69AUewmQoqk++8MSdcaxMb0fpr0bfzoWDBHQ6WxxFyYlUDtn4C5W@lists.linux.dev
-X-Gm-Message-State: APuU4Z/D6CP6IklcbVVkD6LnIlg5ocPjyKF55NxGzKw/SxOCQwAhNm8B
-	D87eScQnDOXf1Q8TVRlq8hTIJ7mnmkX6QKHKr1GwMuAo8w/7vfxnpH3h
-X-Gm-Gg: AZFdTZd4W+qoOTrcaC5oXVew0tGUwDZLih6OrUkxZGvdmMeJnD1U5tJHktbuMYYE0wF
-	CbRFO1tDAJdk759hCUaOCmFKPsL4dedrgdgDrWm8PDw1GVkpxpIII76nqwi7hd+FPlB4nNEUKMP
-	SZjKKR//e88Ni1eppw/O5fs3hMhp6iPKBGAiqf1OnH6a35vrVS8TbLnEhEEge/CdvjP5c0JpTRA
-	TaJV3hjJ2OYxDmJ2E5rlRT0S+yila6K7t5F0QFmo8/+sPP4tJrQPxYsjxLHueqyUZMWmIwP6OzW
-	/JJEQeHwGL2UEYn/G79atM8LiAAe2cYKIBunm/gScLfQ5Aj7sO7ZVTiKTFZFbWbLqtbaToe6U+0
-	XO4ObJeoiH8LgNkPJn+piBpayb+jX68hLYhrRw8ZeA+2fZIrIwIhsRzjc6V03eyN/c9RZ4cUrRQ
-	l+vEO3bNezRTqObCMB8EZCkfjwZKza7EKnjO3KdVl98EtBAirvkFD+8CqzE4Eohp4pqZz14dcqx
-	yc4iebalSpRFCDCR/dx1+KYkP1SF0n1ePWVJmn7cT8etsNyZ6aYNRiB1Pqeuj1GClHyFdVT4IST
-	TGX73qZv8nMfiB+mSbiycxvgBkFJ5D8rowqYK1K7cXBTP4U=
-X-Received: by 2002:a05:701b:418a:10b0:1b5:c353:7f00 with SMTP id a92af1059eb24-1b614dc9af9mr1196735c88.20.1796955853976;
-        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
-Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.24.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
-From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-To: andrew@codeconstruct.com.au,
-	neal_liu@aspeedtech.com,
-	srini@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: joel@jms.id.au,
-	ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com
-Subject: [PATCH v5 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
-Date: Fri, 11 Dec 2026 07:52:27 +0530
-Message-ID: <20261211022228.124778-3-prasanth.padarthi10@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
-References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796964995; x=1828500995;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=s8ZWAlYXkDQL/T1YuRg3YMO3/VBWRtpb1xqzHi6imV8=;
+  b=fNLZRwGk0iwcv5Vm6+t0B0TLw8GU+j0Pia0W4BGdweKR2N5x3WM3+V52
+   5qZ2Jw+PTrzgFir+XzXKMDY0uq0boGT6RMZKNh5SA7ZuIF9IJzS93lm+7
+   0sPuLCm2PQitshgsI79J2Eu9j6R/R62pJ7KaRNY80/p5+CbK2btgTpIS6
+   SCrGHD+N8UXRSD5RERMK/OGhFcYSG1GQmDonIobzn2GA8/9gg0NZ1B6+9
+   PL1r9SKpUDdhFqepQsQaweH9irHuyGGcTmGxJ5yEIwHUXYYoTjmCqFMWh
+   /4Z64QVs5Q1z81I3Z2SCWOJh5ZCEZLAOv1Oq+4GXSfUK5CjEDoD4hnh3F
+   w==;
+X-CSE-ConnectionGUID: oiQ9yMlXR1y6BEkIt7Uidw==
+X-CSE-MsgGUID: 54IGErPOQ9OED9vgOOAUhA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5960859"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5960859"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 20:56:34 -0800
+X-CSE-ConnectionGUID: J7PGOUXRRfeLigVULdwzWw==
+X-CSE-MsgGUID: l3xRPL0jRmO/xmtdeQoMrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15877315"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 10 Dec 2026 20:56:32 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbsgH-000000008Pj-07xn;
+	Fri, 11 Dec 2026 04:56:29 +0000
+Date: Fri, 11 Dec 2026 12:56:18 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yu Kuai <yukuai@kernel.org>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
+Message-ID: <20261211124839.Rc20Ykcv-lkp@intel.com>
+References: <20261210085356.413116-23-yukuai@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -112,411 +84,403 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085356.413116-23-yukuai@kernel.org>
 
-AST2600's secure boot controller provides an 8-KiB OTP data region through
-paired-word commands rather than memory-mapped storage. Expose permitted
-words through NVMEM for privileged userspace bring-up diagnostics, which
-compare raw OTP offsets with reference reads; no named cells are required
-by this consumer.
+Hi Yu,
 
-Earlier firmware may leave the OTP macro in programming mode, so Linux
-must establish read mode before using it. Programming protection does not
-prevent reads, but the configured secure prefix and SEC54 restrict the
-readable region. Snapshot the larger of the CONF0 and SEC54 prefixes at
-probe and register it as a zero-filled NVMEM keepout. This includes read
-restrictions already established by firmware without checking SEC54 on
-every read. The driver never changes SEC54 and assumes its value remains
-unchanged while the provider is registered.
+kernel test robot noticed the following build errors:
 
-SEC00 relocking does not cancel a running command. Since there is no
-documented safe retry after a timeout, stop issuing commands rather than
-risk overlapping an outstanding operation. Normal reads take less than
-1 us; the 100-ms bound is deliberately generous, not a specified maximum.
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc6 next-20261210]
+[cannot apply to song-md/md-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-The read sequence is adapted from ASPEED's downstream driver.
+url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Kuai/md-raid5-use-core-discard-handling-for-RAID5-and-RAID6/20261210-165353
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261210085356.413116-23-yukuai%40kernel.org
+patch subject: [PATCH] md/raid5: use core discard handling for RAID5 and RAID6
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261211/20261211124839.Rc20Ykcv-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211124839.Rc20Ykcv-lkp@intel.com/reproduce)
 
-Link: https://github.com/AspeedTech-BMC/linux/blob/769f62b7baa84d6998723b0ea60280e380183553/drivers/soc/aspeed/ast2600-otp.c
-Link: https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211124839.Rc20Ykcv-lkp@intel.com/
 
-Co-developed-by: Neal Liu <neal_liu@aspeedtech.com>
-Signed-off-by: Neal Liu <neal_liu@aspeedtech.com>
-Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
----
-Changes since v4:
-- Use readl_poll_timeout(), delaying the first sample only after commands.
-- Reject odd hardware pair addresses and validate spans in read_data().
-- Serialize initialization with the mutex, release it before registration,
-  annotate the helper locking contracts and enable context analysis.
-- Inline the initialization helper and guard against latched failures.
-- Use devm_kzalloc_obj() and remove the runtime SEC00 relock readback.
-- Snapshot max(CONF0, SEC54) at probe for the NVMEM keepout, replacing
-  the per-read SEC54 check. External changes after probe are not tracked.
+All errors (new ones prefixed by >>):
 
-Host tests execute the driver helpers and the NVMEM keepout splitter with
-simulated MMIO: 8192 probe-range cases, filler and boundary splitting,
-permitted reads, invalid spans, and timeout latching/cleanup passed under
-UBSan. These do not establish the hardware response to protected reads.
-The v5 ARM W=1 zImage build and FIT packaging completed. On B650D4U,
-the submitter reported exit status 0 for repeated reads, cross-pair and
-final-pair comparisons, 40 concurrent reads and a saved vendor-reference
-fingerprint comparison of bytes 8172..8183. The running kernel suffix was
--otp-v5-a30f2ecf4825, matching the driver source hash.
-Nonzero SEC54 and protected-read hardware cases, induced stalls and
-Clang context analysis remain untested.
+   drivers/md/raid5.c:4335:7: warning: variable 'qread' set but not used [-Wunused-but-set-variable]
+    4335 |                 int qread =0;
+         |                     ^
+>> drivers/md/raid5.c:8316:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    8316 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:22: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                             ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+>> drivers/md/raid5.c:8316:13: error: use of undeclared identifier 'MD_FAST_DISCARD'; did you mean 'STAT_DISCARD'?
+    8316 |         assign_bit(MD_FAST_DISCARD, &mddev->flags,
+         |                    ^~~~~~~~~~~~~~~
+         |                    STAT_DISCARD
+   include/linux/bitops.h:307:48: note: expanded from macro 'assign_bit'
+     307 |         ((value) ? set_bit((nr), (addr)) : clear_bit((nr), (addr)))
+         |                                                       ^~
+   include/linux/blk_types.h:457:2: note: 'STAT_DISCARD' declared here
+     457 |         STAT_DISCARD,
+         |         ^
+   drivers/md/raid5.c:9297:3: error: field designator 'map_sector' does not refer to any field in type 'struct md_personality'; did you mean 'bitmap_sector'?
+    9297 |         .map_sector     = raid5_map_sector,
+         |          ^~~~~~~~~~
+         |          bitmap_sector
+   drivers/md/md.h:798:9: note: 'bitmap_sector' declared here
+     798 |         void (*bitmap_sector)(struct mddev *mddev, sector_t *offset,
+         |                ^
+   drivers/md/raid5.c:9297:16: error: incompatible function pointer types initializing 'void (*)(struct mddev *, sector_t *, unsigned long *)' (aka 'void (*)(struct mddev *, unsigned long long *, unsigned long *)') with an expression of type 'sector_t (struct mddev *, struct md_rdev *, sector_t)' (aka 'unsigned long long (struct mddev *, struct md_rdev *, unsigned long long)') [-Wincompatible-function-pointer-types]
+    9297 |         .map_sector     = raid5_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   drivers/md/raid5.c:9316:19: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+    9316 |         .bitmap_sector  = raid5_bitmap_sector,
+         |                           ^~~~~~~~~~~~~~~~~~~
+   drivers/md/raid5.c:9297:16: note: previous initialization is here
+    9297 |         .map_sector     = raid5_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   drivers/md/raid5.c:9331:3: error: field designator 'map_sector' does not refer to any field in type 'struct md_personality'; did you mean 'bitmap_sector'?
+    9331 |         .map_sector     = raid5_map_sector,
+         |          ^~~~~~~~~~
+         |          bitmap_sector
+   drivers/md/md.h:798:9: note: 'bitmap_sector' declared here
+     798 |         void (*bitmap_sector)(struct mddev *mddev, sector_t *offset,
+         |                ^
+   drivers/md/raid5.c:9331:16: error: incompatible function pointer types initializing 'void (*)(struct mddev *, sector_t *, unsigned long *)' (aka 'void (*)(struct mddev *, unsigned long long *, unsigned long *)') with an expression of type 'sector_t (struct mddev *, struct md_rdev *, sector_t)' (aka 'unsigned long long (struct mddev *, struct md_rdev *, unsigned long long)') [-Wincompatible-function-pointer-types]
+    9331 |         .map_sector     = raid5_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   drivers/md/raid5.c:9350:19: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+    9350 |         .bitmap_sector  = raid5_bitmap_sector,
+         |                           ^~~~~~~~~~~~~~~~~~~
+   drivers/md/raid5.c:9331:16: note: previous initialization is here
+    9331 |         .map_sector     = raid5_map_sector,
+         |                           ^~~~~~~~~~~~~~~~
+   3 warnings and 6 errors generated.
 
-diff --git a/drivers/nvmem/Kconfig b/drivers/nvmem/Kconfig
-index d2f5bb2..65f6a88 100644
---- a/drivers/nvmem/Kconfig
-+++ b/drivers/nvmem/Kconfig
-@@ -164,6 +164,19 @@ config NVMEM_APPLE_SPMI
- 	  This driver can also be built as a module. If so, the module
- 	  will be called apple-nvmem-spmi.
- 
-+config NVMEM_ASPEED_OTP
-+	tristate "ASPEED OTP support"
-+	depends on ARCH_ASPEED || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	help
-+	  Say Y here to enable read-only access to the OTP data region
-+	  on ASPEED AST2600 BMCs through the NVMEM interface.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called nvmem-aspeed-otp.
-+
-+	  If unsure, say N.
-+
- config NVMEM_BCM_OCOTP
- 	tristate "Broadcom On-Chip OTP Controller support"
- 	depends on ARCH_BCM_IPROC || COMPILE_TEST
-diff --git a/drivers/nvmem/Makefile b/drivers/nvmem/Makefile
-index 5e70bad..ca62940 100644
---- a/drivers/nvmem/Makefile
-+++ b/drivers/nvmem/Makefile
-@@ -23,6 +23,8 @@ obj-$(CONFIG_NVMEM_APPLE_EFUSES)	+= nvmem-apple-efuses.o
- nvmem-apple-efuses-y 			:= apple-efuses.o
- obj-$(CONFIG_NVMEM_APPLE_SPMI)		+= apple_nvmem_spmi.o
- apple_nvmem_spmi-y			:= apple-spmi-nvmem.o
-+obj-$(CONFIG_NVMEM_ASPEED_OTP)	+= nvmem-aspeed-otp.o
-+CONTEXT_ANALYSIS_nvmem-aspeed-otp.o := y
- obj-$(CONFIG_NVMEM_BCM_OCOTP)		+= nvmem-bcm-ocotp.o
- nvmem-bcm-ocotp-y			:= bcm-ocotp.o
- obj-$(CONFIG_NVMEM_BRCM_NVRAM)		+= nvmem_brcm_nvram.o
-diff --git a/drivers/nvmem/nvmem-aspeed-otp.c b/drivers/nvmem/nvmem-aspeed-otp.c
-new file mode 100644
-index 0000000..64acb8af6fc1
---- /dev/null
-+++ b/drivers/nvmem/nvmem-aspeed-otp.c
-@@ -0,0 +1,310 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) ASPEED Technology Inc.
-+ *
-+ * ASPEED AST2600 OTP Controller driver
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/nvmem-provider.h>
-+#include <linux/platform_device.h>
-+#include <linux/unaligned.h>
-+
-+#define AST2600_OTP_PROTECT_KEY		0x00
-+#define  AST2600_OTP_UNLOCK_KEY		0x349fe38a
-+#define AST2600_OTP_CMD			0x04
-+#define  AST2600_OTP_CMD_READ		0x23b1e361
-+#define  AST2600_OTP_CMD_WRITE_MODE	0x23b1e362
-+#define AST2600_OTP_ADDR			0x10
-+#define AST2600_OTP_STATUS		0x14
-+#define  AST2600_OTP_STATUS_DONE		GENMASK(2, 1)
-+#define AST2600_OTP_COMPARE_1		0x20
-+#define AST2600_OTP_COMPARE_2		0x24
-+#define AST2600_OTP_EXTRA_READ_PROTECT	0x54
-+#define  AST2600_OTP_EXTRA_READ_RANGE	GENMASK(5, 0)
-+
-+/* OTP macro addresses selected through AST2600_OTP_ADDR, not MMIO offsets. */
-+#define AST2600_OTP_CONF0_ADDR		0x800
-+#define  AST2600_OTP_CONF0_SEC_SIZE	GENMASK(21, 16)
-+#define AST2600_OTP_MR			0x1000
-+#define AST2600_OTP_MRA			0x3000
-+#define AST2600_OTP_MRB			0x5000
-+
-+/* Normal reads take less than 1 us; allow a generous bounded wait. */
-+#define AST2600_OTP_TIMEOUT_US		100000
-+#define AST2600_OTP_DATA_WORDS		0x800
-+#define AST2600_OTP_SIZE			(AST2600_OTP_DATA_WORDS * sizeof(u32))
-+#define AST2600_OTP_SEC_SIZE_UNIT		(32 * sizeof(u32))
-+
-+struct aspeed_otp {
-+	struct device *dev;
-+	void __iomem *base;
-+	/* Serialize the complete unlock, read and relock sequence. */
-+	struct mutex lock;
-+	struct nvmem_keepout secure_keepout;
-+	bool failed __guarded_by(&lock);
-+};
-+
-+static int aspeed_otp_unlock(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	writel(AST2600_OTP_UNLOCK_KEY, priv->base + AST2600_OTP_PROTECT_KEY);
-+	if (readl(priv->base + AST2600_OTP_PROTECT_KEY) != 1)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static void aspeed_otp_lock(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	writel(0, priv->base + AST2600_OTP_PROTECT_KEY);
-+}
-+
-+static int aspeed_otp_wait_complete(struct aspeed_otp *priv,
-+				    bool command_issued)
-+	__must_hold(&priv->lock)
-+{
-+	u32 status;
-+	int ret;
-+
-+	/* ASPEED requires at least 1 us after issuing a command. */
-+	if (command_issued)
-+		udelay(1);
-+
-+	ret = readl_poll_timeout(priv->base + AST2600_OTP_STATUS, status,
-+				 (status & AST2600_OTP_STATUS_DONE) ==
-+				 AST2600_OTP_STATUS_DONE,
-+				 1, AST2600_OTP_TIMEOUT_US);
-+	if (ret) {
-+		/* Relocking SEC00 does not abort an outstanding command. */
-+		priv->failed = true;
-+		dev_err(priv->dev,
-+			"OTP completion timed out (status=%#x); further reads blocked\n",
-+			status);
-+	}
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_init_read_mode(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	static const u32 mode_addresses[] = {
-+		AST2600_OTP_MRA, AST2600_OTP_MRB, AST2600_OTP_MR,
-+	};
-+	int i, ret;
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_wait_complete(priv, false);
-+	if (ret)
-+		return ret;
-+
-+	/* Earlier firmware may leave the macro in program mode; restore read mode. */
-+	for (i = 0; i < ARRAY_SIZE(mode_addresses); i++) {
-+		writel(mode_addresses[i], priv->base + AST2600_OTP_ADDR);
-+		writel(0, priv->base + AST2600_OTP_COMPARE_1);
-+		writel(AST2600_OTP_CMD_WRITE_MODE, priv->base + AST2600_OTP_CMD);
-+		ret = aspeed_otp_wait_complete(priv, true);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_read_pair(struct aspeed_otp *priv,
-+				unsigned int aligned_word, u32 data[2])
-+	__must_hold(&priv->lock)
-+{
-+	int ret;
-+
-+	/* The hardware reads two words starting at an even word index. */
-+	if (aligned_word & 1)
-+		return -EINVAL;
-+	if (priv->failed)
-+		return -EIO;
-+
-+	writel(aligned_word, priv->base + AST2600_OTP_ADDR);
-+	writel(AST2600_OTP_CMD_READ, priv->base + AST2600_OTP_CMD);
-+
-+	ret = aspeed_otp_wait_complete(priv, true);
-+	if (ret)
-+		return ret;
-+
-+	data[0] = readl(priv->base + AST2600_OTP_COMPARE_1);
-+	data[1] = readl(priv->base + AST2600_OTP_COMPARE_2);
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_init(struct aspeed_otp *priv)
-+{
-+	u32 secure_units, extra_read;
-+	u32 data[2];
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_unlock(priv);
-+	if (ret)
-+		goto out_lock;
-+
-+	ret = aspeed_otp_init_read_mode(priv);
-+	if (ret)
-+		goto out_lock;
-+
-+	ret = aspeed_otp_read_pair(priv, AST2600_OTP_CONF0_ADDR, data);
-+	if (ret)
-+		goto out_lock;
-+
-+	/* Snapshot firmware's read restrictions before registering NVMEM. */
-+	extra_read = readl(priv->base + AST2600_OTP_EXTRA_READ_PROTECT);
-+	secure_units = max_t(u32, FIELD_GET(AST2600_OTP_CONF0_SEC_SIZE, data[0]),
-+			     FIELD_GET(AST2600_OTP_EXTRA_READ_RANGE, extra_read));
-+	priv->secure_keepout.end = secure_units * AST2600_OTP_SEC_SIZE_UNIT;
-+
-+out_lock:
-+	aspeed_otp_lock(priv);
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_read_data(struct aspeed_otp *priv, unsigned int offset,
-+				void *val, size_t bytes)
-+	__must_hold(&priv->lock)
-+{
-+	unsigned int word_index;
-+	u8 *buf = val;
-+	u32 data[2];
-+	int i, ret;
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	if (offset % sizeof(u32) || bytes % sizeof(u32))
-+		return -EINVAL;
-+
-+	if (offset >= AST2600_OTP_SIZE || bytes > AST2600_OTP_SIZE - offset)
-+		return -EINVAL;
-+
-+	word_index = offset / sizeof(u32);
-+
-+	ret = aspeed_otp_wait_complete(priv, false);
-+	if (ret)
-+		return ret;
-+
-+	while (bytes) {
-+		ret = aspeed_otp_read_pair(priv, word_index & ~1U, data);
-+		if (ret)
-+			return ret;
-+
-+		for (i = word_index & 1; i < ARRAY_SIZE(data) && bytes; i++) {
-+			put_unaligned_le32(data[i], buf);
-+			buf += sizeof(u32);
-+			bytes -= sizeof(u32);
-+			word_index++;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_read(void *context, unsigned int offset,
-+			   void *val, size_t bytes)
-+{
-+	struct aspeed_otp *priv = context;
-+	int ret;
-+
-+	if (!bytes)
-+		return 0;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_unlock(priv);
-+	if (!ret)
-+		ret = aspeed_otp_read_data(priv, offset, val, bytes);
-+	aspeed_otp_lock(priv);
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_probe(struct platform_device *pdev)
-+{
-+	struct nvmem_config config = {
-+		.name = "aspeed-otp",
-+		.id = NVMEM_DEVID_AUTO,
-+		.owner = THIS_MODULE,
-+		.type = NVMEM_TYPE_OTP,
-+		.read_only = true,
-+		.root_only = true,
-+		.word_size = sizeof(u32),
-+		.stride = sizeof(u32),
-+		.size = AST2600_OTP_SIZE,
-+		.reg_read = aspeed_otp_read,
-+	};
-+	struct aspeed_otp *priv;
-+	struct device *dev = &pdev->dev;
-+	int ret;
-+
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = aspeed_otp_init(priv);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to initialize OTP read mode and secure prefix\n");
-+
-+	config.dev = dev;
-+	config.priv = priv;
-+	if (priv->secure_keepout.end) {
-+		config.keepout = &priv->secure_keepout;
-+		config.nkeepout = 1;
-+	}
-+
-+	return PTR_ERR_OR_ZERO(devm_nvmem_register(dev, &config));
-+}
-+
-+static const struct of_device_id aspeed_otp_of_match[] = {
-+	{ .compatible = "aspeed,ast2600-sbc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, aspeed_otp_of_match);
-+
-+static struct platform_driver aspeed_otp_driver = {
-+	.probe = aspeed_otp_probe,
-+	.driver = {
-+		.name = "aspeed-otp",
-+		.of_match_table = aspeed_otp_of_match,
-+	},
-+};
-+module_platform_driver(aspeed_otp_driver);
-+
-+MODULE_AUTHOR("Neal Liu <neal_liu@aspeedtech.com>");
-+MODULE_AUTHOR("Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>");
-+MODULE_DESCRIPTION("ASPEED AST2600 read-only OTP NVMEM driver");
-+MODULE_LICENSE("GPL");
---
-2.47.3
+
+vim +8316 drivers/md/raid5.c
+
+  8023	
+  8024	static int raid5_run(struct mddev *mddev)
+  8025	{
+  8026		struct r5conf *conf;
+  8027		int dirty_parity_disks = 0;
+  8028		struct md_rdev *rdev;
+  8029		struct md_rdev *journal_dev = NULL;
+  8030		sector_t reshape_offset = 0;
+  8031		int i;
+  8032		long long min_offset_diff = 0;
+  8033		int first = 1;
+  8034		int ret = -EIO;
+  8035	
+  8036		if (mddev->resync_offset != MaxSector)
+  8037			pr_notice("md/raid:%s: not clean -- starting background reconstruction\n",
+  8038				  mdname(mddev));
+  8039	
+  8040		rdev_for_each(rdev, mddev) {
+  8041			long long diff;
+  8042	
+  8043			if (test_bit(Journal, &rdev->flags)) {
+  8044				journal_dev = rdev;
+  8045				continue;
+  8046			}
+  8047			if (rdev->raid_disk < 0)
+  8048				continue;
+  8049			diff = (rdev->new_data_offset - rdev->data_offset);
+  8050			if (first) {
+  8051				min_offset_diff = diff;
+  8052				first = 0;
+  8053			} else if (mddev->reshape_backwards &&
+  8054				 diff < min_offset_diff)
+  8055				min_offset_diff = diff;
+  8056			else if (!mddev->reshape_backwards &&
+  8057				 diff > min_offset_diff)
+  8058				min_offset_diff = diff;
+  8059		}
+  8060	
+  8061		if ((test_bit(MD_HAS_JOURNAL, &mddev->flags) || journal_dev) &&
+  8062		    (mddev->bitmap_info.offset || mddev->bitmap_info.file)) {
+  8063			pr_notice("md/raid:%s: array cannot have both journal and bitmap\n",
+  8064				  mdname(mddev));
+  8065			return -EINVAL;
+  8066		}
+  8067	
+  8068		if (mddev->reshape_position != MaxSector) {
+  8069			/* Check that we can continue the reshape.
+  8070			 * Difficulties arise if the stripe we would write to
+  8071			 * next is at or after the stripe we would read from next.
+  8072			 * For a reshape that changes the number of devices, this
+  8073			 * is only possible for a very short time, and mdadm makes
+  8074			 * sure that time appears to have past before assembling
+  8075			 * the array.  So we fail if that time hasn't passed.
+  8076			 * For a reshape that keeps the number of devices the same
+  8077			 * mdadm must be monitoring the reshape can keeping the
+  8078			 * critical areas read-only and backed up.  It will start
+  8079			 * the array in read-only mode, so we check for that.
+  8080			 */
+  8081			sector_t here_new, here_old;
+  8082			int old_disks;
+  8083			int max_degraded = (mddev->level == 6 ? 2 : 1);
+  8084			int min_disks = min_raid_disks(mddev->level);
+  8085			int chunk_sectors;
+  8086			int new_data_disks;
+  8087	
+  8088			if (journal_dev) {
+  8089				pr_warn("md/raid:%s: don't support reshape with journal - aborting.\n",
+  8090					mdname(mddev));
+  8091				return -EINVAL;
+  8092			}
+  8093	
+  8094			if (mddev->new_level != mddev->level) {
+  8095				pr_warn("md/raid:%s: unsupported reshape required - aborting.\n",
+  8096					mdname(mddev));
+  8097				return -EINVAL;
+  8098			}
+  8099			old_disks = mddev->raid_disks - mddev->delta_disks;
+  8100			if (mddev->raid_disks < min_disks || old_disks < min_disks) {
+  8101				pr_warn("md/raid:%s: invalid reshape disks (%d -> %d, min %d)\n",
+  8102					mdname(mddev), old_disks, mddev->raid_disks,
+  8103					min_disks);
+  8104				return -EINVAL;
+  8105			}
+  8106			/* reshape_position must be on a new-stripe boundary, and one
+  8107			 * further up in new geometry must map after here in old
+  8108			 * geometry.
+  8109			 * If the chunk sizes are different, then as we perform reshape
+  8110			 * in units of the largest of the two, reshape_position needs
+  8111			 * be a multiple of the largest chunk size times new data disks.
+  8112			 */
+  8113			here_new = mddev->reshape_position;
+  8114			chunk_sectors = max(mddev->chunk_sectors, mddev->new_chunk_sectors);
+  8115			new_data_disks = mddev->raid_disks - max_degraded;
+  8116			if (sector_div(here_new, chunk_sectors * new_data_disks)) {
+  8117				pr_warn("md/raid:%s: reshape_position not on a stripe boundary\n",
+  8118					mdname(mddev));
+  8119				return -EINVAL;
+  8120			}
+  8121			reshape_offset = here_new * chunk_sectors;
+  8122			/* here_new is the stripe we will write to */
+  8123			here_old = mddev->reshape_position;
+  8124			sector_div(here_old, chunk_sectors * (old_disks-max_degraded));
+  8125			/* here_old is the first stripe that we might need to read
+  8126			 * from */
+  8127			if (mddev->delta_disks == 0) {
+  8128				/* We cannot be sure it is safe to start an in-place
+  8129				 * reshape.  It is only safe if user-space is monitoring
+  8130				 * and taking constant backups.
+  8131				 * mdadm always starts a situation like this in
+  8132				 * readonly mode so it can take control before
+  8133				 * allowing any writes.  So just check for that.
+  8134				 */
+  8135				if (abs(min_offset_diff) >= mddev->chunk_sectors &&
+  8136				    abs(min_offset_diff) >= mddev->new_chunk_sectors)
+  8137					/* not really in-place - so OK */;
+  8138				else if (mddev->ro == 0) {
+  8139					pr_warn("md/raid:%s: in-place reshape must be started in read-only mode - aborting\n",
+  8140						mdname(mddev));
+  8141					return -EINVAL;
+  8142				}
+  8143			} else if (mddev->reshape_backwards
+  8144			    ? (here_new * chunk_sectors + min_offset_diff <=
+  8145			       here_old * chunk_sectors)
+  8146			    : (here_new * chunk_sectors >=
+  8147			       here_old * chunk_sectors + (-min_offset_diff))) {
+  8148				/* Reading from the same stripe as writing to - bad */
+  8149				pr_warn("md/raid:%s: reshape_position too early for auto-recovery - aborting.\n",
+  8150					mdname(mddev));
+  8151				return -EINVAL;
+  8152			}
+  8153			pr_debug("md/raid:%s: reshape will continue\n", mdname(mddev));
+  8154			/* OK, we should be able to continue; */
+  8155		} else if (mddev->level != mddev->new_level ||
+  8156			   mddev->layout != mddev->new_layout ||
+  8157			   mddev->chunk_sectors != mddev->new_chunk_sectors ||
+  8158			   mddev->delta_disks != 0) {
+  8159			/* No reshape is in progress, but the array describes one.
+  8160			 * The superblock validators do not cross-check these against
+  8161			 * reshape_position, so this is reachable from disk.
+  8162			 */
+  8163			pr_warn("md/raid:%s: inconsistent reshape state - aborting.\n",
+  8164				mdname(mddev));
+  8165			return -EINVAL;
+  8166		}
+  8167	
+  8168		if (test_bit(MD_HAS_JOURNAL, &mddev->flags) &&
+  8169		    test_bit(MD_HAS_PPL, &mddev->flags)) {
+  8170			pr_warn("md/raid:%s: using journal device and PPL not allowed - disabling PPL\n",
+  8171				mdname(mddev));
+  8172			clear_bit(MD_HAS_PPL, &mddev->flags);
+  8173			clear_bit(MD_HAS_MULTIPLE_PPLS, &mddev->flags);
+  8174		}
+  8175	
+  8176		if (mddev->private == NULL)
+  8177			conf = setup_conf(mddev);
+  8178		else
+  8179			conf = mddev->private;
+  8180	
+  8181		if (IS_ERR(conf))
+  8182			return PTR_ERR(conf);
+  8183	
+  8184		if (test_bit(MD_HAS_JOURNAL, &mddev->flags)) {
+  8185			if (!journal_dev) {
+  8186				pr_warn("md/raid:%s: journal disk is missing, force array readonly\n",
+  8187					mdname(mddev));
+  8188				mddev->ro = 1;
+  8189				set_disk_ro(mddev->gendisk, 1);
+  8190			} else if (mddev->resync_offset == MaxSector)
+  8191				set_bit(MD_JOURNAL_CLEAN, &mddev->flags);
+  8192		}
+  8193	
+  8194		conf->min_offset_diff = min_offset_diff;
+  8195		rcu_assign_pointer(mddev->thread, conf->thread);
+  8196		rcu_assign_pointer(conf->thread, NULL);
+  8197		mddev->private = conf;
+  8198	
+  8199		for (i = 0; i < conf->raid_disks && conf->previous_raid_disks;
+  8200		     i++) {
+  8201			rdev = conf->disks[i].rdev;
+  8202			if (!rdev)
+  8203				continue;
+  8204			if (conf->disks[i].replacement &&
+  8205			    conf->reshape_progress != MaxSector) {
+  8206				/* replacements and reshape simply do not mix. */
+  8207				pr_warn("md: cannot handle concurrent replacement and reshape.\n");
+  8208				goto abort;
+  8209			}
+  8210			if (test_bit(In_sync, &rdev->flags))
+  8211				continue;
+  8212			/* This disc is not fully in-sync.  However if it
+  8213			 * just stored parity (beyond the recovery_offset),
+  8214			 * when we don't need to be concerned about the
+  8215			 * array being dirty.
+  8216			 * When reshape goes 'backwards', we never have
+  8217			 * partially completed devices, so we only need
+  8218			 * to worry about reshape going forwards.
+  8219			 */
+  8220			/* Hack because v0.91 doesn't store recovery_offset properly. */
+  8221			if (mddev->major_version == 0 &&
+  8222			    mddev->minor_version > 90)
+  8223				WRITE_ONCE(rdev->recovery_offset, reshape_offset);
+  8224	
+  8225			if (READ_ONCE(rdev->recovery_offset) < reshape_offset) {
+  8226				/* We need to check old and new layout */
+  8227				if (!only_parity(rdev->raid_disk,
+  8228						 conf->algorithm,
+  8229						 conf->raid_disks,
+  8230						 conf->max_degraded))
+  8231					continue;
+  8232			}
+  8233			if (!only_parity(rdev->raid_disk,
+  8234					 conf->prev_algo,
+  8235					 conf->previous_raid_disks,
+  8236					 conf->max_degraded))
+  8237				continue;
+  8238			dirty_parity_disks++;
+  8239		}
+  8240	
+  8241		/*
+  8242		 * 0 for a fully functional array, 1 or 2 for a degraded array.
+  8243		 */
+  8244		mddev->degraded = raid5_calc_degraded(conf);
+  8245	
+  8246		if (has_failed(conf)) {
+  8247			pr_crit("md/raid:%s: not enough operational devices (%d/%d failed)\n",
+  8248				mdname(mddev), mddev->degraded, conf->raid_disks);
+  8249			goto abort;
+  8250		}
+  8251	
+  8252		/* device size must be a multiple of chunk size */
+  8253		mddev->dev_sectors &= ~((sector_t)mddev->chunk_sectors - 1);
+  8254		if (!mddev->dev_sectors) {
+  8255			pr_warn("md/raid:%s: device size is smaller than one chunk\n",
+  8256				mdname(mddev));
+  8257			ret = -EINVAL;
+  8258			goto abort;
+  8259		}
+  8260		mddev->resync_max_sectors = mddev->dev_sectors;
+  8261	
+  8262		if (mddev->degraded > dirty_parity_disks &&
+  8263		    mddev->resync_offset != MaxSector) {
+  8264			if (test_bit(MD_HAS_PPL, &mddev->flags))
+  8265				pr_crit("md/raid:%s: starting dirty degraded array with PPL.\n",
+  8266					mdname(mddev));
+  8267			else if (mddev->ok_start_degraded)
+  8268				pr_crit("md/raid:%s: starting dirty degraded array - data corruption possible.\n",
+  8269					mdname(mddev));
+  8270			else {
+  8271				pr_crit("md/raid:%s: cannot start dirty degraded array.\n",
+  8272					mdname(mddev));
+  8273				goto abort;
+  8274			}
+  8275		}
+  8276	
+  8277		pr_info("md/raid:%s: raid level %d active with %d out of %d devices, algorithm %d\n",
+  8278			mdname(mddev), conf->level,
+  8279			mddev->raid_disks-mddev->degraded, mddev->raid_disks,
+  8280			mddev->new_layout);
+  8281	
+  8282		print_raid5_conf(conf);
+  8283	
+  8284		if (conf->reshape_progress != MaxSector) {
+  8285			conf->reshape_safe = conf->reshape_progress;
+  8286			atomic_set(&conf->reshape_stripes, 0);
+  8287			clear_bit(MD_RECOVERY_SYNC, &mddev->recovery);
+  8288			clear_bit(MD_RECOVERY_CHECK, &mddev->recovery);
+  8289			set_bit(MD_RECOVERY_RESHAPE, &mddev->recovery);
+  8290			set_bit(MD_RECOVERY_NEEDED, &mddev->recovery);
+  8291		}
+  8292	
+  8293		/* Ok, everything is just fine now */
+  8294		if (mddev->to_remove == &raid5_attrs_group)
+  8295			mddev->to_remove = NULL;
+  8296		else if (mddev->kobj.sd &&
+  8297		    sysfs_create_group(&mddev->kobj, &raid5_attrs_group))
+  8298			pr_warn("raid5: failed to create sysfs attributes for %s\n",
+  8299				mdname(mddev));
+  8300		md_set_array_sectors(mddev, raid5_size(mddev, 0, 0));
+  8301	
+  8302		if (!mddev_is_dm(mddev)) {
+  8303			ret = raid5_set_limits(mddev);
+  8304			if (ret)
+  8305				goto abort;
+  8306		}
+  8307	
+  8308		ret = raid5_create_ctx_pool(conf);
+  8309		if (ret)
+  8310			goto abort;
+  8311	
+  8312		ret = log_init(conf, journal_dev, raid5_has_ppl(conf));
+  8313		if (ret)
+  8314			goto abort;
+  8315	
+> 8316		assign_bit(MD_FAST_DISCARD, &mddev->flags,
+  8317			   !conf->log && !raid5_has_ppl(conf));
+  8318	
+  8319		return 0;
+  8320	abort:
+  8321		md_unregister_thread(mddev, &mddev->thread);
+  8322		print_raid5_conf(conf);
+  8323		free_conf(conf);
+  8324		mddev->private = NULL;
+  8325		pr_warn("md/raid:%s: failed to run raid set.\n", mdname(mddev));
+  8326		return ret;
+  8327	}
+  8328	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
