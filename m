@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033607;
-	b=VLQ+qkyDxkRMGVakD5Ia4D8+nTI1ZpirzQT/uOtoeiruTBlphEa/kldvQVtPhCnbLUqw
-	 2cMwIfDw+lFtVVE9o+rHFDwRd0D9ZRlPM3fkkCk/MuVgZEKWkHfA9ILydORI9UgJFVJ8S
-	 dcyd4G3kd9mjvR/8fQEUNvd/LxnumLMEj0LIL4MWmwgZMbJBhLQcmU7dQ68H+opw1JPfl
-	 hDRjGG9FSNaMxzENOzjkzo1ixa8KbA2Us4jprkM6M00uJMZaPy0ACWcn04YD8zKwLXAOb
-	 FF+Vx4kMLrhF0odXFESEOakgXcXTkGuHSA+7Xqg5nvpc1EXz2jYj1NA1glCeKKfS+TQ==
+	t=1797036703;
+	b=Sy+bfJq9GmdNkghkedbUofS3fofIF2WGtKkZpkTTAK0ASoHB3qA9vjciPfF3YjTAjJSD
+	 8TQ4HilQOl7ooA7S6hHB5f8MsuijHQHo6++fx9wJyRr3quMks++FeGqtoH3tNGapEoiKZ
+	 8DLcJpo4FdSwYIh0xBXdtW0i0D1oiH1CK/eYz0cQ8jL5UGjOmOL5E57PpkaCgB6X4p25O
+	 2UfDk5mYuo0KQjbJKqtbmXMPR66v6NCddiz09bW8NA99SNBCpqrmhQA6q03Ix0gx34jrE
+	 t2oMNsGOS9fE+MtIVkxL+3vsSp0gYTrA2z/MX9mK8VkXQ99npXg3pmBVY68QYT3Q/mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=FSENZ2fEJMF3PIY34VKsSvCQJwsUKsFrnck0kYCVFdc=;
-	b=HzsPx4TuGHqtG1RSnPkgPeGqP4YarAxH/RYC0VVR+ZZ34t7ykB/QgbFzBtPwywusFmV+
-	 V8idUDP9ylXIZcHSr4Fq9IonM+V5kadGuvtsodEMjJ7+Ucvo6aBeLwj33g2I9AKRYjAAL
-	 0/FQlEvhR9eLt1qt3jWO2j1QyhTJosyw/NKBoZbEnGj5CYXqINbriXnALJlDDA8Vw5gY1
-	 Q8gI5IkgC3VdQxYZBoPK9/v+wulyS0MqL46fL0B+OsRpICoWQacpRxN+qs4bToP0IldUB
-	 /ibnjDDiTV04wJOQl6/BBzR2c4JA1lfnn3++/sosiI9iXW1mRijqpAKnIlTcDnMdgLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036703;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dqcODDIapt7FmMR4G8PZ+NgyPZ1vqFqbeAaMEbIudS4=;
+	b=Cxq/5glCGhPQFWTALgFCjb9lpRJG4WBJycGPS2Fozn5hdZreKxW725PCF15l/4D5b05w
+	 /skm+QyLe4/vrczEZFz/FhnHLPBr0CgmHhT4vZer1011EXI7OvxFkd/9JCA6SIoPmFxSY
+	 Aa1IWafLrEy1JExEmwzRY2XkYQJXJQwdb1DqfT5ykZBdPPPYRgnEnc4JB+XYrxrbKIkOc
+	 X/og1bErdpaRrhdvEgZYpDtn7xmZUnj3rpPu0/qpDaEwaORBeO3bEkOyXDtUFJl6nvenb
+	 eHx0p5aS1+bP6KtHBCh4H/yw/9CgrjV0Z4DSSnrEGrfQTDAYTEtSDestBo0J+iDsHTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgaVDTNw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CAIxt+t7;
+	arc=none smtp.remote-ip=95.215.58.171
+Received: from mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE89606A31A;
-	Sat, 12 Dec 2026 00:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C877606A31A
+	for <llvm@lists.linux.dev>; Sat, 12 Dec 2026 00:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C877606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgaVDTNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87BB1F00936;
-	Sat, 12 Dec 2026 00:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797033606;
-	bh=FSENZ2fEJMF3PIY34VKsSvCQJwsUKsFrnck0kYCVFdc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IgaVDTNwzKbvBTVwVy6pP3hp3FsqdtqtjtOZ1WvbbAvHda3TEPueLO29xyE5aCepo
-	 Zx31H3mB8pnhfSPYYFgHQM0UHIDi6+t9ZjzHUO9Ne7CGI1nN3+P7Ko6k4T4Azy6e9b
-	 pk0ufyCAktFPG/AIbHY88OUQZBsJP0VgldNtv1hHsG/Prf2+sDVQF3wVHgJn813Oif
-	 wtrfTuh4mvjUBmbikBbIWAW11nI5J1F6PLwuTqhxGK31Xa3CUKrXR6rE5/NRaWddkV
-	 e/Qfg2djmzcZWyB4x3Eh0Thp837YRKiu8ZI1mKbMznJpfa1hKTZe7o0pM2+ajfSFnw
-	 STI81Fykh6OZw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D173808236;
-	Sat, 12 Dec 2026 00:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CAIxt+t7
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Vw5DOTr4+bhZRYj9n0NAisc2NOYnJcyHptxj/C4NXMk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797036700; v=1; x=1797641500;
+ b=CAIxt+t7rF/7g+iR+9b4kc4fHPtRGyBE2x4Yk558T6wnpN/7qPS4oSUlSRg1N0sx5qFhygwi
+ CB/p3mGTumGDOFt/RsX+b0XmLhwlSpA5nGolYSDXIeYNN66pnjNp248yxV6v7x7RU/iXq8EId4m
+ p50/LrEvwQyJSFf1o3m7DAaM=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id f2b74b14ff86f66c;
+	Sat, 12 Dec 2026 00:51:40 +0000
+X-Mizu-Trace-ID: f2b74b14ff86f66c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d9015072-7975-4ea7-bfd3-43e7213b1842@linux.dev>
+Date: Sat, 12 Dec 2026 08:51:29 +0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -53,46 +58,181 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
- variable declarations
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179703360516.1032468.6179291970351063375.git-patchwork-notify@kernel.org>
-Date: Sat, 12 Dec 2026 00:00:05 +0000
-References: <20261207192655.247988-1-vineet.gupta@linux.dev>
-In-Reply-To: <20261207192655.247988-1-vineet.gupta@linux.dev>
-To: Vineet Gupta <vineet.gupta@linux.dev>
-Cc: ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
- bpf@vger.kernel.org, dennis@kernel.org, tj@kernel.org, cl@gentwo.org,
- linux-mm@kvack.org, akpm@linux-foundation.org, chris@chrisdown.name,
- acme@kernel.org, yonghong.song@linux.dev, eddyz87@gmail.com,
- martin.lau@linux.dev, nathan@kernel.org, nsc@kernel.org,
- linux-kbuild@vger.kernel.org, ndesaulniers@google.com, morbo@google.com,
- justinstitt@google.com, llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm: multi-gen LRU: migrate every mm owner on memcg
+ attach
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Brian Geffon <bgeffon@google.com>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Xueyuan Chen <xueyuan.chen21@gmail.com>,
+ Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ llvm@lists.linux.dev, Ridong Chen <chenridong@xiaomi.com>, david@kernel.org,
+ rppt@kernel.org, vbabka@kernel.org
+References: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello:
 
-This patch was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
 
-On Mon,  7 Dec 2026 11:26:55 -0800 you wrote:
-> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
-> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
-> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
-> declaration specifier position on the variable's own type.
+On 12/11/2026 9:49 PM, Aveline Noir wrote:
+> When a task moves to another memcg, MGLRU should move the mm it owns to
+> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
+> first thread-group leader in the taskset, though.  A taskset can have
+> several processes, e.g., when +memory is enabled on a parent, or no
+> leader at all if the leader has exited.  An mm missed this way stays on
+> the old list, so the new memcg's aging doesn't walk it, and it keeps the
+> old memcg alive after its memory controller is disabled.
 > 
-> arch/x86/include/asm/processor.h has
+> Walk the whole taskset and migrate each mm on finding its owner.  As
+> Xueyuan suggested, cache the thread group of the last owner found so
+> that later tasks in that group can skip task_lock().  Compile the walk
+> only when MGLRU supports page table walks, since lru_gen_migrate_mm()
+> is empty otherwise.
 > 
-> [...]
+> Remove cgroup_taskset_for_each_leader(), which now has no callers.
+> 
+> In an x86_64 QEMU/KVM microbenchmark, moving a 256-thread process via
+> cgroup.procs took 27.36 us, up from 25.41 us on the unpatched kernel
+> (7.7%).  For a single thread the increase was about 52 ns (2.8%).
+> 
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Suggested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> ---
+> Tests passed on x86_64 QEMU/KVM.
+> 
+> Changes in v2:
+> - Cache the thread group after finding the mm owner, as suggested by
+>    Xueyuan Chen. This reduced the 256-thread cgroup.procs write latency
+>    from 32.44 us in v1 to 27.36 us in the same run (15.7%).
+> - Drop the unused cgroup_taskset_for_each_leader() macro and its
+>    .clang-format entry, as suggested by Ridong Chen.
+> 
+> v1:
+> https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
+> ---
+>   .clang-format          |  1 -
+>   include/linux/cgroup.h | 17 -----------------
+>   mm/memcontrol.c        | 25 +++++++++++++------------
+>   3 files changed, 13 insertions(+), 30 deletions(-)
+> 
+> diff --git a/.clang-format b/.clang-format
+> index 395292ab2ac6..f468d47affe5 100644
+> --- a/.clang-format
+> +++ b/.clang-format
+> @@ -123,7 +123,6 @@ ForEachMacros:
+>     - 'btree_for_each_safel'
+>     - 'card_for_each_dev'
+>     - 'cgroup_taskset_for_each'
+> -  - 'cgroup_taskset_for_each_leader'
+>     - 'cpu_aggr_map__for_each_idx'
+>     - 'cpufreq_for_each_efficient_entry_idx'
+>     - 'cpufreq_for_each_entry'
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 2afb4cb2bb4f..a847ccf49422 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -364,23 +364,6 @@ void css_task_iter_end(struct css_task_iter *it);
+>   	     (task);							\
+>   	     (task) = cgroup_taskset_next((tset), &(dst_css)))
+>   
+> -/**
+> - * cgroup_taskset_for_each_leader - iterate group leaders in a cgroup_taskset
+> - * @leader: the loop cursor
+> - * @dst_css: the destination css
+> - * @tset: taskset to iterate
+> - *
+> - * Iterate threadgroup leaders of @tset.  For single-task migrations, @tset
+> - * may not contain any.
+> - */
+> -#define cgroup_taskset_for_each_leader(leader, dst_css, tset)		\
+> -	for ((leader) = cgroup_taskset_first((tset), &(dst_css));	\
+> -	     (leader);							\
+> -	     (leader) = cgroup_taskset_next((tset), &(dst_css)))	\
+> -		if ((leader) != (leader)->group_leader)			\
+> -			;						\
+> -		else
+> -
+>   /*
+>    * Inline functions.
+>    */
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d16..6879dffa783a 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -4762,27 +4762,28 @@ static void mem_cgroup_exit(struct task_struct *task)
+>   	task->objcg = NULL;
+>   }
+>   
+> -#ifdef CONFIG_LRU_GEN
+> +#ifdef CONFIG_LRU_GEN_WALKS_MMU
+>   static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+>   {
+>   	struct task_struct *task;
+>   	struct cgroup_subsys_state *css;
+> +	struct signal_struct *last_signal = NULL;
+>   
+> -	/* find the first leader if there is any */
+> -	cgroup_taskset_for_each_leader(task, css, tset)
+> -		break;
+> -
+> -	if (!task)
+> -		return;
+> +	cgroup_taskset_for_each(task, css, tset) {
+> +		if (task->signal == last_signal)
+> +			continue;
+>   
+> -	task_lock(task);
+> -	if (task->mm && READ_ONCE(task->mm->owner) == task)
+> -		lru_gen_migrate_mm(task->mm);
+> -	task_unlock(task);
+> +		task_lock(task);
+> +		if (task->mm && READ_ONCE(task->mm->owner) == task) {
+> +			lru_gen_migrate_mm(task->mm);
+> +			last_signal = task->signal;
+> +		}
+> +		task_unlock(task);
+> +	}
+>   }
+>   #else
+>   static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
+> -#endif /* CONFIG_LRU_GEN */
+> +#endif /* CONFIG_LRU_GEN_WALKS_MMU */
+>   
+>   static void mem_cgroup_kmem_attach(struct cgroup_taskset *tset)
+>   {
+> 
+> ---
+> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+> change-id: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
+> 
+> Best regards,
+> --
+> Aveline Noir <jm5905938@gmail.com>
 
-Here is the summary with links:
-  - [bpf-next,v3] percpu: do not put btf_type_tag on per-cpu variable declarations
-    https://git.kernel.org/bpf/bpf-next/c/a529b3e3a518
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Best regards
+Ridong
 
