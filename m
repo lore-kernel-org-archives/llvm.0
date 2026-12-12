@@ -1,62 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029806;
-	b=TEUvAPdlhuKwTa6M6k21v2qZOBcU2Sn9NyZ9N8q2dmUombQE4K0QcOWBskTOvMhKCqL0
-	 oq75O3dUK+bRBxNjXA36OEMdcdp3i6Wu1NqvzEli8xJx6hv0zDe7K5PLRBEk3cRM9vo/R
-	 nTv+jEz/xRAtfm/QRQ5HgCBhX2fWYluGNxGO3zEqxAMazhdwF/9PX90arAqGH/uIlSsZ1
-	 7BcGT7S/tCMD4nSPV9LRpfKGBXPhmz5Z/6+/d2glgl7VVK5eD+HEF1sbB9/hnBAD4a58y
-	 +z6kDjdVLo78SM650HyDf+1x6+r8CZWDWiWLY2HcoJjveU8U+YO9GgJimwZJVicRSVw==
+	t=1797033607;
+	b=VLQ+qkyDxkRMGVakD5Ia4D8+nTI1ZpirzQT/uOtoeiruTBlphEa/kldvQVtPhCnbLUqw
+	 2cMwIfDw+lFtVVE9o+rHFDwRd0D9ZRlPM3fkkCk/MuVgZEKWkHfA9ILydORI9UgJFVJ8S
+	 dcyd4G3kd9mjvR/8fQEUNvd/LxnumLMEj0LIL4MWmwgZMbJBhLQcmU7dQ68H+opw1JPfl
+	 hDRjGG9FSNaMxzENOzjkzo1ixa8KbA2Us4jprkM6M00uJMZaPy0ACWcn04YD8zKwLXAOb
+	 FF+Vx4kMLrhF0odXFESEOakgXcXTkGuHSA+7Xqg5nvpc1EXz2jYj1NA1glCeKKfS+TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029806;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FngCiIWMQwt1e677JoU/l4y+GXj0gfz1o01D226Foaw=;
-	b=RHWI1igBt+swbi4XWSOI3omjNKycIE4SDonDn5QiRNiLi5MeEdXQxocCymb2XTEZMx3P
-	 /PvjGuCmTS+t7ZLec9e4/TRI6cmVl8rjDCpT1nGkQTMGG1DfmTbL1Zvf9h8W7PTBvcKPL
-	 m86jXzr+fwrfVML1vSAAt3o4INmthnh87XsI/K3DylzQlK1rvBPmn/TOwJApkb9MJijUi
-	 fpghaqJKTPp5hUs6TONCd54P7bon6pVadz6Vj32HhB1W3qRWMrOXI8RoQl8AZC27BSRv4
-	 czntyvxPtS3+sy5XcekH3nSLllmeyCV0mYsGL/IDnKKuR2AiczEqdME9HUSL4o4BqXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=FSENZ2fEJMF3PIY34VKsSvCQJwsUKsFrnck0kYCVFdc=;
+	b=HzsPx4TuGHqtG1RSnPkgPeGqP4YarAxH/RYC0VVR+ZZ34t7ykB/QgbFzBtPwywusFmV+
+	 V8idUDP9ylXIZcHSr4Fq9IonM+V5kadGuvtsodEMjJ7+Ucvo6aBeLwj33g2I9AKRYjAAL
+	 0/FQlEvhR9eLt1qt3jWO2j1QyhTJosyw/NKBoZbEnGj5CYXqINbriXnALJlDDA8Vw5gY1
+	 Q8gI5IkgC3VdQxYZBoPK9/v+wulyS0MqL46fL0B+OsRpICoWQacpRxN+qs4bToP0IldUB
+	 /ibnjDDiTV04wJOQl6/BBzR2c4JA1lfnn3++/sosiI9iXW1mRijqpAKnIlTcDnMdgLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dddPXeN6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgaVDTNw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1078B606A31A;
-	Fri, 11 Dec 2026 22:56:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE89606A31A;
+	Sat, 12 Dec 2026 00:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dddPXeN6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CE421F01562;
-	Fri, 11 Dec 2026 22:56:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgaVDTNw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87BB1F00936;
+	Sat, 12 Dec 2026 00:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029805;
-	bh=FngCiIWMQwt1e677JoU/l4y+GXj0gfz1o01D226Foaw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dddPXeN6LiQkspNo2NNZIR4kz1KGmC/lC75Gr7JQ5BIdnnwvHh3q98XlmwOj3pcq2
-	 QJprubnxZ31vY3CeJRVxVv/oBVFc9MQnKpXLkBLJiH+OePpQ0XNLgA8vEfsVwNfTd3
-	 lPQ8gtQeLKoenlkFXR0Zl9ZBHGsFJe6eTHN0anRm8iQqLRu4+lYD/u1WyIsa8l2UCw
-	 IC3fDGMTBzQyBHu8HZSLBMLnfhJpANubxVMZ6IzSOgIXUBwlGErhz84snz/kOMuGKP
-	 RT7br2LkOmqTo/NgrAV500GlsE8ThB+y+vryop+CvWX7kpddEmbB+JO3SFACCvD82M
-	 rViggGKLFT95w==
-Date: Fri, 11 Dec 2026 15:56:39 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	Youling Tang <youling.tang@linux.dev>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <20261211225639.GA2970893@ax162>
-References: <20261103060658.696994-1-martin.ankerl@gmail.com>
+	s=k20260515; t=1797033606;
+	bh=FSENZ2fEJMF3PIY34VKsSvCQJwsUKsFrnck0kYCVFdc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IgaVDTNwzKbvBTVwVy6pP3hp3FsqdtqtjtOZ1WvbbAvHda3TEPueLO29xyE5aCepo
+	 Zx31H3mB8pnhfSPYYFgHQM0UHIDi6+t9ZjzHUO9Ne7CGI1nN3+P7Ko6k4T4Azy6e9b
+	 pk0ufyCAktFPG/AIbHY88OUQZBsJP0VgldNtv1hHsG/Prf2+sDVQF3wVHgJn813Oif
+	 wtrfTuh4mvjUBmbikBbIWAW11nI5J1F6PLwuTqhxGK31Xa3CUKrXR6rE5/NRaWddkV
+	 e/Qfg2djmzcZWyB4x3Eh0Thp837YRKiu8ZI1mKbMznJpfa1hKTZe7o0pM2+ajfSFnw
+	 STI81Fykh6OZw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D173808236;
+	Sat, 12 Dec 2026 00:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -66,29 +53,46 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261103060658.696994-1-martin.ankerl@gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179703360516.1032468.6179291970351063375.git-patchwork-notify@kernel.org>
+Date: Sat, 12 Dec 2026 00:00:05 +0000
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+In-Reply-To: <20261207192655.247988-1-vineet.gupta@linux.dev>
+To: Vineet Gupta <vineet.gupta@linux.dev>
+Cc: ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net,
+ bpf@vger.kernel.org, dennis@kernel.org, tj@kernel.org, cl@gentwo.org,
+ linux-mm@kvack.org, akpm@linux-foundation.org, chris@chrisdown.name,
+ acme@kernel.org, yonghong.song@linux.dev, eddyz87@gmail.com,
+ martin.lau@linux.dev, nathan@kernel.org, nsc@kernel.org,
+ linux-kbuild@vger.kernel.org, ndesaulniers@google.com, morbo@google.com,
+ justinstitt@google.com, llvm@lists.linux.dev, linux-kernel@vger.kernel.org
 
-On Tue, Nov 03, 2026 at 07:06:20AM +0100, Martin Leitner-Ankerl wrote:
-> x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
-> <linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
-> -mno-sse, and clang then drops __builtin_prefetch() without a warning,
+Hello:
 
-This is now resolved in tip of tree LLVM (should ship in LLVM 24):
+This patch was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-  https://github.com/llvm/llvm-project/commit/9682f1ea33e3f15c40b0405d03c7571465505ac1
+On Mon,  7 Dec 2026 11:26:55 -0800 you wrote:
+> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+> declaration specifier position on the variable's own type.
+> 
+> arch/x86/include/asm/processor.h has
+> 
+> [...]
 
-I think we can just apply this workaround under a
+Here is the summary with links:
+  - [bpf-next,v3] percpu: do not put btf_type_tag on per-cpu variable declarations
+    https://git.kernel.org/bpf/bpf-next/c/a529b3e3a518
 
-  CONFIG_CLANG_VERSION < 240000
-
-conditional now, which would address Andi's concern of regressing GCC
-and give us a deadline for cleaning this up at some point. I think Joe's
-provided analysis could be included in the commit message with
-attribution to show how this improves the NIC receive paths, which is
-further justification that this is worth working around.
-
+You are awesome, thank you!
 -- 
-Cheers,
-Nathan
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
