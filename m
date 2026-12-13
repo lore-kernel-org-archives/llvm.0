@@ -1,107 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797144685;
-	b=a2sK0ODrwpJRNbAaqCYg0guiWbU2caBi3JjINd9wDkyPgTVmh51mvqpuaK2MkPdMShE+
-	 GofJHLOURMcMUz/+lHeX7mHfZuvAeaJjXtka33ZdYbnTmFflSPQu5RhyQx31x/vz/YVJg
-	 JC6pW/0zzA+GYqdfzMRrDkL638ucK1kQdahX4MgpFN8Abm04P9FovGNyCb9m/65/kwSYD
-	 AzAgtRJY5qwT0GXG41Vb7SyLYnNxFvClRAjMpfsL9Q5lQXc8zXxcgT2gQOY0wSXRovyco
-	 EqbIev/fQg1K32Tr4ReJLjDUuOzW2zqEe8bVYnZFlj33M6j804toxRPd/3doIkMFWrQ==
+	t=1797175961;
+	b=gP/1Ul32D56+7rjtcDfkFAGOekm1BNwwx4rXANpZrDVs0akBNyXy6YzD/rinyGLjqnna
+	 Bem59lmipHnd1lgVRiJqXF8VqoNUqGVor2hQI/tdxhkLtT6pAaXk9bBUiesSksTf9TnLL
+	 f4PsGcaJLgRJtf8xGVeJwk7x8TNocUQCz194poMqdIdG9AX/1tug8AsDX70H86ZMXDoNJ
+	 QHtWb71mPwXIXV3odsCoQfN/f61oNYb8+1vzah4tttlgmVjxw9Ji1/HFg25ofz6zb7Lvj
+	 f910p174TjidwAqGu+7e9LaLq4s6t0a6muCy9iTsoIz+ZxdNn2npyuwCI/t4ugWFe0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797144685;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KB0PqWm1O0wrQGR5NpqN4xFKZ6xVszem7b3z7jE5k84=;
-	b=AtjLHT2LuvE9dsxMuYHHP4ZXyUMmqcJoeJxGHvEsuz9HsnG1Wt/RndxpkiAlzT5csSus
-	 Ohe7hlgxBmWc51gIBC1KcCAjtAFFat9Mp/NwffMGJIsEZ0r2K0BGxMTp9Asx6Kpp6qGo6
-	 SPgMI/QkphcpPx+m+j8gtRW718xK917gMHL1Rt4D8S3KI63GSszP9312ey0mYr7ZtDF9s
-	 PzqnQvwiEieX87XpzwtOhH1u2+Sr5Eq5rGPeqQiDdHtJRWsdaoj++2pQbur2w2AWNV4Wy
-	 KKlrvYnZvZkFnNquJ/xARx799MZ9lbCzW3Dwo0wO8rqHoPSUvlXXUfq6fdUtsLhNZQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175961;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BLwckqBUlJp/GCa3uGat5eVSyFesTN0EaSp/0WS8itk=;
+	b=z6H8k/3uJ+Yz2/PAxFmWcGu2qa7niVZaYpNAKqb6EI6/sdKhCTtGPdHGNQnx1lKtoEI0
+	 f9ntjq7g764ATRSOkuDXZ65S9E7W+hFLrrCiF1OhVQnjPCR28berbENQwWZCCJ8QvRjmh
+	 CY3Hqed2cWIPtuTbzFDJzt0kcuTYs6dzrFyszuniJzYWTZllJ5rAHlCG1sT2F4sNHmJBL
+	 cqrMQD8U/MC+DWpA+ll4dJyHl52QBOyIK7uQET5gRclOWEjSex19ktjWhk0C0sopHn+Pb
+	 eipiH2S0tl8RcfGFhVqZFLQ1PlEMm4KHfsvmOLCIw0W+vAvvR0wn08+mmLObiaQWZGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXASShpr;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SWi5CR3D;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D39606A327
-	for <llvm@lists.linux.dev>; Sun, 13 Dec 2026 06:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0D39606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9242A606A329;
+	Sun, 13 Dec 2026 15:32:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9242A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXASShpr
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so11929865e9.3
-        for <llvm@lists.linux.dev>; Sat, 12 Dec 2026 22:51:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SWi5CR3D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797144683; x=1797749483; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KB0PqWm1O0wrQGR5NpqN4xFKZ6xVszem7b3z7jE5k84=;
-        b=WXASShprr+octmn5SSlpBpNrgA7xYqtSqCNTlndBU1xTf2BDN1PEcSwXlc6CJWOaAK
-         w4fKIjnPpKO6iqVRNGX990WYqT/umEOCKfcRzKinGgn/UMd48rs9xEFf5UrfcvsCSZoF
-         w1Kpr6JlVzR/RH0xp6h2dBOEHIhl7FZdLRPYPDyctPoL72J5k4cSsjaPNagvgyCeDovh
-         3oUN6J/ItFcxZpDKeCKUDNejpG1oO7IQbHhdm3h9SPr6HnCNZ6Fd3qME5kbGB+slAyVp
-         61JHWAf82yfWrAhTyfjE8XBa2sleCZt3a+1Pp+e1Ojm0pZK+CTg25kHl6mKRKvjTFCFW
-         B1iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797144683; x=1797749483;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KB0PqWm1O0wrQGR5NpqN4xFKZ6xVszem7b3z7jE5k84=;
-        b=q+q6rLW4bedUQm91NdJ0VCgBgUait3R734jiiOYVudoxAeakzQLhodGTyb5qJGl2KE
-         TXTTXz7r1Tmx4nVp7cmY4Rc6eebvn00cBcQGOaBsPDRi9crPCZ5+ptEfTik9wPpHx5hf
-         yGOteCX5PF+wTXK4sYcn91UlZcE3G28MVEA3kA4b5aoshrPFTrVWxfIvA5e4EZWiUoSp
-         VJB1z40i1TgMC4MSvvHkPh+htRwF8/qMK/GaRrMg+B4fWvM7SRMjIN8btMUyH7Z42fKr
-         DO3Uror+dqU6BtGgWQYYmfl0peQXXKHkDxSRfINx9t6xUY4zFXrCcu9nSMrTCEA1O1mR
-         GqEA==
-X-Forwarded-Encrypted: i=1; AL+hErF94KC7LkM+eYhMsUDuyfsr6lf6gZE9LUx+XTAeqQMA6iDCyY9wOeNZsEaNrbKZ6R/MqR6R@lists.linux.dev
-X-Gm-Message-State: APuU4Z/9H3FmA4o9ITvj8vGnxT7z93gAItha4k7JRvP6tiA6awOXQs1i
-	EqdpMM4BBhyqhOatduvwqkJHxqxALRGbGFfOGzISSH2RRdqoDAb879W7
-X-Gm-Gg: AZFdTZctgjPGEvX/CCAvCHnOvAIylC686iVgF1KDJxMqYA+JdJ8/tH6zAQ9zzmqWjm+
-	tivopatvsfaIwK5oRZmxpPlZ/u9aVeK6Zt3GrPAAt7P8kacaKZ9PLXlz75oiSbeIzOi6vyLG4Qu
-	64QDDOm/USUr5uvSxA2v9Evs08bSMzuU2/TqFw78SkU3eCqMJWsN2tyBtnW16EZev5LM+9+K2v6
-	oFYPC83s39gtDZ+h0ijSlN1eBjA0KfyiK1VXDjw59t5dvUEhsCj0nAYSCZan8MfueNnK/0hg6Sx
-	qAqVPgYNufHQUZiGcs25jghRvWVtfn8tYu8YovFwPFor1sjCH0NYReDZpbp0r+zZZM95nnyBdfr
-	LVr2PW4IwiwMzSVG6KElvxV9N/gG9sjKnmqcXO0YYIeY+0F5X3w51NBLCnpqvqlAtb5IXxIp6Ib
-	C2G4KXVonMLQsrQ1JQn6016leHCzyFlzk9OXgzHcfxEqWC0usV8Kk/jKxt6gAC0ZCGdeYOitRA6
-	dAG2DaBibXv4uMGwDI8dZPj/MsV2azipcnTGTTYkHiPWF+9LRgntnZ+KoE3pquI/sW4UmcUtyXD
-	2HhDyqqRRg+FuKJ0vyWVPm3VfsYh+yF8P+Y77z7JkogDMkadMAj7wAleqiB7bibYRhXvvLDDJLk
-	8FLeSw47LUGw=
-X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr19656565e9.17.1797144682830;
-        Sat, 12 Dec 2026 22:51:22 -0800 (PST)
-Received: from box (078132001202.public.t-mobile.at. [78.132.1.202])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm184146745e9.4.2026.12.12.22.51.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:51:22 -0800 (PST)
-From: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-To: x86@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com
-Cc: hpa@zytor.com,
-	peterz@infradead.org,
-	ak@linux.intel.com,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	joe@dama.to,
-	youling.tang@linux.dev,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Martin Leitner-Ankerl <martin.ankerl@gmail.com>,
-	Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Date: Sun, 13 Dec 2026 07:50:42 +0100
-Message-ID: <20261213065042.1586041-1-martin.ankerl@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797175960; x=1828711960;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BLwckqBUlJp/GCa3uGat5eVSyFesTN0EaSp/0WS8itk=;
+  b=SWi5CR3DC/8w2A4wb01426MmocZ0TR7e5T5IE65f92an2C10IkXAhBQx
+   Et9rRzF+sBCFjdDPLU5k+YDQ94ECuZxr3UNoy7VXVzz/aY82f7AkoMQWj
+   EVpQy4ZQVO8ZyP3nGMLhSGzRh3MavVT4K+/8A3GLMzrt5W4yrgslxyxs/
+   YhQwJvXiA9UBdmtpppGOuy5Q0CJsAcpdqjRUphWIrgABP0/pWtoA+Ctyu
+   WT7Kxf/qoTSj1393LngRS36yViX+AXG3Am3FlJzdPv/9YUCrgYHHqQzO8
+   zcXY9jVEoPGXcTs0PS4jKsmDKKwHdDjSreZKdspSjkitKdt0ubrXIYBLf
+   g==;
+X-CSE-ConnectionGUID: 9yIErjruSNOCcqqQ6yPq3g==
+X-CSE-MsgGUID: 73iz8eorQDWGG5kdJe1rjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6156996"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6156996"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:32:39 -0800
+X-CSE-ConnectionGUID: rD/5Wo6MQ3qX1mtQoY2KDw==
+X-CSE-MsgGUID: 4BbsAVSdRsWE1cdPFlopuQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="7884110"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa010.jf.intel.com with ESMTP; 13 Dec 2026 07:32:36 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xclYw-00000000EvD-1iEl;
+	Sun, 13 Dec 2026 15:32:34 +0000
+Date: Sun, 13 Dec 2026 23:32:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] misc: bcm-vk: create tty workqueue before requesting its
+ IRQ
+Message-ID: <20261213232407.xnawpc78-lkp@intel.com>
+References: <20261212150537.3853350-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -111,120 +87,294 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212150537.3853350-1-yuanfuxie@stu.pku.edu.cn>
 
-x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
-<linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
--mno-sse, and clang before 24 then drops __builtin_prefetch() without a
-warning, while gcc emits prefetcht0. An x86-64 defconfig vmlinux has 8
-prefetcht0 with clang 23.1.6, all from inline assembly, and 62 with gcc
-16.2.1. LLVM 24 fixes this with "[X86] Use prefetcht0/1/2/nta in 64-bit
-mode without SSE" [1]. Also prefetch_range() is empty on x86-64 with any
-compiler, it needs ARCH_HAS_PREFETCH.
+Hi Yuanfu,
 
-For clang before 24, give x86-64 its own prefetch(), a prefetcht0 in
-inline assembly, which every x86-64 CPU has. gcc and newer clang keep
-__builtin_prefetch(). Define ARCH_HAS_PREFETCH for 64-bit too. Not the
-32-bit alternative: it becomes prefetchnta on CPUs with SSE, a
-non-temporal prefetch, which would change what gcc builds emit today.
+kernel test robot noticed the following build errors:
 
-Afterwards clang's vmlinux has 55 prefetcht0, the new ones in 32
-functions, e.g. __blk_mq_alloc_requests(), prepend_path(), __alloc_skb(),
-tcp_ack() and the receive paths of e1000, tg3, sky2, r8169 and forcedeth.
-gcc's code is the same as before, object by object. With gcc,
-prefetch_range() adds 16 prefetcht0 to hfi1's receive functions and 8 to
-scsi_debug, which a defconfig does not build. Youling Tang proposed to
-define ARCH_HAS_PREFETCH in <linux/prefetch.h> instead [2].
+[auto build test ERROR on char-misc/char-misc-testing]
+[also build test ERROR on char-misc/char-misc-next char-misc/char-misc-linus linus/master v7.4-rc6 next-20261211]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Joe Damato measured an mlx5 receive path with this patch on 6.16 and
-clang 21.1.7 [3]: Xeon Gold 6548N, ConnectX-7 at 200G, 24 queues, XDP_TX
-at 18 Mpps of 678 B packets. The two prefetcht0 per packet are the
-existing net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear():
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuanfu-Xie/misc-bcm-vk-create-tty-workqueue-before-requesting-its-IRQ/20261212-230537
+base:   char-misc/char-misc-testing
+patch link:    https://lore.kernel.org/r/20261212150537.3853350-1-yuanfuxie%40stu.pku.edu.cn
+patch subject: [PATCH] misc: bcm-vk: create tty workqueue before requesting its IRQ
+config: i386-buildonly-randconfig-1003-20261213 (https://download.01.org/0day-ci/archive/20261213/20261213232407.xnawpc78-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213232407.xnawpc78-lkp@intel.com/reproduce)
 
-                           before  after
-  cycles/packet              2423   2046  -16%
-  L3 misses/packet           2.12   0.57
-  softirq, % of 24 cores     47.3   38.4
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213232407.xnawpc78-lkp@intel.com/
 
-In a KVM guest with one CPU on a Ryzen 9 7950X at a fixed 4.5 GHz,
-clang 22.1.8, 6 boots per kernel, io_uring IOPOLL reads from null_blk
-take 2.3% less time per call and getcwd() 40 directories deep 1.3%
-less.
+All errors (new ones prefixed by >>):
 
-Fixes: ab483570a13b ("x86 & generic: change to __builtin_prefetch()")
-Link: https://github.com/llvm/llvm-project/commit/9682f1ea33e3f15c40b0405d03c7571465505ac1 # [1]
-Link: https://lore.kernel.org/20240529032059.899347-2-youling.tang@linux.dev/ # [2]
-Link: https://lore.kernel.org/axnRUyNyQNMUXgh2@devvm20253.cco0.facebook.com/ # [3]
-Cc: Youling Tang <tangyouling@kylinos.cn>
-Cc: Nikolay Borisov <nik.borisov@suse.com>
-Signed-off-by: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Tested-by: Joe Damato <joe@dama.to>
----
+>> drivers/misc/bcm-vk/bcm_vk_dev.c:1500:10: error: no member named 'tty_wq_thread' in 'struct bcm_vk'
+    1500 |         if (vk->tty_wq_thread)
+         |             ~~  ^
+   1 error generated.
 
-Notes:
-    v2:
-    - Inline assembly only for clang before 24, as Nathan suggested. gcc
-      keeps __builtin_prefetch(), and its code is the same as without the
-      patch, object by object, which answers Andi's question.
-    - Joe's mlx5 numbers in the changelog, with his Tested-by.
-    - Kept Nick's Acked-by: the inline assembly is the same, only the #if
-      around it is new.
-    - Rebased on tip/master f7cdaaac0596.
-    v1: https://lore.kernel.org/20261103060658.696994-1-martin.ankerl@gmail.com/
-    
-    Code generation, testing, compiling, analysis, measurements, etc. were
-    all driven by an AI agent (Claude Code). I have reviewed the results and
-    supervised the process.
 
- arch/x86/include/asm/processor.h | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+vim +1500 drivers/misc/bcm-vk/bcm_vk_dev.c
 
-diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
-index ba2e8b71a39a..8e915133a69b 100644
---- a/arch/x86/include/asm/processor.h
-+++ b/arch/x86/include/asm/processor.h
-@@ -620,15 +620,29 @@ extern int			bootloader_version;
- extern char			ignore_fpu_irq;
- 
- #define HAVE_ARCH_PICK_MMAP_LAYOUT 1
-+#define ARCH_HAS_PREFETCH
- #define ARCH_HAS_PREFETCHW
- 
- #ifdef CONFIG_X86_32
- # define BASE_PREFETCH		""
--# define ARCH_HAS_PREFETCH
- #else
- # define BASE_PREFETCH		"prefetcht0 %1"
- #endif
- 
-+#ifdef CONFIG_X86_64
-+#if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
-+/*
-+ * The kernel builds with -mno-sse, and clang before 24 then drops
-+ * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
-+ */
-+static inline void prefetch(const void *x)
-+{
-+	asm("prefetcht0 %0" : : "m" (*(const char *)x));
-+}
-+#else
-+#define prefetch(x) __builtin_prefetch(x)
-+#endif
-+#else
- /*
-  * Prefetch instructions for Pentium III (+) and AMD Athlon (+)
-  *
-@@ -641,6 +655,7 @@ static inline void prefetch(const void *x)
- 			  X86_FEATURE_XMM,
- 			  "m" (*(const char *)x));
- }
-+#endif /* CONFIG_X86_64 */
- 
- /*
-  * 3dnow prefetch to get an exclusive cache line.
+  1278	
+  1279	static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+  1280	{
+  1281		int err;
+  1282		int i;
+  1283		int id;
+  1284		int irq;
+  1285		char name[20];
+  1286		struct bcm_vk *vk;
+  1287		struct device *dev = &pdev->dev;
+  1288		struct miscdevice *misc_device;
+  1289		u32 boot_status;
+  1290	
+  1291		/* allocate vk structure which is tied to kref for freeing */
+  1292		vk = kzalloc_obj(*vk);
+  1293		if (!vk)
+  1294			return -ENOMEM;
+  1295	
+  1296		kref_init(&vk->kref);
+  1297		if (nr_ib_sgl_blk > BCM_VK_IB_SGL_BLK_MAX) {
+  1298			dev_warn(dev, "Inband SGL blk %d limited to max %d\n",
+  1299				 nr_ib_sgl_blk, BCM_VK_IB_SGL_BLK_MAX);
+  1300			nr_ib_sgl_blk = BCM_VK_IB_SGL_BLK_MAX;
+  1301		}
+  1302		vk->ib_sgl_size = nr_ib_sgl_blk * VK_MSGQ_BLK_SIZE;
+  1303		mutex_init(&vk->mutex);
+  1304	
+  1305		err = pci_enable_device(pdev);
+  1306		if (err) {
+  1307			dev_err(dev, "Cannot enable PCI device\n");
+  1308			goto err_free_exit;
+  1309		}
+  1310		vk->pdev = pci_dev_get(pdev);
+  1311	
+  1312		err = pci_request_regions(pdev, DRV_MODULE_NAME);
+  1313		if (err) {
+  1314			dev_err(dev, "Cannot obtain PCI resources\n");
+  1315			goto err_disable_pdev;
+  1316		}
+  1317	
+  1318		/* make sure DMA is good */
+  1319		err = dma_set_mask_and_coherent(&pdev->dev,
+  1320						DMA_BIT_MASK(BCM_VK_DMA_BITS));
+  1321		if (err) {
+  1322			dev_err(dev, "failed to set DMA mask\n");
+  1323			goto err_disable_pdev;
+  1324		}
+  1325	
+  1326		/* The tdma is a scratch area for some DMA testings. */
+  1327		if (nr_scratch_pages) {
+  1328			vk->tdma_vaddr = dma_alloc_coherent
+  1329						(dev,
+  1330						 nr_scratch_pages * PAGE_SIZE,
+  1331						 &vk->tdma_addr, GFP_KERNEL);
+  1332			if (!vk->tdma_vaddr) {
+  1333				err = -ENOMEM;
+  1334				goto err_disable_pdev;
+  1335			}
+  1336		}
+  1337	
+  1338		pci_set_master(pdev);
+  1339		pci_set_drvdata(pdev, vk);
+  1340	
+  1341		irq = pci_alloc_irq_vectors(pdev,
+  1342					    VK_MSIX_IRQ_MIN_REQ,
+  1343					    VK_MSIX_IRQ_MAX,
+  1344					    PCI_IRQ_MSI | PCI_IRQ_MSIX);
+  1345	
+  1346		if (irq < VK_MSIX_IRQ_MIN_REQ) {
+  1347			dev_err(dev, "failed to get min %d MSIX interrupts, irq(%d)\n",
+  1348				VK_MSIX_IRQ_MIN_REQ, irq);
+  1349			err = (irq >= 0) ? -EINVAL : irq;
+  1350			goto err_disable_pdev;
+  1351		}
+  1352	
+  1353		if (irq != VK_MSIX_IRQ_MAX)
+  1354			dev_warn(dev, "Number of IRQs %d allocated - requested(%d).\n",
+  1355				 irq, VK_MSIX_IRQ_MAX);
+  1356	
+  1357		for (i = 0; i < MAX_BAR; i++) {
+  1358			/* multiple by 2 for 64 bit BAR mapping */
+  1359			vk->bar[i] = pci_ioremap_bar(pdev, i * 2);
+  1360			if (!vk->bar[i]) {
+  1361				dev_err(dev, "failed to remap BAR%d\n", i);
+  1362				err = -ENOMEM;
+  1363				goto err_iounmap;
+  1364			}
+  1365		}
+  1366	
+  1367		id = ida_alloc(&bcm_vk_ida, GFP_KERNEL);
+  1368		if (id < 0) {
+  1369			err = id;
+  1370			dev_err(dev, "unable to get id\n");
+  1371			goto err_irq;
+  1372		}
+  1373	
+  1374		vk->devid = id;
+  1375		snprintf(name, sizeof(name), DRV_MODULE_NAME ".%d", id);
+  1376		misc_device = &vk->miscdev;
+  1377		misc_device->minor = MISC_DYNAMIC_MINOR;
+  1378		misc_device->name = kstrdup(name, GFP_KERNEL);
+  1379		if (!misc_device->name) {
+  1380			err = -ENOMEM;
+  1381			goto err_ida_remove;
+  1382		}
+  1383		misc_device->fops = &bcm_vk_fops;
+  1384	
+  1385		INIT_WORK(&vk->wq_work, bcm_vk_wq_handler);
+  1386	
+  1387		/* create dedicated workqueue */
+  1388		vk->wq_thread = create_singlethread_workqueue(name);
+  1389		if (!vk->wq_thread) {
+  1390			dev_err(dev, "Fail to create workqueue thread\n");
+  1391			err = -ENOMEM;
+  1392			goto err_kfree_name;
+  1393		}
+  1394	
+  1395		err = bcm_vk_msg_init(vk);
+  1396		if (err) {
+  1397			dev_err(dev, "failed to init msg queue info\n");
+  1398			goto err_destroy_workqueue;
+  1399		}
+  1400	
+  1401		/* sync other info */
+  1402		bcm_vk_sync_card_info(vk);
+  1403	
+  1404		/* register for panic notifier */
+  1405		vk->panic_nb.notifier_call = bcm_vk_on_panic;
+  1406		err = atomic_notifier_chain_register(&panic_notifier_list,
+  1407						     &vk->panic_nb);
+  1408		if (err) {
+  1409			dev_err(dev, "Fail to register panic notifier\n");
+  1410			goto err_destroy_workqueue;
+  1411		}
+  1412	
+  1413		snprintf(name, sizeof(name), KBUILD_MODNAME ".%d_ttyVK", id);
+  1414		err = bcm_vk_tty_init(vk, name);
+  1415		if (err)
+  1416			goto err_unregister_panic_notifier;
+  1417	
+  1418		for (vk->num_irqs = 0;
+  1419		     vk->num_irqs < VK_MSIX_MSGQ_MAX;
+  1420		     vk->num_irqs++) {
+  1421			err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+  1422					       bcm_vk_msgq_irqhandler,
+  1423					       IRQF_SHARED, DRV_MODULE_NAME, vk);
+  1424			if (err)
+  1425				goto err_bcm_vk_tty_exit;
+  1426		}
+  1427		/* one irq for notification from VK */
+  1428		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+  1429				       bcm_vk_notf_irqhandler,
+  1430				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+  1431		if (err)
+  1432			goto err_bcm_vk_tty_exit;
+  1433		vk->num_irqs++;
+  1434	
+  1435		for (i = 0;
+  1436		     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
+  1437		     i++, vk->num_irqs++) {
+  1438			err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+  1439					       bcm_vk_tty_irqhandler,
+  1440					       IRQF_SHARED, DRV_MODULE_NAME, vk);
+  1441			if (err)
+  1442				goto err_bcm_vk_tty_exit;
+  1443			bcm_vk_tty_set_irq_enabled(vk, i);
+  1444		}
+  1445	
+  1446		err = misc_register(misc_device);
+  1447		if (err) {
+  1448			dev_err(dev, "failed to register device\n");
+  1449			goto err_bcm_vk_tty_exit;
+  1450		}
+  1451	
+  1452		/*
+  1453		 * lets trigger an auto download.  We don't want to do it serially here
+  1454		 * because at probing time, it is not supposed to block for a long time.
+  1455		 */
+  1456		boot_status = vkread32(vk, BAR_0, BAR_BOOT_STATUS);
+  1457		if (auto_load) {
+  1458			if ((boot_status & BOOT_STATE_MASK) == BROM_RUNNING) {
+  1459				err = bcm_vk_trigger_autoload(vk);
+  1460				if (err)
+  1461					goto err_misc_deregister;
+  1462			} else {
+  1463				dev_err(dev,
+  1464					"Auto-load skipped - BROM not in proper state (0x%x)\n",
+  1465					boot_status);
+  1466			}
+  1467		}
+  1468	
+  1469		/* enable hb */
+  1470		bcm_vk_hb_init(vk);
+  1471	
+  1472		dev_dbg(dev, "BCM-VK:%u created\n", id);
+  1473	
+  1474		return 0;
+  1475	
+  1476	err_misc_deregister:
+  1477		misc_deregister(misc_device);
+  1478	
+  1479	err_bcm_vk_tty_exit:
+  1480		bcm_vk_tty_exit(vk);
+  1481	
+  1482	err_unregister_panic_notifier:
+  1483		atomic_notifier_chain_unregister(&panic_notifier_list,
+  1484						 &vk->panic_nb);
+  1485	
+  1486	err_destroy_workqueue:
+  1487		destroy_workqueue(vk->wq_thread);
+  1488	
+  1489	err_kfree_name:
+  1490		kfree(misc_device->name);
+  1491		misc_device->name = NULL;
+  1492	
+  1493	err_ida_remove:
+  1494		ida_free(&bcm_vk_ida, id);
+  1495	
+  1496	err_irq:
+  1497		for (i = 0; i < vk->num_irqs; i++)
+  1498			devm_free_irq(dev, pci_irq_vector(pdev, i), vk);
+  1499	
+> 1500		if (vk->tty_wq_thread)
+  1501			bcm_vk_tty_wq_exit(vk);
+  1502	
+  1503		pci_disable_msix(pdev);
+  1504		pci_disable_msi(pdev);
+  1505	
+  1506	err_iounmap:
+  1507		for (i = 0; i < MAX_BAR; i++) {
+  1508			if (vk->bar[i])
+  1509				pci_iounmap(pdev, vk->bar[i]);
+  1510		}
+  1511		pci_release_regions(pdev);
+  1512	
+  1513	err_disable_pdev:
+  1514		if (vk->tdma_vaddr)
+  1515			dma_free_coherent(&pdev->dev, nr_scratch_pages * PAGE_SIZE,
+  1516					  vk->tdma_vaddr, vk->tdma_addr);
+  1517	
+  1518		pci_free_irq_vectors(pdev);
+  1519		pci_disable_device(pdev);
+  1520		pci_dev_put(pdev);
+  1521	
+  1522	err_free_exit:
+  1523		kfree(vk);
+  1524	
+  1525		return err;
+  1526	}
+  1527	
 
-base-commit: f7cdaaac05969a8ac81f83d6c54fb01b0ac69c62
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
