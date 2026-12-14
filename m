@@ -1,62 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.187.191.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264518;
-	b=hQIiwkkSm7HJBDwfQsKehnRgzK2ZXtu8laAhhCBMykxTWoEfOlmlz7F6CF2Ttz9P1uTy
-	 ucFq4NNZsVgtJnRFZ5iIcUmC9gvC0CvcIxHNWKGc9TTCPnScgBu/9DjSD721gNu7Csc1s
-	 C6ALaWpYrhzdMXPc8h66WgKaUCdbUrAttd05iQCTONPYSXvPm5UjUcGTOPTmOxv8fOQlS
-	 u6YNwmaOjCZBr7RAh+IDt8QADpI2Af6R3iWGykF2Oyht3E6J4q+3Yj4CvDb/ozjU6yZg0
-	 f8ZA+D2G2HHoxvgVIGJQfSCfdgLYo1z9nHgvBxuVVAIATYmAPn7R3vskcxkUQLBUiuA==
+	t=1797267595;
+	b=uhaIY3ATeZg+UqkqyS6+6rB4heI22UIz2abJ8vYZKswn/9gzIrkoaB+bqwI2POyElYhK
+	 0wxyfXYntmmnphk5SGrJpGg6mtxCWZgXscQpVBg6YMa0Kgv5nuOppYZ5z3u4C5MkdAPtE
+	 Wf5B1cMW0yO2hbnZ4jUm8+ueiW2EAZfmxprDhFuAnajNrfGdWoXLv6XhMHp9yuGxuA/JA
+	 TbJvXRQRtvk56GidnfJjmgyUiiYI2HfQVS2hTWfcR6wLRNLw24ydwiICSmxNqIgqzR0ZD
+	 v3h6SgGePtEDFC4O+QFolFRObxvqP0nRB2dbNzwXWpX2P50JZ7hIh/ZwU9p9vQSVYEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264518;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 Emacs:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 X-DCC--Metrics;
-	bh=LhP36PSUrehLX8FJXFMURkNz+2uZIahAYnBHpqLHO0U=;
-	b=y5UAwOlBytV6+I0RmkbYcehp8qwzE1rkhyniXz/O86YRhMgEAzOXBCjLwZzY8u2zqjtK
-	 Z7ZHL2dgDME1Gj0q6BIuZRT3ETQ0WesGSFKUByq3uXBBcOHn+5BEbNRqQhCgwA0XoK6My
-	 nPW+J7VUxI8jdep9tAUgw4qu7tkcnyRqF7i8CW5OBz8UbbWHMjIWka+u0rGI+jIstuFyq
-	 mqWmeaWbkFvJgENTPWfCyx5Cym+MkDweCGmoxl3MNpojWXFXkaqynd0QMNX8sXKeVvGW5
-	 M3bQCIEgiV4WPV806jf7/zZlnRHEUElpJ4skqCtXmEr1p+Wi7Q0mH1FZ3l/xvaRUNNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
+	b=xzCDlhsr+FS9bd8JvehDpevLXbsinpxHlzIMy3VlJL3kIChPz1zDoP41PDUghzu4RU4+
+	 nHwTKa35Dq4ejxgaQHObvkGgn+VgHXy7HZZVD9UV7azFSLlTKJZLTKHUZ2EQZSjimJ2Zb
+	 kzuZ4jtWjAnfyEkp+If6t1TZvMdo41eWqSiT2KgyTt2ZW9BSvr2/8g5x1Gj6wxRw6rJMV
+	 4pUmoiOn6h1dlnMJhJG9eCnn9xhfnUhLslO187rx3+Mbp3W0wmQWkvi5juVyrtxbyX+c5
+	 0fBejZdVOrTmzAhQGLUAWu67kleDTmorzwlIJJpd33sKdyqfhyd9mzym6h66FM1G/IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=esperi.org.uk;
-	spf=pass smtp.mailfrom=esperi.org.uk;
-	arc=none smtp.remote-ip=81.187.191.129
-Received: from mail.esperi.org.uk (icebox.esperi.org.uk [81.187.191.129])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gr/VogeA";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927E6606A329
-	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 16:08:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927E6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=esperi.org.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=esperi.org.uk
-Received: from loom (nix@sidle.srvr.nix [192.168.14.8])
-	by mail.esperi.org.uk (8.17.2/8.17.2) with ESMTPS id 6BEG8KKg004315
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 14 Dec 2026 16:08:21 GMT
-From: Nick Alcock <nix@esperi.org.uk>
-To: "Can H. Tartanoglu" <can@tartanoglu.com>
-Cc: <bpf@vger.kernel.org>, "Jose E. Marchesi" <jemarch@gnu.org>,
-        "David
- Faust" <david.faust@oss.qualcomm.com>,
-        "Bruce McCulloch"
- <bruce.mcculloch64@gmail.com>,
-        "Alexei Starovoitov" <ast@kernel.org>, <daniel@iogearbox.net>,
-        <andrii@kernel.org>, <eddyz87@gmail.com>, <memxor@gmail.com>,
-        <martin.lau@linux.dev>, <song@kernel.org>, <yonghong.song@linux.dev>,
-        <jolsa@kernel.org>, <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
-        <alan.maguire@oracle.com>, <acme@kernel.org>, <nathan@kernel.org>,
-        <nsc@kernel.org>, <linux-kbuild@vger.kernel.org>,
-        <dwarves@vger.kernel.org>, <llvm@lists.linux.dev>
-Subject: Re: RFC: vmlinux BTF from clang -gbtf, stock lld and a libbpf tool
-In-Reply-To: <20261213085513.64b2f4e61a8e@tartanoglu.com>
-References: <20261121205803.b46d9bd1a88c@tartanoglu.com>
-	<87fqwmspyg.fsf@gnu.org> <87ecc6fjvy.fsf@esperi.org.uk>
-	<20261213085513.64b2f4e61a8e@tartanoglu.com>
-Emacs: ed  ::  20-megaton hydrogen bomb : firecracker
-Date: Mon, 14 Dec 2026 16:08:20 +0000
-Message-ID: <87h5gfq1zf.fsf@esperi.org.uk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D16606A336;
+	Mon, 14 Dec 2026 16:59:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gr/VogeA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9271F01565;
+	Mon, 14 Dec 2026 16:59:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797267595;
+	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gr/VogeAuGzcMeva1rORtiTcIyKMBEbSs4yaHUUP6MKdx3hF/OK5I6glRqlTdry/j
+	 gQdu1LlId5bjUd7ZghK6nnPz4HWAd8giO68GaylkOHGR9rFw3BRjIyX490WN15wKle
+	 Zz/GRIAc4UPvpq0+SSO6jtcPCF2OKOxrAu3bmWac=
+Date: Mon, 14 Dec 2026 17:51:48 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Elkin Cruz <elkin@google.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
+Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL
+ hvc_task
+Message-ID: <2026121427-angelic-release-e0f8@gregkh>
+References: <20261208234731.1916602-1-elkin@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -66,53 +55,50 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-DCC--Metrics: loom 1102; Body=23 Fuz1=23 Fuz2=23 rep=100%
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208234731.1916602-1-elkin@google.com>
 
-On 13 Dec 2026, Can H. Tartanoglu said:
-
-> On Fri, Nov 27, 2026 at 02:07:13PM +0000, Nick Alcock wrote:
->> the deduplicator also
->> avoids emitting forwards unless no concrate definition is visible, and
->> by the time it emits anything it's already seen everything there is to
->> see.)
->
-> Nick, the e1000 case shows why it helps to keep the definition before
-> we get to dedup. The old compiler emitted only a forward declaration for
-> e1000_shadow_ram in e1000_hw.o, even though the definition was available
-> in that translation unit. After dedup the pointer referred to e1000e's
-> different struct of the same name.
-
-Yeah -- that's not a problem the libctf deduplicator has, since it
-always uses full structural equivalence when deduplicating: in the case
-above, each TU had a distinct struct, and libctf's deduplicator would
-not have unified them. (It only unifies a forward with some name with
-same-named structs found in other TUs if all structs with that name
-across the entire link have the same transitive definition, or are
-forwards.)
-
-> I've changed Clang [1] to retain pointee definitions by default on
-> non-BPF ELF targets. BPF keeps its pruning default. On separate kernel
-> compiles I now get full definitions for e1000_shadow_ram, ahci_cmd_hdr
-> and vring_used. I haven't checked all 132 forward-only types from the
-> original comparison [2] or rerun the kernel with this change.
+On Tue, Dec 08, 2026 at 11:47:31PM +0000, Elkin Cruz wrote:
+> hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
+> caller invokes hvc_init(), without serializing concurrent or subsequent
+> callers. This exposes two crashes in hvc_kick():
 > 
-> When a translation unit really has only a forward declaration and two
-> other units supply conflicting definitions, would you keep the forward
-> unresolved or diagnose the ambiguity at merge time?
+> 1. hvc_init() assigns the return value of kthread_run() directly to the
+>    global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
+>    hvc_task on failure (or briefly publishing a task that is then
+>    stopped if tty_register_driver() fails). A concurrent hvc_alloc()
+>    (or a later caller after hvc_init() fails, or an interrupt calling
+>    hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
+>    hvc_task to wake_up_process().
+> 2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
+>    hvc_alloc() skips hvc_init(), registers its console, and can reach
+>    hvc_kick() while hvc_task is still NULL.
+> 
+> Create the kthread unstarted via kthread_create() into a local variable
+> in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
+> after tty_register_driver() succeeds, and then wake it with
+> wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
+> wakeup while hvc_task is still NULL (if tty_register_driver() fails,
+> kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
+> order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
+> via smp_load_acquire() and checking for NULL so Store-Load reordering
+> cannot stall a wakeup.
+> 
+> Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
+> Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+> 
+> I am trying out new Clang static analysis checks for kernel bug
+> classes, and they flagged this code as possibly buggy. The findings
+> were triaged/fixed and commit descriptions were drafted with help of AI,
+> then checked against linux-next (not runtime-tested on hardware).
 
-This is where the BTF concatenated-archive thing comes in handy. The
-libctf deduplicator emits a forward in the shared parent and structs
-with suitable definitions in each child TU (-> module) in which they are
-in scope. (The kernel-side wrapper that calls it would scan for such
-child dicts and complain about all types found in any of them, since all
-such types are necessarily ambiguously defined, and the kernel doesn't
-know what to do with them.)
+With the changes here, you have to find, and then test, this on real
+hardware before we can take it.
 
-> I'm keeping the compiler work separate from the kernel questions about
-> post-optimization function signatures and final DATASEC offsets.
+thanks,
 
-Sensible! Among other things, it's entirely plausible that some users
-might want only the former, since the function signature stuff
-(particularly if combined with Alan's inline stuff) might hugely expand
-the BTF volume, so not everyone might want it.
+greg k-h
