@@ -1,59 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275825;
-	b=Zm0WmbrD0ZyCAtKu4U73QVmn6xSRnidcMyV99FmcHbPdj6ApmmyBTyQTS2LnIKBEeJs1
-	 UCmSrr60/btCDI4WErPes/ToCOKhF8V0i+Xtgnfp7NMS2cBXIOQg4/6lKeZGR58xuPGag
-	 jVH13DWn5oL8uMyCMsbgl//XTDGZG20iih5PQX1wZkZWbCLZccxSnq9BoK5u9y7mPv25a
-	 Gv5O7nfCKUN+Zv3yAqNcOQxOYjf2/RWxNQo3aRu+s7tq/MVlJqyKTCjRjby97lg7s6g8q
-	 5oMBsCI6Jq6n6WuopnUnZGzIQ6Xwbr0UmkQ3MRTtl5lhqt7ZuoktlXmzTGAebFPh46w==
+	t=1797277030;
+	b=Ds+JTr229aS9ZEIaIvuDxG9kvc+qIZaolN3dwju7yb7Q/9sXeyBTy7g7oGb184SgMeF5
+	 Jnb3Pq+3J0JNr1oRooEbVzZJDhS9OCVOMC1kYTGXGq8ZajgAFM2FWYwBFpzBBzV7XRIeZ
+	 cwE5l+9cn6L/1Ycl8uF2BYTbfdxS2ymBUVSAHneQm0dOmbC4v5vtNb62SOJvk0NceFSfG
+	 cjmMsILm30EuLHr+RVYde642zAH9tUIw83yTOD3hpi1OPHbe60/1wkCIsLs8I121EtatI
+	 N3NFZgx2EOCd86uSQ8Vk8Hv9AbYQ7jlea9aPj71VAyHvzeXKiIvxrmtWxnmoccj7KPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275825;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yE50FfFNPjEr0deB2snTTkePQaL7oiuuQHSr3o6vdq4=;
-	b=W0AJU5gZchti3VWg8insXe6SiyK6AMLnT20uPM9oU00QSJMQWlAC65Cxj17d+SGPDvLN
-	 vpi57yRj0BbHMOo8+bG+V0bLVkaY9BBmZDQd90j9CSJ85CF/kQCpTYQ7Zbwr8cQ0B7l/s
-	 SYH8H9Nt6Uai5yxDpcUGV99radStNVP5kSUUa/hyvmSQLMK8aSGjDg8lKFM/dY4Vj4t4I
-	 wx0H9jig8hdKaKnI8uCqQqhy6IUcFAE+L66iufQ8+xm9siPPkzT/IGTfzOM4wJkSnS3Gs
-	 iGooI1LmRrbPJtnuqIFMs2gB1D3c8+1ez9+JcDsFxwG6j6HFvGOpjNRK33W1HrD0FDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277030;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7HliIbzv6VfnKer1e+8q4m3RV5J3Zwd4/TKKQZYWFhU=;
+	b=0Leg8Z4VqM/W26i1Itgk4+TgN2roESh7n5UeVT7nUtQC0OdL9qc8/F1ATZUNkc0yrUmn
+	 gICotGqHSSJdhd4WL8mPIFBB2G/LztBh1+gwJ3juyoYZCqvVvIZJR2g9NriY2XDC9nIO4
+	 WBs/dvys6G4cWo18vEHj/5yxclsM2U5EzJGTim+ik4NAZogPH0iEbErb5ymd2a2RRYZXj
+	 hWzuya0Puyeb3v2DKqlo9DQxH1YlWlxVYyFchJL1oGywYNxJCDYcjYgKhjfcWw84eQVkM
+	 oEZzP59kQRXGVX9b4PaiaRvIAm0dPNZNzxdY1Z6qS9QQFJiRcgILgkowH0qw/FoLG2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFcNAjdj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAFkcjyk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E06606A31D;
-	Mon, 14 Dec 2026 19:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE68606A33F
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 19:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFcNAjdj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA79A1F00936;
-	Mon, 14 Dec 2026 19:17:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAFkcjyk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53BE21F00936;
+	Mon, 14 Dec 2026 19:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275825;
-	bh=yE50FfFNPjEr0deB2snTTkePQaL7oiuuQHSr3o6vdq4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MFcNAjdjA1FLn9XZKH5YvcEEVP6/BVzs9iVndcOFMFUEYgYS7IYegvkj+EmWfn11o
-	 onY275OAMGzrYaQiGz7VZPxQJuKzgBm/e8B9CydCsXrxq50Ae213Re9/irpr7n7LaK
-	 YkStWv2252tng1fT3z9Z1MrJcxdsTyNmmCqndowoD8Fy8jg2K+Z0cFLj/yNgFrAv6n
-	 OjUuaaBI+TyiFC7GOADquTVSp1KlBNtR7mmIDMnMDZa0+O5nfu6PwV7JXSYt+2pmAs
-	 BypRjSr7v2ZTQPvuFFM85qGGJdoXUuuufVU8LhVIAeHfXRMraebbaVo46ZaD2zBv3/
-	 4pm7/tjWkAHHw==
-Date: Mon, 14 Dec 2026 12:16:59 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
-	dave.hansen@linux.intel.com, hpa@zytor.com, ak@linux.intel.com,
-	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
-	joe@dama.to, youling.tang@linux.dev, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <20261214191659.GA3736858@ax162>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
- <20261214042528.GA5430@ax162>
- <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
+	s=k20260515; t=1797277029;
+	bh=7HliIbzv6VfnKer1e+8q4m3RV5J3Zwd4/TKKQZYWFhU=;
+	h=From:To:Cc:Subject:Date;
+	b=cAFkcjykn1lUFVGdhmlUKljAJHG8Q+mdK1Ms9+UD3gIzYIqYEp2FB2uaOMA25RMx8
+	 2jYEw0lLvGWD5JGhAbPLcndzKq3f15nNGMtBCdnLlMDF2+Nw988jT1jG31VS9exWKY
+	 iCw2Syl7fPxKvSek1a3A6fiZ9K6saeT6+rjRX2t9kxJg2RJax4OQJDe2gkJkpV146G
+	 buZ+LBUtsoviT61GQiRFnsanzkdNV4meL1yAX/in4vZfP+/Za2RN39rD82c2eIK9M3
+	 Q7dgEsLYgipHuYlgzIoMLQph6LtzqTd3ViqbgsAY02KjdlNlXxs64hR0TT/wCyLzqL
+	 HINSbKN4Mcd7g==
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6AAB5198003A;
+	Mon, 14 Dec 2026 14:37:06 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Mon, 14 Dec 2026 14:37:07 -0500
+X-ME-Sender: <xms:YUUga8euqHbhZuRTuvQIs3E3vGAQ8-nfMmA-AbgByeuSo2JpE5WJpA>
+    <xme:YUUga66A99HirUOEIqLwae5NkEY4388g8LK8t9DMIb3i4Iy48G94DeWyBWkDyoTJD
+    FM7zQqBYGqW1FblfAUVLtXPb_RNl4mjMtQ1Ks3FgzcLg494Kcifgw3w>
+X-ME-Received: <xmr:YUUgaxYBVMLQuGSAL0hJ1K2fRea0n_XXbXlZ7Qv_HtaMKWyekzJp-OTncA>
+X-ME-Proxy-Cause: dmFkZTFEp7LDcNhxE10kRFv6Lssvxgdxu83aH/KDlKSvs91K2HjCGakwxgFkzoLyjr2s1Y
+    JGJJKN0aBWxCvCQYGt6C11JdCMqrYJG21bXFUZgg5+764MvOxK5PS3TJZ4k14+/RH48PZl
+    if3IZgOdmHK5ioM4u4NmsMb2pysXQ/+mIdf2h/OSewJQZGTQp+FROCJQdegxBd2owj4G/b
+    SzmtnPxQzatvzS34jdjwWI4x1aoztdHmoPl9qrtmZOd3UhOJ2zKUZVzLT/zeO46agnfkAp
+    rkYG1z25/tMHY5bMyLXrDeBotD5hLB+ihyadrVRvCqF+v9P6qEOv8ffM96i0UZf8fRbteG
+    iCjS+Ws4ICbrFejaO7yEPlHaSAHgHIxAOqz2rQcugI6aJsYzVBMLi5mPu6EJrEyRp3fA/t
+    6mJVjMb7S8fG5Fa1+HU2V/wp7LmRxmutvOusgP0BpTrLRDwIQiBSIWa2qgClN8+Scw3wWE
+    t9lq0f2efmCtYmmwiqXCldKl+Ty2lf4KPvn21tUWeOhq+dZpHRbiK50JBELGFF0bRPx2q4
+    VLbKNOkKdK93WEFxkkbaxdlzDjXSyi1/RqEcP7KBGgjiG9MdqxtpkjJdW0fKyT/eHTQzr+
+    3KgJqcAkUQw3w79TE1Y/491CWgiImZS9bYtlac71WwNOmXwg0V9vLuXu/Yig
+X-ME-Proxy: <xmx:YUUga8EtzOgc7n7cuNsMeIa61eRLNBISC2p0vuzYUs8phI2nerMPrg>
+    <xmx:YUUga8kubuMwGfg6Pzgja0ZHrxyeh0lZkeIjabg-dUCdf9evPCecoQ>
+    <xmx:YUUgaxDJvnPPRowT9WGLEl9EyuIGu3-qLKgrOJC-6ELS_o4VmlAKcA>
+    <xmx:YUUga-CDCgsUlb2Ael7JX0He32b4ZaZJn7mLfiPZwrHTnnoHyLCAUg>
+    <xmx:YUUga4Glk5Zmsici24eK2C4STgJRUVEYKk9OL39HC9aT55kC--9mxO0L>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 14:37:05 -0500 (EST)
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>,
+	Song Liu <song@kernel.org>
+Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	live-patching@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com
+Subject: [PATCH 0/2] objtool/klp: Fix .cold subfunctions of ThinLTO-promoted functions
+Date: Mon, 14 Dec 2026 11:36:58 -0800
+Message-ID: <20261214193703.143922-1-kas@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -63,47 +94,32 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 12:03:53PM +0100, Peter Zijlstra wrote:
-> On Sun, Dec 13, 2026 at 09:25:28PM -0700, Nathan Chancellor wrote:
-> 
-> > It might looks cleaner to combine these if blocks.
-> > 
-> >   #define ARCH_HAS_PREFETCH
-> >   #define ARCH_HAS_PREFETCHW
-> > 
-> >   #ifdef CONFIG_X86_64
-> >   # define BASE_PREFETCH       "prefetcht0 %1"
-> > 
-> >   #if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
-> >   /*
-> >    * The kernel builds with -mno-sse, and clang before 24 then drops
-> >    * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
-> >    */
-> >   static inline void prefetch(const void *x)
-> >   {
-> >     asm("prefetcht0 %0" : : "m" (*(const char *)x));
-> >   }
-> >   #else
-> >   # define prefetch(x) __builtin_prefetch(x)
-> >   #endif
-> 
-> At this point, why bother with __builtin_prefetch()? Just
-> unconditionally do the asm thing.
+Clang does not mark cold subfunctions STT_FUNC, and objtool marks them
+only after demangling their names.  The cold subfunction of a
+ThinLTO-promoted function then keeps the ThinLTO hash in its demangled
+name, so any change to a translation unit makes klp diff report every
+such function in it as changed.  If one of them is notrace, klp diff
+rejects the patch.
 
-It was mostly to avoid disturbing the status quo and to avoid concerns
-around code generation being worse with asm vs. compiler builtins, which
-came up in the v1 review.
+Patch 1 is the fix.  Patch 2 adds a test, which fails without it.
 
-However, if doing the asm unconditionally is acceptable/preferred, then
-we could just go back to v1 (with a sufficiently trimmed commit message
-like I suggested in my review to address Dave's NAK).
+Based on tip/objtool/core (b99a5337da3c).
 
-  https://lore.kernel.org/20261103060658.696994-1-martin.ankerl@gmail.com/
+Kiryl Shutsemau (Meta) (2):
+  objtool/klp: Demangle Clang .cold subfunction names
+  objtool/klp: Add test for ThinLTO-promoted .cold subfunctions
 
+ tools/objtool/elf.c                           | 30 ++++---
+ .../tests/generic/fixtures/thinlto_cold.c     | 54 ++++++++++++
+ .../tests/generic/test-thinlto-cold.sh        | 83 +++++++++++++++++++
+ 3 files changed, 154 insertions(+), 13 deletions(-)
+ create mode 100644 tools/objtool/tests/generic/fixtures/thinlto_cold.c
+ create mode 100755 tools/objtool/tests/generic/test-thinlto-cold.sh
+
+
+base-commit: b99a5337da3c847db216476d645b69acd714c3ba
 -- 
-Cheers,
-Nathan
+2.54.0
+
