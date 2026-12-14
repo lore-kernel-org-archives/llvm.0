@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277068;
-	b=P4BBKn+cOKODbAulyWb6b4AH/rgg6woX/dpJi0X001mHgjrwyMdb5RBqi95wRCXe299g
-	 8xZ0zUYZxJrCX3+Od40+fVopsQjH7fqJLi4a+1Sql4XRU+FjZ560X8uHeZaE1X8TFa3J8
-	 iaJe3OonXd1P2ImPg51ko1AUHapcBX2gZy5AfQDIX4HZ4cG0q/aU67z1eMD92iagDNnZy
-	 etPdZh+wdp4M6MENYuKeHfBje8pIlaAo+cLbqckwOYTL6HHf3X4VunbDL1FDFzjc7OqG3
-	 Ww6hZGhJ94yKWM5zwfUkXmSG1VCyB7WJFMxyjj3cQqql12hUx3/E6lisL+2MGqzqu1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277068;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797278212;
+	b=44FfstBE/o+octgylcBtenxtGcjh1Tj60/bax4VMTnnEfKAUmRNLa+G5FgaiRUxgepk9
+	 ylU+y+QWqquHMwGjA8TcOyjIFUyBll0u3tHbLtJ2eky3v8021R1a1XhLy3n14oPOqnZx3
+	 pKDo4xZNdK9rmoa5YFK9sBWdrrSOLRc5u6YUS1tIOWUS4Ha+4Tav7Zugcm2/MPWlEFC6O
+	 Rvl2498LAnG4NRnsFfgGhAcGXpmt6UVVsO5/SMuVbGdnXzwgbkohcAT+3WiWWTosmw7RY
+	 8QFVFTzqvxlhU58kRTMRMK8hPTx+9KCSOIeTr4n6EGMmotUhfjByaIkGyPSHUHL+khw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278212;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=L5UbbUanONSSiDsfaCwBKd3D54Nx4G4Y9cQ1ie6wIdY=;
-	b=AGblDs/+D2V81F9EX48OmjrjHx6hzm4FhkxKjN7eEKCQtfshznnEc0zh1F7J4we0U13K
-	 jCocfU0JgP7SNSNr1AY66h/uKffcv7T1NGdavhd5pC+MqYi98MsaOZoxwZrDKFL1JpPhB
-	 JYYFdMqinfDnwsX5MsO8TBYpgE6xlx4LPTtHf0EnCIaRK51yzqgN01Pa0Z+YFmpXRD3u8
-	 8TMb9oVDeU3o+DsFxfK5XfDpMRqflCB2DnuBQicIwucCnwNJsa36qyAO7XCXLrQhZYkYl
-	 AebtBozRKg6DTs/M16M42drfv+9Jx6EjYKC7JHm8CP+MudaBlYBsYS9vm4rHJVZOz7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qk6nIeuT;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qipcRdvYTxYXtZqvfE9kGlKoBbnCoy35AwTsm7yfTBY=;
+	b=aEuh0q036RR+c7ajiOdt5SnyOlLfU3omipL5wIWl6Rv4M2qJt+aQ0u47WdtcGI8nfS9g
+	 r+AQ8059bDpDVrIOu1jaBPReRey3bBJHOtU+NUawTXTmh74cZSAlrIRqTaco3eEJsGG0i
+	 O1REm683RHaoFS6BVyzRQPd29pbcfh6lLqpdMyQxZqKRHNzraYFpznAFNyap8fyMnOp58
+	 s9N3vJsVT+L6WDmtobcFR2M4G3Q4xT9qUUX2hj132SNu8GmzC7UZELoajeFnUYN7ODIPL
+	 XrYCiQ/zOOUEG57dfF7yCwrcCThBPGPKMDGvzPQvevDs1czt08Bbu0Nye+9SP0wruNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=psfjAoZ3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C118606A31D
-	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 19:37:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C118606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52066606A32E
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 19:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52066606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qk6nIeuT
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386bd881d39so8069803eec.1
-        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 11:37:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=psfjAoZ3
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2784743f8f.0
+        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 11:56:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797278210; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UdmWV0Ure+PK4UJ0WBTWDjc52+HkJlEqJLbWJ7a2xfCVpEwBoFdKti9KXG7pM+6yeE
+         SmUhFqQUHtRpRDO2QBCAaiNU8gwq1qW3ZqavIhfSlOSwyunqMMJ9j6JxXh0enpi5tV5A
+         qv9MKvGH4FqMfRUq0kJCZvSWdN1txbYY8ZJkIHG3Gl9UwD4DGdjyT7G94erC4bfF281R
+         IWSseXpOO0fXvKXbJ/TX7fbCvTAJCZPtdDQX6a9oqaPBbJrQjFccDbqwJ06oDSk0zThz
+         9iy9SCA2wz43VYWgMyP4xPAHPMH/aaIe1kKlx/oEFpRROlYG3/TbBqNEDhsTKh6dVNYb
+         kq9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qipcRdvYTxYXtZqvfE9kGlKoBbnCoy35AwTsm7yfTBY=;
+        fh=+RGgdivf16ITxUmuvgBnQLfjIsImUprpDYSaqvjqbKc=;
+        b=a5Qx6b/ozJYDyP88oAE20D3QmeLVIQeNkmO5vj5f4aMBhJH5H0Wh9t9GVbc2KsaOX6
+         8VywwkMw1McxIMMNu0NEuSV5m2y/j0kq5k+KVGefWn6kFx7mp+KaD+3CKcxkUm3IkS49
+         /fVoIczVtem/TQ2NIIeNLG5KHJNHBG57eMDTRcfAM6INgtU8xy+keP/9cdYOLHg+sNrx
+         TN67cQkKmlRM2YbFhmFXU6jdmYVxkG9OI3ZxcJQYm1XatC2AKjOW6DDgyEkoHBP/JomI
+         jJYQbxxn70EbLdXpX4xXgL5lyW8FYdSy53ABjVKo6V2zBvdtBk53ARDI/2JpkFn+eIgs
+         XWDg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797277067; x=1797881867; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797278210; x=1797883010; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=L5UbbUanONSSiDsfaCwBKd3D54Nx4G4Y9cQ1ie6wIdY=;
-        b=Qk6nIeuTh94mmSZhN001zTjvFbNapd1qPLYzw2AU0GOuTleacfTdXiYS/rBy1qs43J
-         AQwW2SXKH1FkTNCPeSX2iRCNd7PdNZt8n3/d+ZH11kv7oqHX1fWGaL84usySbZ88Zkq3
-         S29kwGTHSWX/iFDb47wnKcBibhsT0efsuqxfVcr1g6G1eI6WMDWCSHo0nlOhSaHY9kfM
-         koROXX3X2cXgrXTKfP198EavdUtPGUSbF8ufrxY8rtYJtWo4BDwTBGbYlI8oQUYcHNqg
-         q4v8UxxhJZyZJRyNqb7ck3eBi6bUB69P7P3jYp7D+k3QVj0q4N74w00IP3chfjBBW4tt
-         o7NA==
+        bh=qipcRdvYTxYXtZqvfE9kGlKoBbnCoy35AwTsm7yfTBY=;
+        b=psfjAoZ3MEoVcV4Cd4jrlYMuWc7pf4FdebY19uLKKgsP2jzad7lHMKu5wggMCh1wpY
+         om5d+t3zXqWwSbGNl/DDqOdHP40j2tqVc41h8SdX3YqYJd9zaUPiUs9rl0zsQLLEouxb
+         YHOncKQzOPrkbiK05BD94+vFRmwnixQoWjNJ8mB6XT33mMzWU6Ck5qVoywelQ2VnJZHt
+         kscAmiD878DuHvDIV09lRMlScxrXs//CTfyPsqFh5QYm4n9cuJbjlVyPlc/MXERACx8z
+         7ONF9XajmBTg0T+e7sbjNNx6B7hILtug8xZ53oYDtAYZ1pFHlDnaWq0KsYhakKpipwWX
+         +Pzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797277067; x=1797881867;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797278210; x=1797883010;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L5UbbUanONSSiDsfaCwBKd3D54Nx4G4Y9cQ1ie6wIdY=;
-        b=SnT5vMDwYj1PfymqWDVuc3likSeeMqUta7UlB4mS/pumMVkMCcTzh7DVTkqFnfCv+E
-         p8pfueZ8edrnak5BrbOM4CTUYRYGuOuTc3kCIRkdVlN0HrsYle4MlZsOuMKqxISxpNj/
-         WCyAhNZ77PjFNjJ1LzVZv0G2K/LhX8SfAx/cEMlzbmxv75KhSlgPDR+YeHn4eDKtibXb
-         coq33Xya1XaieG+ge2gCGtTd8oTJ6wMR/Nd5SkvQe3CZWS5QF7VWRtKZ4YnssdAqyte+
-         lGMXinsfkDlXPsiwcqme0H2Xcs3vkymqkup6ztqw18tDLEnV+xaVP9JTJzb0zhfqrR2B
-         Ff2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEbqyj1MJruQ81zRWQxm9lIScDKPBaJZFDByYREBIdoid+Aj7+0zb7UHggaO2oHCwH4PXP/@lists.linux.dev
-X-Gm-Message-State: APuU4Z/LMVPqDOOrN/s1fr+SwS0NHl2s3rjOfMe4rMgOFzAkGUqEHKTN
-	uh7Pl2rU94SjsuJq2oDWsgTX6H1drAWvmQ+HWG5Y4e2eYDGN5dm18yhrg2NCM/maLDs=
-X-Gm-Gg: AZFdTZdg+zvyZB1RRKOzAN0kRZfqoQqcA6c4OpYEH9x2xQFwUxnO8iIPPhSeAzr8t8q
-	rN+3r81NtnkZ3vV79dOacDtPEE1vL3IfJHwDQeiF+Gf959BWkA3GgVL5FJ3Iab6ugOu9sJ+4szz
-	qVNQjlBOer4TjB5E0+2Tj2K9RmRyEPlEOdVrlXLdN2IWROEdvFAwXNiU0VwNwEVqyTLN4Fesy3m
-	OzSAS4rF+Eqo0EdlfKxlRKe9LZi2qZDqmFHrfEkaaDGqnXuXLRyTOzlyueYJ9UL+fupFPBVdAuk
-	qnwHKC3qSjmoWIcTUQ0qFGl38rVqAtSbK+K2ErKxHm13C+DdpXQW0YXlkemrwJRbHFD8vlKrQ88
-	N/m5xUZXjlv0U3jjWpBE59z/GKbNMau4G6kB8jxFmSH1g6930QmUK1BXKvPoFXAqnJ4nKuCxaBL
-	LR+r8zD1gTOdKv4flGTiP+8oPobbcTfOLpAvvX6dyYw1MB/1fSMfhb5mQHpM26K9qtK+OL9uArO
-	feqpjepWWO+AiTOdaSZULMnJR//h066y3tsbgVCBTTRh9ihqLsllH/LCnbjAsAWky92YhtLyWWq
-	PQ3BGZBnJ4UEhih9EI8yAywf16fHJV4awhXC0tnjnBgX9hat4gJAVE7Xc7se4Ybjm/EOTaRT30x
-	El+BFcHoQldSCZJErLku1gk+K+84S4RcORRZHyBJp0Nj4nLlD04WjEs2UjzRA
-X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-389fc90905dmr9069136eec.13.1797277067041;
-        Mon, 14 Dec 2026 11:37:47 -0800 (PST)
-Received: from MacBook-Air-4.local (c-73-222-201-58.hsd1.ca.comcast.net. [73.222.201.58])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm30789720eec.25.2026.12.14.11.37.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:37:46 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:37:42 -0800
-From: Joe Damato <joe@dama.to>
-To: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Cc: x86@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
-	dave.hansen@linux.intel.com, hpa@zytor.com, peterz@infradead.org,
-	ak@linux.intel.com, nathan@kernel.org, ndesaulniers@google.com,
-	morbo@google.com, justinstitt@google.com, youling.tang@linux.dev,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <ayBFhiUSG79b8XE3@MacBook-Air-4.local>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+        bh=qipcRdvYTxYXtZqvfE9kGlKoBbnCoy35AwTsm7yfTBY=;
+        b=wUiCla7RDXQ/MuCp53ErWIZSf6qjnxldb7PJTpjlQmQwAfHfu6u+jJzpa5MDNsVXHQ
+         /d6KxLG7ug7FFN6i9kpXIzR3TsFIvy7P77hsX9GiiywABBbZrEsFlzMfWCBMyjlUBXXr
+         MsCYkjbKuAcgTJphZBqUIS1xpk+/FV/6yTNBq63PUD3KUtKcqrWgJ5zv16yjP/VCvk0/
+         hIcQR8wr+U4eNDPKpKg3KB8Iaz3qrXtqPx0FzDxZxEAwXkOMmzsMz49xLcrJOR0a8ivf
+         +QQICExpREcmCEn7bgFo/aTff0IoaOKk9okoOx+jUnvIi+fY1ikCpLXFdtBIPa8QhWuK
+         pnDQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/GPM7eeFpxtO/dQ6BxmQfPEYmrMmi/aIMPeWJOpLMUK+N5Je/lE1lEfZlVmmUi1VHMJyI@lists.linux.dev
+X-Gm-Message-State: APuU4Z8bF/PfAidFb68t6D3QBOT7PathAk27Ntad+EwSzhMHce0BVW5s
+	x+cr69DQS8BGLkLPyj49VA9JwPiow2bBrFM4u6AzktFXENJYP33AnpxIAlUzo2w71ZPuDszvDWz
+	46t67B3Y/tSraFVN9DXh8ZsrbNh0UDv5xBcJdIqFB
+X-Gm-Gg: AZFdTZfoBnMNGGWayg5g4A9oeWrgNAvUwpqCsz8R+4OBiXUiM0i6RypNX7RK5SklWbj
+	Op4mphjguD2txUDSaOXc6FThX2gpPgvr8A93yNmrlzHqUfufL+lBkZpxYDCMgLljB1I0aciDP85
+	9nIsIjYpnnqv/HGa/aVwjHgNmGsWmVsKq7wOG9wq8IsYHmYrqxkLZ9TcfRKKPK1AFSdS1JtFTG/
+	elTksekoLlComRycXn5PTp1nYapk0bf5v6PAbw0wcRC2gIG1pD1XYemCMFEtaEBIdFT6Q01AKZy
+	0jtY/IFH5e4SzOaSRyQ7EbJ+c0T5lXq2CcsFkPWx2VgXkAL2eL+WqQEl/qkpqqKy5J/ghXtLDQQ
+	f6dht1Z57FfXOO5PJgKtg6UqdzdZjZm4C9XWFzxYLqtOj6UQ5dkhgHTXHQEW7+sZES3g4S3XSfP
+	pUSMKglCQk9zwo+3v0wNdJMpUuOkgqtF6mvigvp8Z2Gpg1x9ul7zNyZ1ambJlxLLz2U52mClC00
+	XGS12uOGlye9abMo4T0Q1IqEp8QWUacetyhjB22dTVWsAzDeGhfKeTyQYXHXdc=
+X-Received: by 2002:a05:600c:3f0f:b0:4bd:8835:d13e with SMTP id
+ 5b1f17b1804b1-4bd8835d255mr39712795e9.15.1797278209171; Mon, 14 Dec 2026
+ 11:56:49 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -102,54 +106,122 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+References: <20261214193703.143922-1-kas@kernel.org> <20261214193703.143922-2-kas@kernel.org>
+In-Reply-To: <20261214193703.143922-2-kas@kernel.org>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Mon, 14 Dec 2026 11:56:37 -0800
+X-Gm-Features: Aa3M54rTNb4n9FqpypZ0QfHD8ygeCgC5FQ_eF5xp30XAzH0ev3XGyF3F8hIN06s
+Message-ID: <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, live-patching@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	Yabin Cui <yabinc@google.com>, Rong Xu <xur@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 07:50:42AM +0100, Martin Leitner-Ankerl wrote:
-> x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
-> <linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
+On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Kiryl Shutsemau (Meta) <kas@kernel=
+.org> wrote:
+>
+> Clang does not mark cold subfunctions STT_FUNC.  elf_add_symbol() marks
 
-[...]
+Oh, hey, we have a patch out for fixing that.
+https://github.com/llvm/llvm-project/pull/237893
+Please help review that; then we update this patch to have a version
+check for fixed versions of clang and link to that PR from a git
+trailer.
 
-I agree with Nathan and Dave.
 
-This commit message is all over the place. I think a commit message written by
-a human could address Peter's question.
+> them, but only after demangle_name(), which skips anything that is not a
+> function or object.  When ThinLTO promotes a split function, its cold
+> subfunction foo.llvm.<hash>.cold therefore keeps the hash in its
+> demangled name.
+>
+> That hash changes with any change to the translation unit.  The parent's
+> checksum covers the demangled name of its cold subfunction, so every
+> promoted function in the unit that has one is reported as changed.  The
+> cold subfunction fails to correlate and shows up as a new function.  The
+> livepatch carries functions the patch never touched, and if any of them
+> is notrace, klp diff rejects the patch.
+>
+> On a ThinLTO kernel, a one-hunk change to __filemap_get_folio_mpol()
+> pulled in folio_wait_bit_common() and do_read_cache_folio() this way.
+> folio_wait_bit_common() is inline, hence notrace, so the patch could not
+> be applied.
+>
+> Mark cold subfunctions as functions before demangling them.
+>
+> Fixes: 020b71dcafee ("objtool/klp: Remove .llvm suffix in demangle_name()=
+")
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> ---
+>  tools/objtool/elf.c | 30 +++++++++++++++++-------------
+>  1 file changed, 17 insertions(+), 13 deletions(-)
+>
+> diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+> index a791f4ea6ec1..9bbdcd87d6d1 100644
+> --- a/tools/objtool/elf.c
+> +++ b/tools/objtool/elf.c
+> @@ -538,6 +538,23 @@ static int elf_add_symbol(struct elf *elf, struct sy=
+mbol *sym)
+>                 entry =3D &sym->sec->symbol_list;
+>         list_add(&sym->list, entry);
+>
+> +       if (strstarts(sym->name, ".klp.sym"))
+> +               sym->klp =3D 1;
+> +
+> +       if (!sym->klp && !is_sec_sym(sym) && strstr(sym->name, ".cold")) =
+{
+> +               sym->cold =3D 1;
+> +
+> +               /*
+> +                * Clang doesn't mark cold subfunctions as STT_FUNC, whic=
+h
+> +                * breaks several objtool assumptions.  Fake it.
+> +                *
+> +                * Do this before demangling: demangle_name() only handle=
+s
+> +                * functions and objects, so an STT_NOTYPE foo.llvm.<hash=
+>.cold
+> +                * would keep its TU-specific hash in the demangled name.
+> +                */
+> +               sym->type =3D STT_FUNC;
+> +       }
+> +
+>         sym->demangled_name =3D demangle_name(sym);
+>         if (!sym->demangled_name)
+>                 return -1;
+> @@ -553,19 +570,6 @@ static int elf_add_symbol(struct elf *elf, struct sy=
+mbol *sym)
+>              strstarts(sym->name, "__pi___cfi_")))
+>                 sym->prefix =3D 1;
+>
+> -       if (strstarts(sym->name, ".klp.sym"))
+> -               sym->klp =3D 1;
+> -
+> -       if (!sym->klp && !is_sec_sym(sym) && strstr(sym->name, ".cold")) =
+{
+> -               sym->cold =3D 1;
+> -
+> -               /*
+> -                * Clang doesn't mark cold subfunctions as STT_FUNC, whic=
+h
+> -                * breaks several objtool assumptions.  Fake it.
+> -                */
+> -               sym->type =3D STT_FUNC;
+> -       }
+> -
+>         sym->pfunc =3D sym->cfunc =3D sym;
+>
+>         return 0;
+> --
+> 2.54.0
+>
 
-Nathan's version is great. Here's my attempt, which addresses Peter's question
-on builtins:
 
-  Prior to clang 24 [1], building the kernel with clang causes the prefetch
-  instruction to be compiled out due to the build flag mno-sse. This is a
-  significant performance regression on real hardware (see below).
-
-  Fix this by adding a wrapper to force prefetch to be emit when compiling
-  with clang < 24. All other cases (gcc or clang >= 24) use the compiler's
-  builtin, instead, as suggested by Andi Kleen [2].
-
-  When tested on real hardware [3], the patch shows significant impact for
-  heavy NIC RX workloads:
-
-   Xeon Gold 6548N
-   ConnectX-7 at 200G
-   24 queues
-   18 Mpps @ 678 B/pkt
-                            before  after
-   cycles/packet              2423   2046
-   L3 misses/packet           2.12   0.57
-   softirq, % of 24 cores     47.3   38.4
-
-[...]
-> Cc: Youling Tang <tangyouling@kylinos.cn>
-> Cc: Nikolay Borisov <nik.borisov@suse.com>
-
-I dunno, I'd probably consider CC'ing stable. Seems like the LTS branches
-might want to apply this.
-
-Either way: I would take a long pause before submitting this again without
-significant human improvement.
-
-As in my previous message: I actually hit this issue in a real world test
-so I am happy to write, re-test, and submit something to get this applied
-if needed.
+--=20
+Thanks,
+~Nick Desaulniers
