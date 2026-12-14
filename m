@@ -1,71 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280671;
-	b=Vsni43CglZymBNg6h3CnWyvR/HCgPMX1+WZccXdayoCMFlJWmzPKQ4Lj1F6HxKVhVbiN
-	 f2P/iC1AuLby1pBUi3SrFln2LTdjsBRqle5l7fM6FaVnmP/nWKOuUvzlY/u8ScKVNt6xz
-	 ZZPoqjBP7bd1JSZKr57QQLpEox083aXijfeJgggYHP4zpjLjcTBZMF7mLIYMCjRt2q7vQ
-	 6IeN9Kd6f4Y/ftbbu4QBoO7DI/GbK1u4KrYsiJRGhorzm8ABxTEThSs2yrfd5ON8p7hVK
-	 VW17zdmicx2FpkUz6nLd/u3Cjz1UIXSodwvC7JP/DsffSEAKnm7w8lNVE5YQ5AY+9LA==
+	t=1797281882;
+	b=h0fEtI4Cq7Ou8aGoB23So9/XZKlRPImVgiyOku7aYMwJWN3kvmE8DG3xuq6HxUdsdR3s
+	 KPqzgGHBX/1SXbZctsrkNUMP39PjvYo25BqYtPo8u+bwokMv5gQS11Q6ID+o+CGe4j8KL
+	 lPD4IPNsJlURgohkdIQ0/7BAtYZsvl08+xJ3w9BCaQY6DVt1sg6hUu8TJKFJWSLtflSL8
+	 AUZUCr0z7GFxPzqF7MxB9Ut5GP9eoHzuow37eznECnXMMAVftMMMQR2v8/iEXAejLtB1M
+	 Hj4JOU9J7coEHeVyAJtcM9uJthK+HHFAHxKZD3l4cHbmespYz2dqvBADHx4SFxjOO0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280671;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KrSgAuoCvjzc3XYfZ5oEhBOl12PJIdFgL3Z46U4ycek=;
-	b=VmMcEdv2zmQnRiKL4McnY59cjr0QSZSUAcNd8Nwe0YtNpT/u75QA8MnklNOE1RRRFGGV
-	 xLJeiX7gUD4tBpFAur6Q2QV8ZiDtnbzYEN6pVFDI77b08I8RR8MQE2wkwnc1Pytwuh92J
-	 kvP2yXIIoTZfCD7wR/SZc+poibLLPeWEimrJcbEGiklG3s/2QezQeoLm4wLOlLDqeQEck
-	 nJ6j3U6hPSJVAfrIwGyUD9YSZsBcshXwg7hM8B7a/UVJpkNqkRVBzIl002TVUy42EEZOv
-	 Mf+y/aNx9QecElKgShjnG7Krj9k5wXkXLDNYlGu2RufR/piqtCMX29OV9MnkEqOjcuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281882;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cyOgova5lXx5ZjVRHCzlUIoxIzoe7SZKzoxO2o8bnOg=;
+	b=EatKJ6dr3E2JcaAm3OOofXHAB0xd8Zxb14/Oh7DkBvoIBeAG8LxrKbL6O2dWIu5odzc8
+	 QJWiX4lNHawqIA672Zo4eLdu9mGpmgOuq5UL51eKwKV6wKNNWc3zMwyEaXJNGy2nHrKj2
+	 QQxz1XFnv3n8oxTFA1X/UCn/ukiwsx35bdfEM9PFZeigteNLrGKPcUXi2IFDq7Y5a94Jy
+	 /bD6Zjmq1vhaEQ+ZLTI5/WsArndxo8Ni0BVCMwI+Pqadnky2dNuqxQ6ScLzPXXcaCXk4+
+	 WiUuDcD4OP9oQcAD9W62Jn9uZ0R7InEASkzhh7SV9GKg7oirz4m7gobY3jrfZEVOFhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8A60IBV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ErVhoSk7;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33CF606A31D;
-	Mon, 14 Dec 2026 20:37:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E47606A336;
+	Mon, 14 Dec 2026 20:58:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E47606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8A60IBV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093541F01568;
-	Mon, 14 Dec 2026 20:37:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280670;
-	bh=KrSgAuoCvjzc3XYfZ5oEhBOl12PJIdFgL3Z46U4ycek=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C8A60IBVjtz0St3OFU3Kwnywd+dblEwWz13TMw59IxCmkIUiB3AJDozsclJJzlHHX
-	 Jml9T1yRNK8eGuQ/pJk/pQJZOMZv2gDLTmWkaJe6mnDFioGoug3GXvk0YGajkv7q+g
-	 +A87vyYNAR+9WHsBpES0eFPUE9mwOtl0T+DiZ0gwB8v7EyTyKgQvdULY1Uwm22Ijdi
-	 fTxanEmMM5voTaIpmMx+gzqPGeMMt7/n9/eyemggLiYjxIG0mU2+uC1jBcTz2Q+uiz
-	 d8bMod9UT9uXibIlom6AICk8I6cOSszPjxz2yem1FRLRPBJbv23q0s/TKZxbnKlPnQ
-	 LO19XLnZnwmew==
-From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Ben Cressey <ben@cressey.dev>
-Cc: kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Kees Cook <kees@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	kexec@lists.infradead.org,
-	llvm@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Zhaoyang Huang <zhaoyang.huang@unisoc.com>,
-	Jeson Gao <jeson.gao@unisoc.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] arm64: use typed entries into copied code for kCFI
-Date: Mon, 14 Dec 2026 20:37:25 +0000
-Message-ID: <179727125263.4171692.6889828823123459426.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261111-arm64-kexec-nocfi-v2-0-ddf0c4aa326f@cressey.dev>
-References: <20261111-arm64-kexec-nocfi-v2-0-ddf0c4aa326f@cressey.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ErVhoSk7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797281882; x=1828817882;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cyOgova5lXx5ZjVRHCzlUIoxIzoe7SZKzoxO2o8bnOg=;
+  b=ErVhoSk7Uen+/qAyxbEqO3qgziWkFkAVntrxlUkNj5ube3znBtHxpU4H
+   5q+kmOnNb+01hlSEJ90wc0CYVCOz4YSdQ3MkbSsJdY6s1SpqlDEdD6wzG
+   KIo7QF8nesX2fF/6Wl+s2p2APpV8xdfy3rjAzQkxFZp9AYbHas4/T6TOm
+   vdZgNlJ0Bj3H6KLxW/xFFhxlg0gE/OzO+xnE1qmrZ8ylH4YQAPn+vTbsT
+   eFRQeZHRAEWuK/1warGDCUDk19YMLzKpbfXj5cGPbJIxvaESd1xsTY6Gz
+   3Gdh3uzeFEWrIQQ8jGpTremtc0bxmP9pN9GRQ+2+G01ClRWoko/gweVMk
+   Q==;
+X-CSE-ConnectionGUID: Hq47k7DOS1KjfnTHQoFnQQ==
+X-CSE-MsgGUID: EY3JNhGbQzCGH1vX0BzOsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6315999"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6315999"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:58:01 -0800
+X-CSE-ConnectionGUID: MeqZSMGsQamOI5SQCFkd2A==
+X-CSE-MsgGUID: a2iNTKtCQzWo55wRWDeMPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16677621"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 12:57:59 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdD7M-00000000HhD-1KLu;
+	Mon, 14 Dec 2026 20:57:56 +0000
+Date: Tue, 15 Dec 2026 04:56:57 +0800
+From: kernel test robot <lkp@intel.com>
+To: Kamal Dasu <kamal.dasu@broadcom.com>, linux-mmc@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Kamal Dasu <kamal.dasu@broadcom.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+Message-ID: <20261215044902.1rOSFBhY-lkp@intel.com>
+References: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -75,29 +88,38 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 
-On Wed, 11 Nov 2026 15:26:03 -0800, Ben Cressey wrote:
-> An arm64 kernel built with CONFIG_CFI=y oopses after "Bye!" on every
-> kexec that relocates the image. v1 [1] marked machine_kexec() __nocfi.
-> This version types the copied relocation code instead, as Kees Cook
-> suggested [2], and does the same for hibernate, as Mark Rutland asked
-> [3], so that swsusp_arch_resume() loses its __nocfi. Only kexec faults
-> today, and its fix does not depend on the hibernate patch. x86 follows
-> as a separate patch.
-> 
-> [...]
+Hi Kamal,
 
-Applied last patch to arm64 (for-next/stragglers), thanks!
+kernel test robot noticed the following build errors:
 
-[2/2] arm64: hibernate: use a typed entry to drop __nocfi
-      https://git.kernel.org/arm64/c/4418fef96505
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261211]
+[cannot apply to ulf-hansson-mmc-mirror/next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Cheers,
+url:    https://github.com/intel-lab-lkp/linux/commits/Kamal-Dasu/mmc-core-Add-panic-context-host-operations-for-pstore-backends/20261210-180454
+base:   linus/master
+patch link:    https://lore.kernel.org/r/fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu%40broadcom.com
+patch subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215044902.1rOSFBhY-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215044902.1rOSFBhY-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215044902.1rOSFBhY-lkp@intel.com/
+
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+>> ERROR: modpost: drivers/mmc/core/mmcpstore.ko: symbol '__hexagon_moddi3' undefined!
+
 -- 
-Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
