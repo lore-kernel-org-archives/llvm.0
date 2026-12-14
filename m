@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283215;
-	b=DD9G51kr/nFtEOeqjiD99XdD/dZP1nyiJiw9YKxOjC8nlxWTfVNJQllw8i7sUoGhDe3j
-	 pr+7WcLZBXQAL30PB9Rs9iYHhFMjTsoXtPKxP0qJb7ydT+6/3wEAiSbm7pr3mmSPWDKgD
-	 VBYmFT8XNxu3p8Jt+7vhFiAqn+JeS1L3lZ+CFesU8ZphaWsD/AK8PHlrjYyT5FYDXFN0r
-	 tQRNc2De/dDAxTYVefDWsKKq+r4sSBAW8TiPRWrhF9X5mQtwmkUjRvAEia1/pgG3u8C67
-	 VGRoHNvzS8/FV2HaJcV+YQRD3tuxD6N75LSu4meRE9kyc/oPJNHduSE3JIo0QMzaUPQ==
+	t=1797287088;
+	b=nsf/jY7D9NUCGi8wowhtSKZ9BFlyjXvIBsjerkWfHB23j3L8ZtVygH2Ndfz8OeWi7lxn
+	 nab9LU5cKfrk1dTaYAFIAUKRGjS6QCMs0Ffa/9tBm81gg2ncOTZH2u7qt8OAh7iRwjIRb
+	 Ne8cMFEpkl6DVxsjMUwm5o6pasxglH8n2CQecRRLrDopz5sUCzLvBjPAhs+tPHqViWjx0
+	 YMyDBByDJCxNYm68z3hu3T5jeoSVff3BlgbsmAUoN3Xwhxyq4DaWUD4HMjW3eFm+b6fNq
+	 FDNmCD1ly3n6QQSe67Wx3+I0ovvvFWpgDjd3XPHeolhzclcgiwT6lrusDg8lB5qPDDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283215;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=JDJAATiba63hgHOm82vm/nkqLEKv8dhO3g+cpbp4dXI=;
-	b=pgWEvZzcOsod+pzOszwfhYk4w21WwiXcteLC6Hm5maDYUu1qql9+Y1inGpt1XJBRReQ3
-	 CjevynHWMYRAhmJ5LdhPztgY94ezn0bs6CcuyulueikgfNcxy+jej6djt4AVaUQsLtrbO
-	 ypReyN9LhUA5bV7JyqOYP+MizTbPWLpzQpkc6JhoMwzF09Is5CFLfFAbZVgNCDcRob7C9
-	 PRoRTTvicc1oL0iyoAmnlKVX2kwlD5XWji0ht3/qMdhOVeAnG7IbyjzSeGoDeM/T3xtdm
-	 owStxo2zW1cxpl/nL2UfIu6fORhexX995yfD8HTwKZze3NAWnvNtqpLvDwjFqr0mHJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
+	b=208bRjeTXyA8TUOmRzNEZiLJmxJz1+YD1YIVD9RvjmTmWQHUne4vUC0eucXn9mDsrY7W
+	 TaAHtqxTrbOL0oIiqGmfgBYGoac9LgqAmlwbsWCUXrINbAah/tsqEqVzkyR76Bo6p8sQv
+	 jruh9u0bXitFjJCQV/bWxCjaCAnXcz8pi5Jv7JTTy8oCy8wE8YF7njxthcQBbJAMKNmMj
+	 OuIUmaxsMU/oTL9+TkG8Kn/Z70MU9eVVIPB9zr4njtj39oDcJFJYWVia5tu8J4mkJ+zUi
+	 OVVFYNFQ4KJbeq/sBEMkbOEiCKENeXkFZZB1rAEBqKcWTVNudT8ZFLd2X1MUIeqvjmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=daU+0pU4;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e28TqyDN;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FA7606A31D;
-	Mon, 14 Dec 2026 21:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77FA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593C2606A321
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 22:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 593C2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=daU+0pU4
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e28TqyDN
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b77be1cc6dso134002c88.0
+        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 14:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797283214; x=1828819214;
-  h=date:from:to:cc:subject:message-id;
-  bh=JDJAATiba63hgHOm82vm/nkqLEKv8dhO3g+cpbp4dXI=;
-  b=daU+0pU4vzUEs5NVrkdzVeW0GpBOzf5wLTqQlnxzBAOWk6peYtSNqy1S
-   a300F3Q9GkkgoCy40gnOiTg5+10UUgO1Mw0dgqzbJ7XcQX4U6XELbfzXs
-   PoVcJoG98t8nqiotTQEt87FdoSpUyh3TGg6JhrdHM9Ui7to/pgtue3jA7
-   U6SeZzNBAyZSB6CW+IxUpRw4etgZ4+ZnI0YjDrsIImgY1KX7KvVHDd+82
-   R4XSiri234suXpx6Ec3ARRW2vGe6W9NRzNFNUBKDnw1BSLricpB++ORcM
-   GubQgOnQex8p/cf4nKHpE3eFmPf9u16BYCpdTmxhV5FgokxHzCkzdG2Vo
-   A==;
-X-CSE-ConnectionGUID: d5roq2+zRuWDSIscRQAxPQ==
-X-CSE-MsgGUID: mnLQEFHyQTWWPnwPE098kA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6292268"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6292268"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 13:20:14 -0800
-X-CSE-ConnectionGUID: kiH3obroRfim9EvNqBRC6w==
-X-CSE-MsgGUID: ZmhX/gNpQH2COv38ObnmoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16548163"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 13:20:12 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdDSr-000000002xd-3uop;
-	Mon, 14 Dec 2026 21:20:09 +0000
-Date: Mon, 14 Dec 2026 22:19:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- Christian Brauner <christianvanbrauner@gmail.com>
-Subject: [brauner-vfs:work.lockdep.nofault 9/10]
- lib/locking-selftest.c:2657:2: error: call to undeclared function
- 'lockdep_reset_lock'; ISO C99 and later do not support implicit function
- declarations
-Message-ID: <20261214221323.sDMoQNUY-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=google.com; s=20260707; t=1797287087; x=1797891887; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
+        b=e28TqyDNo1VrGFXj4vbk4GtkgvPe4tirulpwBg9jzBsYinzK+5azOWNI1Qn0v9m2rx
+         GYqHKLBveg1maA3WiDVi3ya52ScQXvIB8E87SgAWLPBe4GuSZfZCl8P4gN0BAzmTivsT
+         cSTcXM5CuoWpdqVF4pi/NMEa8c9EmEW7ZkvmkdlTCCEzvH0aaJD8EuOw8uwL4emhQnHt
+         tkBU44Nj5yDJZQcfY6xtjBfPLy9WMLvhB5Zyf8dfTmrNn6sMF/Gtml/ogjKLAFNdwPVY
+         OOQbc84VuRi3mDvgBLuyN5QYW/kaI1g5vK7h+KprIScpOa/AfgTMB/KAtCuiRrmYHdBi
+         UHaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797287087; x=1797891887;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
+        b=cScT7zJfWT00vAx9XJGgfsQ9oM0vbFP4qavJ88prRs0r12hGx0Uwkgg0ex0nUoXgt6
+         qF7IFSXYckhgWgNFJ+4GXfW8t8YauFieT/QPkBVlIecqDkQbjISbSVpKBMoHvkE5FyHF
+         Mf2A3799Q2kxUNbw7wA/FFKUf9UtvTwDERAVz3+cBQD6H1Crg7dv7bC40yR1k1eqERs+
+         bFEgViPO2ua7X+SQzlP2urG3doeHu+4EWjGhglScOpfgsFcHPxuIX/IC9tUtd1z6Jjj1
+         peQ7HC75vDuT82GWLHQDw3tBehZQSgPSo8ReVdpNv62E2MRjiXpOJCA7arcPTcgIyFI+
+         uMGQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuKpB20F5VyFiYgQOlKRWtfACcWx32Esk0WfXJMtXvGqW6HeQTwQSDiHATUTnsSNL08fdy@lists.linux.dev
+X-Gm-Message-State: APuU4Z9/hy836S1+Hai/sgV0RwtdItk+IaaoH40lFwOhq+S7AU8VwT0N
+	9JQMaffAXiIkON8kC7o/iNmtbTcxK1F3C3ZbhCfDhQxkyv0T3sg6NVqLMR9SkbnvFj68lPUYQrf
+	+Dw==
+X-Received: from dlar27.prod.google.com ([2002:a05:701b:21db:b0:1b5:f910:ce1a])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc91:20b0:1b7:3ad5:7c45
+ with SMTP id a92af1059eb24-1b783bf4fa2mr38330c88.15.1797287087181; Mon, 14
+ Dec 2026 14:24:47 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:24:43 +0000
+In-Reply-To: <2026121427-angelic-release-e0f8@gregkh>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -82,58 +78,28 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+References: <2026121427-angelic-release-e0f8@gregkh>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214222443.2469120-1-elkin@google.com>
+Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL hvc_task
+From: Elkin Cruz <elkin@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git work.lockdep.nofault
-head:   0afa9c6b41c394eac84eb1211bf48fa8468d37c9
-commit: dfec591cf830727b93acfba29317ee3d03ba4bc7 [9/10] lockdep/selftests: test the page fault wait type
-config: mips-randconfig-2001-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214221323.sDMoQNUY-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214221323.sDMoQNUY-lkp@intel.com/reproduce)
+On 2026-12-14, Greg Kroah-Hartman wrote:
+> With the changes here, you have to find, and then test, this on real
+> hardware before we can take it.
+>
+> thanks,
+>
+> greg k-h
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214221323.sDMoQNUY-lkp@intel.com/
+Understood. I don't have access to real HVC hardware to test this on, so
+please drop this patch.
 
-All errors (new ones prefixed by >>):
-
->> lib/locking-selftest.c:2657:2: error: call to undeclared function 'lockdep_reset_lock'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    2657 |         lockdep_reset_lock(&nofault_mutex.dep_map);
-         |         ^
-   lib/locking-selftest.c:2657:2: note: did you mean 'lockdep_free_task'?
-   include/linux/lockdep.h:460:20: note: 'lockdep_free_task' declared here
-     460 | static inline void lockdep_free_task(struct task_struct *task) {}
-         |                    ^
->> lib/locking-selftest.c:2657:36: error: no member named 'dep_map' in 'struct mutex'
-    2657 |         lockdep_reset_lock(&nofault_mutex.dep_map);
-         |                             ~~~~~~~~~~~~~ ^
-   lib/locking-selftest.c:2658:34: error: no member named 'dep_map' in 'struct mutex'
-    2658 |         lockdep_reset_lock(&plain_mutex.dep_map);
-         |                             ~~~~~~~~~~~ ^
->> lib/locking-selftest.c:2659:34: error: no member named 'dep_map' in 'struct rw_semaphore'
-    2659 |         lockdep_reset_lock(&fault_rwsem.dep_map);
-         |                             ~~~~~~~~~~~ ^
-   4 errors generated.
-
-
-vim +/lockdep_reset_lock +2657 lib/locking-selftest.c
-
-  2653	
-  2654	static void nofault_locks_init(void)
-  2655	{
-  2656		/* Forget what earlier tests taught lockdep about these classes. */
-> 2657		lockdep_reset_lock(&nofault_mutex.dep_map);
-  2658		lockdep_reset_lock(&plain_mutex.dep_map);
-> 2659		lockdep_reset_lock(&fault_rwsem.dep_map);
-  2660	
-  2661		mutex_init(&nofault_mutex);
-  2662		lockdep_set_nofault(&nofault_mutex);
-  2663		mutex_init(&plain_mutex);
-  2664		init_rwsem(&fault_rwsem);
-  2665		lockdep_set_wait_type(&fault_rwsem, LD_WAIT_FAULT);
-  2666	}
-  2667	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Elkin
