@@ -1,51 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267595;
-	b=uhaIY3ATeZg+UqkqyS6+6rB4heI22UIz2abJ8vYZKswn/9gzIrkoaB+bqwI2POyElYhK
-	 0wxyfXYntmmnphk5SGrJpGg6mtxCWZgXscQpVBg6YMa0Kgv5nuOppYZ5z3u4C5MkdAPtE
-	 Wf5B1cMW0yO2hbnZ4jUm8+ueiW2EAZfmxprDhFuAnajNrfGdWoXLv6XhMHp9yuGxuA/JA
-	 TbJvXRQRtvk56GidnfJjmgyUiiYI2HfQVS2hTWfcR6wLRNLw24ydwiICSmxNqIgqzR0ZD
-	 v3h6SgGePtEDFC4O+QFolFRObxvqP0nRB2dbNzwXWpX2P50JZ7hIh/ZwU9p9vQSVYEg==
+	t=1797271932;
+	b=neCJ+QTVSxq1oEH9SxtaJX7LXapZT0c9maxWYw/OyKcupOVgRTy1vZGYkZBt6fCt8h2E
+	 wxh0K2awLMtPHn1wz3R3+bKgZkIg5wWsudzik8nDoqHYThyfAQpHHW1Dp4dSgMZtba8uH
+	 geaUHOLCvU8fAyxALFFPK6zGu2VDa1hgbnWXdQs4JezxRqrHVuNC3+Xf1ylbwC1fZ4zKZ
+	 Swqox15N+NC0cS0ZwdYORQAZeaP4MSjhQjsUQZtlq6JpWARIEj6bClGZ/TGR7Hs6f0vM1
+	 2udP9Ti+BlMebZtupqaFksYstiQDczZo3vkdISMFvFanyBnLi6dFFGoVd4ePXAhh3SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267595;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
-	b=xzCDlhsr+FS9bd8JvehDpevLXbsinpxHlzIMy3VlJL3kIChPz1zDoP41PDUghzu4RU4+
-	 nHwTKa35Dq4ejxgaQHObvkGgn+VgHXy7HZZVD9UV7azFSLlTKJZLTKHUZ2EQZSjimJ2Zb
-	 kzuZ4jtWjAnfyEkp+If6t1TZvMdo41eWqSiT2KgyTt2ZW9BSvr2/8g5x1Gj6wxRw6rJMV
-	 4pUmoiOn6h1dlnMJhJG9eCnn9xhfnUhLslO187rx3+Mbp3W0wmQWkvi5juVyrtxbyX+c5
-	 0fBejZdVOrTmzAhQGLUAWu67kleDTmorzwlIJJpd33sKdyqfhyd9mzym6h66FM1G/IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=1P7aaYrR6PfPOyQOAu4WgDuBDsx5D0aQqZRKQ7OzZnI=;
+	b=LRZvIZAmSbxHTANXuGG5LDZj+BIbPYCO/La9rD76CZyVbV5D83YlbUTLdgQRzbB4McBq
+	 REdLJoSrvFhrzfiVJVZ/Cd/GTzX3qzpahrlJvZxMwTUwEdLs+XcsIS+6jwpod5g+7qW2i
+	 6E6b3tqmXIFvRb3HnZoCcleof5IdwhVkkqsTjpox9CImWLo/CDB8KjVedviLR6tv1mlTp
+	 hpt3Ryk5I7GJEdpgfBsRpj3RKcrJOhwwQxharWT1hAe9udKhnfA8rfinSxb3n+YENBWvo
+	 lpT9IKcMUlTE/IF9HumG3cH5/Vti8VNkw8tgFTBOX4olZFoKQRUHiTZ6HHUYbIPynOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gr/VogeA";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDd0sROP;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D16606A336;
-	Mon, 14 Dec 2026 16:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE38606A31F
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 18:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE38606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gr/VogeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9271F01565;
-	Mon, 14 Dec 2026 16:59:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267595;
-	bh=E3bphvprgJCuoXxQ/pwYHBURn/vtrAUED8arUjeSYbA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gr/VogeAuGzcMeva1rORtiTcIyKMBEbSs4yaHUUP6MKdx3hF/OK5I6glRqlTdry/j
-	 gQdu1LlId5bjUd7ZghK6nnPz4HWAd8giO68GaylkOHGR9rFw3BRjIyX490WN15wKle
-	 Zz/GRIAc4UPvpq0+SSO6jtcPCF2OKOxrAu3bmWac=
-Date: Mon, 14 Dec 2026 17:51:48 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Elkin Cruz <elkin@google.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL
- hvc_task
-Message-ID: <2026121427-angelic-release-e0f8@gregkh>
-References: <20261208234731.1916602-1-elkin@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDd0sROP
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e9eso5831069b6e.3
+        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 10:12:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797271931; x=1797876731; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1P7aaYrR6PfPOyQOAu4WgDuBDsx5D0aQqZRKQ7OzZnI=;
+        b=MDd0sROPU/JyXi6bFzVj2jX1Bg9KCMjVbz/myJQ1bi4NSSTr2HCWIBnd5rKnfXPedA
+         qkS19VA3Lj9/1rKGkdarFCJrBz/oGAeztRAEsIJnXbCgE6P2YYnTq4alDLbDmoHsCQp/
+         FT6Xp0+YXQuTF+78MDJk6YIbFGxPLtXOUbcRZbY0vUEE0Js4iod3kmXzOFGYxzvIfax7
+         ylJqQIlEMAc23T/tAb9AzzOsx2Foich/xLNUwTjMrIG6WzdsQ0/j8p6WUvQF5Y7VBFei
+         a56qbTv1dKJyT1qMIcYb6gWx/98auoMbE93YDdjI4vPL/TOLblAKsx6c+LeAH7tufqse
+         joCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797271931; x=1797876731;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1P7aaYrR6PfPOyQOAu4WgDuBDsx5D0aQqZRKQ7OzZnI=;
+        b=f574CIOsQ9BpZpm+GrwiDKIcZoounuSkjBcd88vea74UPGhdzaX8Y4YURs2uQHSwbO
+         WawzuJKQqj4+EIaGFL+VKPfBLVs/BqL/1Rbjx0j60lQcpsob05U3Xh++yqjQ7jcPwGYO
+         LYNsgyQGWrfD6ihCOP/5nagnpXL3dfnfiA10+JTvuvepwKYwXc7dZC4fNgmNne1lqU5H
+         HEelMuIiu5Yrz6gYh+f6NoecxCu4GvOZDLHxkPFX5vFhkNijt4QleJ06B1/Fvt8n7l5T
+         jzszhqnkB5cSUW+n/xK4rm3yEHuGsf/UrcameiIG7s2uIQqrebeLI+dxu9+RD6gGDkmM
+         XHPw==
+X-Forwarded-Encrypted: i=1; AL+hErGtiQn6hVgM6ZaDSWXNPn9vVyH3oE91KT4FSoWH8ikQ6j9S9w302Kv9EowooQPhA7qqOOO2@lists.linux.dev
+X-Gm-Message-State: APuU4Z8l1X69Pk53lTB8SShiYCkaRxX/NHLFZ60KoYDxDa7WNdJxei9Q
+	yAktrAKxlg4iQCk1oDeZh2UaFCP/2bqtpT0h7H4XK5ABLUG8BRYc8Z4ZuFDhYIJ05ygTmg7rf6w
+	e5Ye9aPKtpA==
+X-Received: from oijn3.prod.google.com ([2002:a05:6808:a03:b0:56e:1052:7268])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6809:2747:10b0:580:3907:6d20
+ with SMTP id 5614622812f47-580390794efmr239431b6e.65.1797271930575; Mon, 14
+ Dec 2026 10:12:10 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:01 -0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -54,51 +75,60 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208234731.1916602-1-elkin@google.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181201.524090-1-irogers@google.com>
+Subject: [PATCH] pinctrl: mlxbf3: Return pin number from static pin table in mlxbf3_get_group_pins()
+From: Ian Rogers <irogers@google.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>, llvm@lists.linux.dev, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 11:47:31PM +0000, Elkin Cruz wrote:
-> hvc_alloc() uses atomic_inc_not_zero(&hvc_needs_init) so only the first
-> caller invokes hvc_init(), without serializing concurrent or subsequent
-> callers. This exposes two crashes in hvc_kick():
-> 
-> 1. hvc_init() assigns the return value of kthread_run() directly to the
->    global hvc_task before checking IS_ERR(), leaving an ERR_PTR() in
->    hvc_task on failure (or briefly publishing a task that is then
->    stopped if tty_register_driver() fails). A concurrent hvc_alloc()
->    (or a later caller after hvc_init() fails, or an interrupt calling
->    hvc_kick() from virtio_console) then passes an ERR_PTR() or NULL
->    hvc_task to wake_up_process().
-> 2. While the first hvc_alloc() is still inside hvc_init(), a concurrent
->    hvc_alloc() skips hvc_init(), registers its console, and can reach
->    hvc_kick() while hvc_task is still NULL.
-> 
-> Create the kthread unstarted via kthread_create() into a local variable
-> in hvc_init(), publish it with smp_store_release(&hvc_task, task) only
-> after tty_register_driver() succeeds, and then wake it with
-> wake_up_process(task) so khvcd cannot miss a concurrent hvc_kick()
-> wakeup while hvc_task is still NULL (if tty_register_driver() fails,
-> kthread_stop() cleanly terminates the unstarted kthread). In hvc_kick(),
-> order WRITE_ONCE(hvc_kicked, 1) with smp_mb() before loading hvc_task
-> via smp_load_acquire() and checking for NULL so Store-Load reordering
-> cannot stall a wakeup.
-> 
-> Fixes: 3e6c6f630a52 ("Delay creation of khcvd thread")
-> Fixes: f76a1cbed18c ("hvc: ensure hvc_init is only ever called once in hvc_console.c")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
-> 
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
+mlxbf3_get_group_pins() assigns `*pins = &selector;`, returning the
+address of the pass-by-value parameter `selector` on the stack. Once
+mlxbf3_get_group_pins() returns, pinctrl core callers (such as
+pinctrl_get_group_pins(), pinmux_enable_setting(),
+pinmux_disable_setting(), and debugfs) dereference a dangling stack
+pointer.
 
-With the changes here, you have to find, and then test, this on real
-hardware before we can take it.
+Point `*pins` to `&mlxbf3_pins[selector].number` in the static
+`mlxbf3_pins[]` table instead, which has static storage duration and
+matches the `0..MLXBF3_MAX_GPIO_PINS - 1` group selectors reported by
+mlxbf3_get_groups_count().
 
-thanks,
+Fixes: d11f932808dc ("pinctrl: mlxbf3: Add pinctrl driver support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Found by GCC 15.2 (-Wdangling-pointer=2) and Clang
+(-Wlifetime-safety-dangling) on an x86_64 allyesconfig build; Gemini
+helped audit the warning and draft the patch.
 
-greg k-h
+Reproduced in QEMU (x86_64) on an unmodified kernel with an ACPI SSDT
+declaring MLNXBF34:00: before the patch, reading
+/sys/kernel/debug/pinctrl/MLNXBF34:00-pinctrl-mlxbf3/pingroups read a
+clobbered stack value as the pin number (1730178665), triggered
+WARN_ON(!pname) in pinctrl_groups_show() (drivers/pinctrl/core.c:1843),
+and failed with -EINVAL; after the patch, all 56 pin groups dump cleanly
+with zero warnings (also verified under KASAN via a temporary KUnit test).
+
+ drivers/pinctrl/pinctrl-mlxbf3.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pinctrl/pinctrl-mlxbf3.c b/drivers/pinctrl/pinctrl-mlxbf3.c
+index a58827488664..f112645049c4 100644
+--- a/drivers/pinctrl/pinctrl-mlxbf3.c
++++ b/drivers/pinctrl/pinctrl-mlxbf3.c
+@@ -138,7 +138,7 @@ static int mlxbf3_get_group_pins(struct pinctrl_dev *pctldev,
+ 				 unsigned int *num_pins)
+ {
+ 	/* return the dummy group for a single pin */
+-	*pins = &selector;
++	*pins = &mlxbf3_pins[selector].number;
+ 	*num_pins = 1;
+ 
+ 	return 0;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
