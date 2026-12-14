@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275643;
-	b=eTVewC4x5Yl/usiDvMsAJxX/WEymltTNwtLq0B0RC8bIlfKWxnDEyEIm9+zzSJ5ZNFGC
-	 ZCsgfK4iLWqBVAAdcUZD+hcgNnVUo6GVCSxbdOiDNE/+ViCnwitSujnegpu9zyzc1GdQR
-	 b/rrFtxwhO2i+k7eFbSGgoQAE1uvgJgqc4bQNryQDzrEtfSy0FyfEJ/rDLoj9hxsjnpGy
-	 XYkRpu9nKXYoFztdjFE8j7wdRJlbC89cucIHJD6pYJagjeoLgBjT5aMSUqzlH7MrLGRIr
-	 s3EXhrhMPtxFF9bzs+N5DFilLcGrdxlSo8rKpBplFrY2aKQMLoPJnVz/Liaw29njZdQ==
+	t=1797275825;
+	b=Zm0WmbrD0ZyCAtKu4U73QVmn6xSRnidcMyV99FmcHbPdj6ApmmyBTyQTS2LnIKBEeJs1
+	 UCmSrr60/btCDI4WErPes/ToCOKhF8V0i+Xtgnfp7NMS2cBXIOQg4/6lKeZGR58xuPGag
+	 jVH13DWn5oL8uMyCMsbgl//XTDGZG20iih5PQX1wZkZWbCLZccxSnq9BoK5u9y7mPv25a
+	 Gv5O7nfCKUN+Zv3yAqNcOQxOYjf2/RWxNQo3aRu+s7tq/MVlJqyKTCjRjby97lg7s6g8q
+	 5oMBsCI6Jq6n6WuopnUnZGzIQ6Xwbr0UmkQ3MRTtl5lhqt7ZuoktlXmzTGAebFPh46w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
-	b=RB7ak3OFU0EBfzp/4d/xMrtTy6kUqigv3+tPyaQKw0Dw31vrHWrQVsWLUFcbiXI/5AmH
-	 KNIsWrbwbkFyGMI8N2e+5fUCWVK9oO0jLk0mn7KD4w8Mt5eQFRrfjxSUDG44GZSZgCLEj
-	 tTryABFMJtXl8nlH8hq+izXaXaVtP+Q1622g4fwLpxW0WqtPW4CvYQOpcwrEOgMqZa2b8
-	 h3qeCkat6sdaOQlYxsQn3ae/+G/QWJLZ9DqiEa+AheZdb9NLoQp/IGZIctqlkmSktckoC
-	 A6KTYp6whSRmmRF4dEvb97x4W6GrCrSGHfO0kFnh/yhR1YwtaiDAs8JFshMhvCZfKdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275825;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yE50FfFNPjEr0deB2snTTkePQaL7oiuuQHSr3o6vdq4=;
+	b=W0AJU5gZchti3VWg8insXe6SiyK6AMLnT20uPM9oU00QSJMQWlAC65Cxj17d+SGPDvLN
+	 vpi57yRj0BbHMOo8+bG+V0bLVkaY9BBmZDQd90j9CSJ85CF/kQCpTYQ7Zbwr8cQ0B7l/s
+	 SYH8H9Nt6Uai5yxDpcUGV99radStNVP5kSUUa/hyvmSQLMK8aSGjDg8lKFM/dY4Vj4t4I
+	 wx0H9jig8hdKaKnI8uCqQqhy6IUcFAE+L66iufQ8+xm9siPPkzT/IGTfzOM4wJkSnS3Gs
+	 iGooI1LmRrbPJtnuqIFMs2gB1D3c8+1ez9+JcDsFxwG6j6HFvGOpjNRK33W1HrD0FDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Z4B/yioB";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFcNAjdj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA962606A31D;
-	Mon, 14 Dec 2026 19:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA962606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E06606A31D;
+	Mon, 14 Dec 2026 19:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z4B/yioB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275642; x=1828811642;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DB80WfWCcdVIP+eRFA8ymsm60xql7skdIbSd2N9OhX8=;
-  b=Z4B/yioBrz6G/Qwu65rlc9gOGE5CVh70DHxTWVaMdTKOBxmQUnvADQwH
-   Jp/FLxxeUcPdWZlulIAWgnwMEHJYwvS/zrdt80oZv+hfLClfTh/KrVxC2
-   p84uXX9nX8uY2wHC3KM/6aZBtq5bH7/vl6VIP6h0fwZB0ae+IqXmR4Tuh
-   pWVM0E6yr6h5yuhwSdTpoNxnxcQCwYc83hSabZpO3fU6js8L4xXeo2oFd
-   +lzJG0rcQGWRq465FT3NgGpSqFrEh81vGYM6rNdm4zDVt7va/6bTa7+Ir
-   08OgB7MDaTOECE/g4GZZb5tK/2t61Znze5uKKTHjhGkmnEjJQpSDYuoj3
-   w==;
-X-CSE-ConnectionGUID: 18Ukpfu0QJ+Vd1WDIpK48w==
-X-CSE-MsgGUID: ai751btvSj6ihx/4rUGx/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6313278"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6313278"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:02 -0800
-X-CSE-ConnectionGUID: lRuTylnpR9aceRjDSz66qw==
-X-CSE-MsgGUID: ZGIusPYLR52slixTN8JUuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18459834"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 11:13:56 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdBUe-00000000HZ1-2gCv;
-	Mon, 14 Dec 2026 19:13:52 +0000
-Date: Tue, 15 Dec 2026 03:13:34 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	arnd@arndb.de, gregkh@linuxfoundation.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com, marex@nabladev.com,
-	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <20261215030356.bIioZflN-lkp@intel.com>
-References: <20261209141839.1235590-4-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFcNAjdj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA79A1F00936;
+	Mon, 14 Dec 2026 19:17:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797275825;
+	bh=yE50FfFNPjEr0deB2snTTkePQaL7oiuuQHSr3o6vdq4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MFcNAjdjA1FLn9XZKH5YvcEEVP6/BVzs9iVndcOFMFUEYgYS7IYegvkj+EmWfn11o
+	 onY275OAMGzrYaQiGz7VZPxQJuKzgBm/e8B9CydCsXrxq50Ae213Re9/irpr7n7LaK
+	 YkStWv2252tng1fT3z9Z1MrJcxdsTyNmmCqndowoD8Fy8jg2K+Z0cFLj/yNgFrAv6n
+	 OjUuaaBI+TyiFC7GOADquTVSp1KlBNtR7mmIDMnMDZa0+O5nfu6PwV7JXSYt+2pmAs
+	 BypRjSr7v2ZTQPvuFFM85qGGJdoXUuuufVU8LhVIAeHfXRMraebbaVo46ZaD2zBv3/
+	 4pm7/tjWkAHHw==
+Date: Mon, 14 Dec 2026 12:16:59 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+	dave.hansen@linux.intel.com, hpa@zytor.com, ak@linux.intel.com,
+	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+	joe@dama.to, youling.tang@linux.dev, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
+	Nikolay Borisov <nik.borisov@suse.com>
+Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
+Message-ID: <20261214191659.GA3736858@ax162>
+References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+ <20261214042528.GA5430@ax162>
+ <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -93,80 +65,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+In-Reply-To: <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
 
-Hi Alex,
+On Mon, Dec 14, 2026 at 12:03:53PM +0100, Peter Zijlstra wrote:
+> On Sun, Dec 13, 2026 at 09:25:28PM -0700, Nathan Chancellor wrote:
+> 
+> > It might looks cleaner to combine these if blocks.
+> > 
+> >   #define ARCH_HAS_PREFETCH
+> >   #define ARCH_HAS_PREFETCHW
+> > 
+> >   #ifdef CONFIG_X86_64
+> >   # define BASE_PREFETCH       "prefetcht0 %1"
+> > 
+> >   #if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
+> >   /*
+> >    * The kernel builds with -mno-sse, and clang before 24 then drops
+> >    * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
+> >    */
+> >   static inline void prefetch(const void *x)
+> >   {
+> >     asm("prefetcht0 %0" : : "m" (*(const char *)x));
+> >   }
+> >   #else
+> >   # define prefetch(x) __builtin_prefetch(x)
+> >   #endif
+> 
+> At this point, why bother with __builtin_prefetch()? Just
+> unconditionally do the asm thing.
 
-kernel test robot noticed the following build warnings:
+It was mostly to avoid disturbing the status quo and to avoid concerns
+around code generation being worse with asm vs. compiler builtins, which
+came up in the v1 review.
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+However, if doing the asm unconditionally is acceptable/preferred, then
+we could just go back to v1 (with a sufficiently trimmed commit message
+like I suggested in my review to address Dave's NAK).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
-patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-config: s390-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 1058f33daddaa906d7b2bc7de985b161428b1190)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215030356.bIioZflN-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215030356.bIioZflN-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/clk/clk-tc9564.c:233:20: warning: cast to smaller integer type 'unsigned int' from 'void *' [-Wvoid-pointer-to-int-cast]
-     233 |         unsigned int id = (unsigned int)data;
-         |                           ^~~~~~~~~~~~~~~~~~
->> drivers/clk/clk-tc9564.c:255:58: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
-     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-         |                                                                 ^~~~~~~~~~
-   include/linux/device/devres.h:283:42: note: expanded from macro 'devm_add_action_or_reset'
-     283 |         __devm_add_action_or_reset(dev, action, data, #action)
-         |                                                 ^~~~
-   2 warnings generated.
-
-
-vim +233 drivers/clk/clk-tc9564.c
-
-   230	
-   231	static void reset_adev_id_free(void *data)
-   232	{
- > 233		unsigned int id = (unsigned int)data;
-   234	
-   235		ida_free(&reset_ids, id);
-   236	}
-   237	
-   238	/* Create the TC9564 reset auxiliary device; called by probe */
-   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-   240	{
-   241		struct tc9564_aux_data *aux_data;
-   242		struct auxiliary_device *adev;
-   243		int ret;
-   244		int id;
-   245	
-   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
-   247		if (!aux_data)
-   248			return -ENOMEM;
-   249		aux_data->regs = regs;
-   250	
-   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
-   252		if (id < 0)
-   253			return dev_err_probe(dev, id, "failed to get reset id\n");
-   254	
- > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-   256		if (ret)
-   257			return ret;
-   258	
-   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-   260						      TC9564_RESET_DEV_NAME,
-   261						      aux_data, id);
-   262	
-   263		return adev ? 0 : -ENOMEM;
-   264	}
-   265	
+  https://lore.kernel.org/20261103060658.696994-1-martin.ankerl@gmail.com/
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Cheers,
+Nathan
