@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246243;
-	b=DPWdSv7sRsWS9d1z1RwIwrrkvK6VWqbNFce7IyO6uZfLa8o5VYixtk/QZHdH0j8O+21l
-	 fkfHEyVpDhprpPWJVTa4g4TtnHepD2YtdE4TpcPNS0S7c5VD+g0Y/npnEbVnR76h6d1Rw
-	 MjeMhhwlfhhbzi67gabBuLwQ/rX4dlwp+/PugGrLu8INKXtlWMi0tdnZv6irooOpOtnA3
-	 8izmm/mBE2fmtmQSO33HM6hik12kie0+Mfu4WpQFYB9sKLnOALrunw1FTf5NFz+cj9wk1
-	 KGwSegpMRipvwcHMii5AGqDMEQZWVcaBlRPeR8TpiKYrj0rDZlJXxMkeabqRvNjEPlQ==
+	t=1797255422;
+	b=bDvuwNK9ObYbmuRyYk+mrSkunvW1BK8FSklG5OmnYD1HtZfspIoL8mMM/4COAYmziAY4
+	 eNYhNxnGAXwZWvOgaLIHKQt22mDBPJepkmGZHFfPFsYkHtnltPWv4SqfjBSoWJm1gdsrx
+	 rBIlfbowtb2iUMeqxyPsJnU4deggGv5L5DTsP8votWmGeiP5jHs0UyyDrUeAwFScGehDG
+	 pcaFftJn9meX9nMzFRhHSdx1D7XpiD/ni8pW9cf9ZEDYWnDiIAa5PI6DFv/yLoXSr4SSf
+	 oX90ddecrZINwa5ATiCwoBYHcczkUgc9nVczJYZHmTJpc4ETpbAm9Zrk/ZHEKrrofPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246243;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=UuotFGwG3yxP2L+C/gvaCQy8rNRYnH4Ac/tg1rBPDcg=;
-	b=LgLAMJIQnyiQLdY9AHFT/pTcDuwkmw72TiV6cmarhg6xCXLlS1CsVNT9cxntOL3XYrxR
-	 OLw71QqIJX+szPIHbdIRWQABpVkd7qdlpAoQzjhlGBmdmPKM3sw0xHlkahLQ80f3nbze4
-	 hlqGxcZWKINQ4GrhMthwsgMGtb5tfiAZpFaGez9V6LQXb7+AvyKwyh5yG/TSF2ToCmMjl
-	 CdsGiog7H5iobZT4fu14t+q/iK/LKYjGIdgZVsvcoXIPVWGPr7YzhXKJ3cgPWU+lhJX2y
-	 q708cSWKkoPsEZKTLnji5QxzSSlBaZUV05ENk4XVKIhfxwUzlsomiIO11HMq8hWyHLA==
+	bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
+	b=O9S+QZXWKuX5I09vI6U520oL3GSwCVs0YRVDksLT1BuKTfrNtKewYny5Y1AD6KLVBsyP
+	 HmSZCZm09guGyEXJBumEXMMvxScks9vR00zyd1JjKzvBbeFiicuyOP6bj5Xv/tMfgGtR7
+	 1cDdEO/7RBH7adZWncIzYlNlQR4RvXRN43zyicGZuRZ9JPQJL79+gVc5ubcecyDolti3o
+	 HD6ieoB35XWQq4+oxNoEl1BKhk7U7anp+Xk7IIb06lUCT8Fv4NLTB7aULQ5QnPfkYb1ki
+	 qkqWTsdoBiOKJ39ev8pvjRpxltMBslf84Cb1qOJAnf5OgGVGwHflNAMo2dL8ZnVFxeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hT55s5xq;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224DD606A31D;
-	Mon, 14 Dec 2026 11:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 224DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23699606A32D;
+	Mon, 14 Dec 2026 13:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23699606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hT55s5xq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=UuotFGwG3yxP2L+C/gvaCQy8rNRYnH4Ac/tg1rBPDcg=; b=hT55s5xqmcLswruoHsB6/xYMr0
-	5+k8cp0/GFW0yTgem5gVSbhn66hp0A6YFVfrZC7kUBtRaHzCo6QARekwhr1n4bXpv6UZGbkx9T+9c
-	2WbaUwdCErNEA0cpf9iDvY7mKgR1MGcrIRGbIfw189MohwzES1dvbvYJXapGoRFmGcJpHI5AeZQjV
-	phHc+hvJnHjT3cmf+yjbHmz+GTyO78+/usAel1kC1gfWvda2qwLhVLPknI8wjfKVuy9875zDEaGhj
-	ERr0wUotw9MhlPLKHYtyz1d5Qw49mG4rZiYE9UBJt4Z8Zn3ZX+uDX3IMwNuU15pW4FrOfvGpglA5e
-	rh0Vp5EA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3qT-0000000Fo8V-3umr;
-	Mon, 14 Dec 2026 11:03:54 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 12E02300454; Mon, 14 Dec 2026 12:03:53 +0100 (CET)
-Date: Mon, 14 Dec 2026 12:03:53 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
-	dave.hansen@linux.intel.com, hpa@zytor.com, ak@linux.intel.com,
-	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
-	joe@dama.to, youling.tang@linux.dev, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <20261214110353.GO2668804@noisy.programming.kicks-ass.net>
-References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
- <20261214042528.GA5430@ax162>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255422; x=1828791422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
+  b=h4OgbPyRtrNdYRnjerJk/xz8LzQ6l9MRNKKRZvTK7RZ3XpE2xc7UrW6U
+   dLWAOM0VVjcNIzzQ8Qjq4SlbswFkvEvZljE9qt5U1TR3Gl3wnuk0PQoV+
+   LMPchqsBrNq65jhRQXeP35TPrOGxhXxnofJ3M04u1rboVu9pDFfSOVGG0
+   W1rURdPXKlKs3mDVammI4J79D6hsxJPUsq9jdu8f7Ri5uI1ZxxAdJyr/B
+   8hc+NVORiesSr3q+7+eSZ+eXpP74mFllnwky7Mk0kXEqsRrGrbfHXqJzP
+   tvJ1TsBwXSB4SNO2OT4666ey6M2balP70RpmtCItL30cN/Y+NjHrZBHr+
+   A==;
+X-CSE-ConnectionGUID: pBlJGMm6QWOEoAyjXw19Ow==
+X-CSE-MsgGUID: +lD694xDRluEjSTSICiGHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350796"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6350796"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:36 -0800
+X-CSE-ConnectionGUID: s1bYfN1UR8eQKaGSerKmEQ==
+X-CSE-MsgGUID: Fgvy05n9SIqGqOSwNCik/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16431712"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 05:36:29 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd6E6-00000000GqR-2qjI;
+	Mon, 14 Dec 2026 13:36:26 +0000
+Date: Mon, 14 Dec 2026 21:36:22 +0800
+From: kernel test robot <lkp@intel.com>
+To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
+	Dipinder Chhabra <dipinder_chhabra@dell.com>,
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Tristram Ha <tristram.ha@microchip.com>
+Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
+ transport
+Message-ID: <20261214212622.1AjOoOZB-lkp@intel.com>
+References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -74,30 +93,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214042528.GA5430@ax162>
+In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 
-On Sun, Dec 13, 2026 at 09:25:28PM -0700, Nathan Chancellor wrote:
+Hi,
 
-> It might looks cleaner to combine these if blocks.
-> 
->   #define ARCH_HAS_PREFETCH
->   #define ARCH_HAS_PREFETCHW
-> 
->   #ifdef CONFIG_X86_64
->   # define BASE_PREFETCH       "prefetcht0 %1"
-> 
->   #if defined(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION < 240000
->   /*
->    * The kernel builds with -mno-sse, and clang before 24 then drops
->    * __builtin_prefetch() without a warning. Every x86-64 CPU has prefetcht0.
->    */
->   static inline void prefetch(const void *x)
->   {
->     asm("prefetcht0 %0" : : "m" (*(const char *)x));
->   }
->   #else
->   # define prefetch(x) __builtin_prefetch(x)
->   #endif
+kernel test robot noticed the following build warnings:
 
-At this point, why bother with __builtin_prefetch()? Just
-unconditionally do the asm thing.
+[auto build test WARNING on net-next/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
+patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214212622.1AjOoOZB-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for function 'ksz_iba_encode' [-Wmissing-prototypes]
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for function 'ksz_iba_decode' [-Wmissing-prototypes]
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for function 'ksz_iba_command' [-Wmissing-prototypes]
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:234:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for function 'ksz_iba_attempts' [-Wmissing-prototypes]
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         |              ^
+   drivers/net/dsa/microchip/ksz_iba.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for function 'ksz_iba_validate_control' [-Wmissing-prototypes]
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:249:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for function 'ksz_iba_response_matches' [-Wmissing-prototypes]
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         |      ^
+   drivers/net/dsa/microchip/ksz_iba.c:442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for function 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         |      ^
+   drivers/net/dsa/microchip/ksz_iba.c:752:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         | ^
+         | static 
+   7 warnings generated.
+
+
+vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
+
+   199	
+   200	VISIBLE_IF_KUNIT
+ > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+   202	{
+   203		switch (width) {
+   204		case 8:
+   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
+   206		case 16:
+   207			value &= 0xffff;
+   208			if (!(reg & 2))
+   209				value <<= (reg & 1) ? 8 : 16;
+   210			return value;
+   211		default:
+   212			return value;
+   213		}
+   214	}
+   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
+   216	
+   217	VISIBLE_IF_KUNIT
+ > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+   219	{
+   220		switch (width) {
+   221		case 8:
+   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
+   223		case 16:
+   224			if (!(reg & 2))
+   225				value >>= (reg & 1) ? 8 : 16;
+   226			return value & 0xffff;
+   227		default:
+   228			return value;
+   229		}
+   230	}
+   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
+   232	
+   233	VISIBLE_IF_KUNIT
+ > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+   235	{
+   236		return (operation << KSZ_IBA_CMD_SHIFT) |
+   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
+   238	}
+   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
+   240	
+   241	VISIBLE_IF_KUNIT
+ > 242	unsigned int ksz_iba_attempts(unsigned int operation)
+   243	{
+   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
+   245	}
+   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
+   247	
+   248	VISIBLE_IF_KUNIT
+ > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+   250	{
+   251		if (!(control & SW_IBA_ENABLE))
+   252			return -ENODEV;
+   253	
+   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
+   255			return -EINVAL;
+   256	
+   257		return 0;
+   258	}
+   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
+   260	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
