@@ -1,72 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272017;
-	b=lRLXLCabQc0ZbVq1N33WfE74aFth9v9BuDzp/5V73p+RPVg+4j1A0thGLwEm6NGBIdpB
-	 0fbrd+heVmquK4Dguowtos1mIqvRCK34DEwghgdm/PzH4hoR5McZ5EotIEfRafscOXiRI
-	 3HzyYr44F646crWQ3mpDuzTiIuXde0jWZAirgEKEk3EsKdjQu+S00mTG0lNTGGXqegnhT
-	 j2WWU5o4DtAG0Im0M+GYKBeVztL4MBxVIqHQnj5BTRFcF5QCZP6HggQlLqjXbUiBcFRto
-	 YqrAaVdbGgr5OvPmUsp+QSB+lrhlho1SIhE0Rb3QwVvl/E6rE5TXa3N8S1PB+hwqEWQ==
+	t=1797274245;
+	b=w6lhg2p51v36bxWG3S7jBkk4+BloLDw3P/hHQH7jO5KCtdDEflecE1Ve8yYNFwve2/jY
+	 hKYxoD1bI7haARbvVGD5FI+vwxHqC9gZgaimZ3qUEGEtS33rWixBGeWGt4SM6P6Hzes6g
+	 FLbvxEJp/iZOah3uUAdXnkW8aDDOQXFFraJ6T2X+WYKanbXMb27agTPDZrEws+V39/z46
+	 0b9t9LWe76Ln74SdWivhbrPXipiKoFRADGkzcqi0paInyl3bgri4Wj9mq+Z6U/7WJfA5J
+	 cNh4R1BxYmbmmgNNUsBrIYTqPnsegSxnLvwkfPYzrROjAGBg6Gxd9O7Kfi+LD9NwFag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-	b=eSM3VCfVGhrrRH9r+bVZpiOVC+/sqMJpk2uEBeCNHdQQcjqOuOVUE+Fj9G3rhrc16gbK
-	 yH9yPgdUbmHhF02S3dQjGNSF7fVxOv233PMzrdMzym4qlvy+oWvMohMQ1pVCtdFgXjAH8
-	 If5igZfuv/ymaxqnY+GRr0w2mdBrav1BmhiZL4i0jd6KH9LeIYUZmNb9x5KewyXX58QNd
-	 xjnVFhNmvOG4V1+XBkLrX1IrLQz2aUPhIN2sPiCv9t5xoVQbOeNSmuPaWtDVQo5ExYaYg
-	 VUULyzRuRljflbEXFcXY/kuT7Bi/iLHn+6FUT6Ct6Z8dhZZUlvg37LKh/jRwfQxTqOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274245;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1Ih5bZBL+W1wyqvcdfGXf5OCUkGu10ZUNBaxrITFfCk=;
+	b=RnLyivCQnNFpL0aeU0xRzxmd2D+YtszgTskIsqd1uMp+LWcYzBxSAMsrXigjw1QYuuVN
+	 +nUdEA4pj6S7Fg0KUS7Rh2c7LNuUfWQK9cifmp48X2RzpxkINur6dTl0gNtn/eb7mcvYz
+	 6S96pJWGPa5oeeqB6S2liXkye+Yzkz8p1AH0hPQMOUmJ60kG7Gywa4BVhCC5HOhWEFiur
+	 TPjsOOyloAhAMIUfxytsANm9tejO7QdOWwNiLbmSaJNsz67OrbO0KEDGGme+oMy+TEPGB
+	 r9E6dNz447qSigSTe06JceT55KztTYpNIB+UfzbQ7d9gUrrGqtzr7VgpEHZpSMMdeTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a9hmFOHN;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3uPRTLk;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7061606A336
-	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 18:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7061606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AC2606A31D
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 18:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21AC2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a9hmFOHN
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8615cc92488so4342577a34.2
-        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 10:13:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3uPRTLk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272016; x=1797876816; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-        b=a9hmFOHN+MtmQmASPHWY+2cR3QQOC3HQF9d525/ZpOcAJ+qSMI+pr8L0vHHbBaY+Xr
-         mrSjurP60i5B3Zf5cmkn5myJyg/70I4MG4VE/IleU1T00aTErmphJreDfmYADwfA23Px
-         qiVunMITPOcVD3ATdgXBWqwUvJC9kNJ1aHxqQqT6f6G10KujxI08vBspHWtbumKO/wsD
-         0oxa1SMylscMnfI5SxznX92La8eTgGbp4jmkUuzSq5pBYmtf0IH4IVZ7g0xpIOsjCtn1
-         hYX4hULE+gtGoIsm5jD8izlkXaH8LPJcQVazlfd61Klp7389iiV3vQT/GYCPkKEfMBMA
-         hSAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272016; x=1797876816;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EO0Bd8E8j0+97jvzbo70quhrADsBJ7PCT8WqR0wA7uI=;
-        b=ZvaJQR9wrc2SJ/bhB6uD1PwmFjvVOvVoYf8WVpmOa2xqBCoGYAsGaSoYmqYv2367GW
-         jGTBJEfQ1MNxShl0z8k+Pa9jpP4mSoSWP1Z74Z8zP2LPjHflbv0AM9lxnqUE1tyEhJz9
-         MH9ocm9RMUJqDoXehrrGAgHxbGPsUEwmgUO5Z2MWHAzi5ADS38F2r6nE8WBYbDzezoD/
-         vI1WrEuAr6tY0QWLHyNbzLFTCtbq/i91ZxlpmMc67sMof925ItPC2b/y1dZUumGSerjD
-         5GfkA+fjOCVJ+7gDUVuATyLC7y7xMyIEWt/Mrhlm65FhJIIEB9ceYT7pL14LYh+7bxT5
-         C3Gg==
-X-Forwarded-Encrypted: i=1; AL+hErFJXKUQZfVgiw4xNjxuiCozMOnT9Zuc3AjSwp4tHSkNX14Jk4JiV0LbiEKsTPvzeYZ88lN/@lists.linux.dev
-X-Gm-Message-State: APuU4Z/y3KBjJtSSer30u8nOu0Ceimtj7H3f/yLQldHcDqobBl4RzquF
-	/G/0Y61VcBVuYFQx0jdTDfFss82/qpafBDChDYB7awhGsA6ltTU0XypLqxNB03JN7QlhyY5LVAX
-	HmBDFoKgx3A==
-X-Received: from oaciv30.prod.google.com ([2002:a05:6871:cd1e:b0:4dc:6ca2:5869])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1787:b0:71b:b200:2532
- with SMTP id 006d021491bc7-71c5fc1644dmr6845289eaf.81.1797272015483; Mon, 14
- Dec 2026 10:13:35 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:32 -0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797274245; x=1828810245;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=1Ih5bZBL+W1wyqvcdfGXf5OCUkGu10ZUNBaxrITFfCk=;
+  b=R3uPRTLkarVhBGaRmD3oSit8BEWLirXAVUEWLi7rO1kzSvPVcn+mSjDL
+   7Xw8ce6kacnG+7ulXkMvQeemYDRs/z2imRC6/Ddl6TQkLFFL4cM30zvtB
+   tUQiYT9GeLwxsBAo6D3zyGLkTTiKFpsqLpvoo1b9NfBKGLA3yKhxrAkDU
+   Ypw1i4o4w3StvMfkXKkYQwiaNQt3wT5FKSTTn7DYx2nNvKVYgjpzFvGir
+   DF72O91j30OI3F1QsONb2LmOh+uah+rwqALak5BtVjMap8fOmqs/NN8+V
+   NlyM7Ag3i73poC2+zEIEK+CS8+lB6ByB+Wg0LktiS5wuIi+EddpQbHYpL
+   w==;
+X-CSE-ConnectionGUID: JFljlLIxTJmzP+QC7PJ8BQ==
+X-CSE-MsgGUID: nhSbGzqgQQOG/xl/ircVVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6227247"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6227247"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:50:45 -0800
+X-CSE-ConnectionGUID: CVY1dWXTQuqphl4MEJDZdA==
+X-CSE-MsgGUID: vf3xlANdTcOH5yyjnfn5rg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16534539"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:50:44 -0800
+Message-ID: <c4752b94-cb0c-448e-a656-4ead4228895d@intel.com>
+Date: Mon, 14 Dec 2026 10:50:41 -0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -75,101 +72,104 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181332.532193-1-irogers@google.com>
-Subject: [PATCH net] mptcp: fix 32-bit jiffies wraparound in mptcp_reset_tout_timer()
-From: Ian Rogers <irogers@google.com>
-To: Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev, netdev@vger.kernel.org, 
-	mptcp@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
+To: Martin Leitner-Ankerl <martin.ankerl@gmail.com>, x86@kernel.org,
+ tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com
+Cc: hpa@zytor.com, peterz@infradead.org, ak@linux.intel.com,
+ nathan@kernel.org, ndesaulniers@google.com, morbo@google.com,
+ justinstitt@google.com, joe@dama.to, youling.tang@linux.dev,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Youling Tang <tangyouling@kylinos.cn>, Nikolay Borisov <nik.borisov@suse.com>
+References: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261213065042.1586041-1-martin.ankerl@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-`tcp_jiffies32` timestamp (often in the past, e.g. set via
-`tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
+On 12/12/26 22:50, Martin Leitner-Ankerl wrote:
+> x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
+> <linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
+> -mno-sse, and clang before 24 then drops __builtin_prefetch() without a
+> warning, while gcc emits prefetcht0. An x86-64 defconfig vmlinux has 8
+> prefetcht0 with clang 23.1.6, all from inline assembly, and 62 with gcc
+> 16.2.1. LLVM 24 fixes this with "[X86] Use prefetcht0/1/2/nta in 64-bit
+> mode without SSE" [1]. Also prefetch_range() is empty on x86-64 with any
+> compiler, it needs ARCH_HAS_PREFETCH.
+> 
+> For clang before 24, give x86-64 its own prefetch(), a prefetcht0 in
+> inline assembly, which every x86-64 CPU has. gcc and newer clang keep
+> __builtin_prefetch(). Define ARCH_HAS_PREFETCH for 64-bit too. Not the
+> 32-bit alternative: it becomes prefetchnta on CPUs with SSE, a
+> non-temporal prefetch, which would change what gcc builds emit today.
+> 
+> Afterwards clang's vmlinux has 55 prefetcht0, the new ones in 32
+> functions, e.g. __blk_mq_alloc_requests(), prepend_path(), __alloc_skb(),
+> tcp_ack() and the receive paths of e1000, tg3, sky2, r8169 and forcedeth.
+> gcc's code is the same as before, object by object. With gcc,
+> prefetch_range() adds 16 prefetcht0 to hfi1's receive functions and 8 to
+> scsi_debug, which a defconfig does not build. Youling Tang proposed to
+> define ARCH_HAS_PREFETCH in <linux/prefetch.h> instead [2].
+> 
+> Joe Damato measured an mlx5 receive path with this patch on 6.16 and
+> clang 21.1.7 [3]: Xeon Gold 6548N, ConnectX-7 at 200G, 24 queues, XDP_TX
+> at 18 Mpps of 678 B packets. The two prefetcht0 per packet are the
+> existing net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear():
+> 
+>                            before  after
+>   cycles/packet              2423   2046  -16%
+>   L3 misses/packet           2.12   0.57
+>   softirq, % of 24 cores     47.3   38.4
+> 
+> In a KVM guest with one CPU on a Ryzen 9 7950X at a fixed 4.5 GHz,
+> clang 22.1.8, 6 boots per kernel, io_uring IOPOLL reads from null_blk
+> take 2.3% less time per call and getcwd() 40 directories deep 1.3%
+> less.
+It's a NAK from me until the AI spew is excised from this changelog.
 
-  close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
-                  tcp_jiffies32;
-  close_timeout += jiffies + mptcp_close_timeout(sk);
-
-However, promoting `probe_timestamp` to `unsigned long` before
-subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-`tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-and `tcp_jiffies32` has wrapped past 0,
-`(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-value near 2^32 instead of a small negative delta, arming
-`mptcp_tout_timer` ~49.7 days in the future.
-
-Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-avoids two separate volatile reads of `jiffies` and skips reading
-`jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
-
-This issue was discovered by manual code inspection while auditing
-Clang's -Wunsequenced diagnostic on `jiffies` in
-mptcp_reset_tout_timer() (with AI assistance). It was reproduced and
-tested in QEMU (x86_64 + KASAN/UBSAN) via a temporary debugfs harness
-calling mptcp_reset_tout_timer() before and after the natural 300s
-INITIAL_JIFFIES 32-bit wraparound (at uptime 361s, jiffies=0x10000e4e0,
-probe_ts=0xfffffa7f): before the patch, mptcp_tout_timer was armed
-4,294,967,295 jiffies (~49.7 days) in the future; after the patch, it
-expires immediately (delta=-1 jiffies), matching pre-wrap behavior.
-MPTCP kernel selftests were not run against this change.
-
-Fixes: 76a13b315709 ("mptcp: invoke MP_FAIL response when needed")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Gemini helped audit the arithmetic and draft the patch.
-
- net/mptcp/protocol.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
-
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index cef861ea026e..12ef18ac4734 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3123,19 +3123,23 @@ clear_scheduled:
- void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
- {
- 	struct sock *sk = (struct sock *)msk;
--	unsigned long timeout, close_timeout;
-+	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-+	unsigned long timeout;
- 
--	if (!fail_tout && !inet_csk(sk)->icsk_mtup.probe_timestamp)
-+	if (!fail_tout && !probe_ts)
- 		return;
- 
--	close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
--			tcp_jiffies32;
--	close_timeout += jiffies + mptcp_close_timeout(sk);
--
- 	/* the close timeout takes precedence on the fail one, and here at least one of
- 	 * them is active
- 	 */
--	timeout = inet_csk(sk)->icsk_mtup.probe_timestamp ? close_timeout : fail_tout;
-+	if (probe_ts) {
-+		unsigned long now = jiffies;
-+
-+		timeout = now + (long)(s32)(probe_ts - (u32)now) +
-+			  mptcp_close_timeout(sk);
-+	} else {
-+		timeout = fail_tout;
-+	}
- 
- 	sk_reset_timer(sk, &inet_csk(sk)->mptcp_tout_timer, timeout);
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Please make it readable for humans.
