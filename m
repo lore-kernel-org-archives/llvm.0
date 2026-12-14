@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342234;
-	b=i0VPogRPGbEEoOIjTjufCEhkSjKSMac1DK+hW1MzYQWUXLSj4c3Q+eAFiy7Bfj7q/Hvh
-	 j6E+sL9DDtQoCNTlmMzlxUuzfbOwxGC0Yhng++zhvMEaYeDUnj2Xv4sTNALdvhjrklxUU
-	 ORyM4dg84WczTykNVTzpZLdCygbHYSm4kM635GaX1RbXF9Uba3fVSiCQXp93TZpPMVz20
-	 QUoV9VRM5O+rSkPJS71R4T5FLBcwtPyc6YxgJJdxnJWFCzGiexM7dQ8kT6JytuG/YWe6G
-	 9Cs1wTnqIiwK4PB34XXAUgm8heiA7Lps5T1S8ga1FZOEsKIilopnCxgBKdiE2GPIxCg==
+	t=1797343776;
+	b=O69MoXhf4omiMXCk7fK8aKQqKxPLjQ5z30fpovgCyvWgKmZepi7hRxfbUcnNDEFq5zrp
+	 MH8tX8C6QQUXxZLZ9M5U/1Zighj8rHElD0AlqqCf512ISkfPud8mlwCbXTdjmv4G/XPgk
+	 J+m4Qsx0TRpwTOkpM4O6eRO/5A9hf5oyPdInAt0WNtsUt9zn5q6dZAD4g70vyO/LtHhK1
+	 b3eYhqmg2NCW9+HiC98Ej6ZSI1JRRi+eF+UIS1oC2A5dWWHjlgQhQc6oBzflC3AW8jlqc
+	 BgoS9kaoy2tfEan/9Aj0AlWD1ZGs7WH4ltww8iTXN8mXUC4dDQiBUq8B9eSuWdwHRiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342234;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=/enf0UX/5YkH/G/H6edqruG9W3FA5v2du3AfkSlHjMQ=;
-	b=39wR+EmE7glW+Y30pI/RBY/G9sBBrT8vOuHp4d4xJtHDZbZmFGOaU0S8uuI5G70ABXl6
-	 jOn3thl8L4IWMRHCh+LIeKARaHMM7zqfdeTz65XP5OJut2J43qmpxSa444DPlSqh/o4i1
-	 2EMsyBtW1XAAdHaSWIMeZqw3gJl2uXGci2Wcqo+oqDIGRfr0kuOj6YvJtfwPWiRqH9p4d
-	 yu5yi0DtxVh6kZ761D8yuMArj4c8ZSBOMRL/MQArMAxR0DT2zYYOk32VDaxEH5blCwrjv
-	 PV3wbK1F8sQCw3ItN/4djjbrIfbd+HUXGJsuUQunZ17HbUhVsSxvsUtpwJQWQ2YlGmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343776;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
+	b=J0CoW45vDBWI9WKX+DB/DotXrx5rHp5oWJoZT34PTKOZYzdYm1R5wqKtQXTbsivyqqQu
+	 T5Y114dYgE9ea6tLV4X1MsO8fdNzBSeGq+8EfQChlu1L7lhmEBz2OLRBH3c/PGIzKE5cH
+	 vZmr+h7EL5TmhesY8dKw/p6qo6E27gFa9PXCG5BXAA07NiihBgOZh55eDXMd4DYGL53nL
+	 4SJgGMkVBMRNw47Q7wRcfBMkSehr3aa9wzz8gxejplkAqwaZsFYxpQunmKyWF33Z5tDFC
+	 4oMA4k6Qai3KauEn8k/+3x2Ddd8gvbzKuq4Fdg3rfoEczbwfsHlxQxXyZh5G2x6uF5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="b/rHCvw2";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A9A606A682;
-	Tue, 15 Dec 2026 13:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A9A606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61614606A31D;
+	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b/rHCvw2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797342233; x=1828878233;
-  h=date:from:to:cc:subject:message-id;
-  bh=/enf0UX/5YkH/G/H6edqruG9W3FA5v2du3AfkSlHjMQ=;
-  b=b/rHCvw2tk2bEwSNhdAb20UaQl5aQpc4mzChZtxlFrJIgPUONUJajc6b
-   oUq//aLggTEjuIeJldK72rfD+mePVyvU6eDakK+aDXTyvzddHbi1fUvqg
-   PqMU2V9cS/duNyS8QL9EQmGsW20/NPhWNs5v/7MVlpcuB5cuIzr3LsrLf
-   B6vgdeGOSkSk+VzmNiz0jEDVyKPZ7GmyUFdbW11bNvYipUVTpXjoa1iLh
-   +EdTYWphMLS2NZeiAGgYBGQVV4QPWe9duDEbPD66IrOf64+ktaHA74IOl
-   nxkzPq+1ZwbUMnQXFwUEN9/jQ/38jmb2u1LoRZAjSRFUv9l6f+k018jc7
-   w==;
-X-CSE-ConnectionGUID: r5ICJl8nR3qiid6IgCsN3g==
-X-CSE-MsgGUID: B6LGSCQwTAabN++uafmyQA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6520186"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6520186"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:43:53 -0800
-X-CSE-ConnectionGUID: 9tVl7/u4TYuG2cfroCuQdQ==
-X-CSE-MsgGUID: 8Z4vEFv4QMC+sdvN+8b7xw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16958849"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 15 Dec 2026 05:43:52 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdSoo-000000003Jd-030T;
-	Tue, 15 Dec 2026 13:43:50 +0000
-Date: Tue, 15 Dec 2026 14:43:17 +0100
-From: kernel test robot <lkp@intel.com>
-To: Damien Le Moal <dlemoal@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [libata:for-next 9/13]
- arch/arm/mach-spear/spear1310.c:14:10: fatal error:
- 'linux/pata_arasan_cf_data.h' file not found
-Message-ID: <20261215143529.EnAdi9E0-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73E91F01565;
+	Tue, 15 Dec 2026 14:09:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797343776;
+	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=HnX1p+PajMEl26Yk2YQjdT60WYUaKapbhaMCe3ReCS+qgSI3NK92mlQXG8Wyx/C4N
+	 gjRkNPYEOBlFoiDFYwK3d1SYVwPTvME7GzAYcSo0IV9LJu4jWKiF6PvTtQonAGtG4T
+	 IwSQfUVGzsis9ipInFUQiCat/tqvZke3fb4a6jyxxZqRo0zHpjqzpjtC81z0yCCjH4
+	 ZsOwt8WV/yPFcn6U3qI8oTxo9XVxaXL+Vz2bo3pO4vF/SCsOxVZW242X2hIeC2SM7I
+	 2BvdAtsya/KcfBmbpiZsWRP+Us5stFg0hNqvaL24rz90wdnTMu83LCSRUQXfIfwT9Z
+	 nfNWeyWZpMhEA==
+From: Mark Brown <broonie@kernel.org>
+To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ian Rogers <irogers@google.com>
+Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261214181211.524793-1-irogers@google.com>
+References: <20261214181211.524793-1-irogers@google.com>
+Subject: Re: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in
+ static clock descriptor table
+Message-Id: <179727884153.34690.3045918608416227185.b4-ty@b4>
+Date: Mon, 14 Dec 2026 20:07:21 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -80,44 +62,47 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1180; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=WXTrVVu8U4eM5ncetnxseA6is/9w21XqK2G9rW2cBYY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvWSkbeR+vFLb2B0vXewn2sTyqH5F9y9DK8lLR/72L
+ in+cCWmo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOpWMLI8N3mwuXccmcf7wam
+ I2EJoqkZqo9Uyjacap5/LWFG4venxUAVKYeE7d/xnvkuU8Ul39K1xftabdJXxqRj8QdupZ2Yk8A
+ LAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/libata/linux.git for-next
-head:   8f8fd3e90c13bf49d47a8293348ed67164fe2102
-commit: 783ea2eff53315be78d88d61030aa9970a8af8b4 [9/13] ata: pata_arasan_cf: delete include/linux/pata_arasan_cf_data.h
-config: arm-defconfig (https://download.01.org/0day-ci/archive/20261215/20261215143529.EnAdi9E0-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215143529.EnAdi9E0-lkp@intel.com/reproduce)
+On Mon, 14 Dec 2026 10:12:11 -0800, Ian Rogers wrote:
+> ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215143529.EnAdi9E0-lkp@intel.com/
+Applied to
 
-All errors (new ones prefixed by >>):
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
->> arch/arm/mach-spear/spear1310.c:14:10: fatal error: 'linux/pata_arasan_cf_data.h' file not found
-      14 | #include <linux/pata_arasan_cf_data.h>
-         |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   1 error generated.
+Thanks!
 
+[1/1] ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
+      https://git.kernel.org/broonie/sound/c/a1035c895f6c
 
-vim +14 arch/arm/mach-spear/spear1310.c
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  12  
-e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  13  #include <linux/amba/pl022.h>
-300a6856324a56 arch/arm/mach-spear13xx/spear1310.c Vipul Kumar Samar 2012-10-15 @14  #include <linux/pata_arasan_cf_data.h>
-e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  15  #include <asm/mach/arch.h>
-e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  16  #include <asm/mach/map.h>
-2b9c613c4ee175 arch/arm/mach-spear/spear1310.c     Arnd Bergmann     2012-12-02  17  #include "generic.h"
-c164620ae2f4d7 arch/arm/mach-spear/spear1310.c     Arnd Bergmann     2022-04-28  18  #include "spear.h"
-e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  19  
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-:::::: The code at line 14 was first introduced by commit
-:::::: 300a6856324a56955ab909e1dca93dabb8464c8a ARM: SPEAr1310: Fix AUXDATA for compact flash controller
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-:::::: TO: Vipul Kumar Samar <vipulkumar.samar@st.com>
-:::::: CC: Viresh Kumar <viresh.kumar@linaro.org>
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Mark
+
