@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281882;
-	b=h0fEtI4Cq7Ou8aGoB23So9/XZKlRPImVgiyOku7aYMwJWN3kvmE8DG3xuq6HxUdsdR3s
-	 KPqzgGHBX/1SXbZctsrkNUMP39PjvYo25BqYtPo8u+bwokMv5gQS11Q6ID+o+CGe4j8KL
-	 lPD4IPNsJlURgohkdIQ0/7BAtYZsvl08+xJ3w9BCaQY6DVt1sg6hUu8TJKFJWSLtflSL8
-	 AUZUCr0z7GFxPzqF7MxB9Ut5GP9eoHzuow37eznECnXMMAVftMMMQR2v8/iEXAejLtB1M
-	 Hj4JOU9J7coEHeVyAJtcM9uJthK+HHFAHxKZD3l4cHbmespYz2dqvBADHx4SFxjOO0Q==
+	t=1797283215;
+	b=DD9G51kr/nFtEOeqjiD99XdD/dZP1nyiJiw9YKxOjC8nlxWTfVNJQllw8i7sUoGhDe3j
+	 pr+7WcLZBXQAL30PB9Rs9iYHhFMjTsoXtPKxP0qJb7ydT+6/3wEAiSbm7pr3mmSPWDKgD
+	 VBYmFT8XNxu3p8Jt+7vhFiAqn+JeS1L3lZ+CFesU8ZphaWsD/AK8PHlrjYyT5FYDXFN0r
+	 tQRNc2De/dDAxTYVefDWsKKq+r4sSBAW8TiPRWrhF9X5mQtwmkUjRvAEia1/pgG3u8C67
+	 VGRoHNvzS8/FV2HaJcV+YQRD3tuxD6N75LSu4meRE9kyc/oPJNHduSE3JIo0QMzaUPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283215;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cyOgova5lXx5ZjVRHCzlUIoxIzoe7SZKzoxO2o8bnOg=;
-	b=EatKJ6dr3E2JcaAm3OOofXHAB0xd8Zxb14/Oh7DkBvoIBeAG8LxrKbL6O2dWIu5odzc8
-	 QJWiX4lNHawqIA672Zo4eLdu9mGpmgOuq5UL51eKwKV6wKNNWc3zMwyEaXJNGy2nHrKj2
-	 QQxz1XFnv3n8oxTFA1X/UCn/ukiwsx35bdfEM9PFZeigteNLrGKPcUXi2IFDq7Y5a94Jy
-	 /bD6Zjmq1vhaEQ+ZLTI5/WsArndxo8Ni0BVCMwI+Pqadnky2dNuqxQ6ScLzPXXcaCXk4+
-	 WiUuDcD4OP9oQcAD9W62Jn9uZ0R7InEASkzhh7SV9GKg7oirz4m7gobY3jrfZEVOFhw==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=JDJAATiba63hgHOm82vm/nkqLEKv8dhO3g+cpbp4dXI=;
+	b=pgWEvZzcOsod+pzOszwfhYk4w21WwiXcteLC6Hm5maDYUu1qql9+Y1inGpt1XJBRReQ3
+	 CjevynHWMYRAhmJ5LdhPztgY94ezn0bs6CcuyulueikgfNcxy+jej6djt4AVaUQsLtrbO
+	 ypReyN9LhUA5bV7JyqOYP+MizTbPWLpzQpkc6JhoMwzF09Is5CFLfFAbZVgNCDcRob7C9
+	 PRoRTTvicc1oL0iyoAmnlKVX2kwlD5XWji0ht3/qMdhOVeAnG7IbyjzSeGoDeM/T3xtdm
+	 owStxo2zW1cxpl/nL2UfIu6fORhexX995yfD8HTwKZze3NAWnvNtqpLvDwjFqr0mHJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ErVhoSk7;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=daU+0pU4;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E47606A336;
-	Mon, 14 Dec 2026 20:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E47606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FA7606A31D;
+	Mon, 14 Dec 2026 21:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77FA7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ErVhoSk7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=daU+0pU4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797281882; x=1828817882;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cyOgova5lXx5ZjVRHCzlUIoxIzoe7SZKzoxO2o8bnOg=;
-  b=ErVhoSk7Uen+/qAyxbEqO3qgziWkFkAVntrxlUkNj5ube3znBtHxpU4H
-   5q+kmOnNb+01hlSEJ90wc0CYVCOz4YSdQ3MkbSsJdY6s1SpqlDEdD6wzG
-   KIo7QF8nesX2fF/6Wl+s2p2APpV8xdfy3rjAzQkxFZp9AYbHas4/T6TOm
-   vdZgNlJ0Bj3H6KLxW/xFFhxlg0gE/OzO+xnE1qmrZ8ylH4YQAPn+vTbsT
-   eFRQeZHRAEWuK/1warGDCUDk19YMLzKpbfXj5cGPbJIxvaESd1xsTY6Gz
-   3Gdh3uzeFEWrIQQ8jGpTremtc0bxmP9pN9GRQ+2+G01ClRWoko/gweVMk
-   Q==;
-X-CSE-ConnectionGUID: Hq47k7DOS1KjfnTHQoFnQQ==
-X-CSE-MsgGUID: EY3JNhGbQzCGH1vX0BzOsg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6315999"
+  t=1797283214; x=1828819214;
+  h=date:from:to:cc:subject:message-id;
+  bh=JDJAATiba63hgHOm82vm/nkqLEKv8dhO3g+cpbp4dXI=;
+  b=daU+0pU4vzUEs5NVrkdzVeW0GpBOzf5wLTqQlnxzBAOWk6peYtSNqy1S
+   a300F3Q9GkkgoCy40gnOiTg5+10UUgO1Mw0dgqzbJ7XcQX4U6XELbfzXs
+   PoVcJoG98t8nqiotTQEt87FdoSpUyh3TGg6JhrdHM9Ui7to/pgtue3jA7
+   U6SeZzNBAyZSB6CW+IxUpRw4etgZ4+ZnI0YjDrsIImgY1KX7KvVHDd+82
+   R4XSiri234suXpx6Ec3ARRW2vGe6W9NRzNFNUBKDnw1BSLricpB++ORcM
+   GubQgOnQex8p/cf4nKHpE3eFmPf9u16BYCpdTmxhV5FgokxHzCkzdG2Vo
+   A==;
+X-CSE-ConnectionGUID: d5roq2+zRuWDSIscRQAxPQ==
+X-CSE-MsgGUID: mnLQEFHyQTWWPnwPE098kA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6292268"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6315999"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:58:01 -0800
-X-CSE-ConnectionGUID: MeqZSMGsQamOI5SQCFkd2A==
-X-CSE-MsgGUID: a2iNTKtCQzWo55wRWDeMPA==
+   d="scan'208";a="6292268"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 13:20:14 -0800
+X-CSE-ConnectionGUID: kiH3obroRfim9EvNqBRC6w==
+X-CSE-MsgGUID: ZmhX/gNpQH2COv38ObnmoQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16677621"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 12:57:59 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16548163"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 13:20:12 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdD7M-00000000HhD-1KLu;
-	Mon, 14 Dec 2026 20:57:56 +0000
-Date: Tue, 15 Dec 2026 04:56:57 +0800
+	id 1xdDSr-000000002xd-3uop;
+	Mon, 14 Dec 2026 21:20:09 +0000
+Date: Mon, 14 Dec 2026 22:19:58 +0100
 From: kernel test robot <lkp@intel.com>
-To: Kamal Dasu <kamal.dasu@broadcom.com>, linux-mmc@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Kamal Dasu <kamal.dasu@broadcom.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
-Message-ID: <20261215044902.1rOSFBhY-lkp@intel.com>
-References: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
+ Christian Brauner <christianvanbrauner@gmail.com>
+Subject: [brauner-vfs:work.lockdep.nofault 9/10]
+ lib/locking-selftest.c:2657:2: error: call to undeclared function
+ 'lockdep_reset_lock'; ISO C99 and later do not support implicit function
+ declarations
+Message-ID: <20261214221323.sDMoQNUY-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -87,38 +82,57 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 
-Hi Kamal,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc7 next-20261211]
-[cannot apply to ulf-hansson-mmc-mirror/next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Kamal-Dasu/mmc-core-Add-panic-context-host-operations-for-pstore-backends/20261210-180454
-base:   linus/master
-patch link:    https://lore.kernel.org/r/fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu%40broadcom.com
-patch subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215044902.1rOSFBhY-lkp@intel.com/config)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git work.lockdep.nofault
+head:   0afa9c6b41c394eac84eb1211bf48fa8468d37c9
+commit: dfec591cf830727b93acfba29317ee3d03ba4bc7 [9/10] lockdep/selftests: test the page fault wait type
+config: mips-randconfig-2001-20261214 (https://download.01.org/0day-ci/archive/20261214/20261214221323.sDMoQNUY-lkp@intel.com/config)
 compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215044902.1rOSFBhY-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214221323.sDMoQNUY-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215044902.1rOSFBhY-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214221323.sDMoQNUY-lkp@intel.com/
 
-All errors (new ones prefixed by >>, old ones prefixed by <<):
+All errors (new ones prefixed by >>):
 
->> ERROR: modpost: drivers/mmc/core/mmcpstore.ko: symbol '__hexagon_moddi3' undefined!
+>> lib/locking-selftest.c:2657:2: error: call to undeclared function 'lockdep_reset_lock'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2657 |         lockdep_reset_lock(&nofault_mutex.dep_map);
+         |         ^
+   lib/locking-selftest.c:2657:2: note: did you mean 'lockdep_free_task'?
+   include/linux/lockdep.h:460:20: note: 'lockdep_free_task' declared here
+     460 | static inline void lockdep_free_task(struct task_struct *task) {}
+         |                    ^
+>> lib/locking-selftest.c:2657:36: error: no member named 'dep_map' in 'struct mutex'
+    2657 |         lockdep_reset_lock(&nofault_mutex.dep_map);
+         |                             ~~~~~~~~~~~~~ ^
+   lib/locking-selftest.c:2658:34: error: no member named 'dep_map' in 'struct mutex'
+    2658 |         lockdep_reset_lock(&plain_mutex.dep_map);
+         |                             ~~~~~~~~~~~ ^
+>> lib/locking-selftest.c:2659:34: error: no member named 'dep_map' in 'struct rw_semaphore'
+    2659 |         lockdep_reset_lock(&fault_rwsem.dep_map);
+         |                             ~~~~~~~~~~~ ^
+   4 errors generated.
+
+
+vim +/lockdep_reset_lock +2657 lib/locking-selftest.c
+
+  2653	
+  2654	static void nofault_locks_init(void)
+  2655	{
+  2656		/* Forget what earlier tests taught lockdep about these classes. */
+> 2657		lockdep_reset_lock(&nofault_mutex.dep_map);
+  2658		lockdep_reset_lock(&plain_mutex.dep_map);
+> 2659		lockdep_reset_lock(&fault_rwsem.dep_map);
+  2660	
+  2661		mutex_init(&nofault_mutex);
+  2662		lockdep_set_nofault(&nofault_mutex);
+  2663		mutex_init(&plain_mutex);
+  2664		init_rwsem(&fault_rwsem);
+  2665		lockdep_set_wait_type(&fault_rwsem, LD_WAIT_FAULT);
+  2666	}
+  2667	
 
 -- 
 0-DAY CI Kernel Test Service
