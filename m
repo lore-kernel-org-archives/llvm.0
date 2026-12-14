@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287459;
-	b=H+hkYFoHx40WW5t5YenC+xMchqW4rfM16xYvHKJF8wBfIMZMvGJwYsquwutymlYWLcOm
-	 fBQ//MOI0WbHQyPQ/Fjt+8zzH8o1pOFtuJR4F4LUWy4i4BsaH43Rsocp69Ak7B8ZERnfY
-	 4DL8TokO/w4Az7Zk6O0tG2OkgcvVqfrDSKeEaaPYf4tEdBHuNlJ6W8Fq+DTW2Bf0ruXwK
-	 mXWykvTrICqflO7xqDYGUs8MmZzvLwbPnIjHYbPT+qBoRUyjlinJKguhUzoES/13Y0SYz
-	 Y1G1+ibmF4iKGRlzcvrDX1fg9909tsiGT6u4KjJ2LmtRdzLJ0MrRd3prBKmJUw+BEpg==
+	t=1797288123;
+	b=EuPawhIvE0cdHYscHFKc5z+wIrUzIt9dGmcAur3kNTS7lOWRY+l7cHhDtu7WAv0MzTAZ
+	 niElOx81Oa9mrktbYiZYD8U0wiFy89+wiWc4wxlLtppCX8WEcQT9T+w+pwFkIe/Wiar6m
+	 l6PLCkBUMHQRZu4um886SgndlePaVhGjkxVDtivlFHiBV+5bYw8XewxIaOyObVcnc0Jor
+	 Sbd9DK1iAbHejJM+cUkFvR1aPUeWRQzLSOIALPHRqQldjjVVuJxShqdSc9i6+Hoe/YNqG
+	 Ch4Khkf2SB0LmSdC0QQSp8y7ySArqkgbJ6YXh8P4cIm83fOJdVPjJXf3W80RzJ+APDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288123;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=5kbqGPDfR9yTTTX0P7dSWB2QmpGTSImcYSpIBcFzQwE=;
-	b=PlTP7D96bXH4Du1ZhPTIqEQCwvyRFt+ORtbmjBdUXfW1TKkEPY9AYlLomoZErhWX59NI
-	 PxIIzqgC15nHt30JqE2dou4ckdOhjThFg2mBChzC9XDtUDmVcs/tGLYhO1oExtHnyokoc
-	 36pDKC6xAN7olj5rA9l4HspAELCrwGE2byJ3CUhfW9bjlw4zLnqFz2lus4Eul2Ufm44lh
-	 ZT584Y/qIIfmaLNuJGy9wN2wlNPb/fSWa8LEKb29Mc/UlS8iE/nNq9r3BDtW/UQ5aulYc
-	 tnUT4QmDYFpDEXZFNUcpNDcZBnKrVxhbjD2blZrSWv/bc4mLzWHTWuDPdK4y0HKIZkg==
+	bh=BomEgDKjHqcNXX7SBXfNyS3Fal4j/X1+jfQ3/P8I0cg=;
+	b=afWtUDf1xBnm70CAEyH9zTu/MLtOBqT3ODrmYk3Vws/6NJ20fy3T1EPy+9piMuQoZ5qt
+	 4pOuggg2Qu6EJmzXLiMlnrROD/1pFq10HQU+4XGgj1x1y2JdSoH5/XZ/kbst7vrGMQvYQ
+	 As9KYeMdPk2p5HmpBW53Y2d45RrQKKavtCchAL1InTDhAE3cS1euEhauE0k9SAnByxZJI
+	 KPPQWl35zelZkv9Q6nQM4ZUDx4W6LIBWXWOE8wV0miEBRgE8/nn0Rs4y6+CZ7ZSNhtuCL
+	 h91S7ZGjtYG03x6qzv2qVhEaKtn6k9NDKgN9BDPUgpruORb56hZWzli3Qx5I5jKXG1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FtokmDKC;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PRDSYwZM;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DC9606A31D
-	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 22:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DC9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E97606A31D
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 22:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E97606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FtokmDKC
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71b16de75bbso133484eaf.2
-        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 14:30:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PRDSYwZM
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a3be03de8so156990eec.1
+        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 14:42:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797287458; x=1797892258; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797288122; x=1797892922; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5kbqGPDfR9yTTTX0P7dSWB2QmpGTSImcYSpIBcFzQwE=;
-        b=FtokmDKC9GOOk4nPlK/24809O8v8SFQNWR51bZWasy+zvxSHodafqrDSNV3m71OSbF
-         OGEl1bGhMObknc/5z7RZuNL+dSP6LTGYt5yVEpnVEuMGCxQNLLXBOTD/zH19h5uIFQWR
-         m+ctgHO7hmgwge7oFwrR3ihSyaPJOxrItsOcdM8sNbaVBO+i/Xx7th8hPS+DaPYhEra7
-         MC50iaXSmbXIARaBoD0KLrjXpSmfcMFstAXc3yT+3TrmEqpbHiXC+wVF8eian6X+OeC8
-         Zs+d27Sw3O5IjbDRLhxxB9XQBB328TizimCy00jgmra97jKh8W9+zUIRH0nP7RYn8i9z
-         Ic5g==
+        bh=BomEgDKjHqcNXX7SBXfNyS3Fal4j/X1+jfQ3/P8I0cg=;
+        b=PRDSYwZM1X3N8G6aoSz6+g0clzvQemjIHdi/9IFLBVgSvcwL07c3hpvgeD3silycTr
+         UmTmKP31JSC05kwPYOvK9YP7RgjHLlBfrUIoH9NU6VH404Yu7AsaHMx7XKU2CPYlN4bR
+         ciGGG5IFVNiBfS0Yn2fL0R7lPt4A/oCjiKev9GtYLIPj+TKOKHUfKaHoL5DCkFXq6xIf
+         OS2ukqgmUvZj8I+CmfdTU1FQnEubH4Rhlw2/rt+YcVRikGDCGXlWhXyB/xNksuF5wxVB
+         WFlnQyNvzNL+HLtM0UnMNXHAdEz1EVLToptrN2EicBFqAz1NsxZu6ZO7fhxB7jm4Ss5X
+         Q78g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287458; x=1797892258;
+        d=1e100.net; s=20260707; t=1797288122; x=1797892922;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5kbqGPDfR9yTTTX0P7dSWB2QmpGTSImcYSpIBcFzQwE=;
-        b=emlV+rD0CGARlQEF4t+noH2Ga+5jS1tHM8G5L6Nl+VPUdxeJn6l0VtYR4ymKmTH2zx
-         WucAwBhBMZwr0WsTma9UKYu9WTeLB8Hvjx2u0+rAktciCec9ivNAlAGpiF5JOTmbVIFG
-         Mj3yK/wNWe1kN7YYHI1pTLTF55CicalLBuLx6mSwFYjhDcI87t1lBvydteXxlqW6ZkSC
-         QUOCUfD4K4612cU7j4NYdI6ySZAMM7T1qie1mbV/OpISvnG2BL5wmMLSy8mTUwCa4N1Q
-         YuaE2nRo8k7n5qkTiBz+hCp5oHAbk59xSYE8bUfhfXaimlEUdjO35SB9DNpEzCTckghu
-         eh9Q==
-X-Forwarded-Encrypted: i=1; AL+hErH3fBTRJ9pl1onEc3hbdK+N66FnLHQoQYVzNcBCr8xE58F1Nc0p7DUT+11ZXtloUqpcuVJu@lists.linux.dev
-X-Gm-Message-State: APuU4Z+0BJnFI/+qtLyqqSROiWkbWorYoJ/Lw7mz3yiOJlFw6snQEjgn
-	0jmBt4FBRnpVZYnloQpjvlHqm975tdDewXoQtNHLe2PeoGvfwgL7JJMvSKNd871jNgLJ61g0gw/
-	tVA==
-X-Received: from oobcw3.prod.google.com ([2002:a05:6820:1d83:b0:71c:3bb2:2680])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c3d3:20b0:71b:16dd:fc29
- with SMTP id 006d021491bc7-71dfa1d002amr84093eaf.68.1797287457688; Mon, 14
- Dec 2026 14:30:57 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:29:53 +0000
+        bh=BomEgDKjHqcNXX7SBXfNyS3Fal4j/X1+jfQ3/P8I0cg=;
+        b=ryRuHffSLZnSnS94TIa/oAXlbR+Fzdx113dHF1zQyO4ZFYfa2Zb+4qv30Oarg/3SCx
+         Wue84hRuE6a+vMLqeZazRxBj5wILkZaw6QRpsd+i47d2Mh3zkUlYlQLPoBuVOFqJqgU4
+         9D7BouxEaPFHunaQgoA2u95sKi4ecras+jOR/By2bisVL1w4SPCmJ/PynACvJj3mprPM
+         qFe1aY+C8k1SiHP89Ef4EhMvinHEP0C7e06L60RgQ0+XUYRyc0o0OIi5udyfjnvMTjJO
+         tJpccuRC1zEUSuVaPH6KZ33pDXiR1g7HjajFyESFO2/hRKKaP8X1064KZS+b46V/Nd2G
+         4lbw==
+X-Forwarded-Encrypted: i=1; AL+hErHk9qa/UhSlLtTWIR8PXwYOy3vyw85903WYMt9Hl5IOLWoOo+3qnekluZQuKJq/ANs/JRES@lists.linux.dev
+X-Gm-Message-State: AB4q+uENdxhOmvDho3RT2lm94NyuGva8b5HsGhax4iG6KQXqvw7Bmypb
+	qZFggo15DO/7RWAeoHNek90q9sHNQ5CRdcrq6IkfhVqw8dJWDf/Niq0iSuLK5giXTttXA/SE5nD
+	eeg==
+X-Received: from dlbvg13.prod.google.com ([2002:a05:7022:7f0d:b0:1b5:9ce:e6d5])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7315:b0:381:c532:3d88
+ with SMTP id 5a478bee46e88-389fc95358emr10614875eec.23.1797288121906; Mon, 14
+ Dec 2026 14:42:01 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:41:57 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,32 +77,23 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214222953.2480329-1-elkin@google.com>
-Subject: [PATCH] PCI: j721e: Check IS_ERR() on optional acspcie syscon lookup
+Message-ID: <20261214224159.2498481-1-elkin@google.com>
+Subject: [PATCH v3 0/2] usb: chipidea: udc: fix enqueue error cleanup and
+ deduplicate TD freeing
 From: Elkin Cruz <elkin@google.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	"=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=" <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Siddharth Vadapalli <s-vadapalli@ti.com>, Aksh Garg <a-garg7@ti.com>, Rob Herring <robh@kernel.org>, 
-	linux-omap@vger.kernel.org, linux-pci@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, 
-	irogers@google.com, linux-kernel@vger.kernel.org, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	Elkin Cruz <elkin@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-syscon_regmap_lookup_by_phandle_optional() returns NULL only when the
-optional property is absent (-ENODEV), and returns an ERR_PTR on other
-lookup failures (such as -EPROBE_DEFER, -EINVAL, or -ENOMEM).
-j721e_pcie_ctrl_init() only checks if (!syscon), passing an ERR_PTR into
-j721e_enable_acspcie_refclk() and regmap_update_bits().
+Changes in v3:
+- Patch 1/2: restore hw_ep_flush() on hw_ep_prime() failure before err_unmap (without resetting TD_TERMINATE), per Xu Yang and Sashiko review.
+- Rebased onto next-20261214.
 
-Check IS_ERR(syscon) and return PTR_ERR(syscon) to avoid passing an
-error pointer to regmap operations.
-
-Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
+v1: https://lore.kernel.org/r/20261125222212.1434148-1-elkin@google.com
+v2: https://lore.kernel.org/r/20261208231741.1857255-1-elkin@google.com
 
 I am trying out new Clang static analysis checks for kernel bug
 classes, and they flagged this code as possibly buggy. The findings
@@ -112,22 +103,14 @@ then checked against linux-next (not runtime-tested on hardware).
 Thanks,
 Elkin
 
- drivers/pci/controller/cadence/pci-j721e.c | 2 ++
- 1 file changed, 2 insertions(+)
+Elkin Cruz (2):
+  usb: chipidea: udc: clean up bounce buffer and DMA mapping on enqueue
+    error
+  usb: chipidea: udc: factor out free_req_tds() helper
 
-diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index ae29ab4194d4..961674ba3231 100644
---- a/drivers/pci/controller/cadence/pci-j721e.c
-+++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 						"ti,syscon-acspcie-proxy-ctrl");
- 	if (!syscon)
- 		return 0;
-+	if (IS_ERR(syscon))
-+		return PTR_ERR(syscon);
- 
- 	return j721e_enable_acspcie_refclk(pcie, syscon);
- }
+ drivers/usb/chipidea/udc.c | 52 ++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 22 deletions(-)
+
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
