@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240738;
-	b=E7DsBVo3/FzuiigujORojG+lPMysdvbHNkWDwsXW2M6Trgsl93A7YaVxY7BGSCRUgLDe
-	 BSRZya+5JA4Vw+qjpA/6//29LwE1+L62+vYJp+cwvV9wyjKlqnrhtT4QuCXC/18q3IWSS
-	 nV7U03m/BNJV5ZuJ5zJ2d32X9oxzdHxJ7u72FsPCEabFamVBHZ01A+c/m8SsfwCbdZGdQ
-	 CMD8DLiDCdQiJ931Nc7x95/v19XGU4zcd+PO9s1I1ROWkFvurZUAkR9HhVP1n06xO90MU
-	 sZ2U/qt4MC0wx/+pJ/5RdnpRsKw/lhceJiATj4/YMVjrXp6Gaf14ynC7FHrUNFdit8w==
+	t=1797241085;
+	b=tNms/N2axDpMsmps2B3KPJgD/gPg5lfxp+a/Sd/VeMn/CcWY/SLZfBTrYYpAhwxaDALG
+	 atDdnUQdTx5qulDgx3sxMQB8A6rTMujDR9jhgphVN+74SzKO+OI5jl+Bd7e12NqnbF7bi
+	 qpTbqjIIcAXeIQQ2sNZwXVb4vtXRyRW5vp9CG3RujGid3gaZtoGZ63qGvYVVbm1n0YVv4
+	 QVpN2fjI0htGA3leNyB3A7Ht4X3/s+jzmV0Y8H8Jyb21pr/lKVz7XFHauIkeM9BdBtRo0
+	 emJc7lHPeZ5vfVH0yuKbxgZrE06qaxwRHKQrQQMMh3yPwK6Z+n4SkgxozocFkXUvCDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240738;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=20E+Ah0z400cII2M8A90NAx4P9/HbAxH8c9EAY1wcrE=;
-	b=iuw3Ph3w8Ab5ns4YJ86hbdDzVXnct/ugb/3esXL36LB+4qn6QVpsNPXGGXfBJlQRPawj
-	 cTczUmXIaOBQ6E09cuJl7lMNugEUBMLo1Cou/CJrA/c+SYL6vxmpeIa86evOXmmoyjNhk
-	 L9gP2jfVY88AcF5qQNMVd3X0uGwOXHY3/FtWyoQ2YxJRd2H/08FLJsIKepugVjBHsk4aZ
-	 RioCwOZ5kS/3ibQdQBpZrTb9TOsnNc1mrbIyCjMx2IndKeSrUd5V/ZaewRH4tBAsUPH8P
-	 u4n3OdRcaxMqy0JpXn2QTX3I0CDZFJu8S8hJ+ObsKuZxmUc6dAhiu5BRnSWXNUnd0HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241085;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2QCL0lo2+BwNZKZmP5+ZWqw9ON5HuWgEcu059pyHe+A=;
+	b=eJbkVxe6LvRI+JlnZARaGPgc5vrAzt1yWm2+W5yprh6NR8QABcFtHeZ7oIvFF4FAACAc
+	 3ir6qqIy00daC3oTMytunOvPtSz7/IY7XclzdBeCJ7f72aAjEAqqyoT7MqT15O8cYc86C
+	 a3OU+/5gj9mUjkGawMaymxK6gaaj7CFPMrzEup7Ck1O+2g+uZazSu5Astwnd1T1Z8/PJV
+	 8TUAfLUvhaQ6z9AqfM0BMdn0eYGXerbBoY/eUktYSX+kNpEDMjufuBCpW2dP9PtB95JIJ
+	 bBUz9+kLr+ArR23bamdd9EK2aL7Bn9UkpKZCTnA8EAmDWh/KBu70UuKml72hKCbUfsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Es1sccOj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NEMONmf+;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkJGEy9U;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25EA606A327
-	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 09:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25EA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CA5606A32E;
+	Mon, 14 Dec 2026 09:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52CA5606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Es1sccOj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NEMONmf+
-Date: Mon, 14 Dec 2026 10:32:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797240736;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=20E+Ah0z400cII2M8A90NAx4P9/HbAxH8c9EAY1wcrE=;
-	b=Es1sccOjyksM0dpT9ooitGHrSKq9q2FpIMth4NkJI92G3M8IrNY1Gu3RWy2UB9rmwssYnt
-	2xcDCFMpUJKv1Q143g+wPs5IX71Q6jBFVL/Zo+r9cwO3UzLX/+j9+Ir4J6oZh8lIrgkPoN
-	v80vpSCM8NABW27/LFf99WHs3fxBxISydcTbf+/FNKS5SlpGbTyRqixD+tRRC1Ls2IZmM/
-	TO/csjo87vpV2a3Ne0zFgLQp5lNcecepIYluLFqULES+2rD1jn5Ac6DOm2Bec/iuA+AMoE
-	r9lPsdFJJ3NF5Tspmz3A3918JNHCxwwhhD97gLAvvBkXCCUKNPpSFcgPlubeUw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797240736;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=20E+Ah0z400cII2M8A90NAx4P9/HbAxH8c9EAY1wcrE=;
-	b=NEMONmf+q7nVqWqQmZpP2e1xmvhgCuVgnrBqT/Hc+Ztwis7Li040krrdyU9SPejFHJEHuC
-	+dCqLLiZ+SWXeCCw==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, kernel test robot <lkp@intel.com>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] time: Gate the compat gettimeofday() definition behind
- CONFIG_COMPAT
-Message-ID: <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
-References: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
- <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OkJGEy9U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797241086; x=1828777086;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=2QCL0lo2+BwNZKZmP5+ZWqw9ON5HuWgEcu059pyHe+A=;
+  b=OkJGEy9UAN4AXWAkZMNpDQ0fr/NbRdPFLeryill+fnmkmJKNVTcIdqR6
+   o0wQP7tJlq9qj+Wxya+X2T/ua/mZVjnCs1aqpcOrqMDj2zSJIqBitOb0m
+   vvgDBqFdfHG9dD0+DuGwdZRdqIg03zyoqZuM5uXoNpt7SMcCizLNPHzOQ
+   pgO/MR/odgZR06nwu2amzQMXfcUgEblaqLvuzH3kyZbFLPVOga/67ox1v
+   yEEqxHyUteCeNouOcJI3ZTWjjQH9H34W2tFm5disnk0gu97fBmKUMHQGb
+   +bZ9N8VCJPLjGzeeJsjT2db0/HSp06yIBlm0URC9PV4pLnBwQWP4B25ze
+   Q==;
+X-CSE-ConnectionGUID: nFIzfFFXT/uGqD4P1WksFg==
+X-CSE-MsgGUID: CDBz4HzkRI2PGIE/KwHkFw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6179628"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6179628"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:37:18 -0800
+X-CSE-ConnectionGUID: 68JYQBBmQ9OkCkW/AVnijA==
+X-CSE-MsgGUID: 9rou/oDvRAaBrUiEc48y1w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16502378"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 14 Dec 2026 01:37:13 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd2UY-00000000GRH-2GOj;
+	Mon, 14 Dec 2026 09:37:10 +0000
+Date: Mon, 14 Dec 2026 17:36:58 +0800
+From: kernel test robot <lkp@intel.com>
+To: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>,
+	Yong Wu <yong.wu@mediatek.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev, phone-devel@vger.kernel.org,
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+Message-ID: <20261214172627.OJICuau0-lkp@intel.com>
+References: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,47 +92,59 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
+In-Reply-To: <20261213-aries-iommu-v1-4-707362ad3b10@yahoo.com>
 
-On Mon, Dec 14, 2026 at 10:05:04AM +0100, Arnd Bergmann wrote:
-> On Mon, Dec 14, 2026, at 09:12, Thomas Weiﬂschuh wrote:
-> > Compat system calls do not make sense without CONFIG_COMPAT. While the
-> > related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
-> > on CONFIG_COMPAT but can also be used on 32-bit systems.
-> > On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
-> > ENOSYS stub and the actual system call are defined.
-> >
-> > Clang with CONFIG_LTO_FULL detects this:
+Hi Venkat,
 
-Of course I messed up the config name, this should be CONFIG_LTO_CLANG_FULL.
+kernel test robot noticed the following build warnings:
 
-> >   ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding 
-> > to STB_GLOBAL
-> 
-> I haven't been able to reproduce this on i386_defconfig with
-> CONFIG_LTO_CLANG_FULL and using clang-22, but the patch makes sense.
+[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
 
-I was able to reproduce this on v7.4-rc7, with clang 23.1.7 and
-allnoconfig + CONFIG_LTO_CLANG_FULL=y + CONFIG_COMPAT_32BIT_TIME.
+url:    https://github.com/intel-lab-lkp/linux/commits/Venkat-Yadlapati-via-B4-Relay/dt-bindings-memory-mediatek-smi-Add-MT6983/20261213-140409
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261213-aries-iommu-v1-4-707362ad3b10%40yahoo.com
+patch subject: [PATCH 4/4] iommu/mediatek: Add MT6983 support
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214172627.OJICuau0-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214172627.OJICuau0-lkp@intel.com/reproduce)
 
-> Is that the only such error you get with LTO?
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214172627.OJICuau0-lkp@intel.com/
 
-With the config above, yes. I did not try others. 
-I intend to send a patch to make this case more obvious, too.
+All warnings (new ones prefixed by >>):
 
-> > Gate the compat system call behind CONFIG_COMPAT again.
-> >
-> > Reported-by: kernel test robot <lkp@intel.com>
-> > Closes: 
-> > https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@intel.com/
-> > Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type 
-> > functions")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
-> 
-> Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+>> drivers/iommu/mtk_iommu.c:2076:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5905580032 to 1610612736 [-Wconstant-conversion]
+    2076 |         { .iova_base = 0x160000000ULL, .size = SZ_256M },
+         |         ~              ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2075:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5637144576 to 1342177280 [-Wconstant-conversion]
+    2075 |         { .iova_base = 0x150000000ULL, .size = SZ_256M },
+         |         ~              ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2074:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 5100273664 to 805306368 [-Wconstant-conversion]
+    2074 |         { .iova_base = 0x130000000ULL, .size = SZ_512M },
+         |         ~              ^~~~~~~~~~~~~~
+   drivers/iommu/mtk_iommu.c:2073:17: warning: implicit conversion from 'unsigned long long' to 'dma_addr_t' (aka 'unsigned int') changes value from 4563402752 to 268435456 [-Wconstant-conversion]
+    2073 |         { .iova_base = 0x110000000ULL, .size = SZ_512M },
+         |         ~              ^~~~~~~~~~~~~~
+   4 warnings generated.
 
-Thanks!
+
+vim +2076 drivers/iommu/mtk_iommu.c
+
+  2070	
+  2071	static const struct mtk_iommu_iova_region mt6983_mm_iova_regions[] = {
+  2072		{ .iova_base = 0, .size = MTK_IOMMU_IOVA_SZ_4G },
+  2073		{ .iova_base = 0x110000000ULL, .size = SZ_512M },
+  2074		{ .iova_base = 0x130000000ULL, .size = SZ_512M },
+  2075		{ .iova_base = 0x150000000ULL, .size = SZ_256M },
+> 2076		{ .iova_base = 0x160000000ULL, .size = SZ_256M },
+  2077		[MT6983_VDEC_REGION] = { .iova_base = 0x20000000, .size = 0x12c00000 },
+  2078	};
+  2079	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
