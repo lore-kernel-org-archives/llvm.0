@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288127;
-	b=oYfqF0YWAlNBrzH/FQpj0b7tQe2zKUaOzZ2wUbMa/WwDuGjeekWqITzHHRATJLRui6Kv
-	 sdTK+MNK+y5LcGrNX4EsnQKXam/Mfaiia6VTk+XtQ4liRArStRbBT+hoWgnZDTeFPL0JC
-	 NYgS4LeMc3FtzgzGnFmwTd9vxEq4ZYSIfz2frK0PvKTtzVGeaBdFX8zX5BldZSHNPAQ4t
-	 TmiC/r7FfLFg1vaKy/cGcydwY0tVUr18SKdsYmJJ7XJfYydmPXKk5FRzdJTargyUeL7qP
-	 uvNcdcicmzN2Gr5gliZ8V4AXyi3tHCrzroKjL+n9CitU1K3AnKAf3rmvL9lIhnKRvsg==
+	t=1797288534;
+	b=UGYr5CwhVEAb014p3onv/zmM2XpXqW9r03t7twMF21c7IvPXY4K58usPdfHaGKANl5Gt
+	 XlG1L/PbxhfNgCaTEvQOih/+bivEPbmocbNx3uKSWKaDswpbot8hBrPFAfFhKKZaSoNat
+	 RukLfua7Z4IFxz6+ufyGLEhT0gq+4mPk8PvdKzNAu/ffEPddCJY6tpoqlLOmf/CySFopT
+	 PHJNS0WQDmuNfgboNgIfq3SihAzI3g6tYNYGgHYB+YOQddWXUqATQsotMWPIXmq+eHOOs
+	 7tqLoNMkFi/ViL27jY+uQXEENhK8xWMl2beVgbVoDABseivyQ7b1U/hEY37B20FOEYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288534;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=u+GTqmbKxiRExCgWcHPvNWUKFN6Qplg5r4WC19j5E1Y=;
-	b=QwedD3MmR2jotL6pV9iJCAwGU2xCIvxmEG+Md5u22waTeC6oEJuA782/OlOcOedUsayl
-	 pWjhKepKvvB6NnVyJ+k4r/EM9bd6118+CFblJs9Cm+0LwfiXkkVm5XjoAyIBoQo794RW7
-	 XTYkGcvnK3w1EumuuByRmRy21rn0OGGPZF4OnKOkmqzdfJJzyJI0AHeD4ILyPP5/eQo1R
-	 5yhACMqi7QqpybE0vKJgtdGlyjH+6glNJVOqnMxlXWbLOvh1u3kEi4Gi1mbLtz18kvE6p
-	 xT9UYHU6vZuh2y6ZtA5YoU1X91G0RnLtlfO3Hovnh8DX46kWcpoT7KVE40xljd583Rg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+	b=nVjKzHJ7uH1oHxyPGJlp7drUplTBIMqE/ynxJdb4CPjKvSXSy+UUuNXBrkalTKhs5dIm
+	 /pvDNJgO6Ce5xTO0LJxZG4hqE1QLLPH7+1IHi9z45pYQvWRWrfIFgu5W88Jy2Z8tNV/6U
+	 8U9HQDPqMpREsz+scUSsIGj8xLvs0G3QfeORXno5RK4BEeSNJ+L8SHOHJk1zySKiXpl9+
+	 rgj3QCWZTbydqHwHHENBOkEpc+bE07bRa8rVHz9B54hugSNG9RnyCsAYYql+kr4ElniO+
+	 1ZFPtNlAF6Az8AH4NDy8wQZb1iqynNYIpYguuhCTzTKgiTn5vsTOuIM/+WS9BhrzTsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Fm/Zzrd1";
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Igmn/VJO";
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DCE606A31D
-	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 22:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40DCE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83282606A31D
+	for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 22:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83282606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fm/Zzrd1
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-45e83fd0663so31773fac.1
-        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 14:42:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Igmn/VJO
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-574f8578e48so119126b6e.2
+        for <llvm@lists.linux.dev>; Mon, 14 Dec 2026 14:48:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797288126; x=1797892926; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u+GTqmbKxiRExCgWcHPvNWUKFN6Qplg5r4WC19j5E1Y=;
-        b=Fm/Zzrd1oXaNH8mZD0/B4GlFFayrPhvJjMmRc16Uqyo3cMiDd6Sbpam+rI+y4NOYJY
-         LICMq8JaxWfwWfX0EpuQxN5LRGqEnO6XwOkRyKYg56a9axOyoc0tFJztQQhD8rpXOrPT
-         NxV1IcanUdetpLnHQ3jf2kZnbxh8/xpt7mJLpc0JVP8glHFJf3pyLgprUbwnl15uWrqS
-         wPYkGSl9TJljWxAWVsJx2InsZbBBrX4ny+o4thNil+Z3mfScFqq+U31rXpCX6/CKVZxc
-         O5AxEAzds5sMU7C1Uuda/ga9uXPM2P5l2H0KXT260GeCTFYU+24rHeoYNCJtbW0T/Pr8
-         mWgA==
+        d=google.com; s=20260707; t=1797288532; x=1797893332; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=Igmn/VJObmZcqHQ/vZe0ONnEG3EU24LHR/7FYfx7s3CEuWrTabu0+wQ8iTWxg01f3n
+         hW3OSygEJO5Ri/CfKpbowek/NURm2ljO0OILJ+OyXAsaClfdODRZRryg3noJNsIcf5T/
+         U8GJnk3TU79iqzCZpp7FlRGCOmcbT5/tp78SbXkSTtlo6k+ZVB3yIhPf1pBDpb/lJj89
+         u4LdZWqsR+x7GAnAF+A5GSUS3/zYK8WBpxMk5FT74avbUnWbOGzDEiOItdzvmKRnXZK/
+         /3/0ipDKWQoiPLREIGCuXIOShfJjzHkIwMxFxkjTSwZ0E5Izk+ynbc5GdmguZM6B2RXA
+         TCzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288126; x=1797892926;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u+GTqmbKxiRExCgWcHPvNWUKFN6Qplg5r4WC19j5E1Y=;
-        b=QIujpsTVNrZCZco2o1jjlDpeic7GOrHG+G5rsDQE3c26QJWWziFaP2U6yrpi6bKV1J
-         F7qebcDWZRsq+0joetvQVKibYrpfqbQ2S18QlzbtvhR8G1+T6Yr/gbBS5dalQeHY+pDE
-         4JLQWLzdI7vkxqbCegBxXVJv+i9Ur4rFxquLGwoqf1BLfAZWmJ6yHD9IIBP3Kals5QEN
-         awBQmsqvDy7CXNGlmPndfxHSskxalSpTNuMz/e7+ygSKJyQ8w86BX+BCRwOCugqje0f3
-         3eF+zhXF+wJmjIsnuO3+CQuqgahYocmuQuuoZVQWmvdBbzJFBuR48YBwCUweMj/lNtKy
-         jIXA==
-X-Forwarded-Encrypted: i=1; AL+hErFQZrplHMMOU4dHz+lxyf0Oj45fyTdg2b48Id5+tKuiyuzyJS3ohf2KyEx4V179+glyqlQQ@lists.linux.dev
-X-Gm-Message-State: APuU4Z9dS3pZGDGzwWVst7ntjaoaRSGk8ZWoCcjmk+p/g44sIVM1Nq87
-	1kDg3mzainhpCR15V1HmEbzQngt74LAFTqUwYePsJwWfagPS9QuLHWxFLEYBr68IVhtvph1BHlW
-	74w==
-X-Received: from oadwi27-n1.prod.google.com ([2002:a05:687c:235b:10b0:4a7:2515:da19])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:b2c:b0:4dd:fd92:72b7
- with SMTP id 586e51a60fabf-4fef3831cb1mr7484628fac.37.1797288125935; Mon, 14
- Dec 2026 14:42:05 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:41:59 +0000
-In-Reply-To: <20261214224159.2498481-1-elkin@google.com>
+        d=1e100.net; s=20260707; t=1797288532; x=1797893332;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=sUbG6RGENQnUm1hysEhT2PP7Yh0ieHOX3RRUnzedpa/s3x9swtgsqfjkEtImstnMx2
+         2z8GDW8DV+sj+1MdP3oZISXnUehGbJRFd8kfy0NWub7VU7jeK+IwyMz8Aq1W2XXU3xwB
+         j88IuXKNm+dPCzgjOfib5gVuOA/PczaxoMQgsctFb5IwY2bEcNx0bL0Cl25UoSIKysaL
+         6FLZEPpfLNCwXvqnkbBAXY5bYVITz8D9bGwlxyAw+jdPE4tSFHWB3Gdz6GKzTKM6+snl
+         /KnLlHsKnKFWtOJMhbAhYriY+/qVMKdllseb2j+xq/UboXtnZ6g/Xbfd6ChdnNUeaekJ
+         ssfQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5VNzaD3pT1aRj+mCTc0bxqKc0dgMV6WneRrkTs6h+1M6774rG94Dh7IkDikbrn1u6x8qw@lists.linux.dev
+X-Gm-Message-State: APuU4Z9y56cwqXPA6heCUgfbbrQyV8BxQfYbQmZvMbP8OKYvwd3oD3oS
+	PLUii8o7UD57JbSviYgc3L1yt2U3kucItHHhVxJbSXLVZlaxxzULZOj+dzmDfMOkeW5bttmX44v
+	6Kw==
+X-Received: from oihw11.prod.google.com ([2002:a05:6808:90b:b0:534:8e05:a76e])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2227:b0:4e9:7d56:846f
+ with SMTP id 5614622812f47-57fedd406f8mr9238584b6e.41.1797288532246; Mon, 14
+ Dec 2026 14:48:52 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:48:01 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,136 +76,71 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214224159.2498481-1-elkin@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214224159.2498481-3-elkin@google.com>
-Subject: [PATCH v3 2/2] usb: chipidea: udc: factor out free_req_tds() helper
+Message-ID: <20261214224801.2508494-1-elkin@google.com>
+Subject: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
 From: Elkin Cruz <elkin@google.com>
-To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>
+To: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: virtualization@lists.linux.dev, linux-can@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, irogers@google.com, 
+	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-_hardware_enqueue(), _ep_nuke(), ep_free_request(), and ep_dequeue() all
-open-code the same list_for_each_entry_safe() loop to free every td_node
-in hwreq->tds via dma_pool_free() and kfree().
+virtio_find_vqs() makes no guarantees about the contents of the vqs[]
+array when it fails: transports such as virtio_pci can leave an
+ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
+failure.
 
-Factor this loop into a shared free_req_tds() helper (using
-list_del_init() and clearing node->ptr consistently) and remove the now
-unused local iterators.
+If virtio_can_find_vqs() fails during virtio_can_restore(), the device
+remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
+subsequent virtio_can_remove() or virtio_can_freeze() calls
+virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
+ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
 
-No functional change intended.
+Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
+virtio_can_del_vq().
 
-Suggested-by: Xu Yang <xu.yang_2@oss.nxp.com>
+Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- drivers/usb/chipidea/udc.c | 42 +++++++++++++++-----------------------
- 1 file changed, 16 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index a99077434a29..c5f553a28d36 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -669,6 +669,18 @@ static void sglist_do_debounce(struct ci_hw_req *hwreq, bool copy)
- 	sg_free_table(&hwreq->sgt);
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
+
+Thanks,
+Elkin
+
+ drivers/net/can/virtio_can.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+index f67d0bf09681..bcfa53ef0c02 100644
+--- a/drivers/net/can/virtio_can.c
++++ b/drivers/net/can/virtio_can.c
+@@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+ 		{ "can-rx", virtio_can_rx_intr },
+ 		{ "can-state-ctrl", virtio_can_control_intr },
+ 	};
++	int err;
+ 
+ 	/* Find the queues. */
+-	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+-			       vqs_info, NULL);
++	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
++			      vqs_info, NULL);
++	if (err)
++		memset(priv->vqs, 0, sizeof(priv->vqs));
++
++	return err;
  }
  
-+static void free_req_tds(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
-+{
-+	struct td_node *node, *tmpnode;
-+
-+	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
-+		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
-+		list_del_init(&node->td);
-+		node->ptr = NULL;
-+		kfree(node);
-+	}
-+}
-+
- /**
-  * _hardware_enqueue: configures a request at hardware level
-  * @hwep:   endpoint
-@@ -798,12 +810,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 	return 0;
- 
- err_unmap:
--	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
--		list_del_init(&firstnode->td);
--		firstnode->ptr = NULL;
--		kfree(firstnode);
--	}
-+	free_req_tds(hwep, hwreq);
- 	usb_gadget_unmap_request_by_dev(ci->dev->parent,
- 					&hwreq->req, hwep->dir);
- err_debounce:
-@@ -935,7 +942,6 @@ static int _ep_nuke(struct ci_hw_ep *hwep)
- __releases(hwep->lock)
- __acquires(hwep->lock)
- {
--	struct td_node *node, *tmpnode;
- 	if (hwep == NULL)
- 		return -EINVAL;
- 
-@@ -947,12 +953,7 @@ __acquires(hwep->lock)
- 		struct ci_hw_req *hwreq = list_entry(hwep->qh.queue.next,
- 						     struct ci_hw_req, queue);
- 
--		list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--			dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--			list_del_init(&node->td);
--			node->ptr = NULL;
--			kfree(node);
--		}
-+		free_req_tds(hwep, hwreq);
- 
- 		list_del_init(&hwreq->queue);
- 		hwreq->req.status = -ESHUTDOWN;
-@@ -1689,7 +1690,6 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- {
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
--	struct td_node *node, *tmpnode;
- 	unsigned long flags;
- 
- 	if (ep == NULL || req == NULL) {
-@@ -1701,12 +1701,7 @@ static void ep_free_request(struct usb_ep *ep, struct usb_request *req)
- 
- 	spin_lock_irqsave(hwep->lock, flags);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del_init(&node->td);
--		node->ptr = NULL;
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	kfree(hwreq);
- 
-@@ -1748,7 +1743,6 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	struct ci_hw_ep  *hwep  = container_of(ep,  struct ci_hw_ep, ep);
- 	struct ci_hw_req *hwreq = container_of(req, struct ci_hw_req, req);
- 	unsigned long flags;
--	struct td_node *node, *tmpnode;
- 
- 	if (ep == NULL || req == NULL || hwreq->req.status != -EALREADY ||
- 		hwep->ep.desc == NULL || list_empty(&hwreq->queue) ||
-@@ -1759,11 +1753,7 @@ static int ep_dequeue(struct usb_ep *ep, struct usb_request *req)
- 	if (hwep->ci->gadget.speed != USB_SPEED_UNKNOWN)
- 		hw_ep_flush(hwep->ci, hwep->num, hwep->dir);
- 
--	list_for_each_entry_safe(node, tmpnode, &hwreq->tds, td) {
--		dma_pool_free(hwep->td_pool, node->ptr, node->dma);
--		list_del(&node->td);
--		kfree(node);
--	}
-+	free_req_tds(hwep, hwreq);
- 
- 	/* pop request */
- 	list_del_init(&hwreq->queue);
+ /* Function must not be called before virtio_can_find_vqs() has been run */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
