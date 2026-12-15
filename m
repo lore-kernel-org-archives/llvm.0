@@ -1,103 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347970;
-	b=b5/xQISRqOBoI8FM4/6JPylB6AzMHwOl5W6BXinUlWa1WwqCsRoShMyGY5U/n1GxKbRc
-	 mOFVnW/tj2zNqwqPHIW/+XUxkJKX4D5L5lQFDFZ2H6OTuyZEZ5k7Jd44NNeDy+Nt9pVnJ
-	 9lA90QKVjbvrVTTLHJ5u2xFNDhKxAc5cFTCDasYheeVXxHmA3sjb2Bopuae4ly1txn3Ba
-	 CJSKPBMvHwflaKuXiO8ZmUEZunKTXENErSAsxa8wIUJaj9asrsJ0mHsXbfnd6IbRklAt0
-	 LoJDHurqUPrUUi+HW1EzrSyvVwTVZr6iXd7GoWL+spmEbNPfFEFxa/7HeVt3oQGs5xQ==
+	t=1797353969;
+	b=eBwgMYxqIjGG7N+qnedjVckpewBAJOafiNMvGmd+xsekFEWM9CtiyLDBrXgd3m53K9vn
+	 9KnQo9r2MizuBq5dd2AT2FCKl6RZ0HSt+a7ZyR2iOk+9QyzQmJWtdlcqr1Oz/RBKS0wX+
+	 nItMdvxtmjl8VfvE6kG1k8ySrUipkhSFoIFOvPaP2NsWKww8LBeefsDzJQgv2gYnnAdG4
+	 o1IyxJXZcsyS2upb/MQTeNgB3jxqsyMDh9//tN3n4xZA/tmEZDkW25/0vn3JbMKC8Wnjn
+	 3M3jTqUWLx72Tky3d59SNsPjV2cXNOloR3Jkc+CkhmivvuQWGdwqSSOdLm2asIutlLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347970;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FG4Q1D5CuW7gf9eifbN5GjQyNVvfe6uEfcET1wv3rSc=;
-	b=XAL7N+hi/IqbjfoT0APr8Nep/5EjG7Srto+OeecQ7hoFYsM82WGUZz60l3nTDc3fokcz
-	 D6eQbErI4ho7sJxPBMNL/f7d204q+oYHhHkxFiiZPj5BEVj3amakK8YwVJXkR0jQKKL7r
-	 K+jqKfUkaAN335A/Clc/tPIbjw0AbhQMCxSTrqIapd1nRDCoBywWAJh/WOhQ/msdZR+2D
-	 LNE/ET0EFC/VCFibcI3Q64bQpVwll+LrBdbyPukytO7ZeZxmNhv6Mj13phhu8q8KntKv9
-	 Zv9KS3robvvJwm2/TcDmaWupfNsToai6Wgz/5PXgkqu3382Fb/Wzf55Xn+w17vG4IHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353969;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Received:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:X-Sender:User-Agent:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GW6WlL46+fzTVJAUg+wEwnvCicBi6AfSqKgiV6bhDMs=;
+	b=gTiehcNzYBQKqE7l8emDeD9LKHxxP9A988HoJ+Dg6mUe/d2giTfNOKM5q+MIn02a9NoE
+	 nbmsgwLjnzeJakX31hvmjJjasSAWVqtkEEka6Yy65NJaeDvawaYg3ISN6PCAFnZFoBALI
+	 pUpihagd0DuTjqzZ1OyRPsubUb1GbfByPGDhIg5vmBc5ihPP7t/yzJvt7xJtMSvrjWge9
+	 bwq9Lm/QhOxUdnyPPyWUGdo3R6WdUl4fqP+pAJktULGgkqWVthCvJKbWrwB7JhpHwNDEV
+	 +ID7EOaZS8Zk2rAbAg1C432yAw+VqqRx2ucjJehwza/a7HWLDC3h40jV8zAjtu/RKug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aTSOlm8r;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ens-lyon.fr;
+	spf=pass smtp.mailfrom=ens-lyon.fr;
+	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=EUUaFBjv;
+	arc=none smtp.remote-ip=140.77.167.80
+Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4457606A331;
-	Tue, 15 Dec 2026 15:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4457606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49858606A31D;
+	Tue, 15 Dec 2026 16:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49858606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aTSOlm8r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797347969; x=1828883969;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FG4Q1D5CuW7gf9eifbN5GjQyNVvfe6uEfcET1wv3rSc=;
-  b=aTSOlm8rdxgv1YPZ0LWQPJ4yn2+fSCAwWrC9kVQ6yuRBpIPKnAuXFLfk
-   ew2m9FHoMCU1MbCPgTO9TiJNOtxLs8oePajruoETkLtSXEyzDfH6XE1Ky
-   kxYek1R/fUMK31dbezyTHZclPbUTVLmP1JUwmoYgUP27FePrNmpNXfJj8
-   t113F+U5zc1HC4FwRc4k0pO7hSyQlLAupHEm5lYg238QekIh7nE3gAoyB
-   oaCYL5BI7AQz9vjB5kOGOFQWdIIk4mHu5Uw1mMc3xzZB2DTHD0qtbeLJa
-   A1IesllStJA/4jN0iMG2qlslK+F8VT36oDuZROxWIb0e3HzbDFPgtLH2A
-   g==;
-X-CSE-ConnectionGUID: cZR8vDZPTs+Ku+0Vrme3EA==
-X-CSE-MsgGUID: jEyIqcTCQjSOoOro+TLsVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6423128"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6423128"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:19:28 -0800
-X-CSE-ConnectionGUID: 4yi4oK0GT1asGlzOrFXSCA==
-X-CSE-MsgGUID: yoTsSfShQwi/9PUKS+HqtA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16945710"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 07:19:21 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdUJB-00000000JGt-2kNh;
-	Tue, 15 Dec 2026 15:19:17 +0000
-Date: Tue, 15 Dec 2026 23:18:28 +0800
-From: kernel test robot <lkp@intel.com>
-To: Geert Uytterhoeven <geert@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	David Lechner <david@lechnology.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Nishanth Menon <nm@ti.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Michal Simek <monstr@monstr.eu>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Wolfram Sang <wsa-dev@sang-engineering.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev()
- callback
-Message-ID: <20261215231242.4MT4KdDa-lkp@intel.com>
-References: <20261211100733.562390-1-geert@kernel.org>
+	dkim=pass (2048-bit key) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=EUUaFBjv
+Received: from localhost (localhost [127.0.0.1])
+	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 73F21221649;
+	Tue, 15 Dec 2026 17:59:27 +0100 (CET)
+X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
+Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
+ by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
+ with ESMTP id 2wevpifMuil9; Tue, 15 Dec 2026 17:59:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
+	t=1797353967; bh=GW6WlL46+fzTVJAUg+wEwnvCicBi6AfSqKgiV6bhDMs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=EUUaFBjvVEcOGT+v5TMkP21meqKU8SXUSVIQCF2nvHv7h0rjuvgIxCUaa8Vsy9t+Z
+	 kyWE/X+1baVuTlM4nf7vIB6ZqbpnOSf1+TApmGhJv2mKvsyX6qOydtogJByKXZ19Hn
+	 Tsfo5tygXFEgz0+v/gp982J0Piu6pTBsnD45V1s5aUIdJCkAZmIYJ8TY5PrePPXPf3
+	 1f9Ic9m1e4VSAQxxSq96Qw/tTkEVftQkGeDX9aqR8Khc8ZD4vhHGL/rGe5j69swC78
+	 wNx0kw3+Dpjrm1UAydQB/FZ2DpS4iLwtkBLjlZ/FNlpxge/DzJVOSQTSB4yd7LzvIG
+	 EiF2yuX0+3jwQ==
+Received: from webmail.ens-lyon.fr (lxc-m2-webmail1.ens-lyon.fr [140.77.167.52])
+	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 222E7220C3A;
+	Tue, 15 Dec 2026 17:59:27 +0100 (CET)
+Received: from butineur (par  []) by  [140.77.167.50]
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -107,38 +63,155 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211100733.562390-1-geert@kernel.org>
+Date: Tue, 15 Dec 2026 17:59:27 +0100
+From: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+To: kernel test robot <lkp@intel.com>
+Cc: netdev@vger.kernel.org, llvm@lists.linux.dev,
+ oe-kbuild-all@lists.linux.dev, thomas.begin@ens-lyon.fr, jhs@mojatatu.com,
+ jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Subject: Re: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow
+ to drop from, if multiple are equal
+In-Reply-To: <20261215070049.GGMUTIC4-lkp@intel.com>
+References: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
+ <20261215070049.GGMUTIC4-lkp@intel.com>
+Message-ID: <a411e94d160b53809ad232807b8619df@ens-lyon.fr>
+X-Sender: carina.deaconu@ens-lyon.fr
+User-Agent: Roundcube Webmail/1.3.17
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Geert,
+I have submitted v3 as a fix.
 
-kernel test robot noticed the following build warnings:
+Regards
 
-[auto build test WARNING on next-20261210]
-[cannot apply to geert-renesas-drivers/renesas-clk clk/clk-next geert-renesas-devel/next rockchip/for-next xilinx-xlnx/master rafael-pm/linux-next rafael-pm/bleeding-edge linus/master v7.4-rc6 v7.4-rc5 v7.4-rc4 v7.4-rc7]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On 2026-12-15 00:05, kernel test robot wrote:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Geert-Uytterhoeven/pmdomain-Pass-genpdspec-to-attach_dev-callback/20261211-110733
-base:   next-20261210
-patch link:    https://lore.kernel.org/r/20261211100733.562390-1-geert%40kernel.org
-patch subject: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev() callback
-config: arm64-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215231242.4MT4KdDa-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215231242.4MT4KdDa-lkp@intel.com/reproduce)
+> Hi,
+> 
+> kernel test robot noticed the following build warnings:
+> 
+> [auto build test WARNING on net-next/main]
+> 
+> url:    
+> https://github.com/intel-lab-lkp/linux/commits/carina-deaconu-ens-lyon-fr/net-sched-fq_codel-choose-random-fat-flow-to-drop-from-if-multiple-are-equal/20261211-191054
+> base:   net-next/main
+> patch link:    
+> https://lore.kernel.org/r/20261211181054.3255-1-carina.deaconu%40ens-lyon.fr
+> patch subject: [PATCH net-next v2] net/sched: fq_codel: choose random 
+> fat flow to drop from, if multiple are equal
+> config: loongarch-allmodconfig 
+> (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/config)
+> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 
+> 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+> reproduce (this is a W=1 build): 
+> (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new 
+> version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: 
+> https://lore.kernel.org/oe-kbuild-all/20261215070049.GGMUTIC4-lkp@intel.com/
+> 
+> All warnings (new ones prefixed by >>):
+> 
+> net/sched/sch_fq_codel.c:169:23: warning: variable 'drop_idx' is used 
+> uninitialized whenever 'for' loop exits because its condition is false 
+> [-Wsometimes-uninitialized]
+       169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
+          |                                     ^~~~~~~~~~~~~~~~
+    net/sched/sch_fq_codel.c:183:19: note: uninitialized use occurs here
+      183 |         flow = &q->flows[drop_idx];
+          |                          ^~~~~~~~
+    net/sched/sch_fq_codel.c:169:23: note: remove the condition if it is 
+always true
+      169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
+          |                                     ^~~~~~~~~~~~~~~~
+    net/sched/sch_fq_codel.c:145:29: note: initialize the variable 
+'drop_idx' to silence this warning
+      145 |         unsigned int pick, drop_idx, i, threshold, len;
+          |                                    ^
+          |                                     = 0
+    1 warning generated.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215231242.4MT4KdDa-lkp@intel.com/
+vim +169 net/sched/sch_fq_codel.c
 
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/pmdomain/xilinx/zynqmp-pm-domains.c:154 function parameter 'genpdspec' not described in 'zynqmp_gpd_attach_dev'
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+    137
+    138    static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned 
+int max_packets,
+    139                      struct sk_buff **to_free)
+    140    {
+    141        struct fq_codel_sched_data *q = qdisc_priv(sch);
+    142        struct sk_buff *skb;
+    143        struct fq_codel_flow *flow;
+    144        unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos 
+= 0;
+    145        unsigned int pick, drop_idx, i, threshold, len;
+    146        unsigned int mem = 0;
+    147
+    148        /* Queue is full! Find the fat flow and drop packet(s) 
+from it.
+    149         * This might sound expensive, but with 1024 flows, we 
+scan
+    150         * 4KB of memory, and we dont need to handle a complex 
+tree
+    151         * in fast path (packet queue/enqueue) with many cache 
+misses.
+    152         * In stress mode, we'll try to drop 64 packets from the 
+flow,
+    153         * amortizing this linear lookup to one cache line per 
+drop.
+    154         */
+    155        for (i = 0; i < q->flows_cnt; i++) {
+    156            if (q->backlogs[i] > maxbacklog) {
+    157                maxbacklog = q->backlogs[i];
+    158                first_idx = i;
+    159                ties = 1;
+    160            } else if (maxbacklog > 0 && q->backlogs[i] == 
+maxbacklog) {
+    161                ties++;
+    162            }
+    163        }
+    164
+    165        if (ties <= 1) {
+    166            drop_idx = first_idx;
+    167        } else {
+    168            pick = get_random_u32_below(ties);
+  > 169            for (i = first_idx; i < q->flows_cnt; i++) {
+    170                if (q->backlogs[i] == maxbacklog) {
+    171                    if (pos == pick) {
+    172                        drop_idx = i;
+    173                        break;
+    174                    }
+    175                    pos++;
+    176                }
+    177            }
+    178        }
+    179
+    180        /* Our goal is to drop half of this fat flow backlog */
+    181        threshold = maxbacklog >> 1;
+    182
+    183        flow = &q->flows[drop_idx];
+    184        len = 0;
+    185        i = 0;
+    186        do {
+    187            skb = dequeue_head(flow);
+    188            len += qdisc_pkt_len(skb);
+    189            mem += get_codel_cb(skb)->mem_usage;
+    190            tcf_set_qdisc_drop_reason(skb, QDISC_DROP_OVERLIMIT);
+    191            __qdisc_drop(skb, to_free);
+    192        } while (++i < max_packets && len < threshold);
+    193
+    194        /* Tell codel to increase its signal strength also */
+    195        WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
+    196        WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - 
+len);
+    197        q->memory_usage -= mem;
+    198        __qdisc_qstats_drop(sch, i);
+    199        qstats_backlog_sub(sch, len);
+    200        WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
+    201        return drop_idx;
+    202    }
+    203
