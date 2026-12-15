@@ -1,123 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358080;
-	b=xuBgXck5n6miqC0dMr1oqFoN2XdTgL5PcAdXMRZ6nVnxDS9ZkiAw8uSEL4B9qvCF69mc
-	 At1PesvSB8B2Em70lOhKnkiUXrua/ZjCWJBm21YU7mDQNig5aeV22ORroKncNsNw5E4d8
-	 dOYMFfW69u0XYuu5+6gNaWwUHRuWqC0XfkAtPFEpgc4IyB7MIrIzrleusn4yJeqiaYYJm
-	 G+bFT3VxX7qxAMGyJvzI/gKqoIp/zNvCC5NvdEXN9bEGtYJ9j1GTscg/R5W4BKB2KGfK5
-	 Kt8PLGA189kLEPfYIAAo9jYLp2qspcgD/hnCBBJJayTcj4ihXyeyXg8aqt0F0Sq+iEA==
+	t=1797359524;
+	b=mBf1+n9lGP1vvDzLF1Y4U7jcixuv23Uwv62V7YGcjvRB9+jZmNc+MercIfJTH4maTXMl
+	 nIklVBZEBaUhL5IevNHrT+lXKJ40pFVjL1S9U2osGQxNMbOia9Ki4wa7r2B9W07qypc7C
+	 3WL9ka6JdJDF3w1HA11vkv8K0TrIIt2Yd2Tt1yvnMcta8nt05Y6xqBWNUlX2gyOiLUj1U
+	 2JtzRWKh/WOjZ22USUkuUIucUXm6DfMrNQhu92KWHCk0IqOGG4Orwa7cyhvOEoF2EcSAh
+	 YEUsxwF2iGzS9091FFs8g9XIjQLVHzkx/7Xt74yGlyJjOBDZ3ACgmKL8uLahTTfNHgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358080;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=XRyZw+exi0tvhuBHmOgreiOMuEKhbUhaCBgPZVfbmzozsNCm9OxKPmIPU274SKdXCViC
-	 ISqNk+6TUvXll3zB9cVbyyGGt/veddeBsUM8vb8c1/7sZuQKX+ViTcP2Q0hJaLaV2AMKB
-	 3avb4nZo373QaIpIH5Qb8dKGQcX7GPLn/sF0F3Lp6Ieg4JVb7o1ezkcWOMJYfM2gip1iZ
-	 i8VFBxZPjt0O/TUAdag+yzPeud/6fw+9TwzRSgFAVuZ3rmon/ktUiExCTNGrHmtkzfYmQ
-	 W712Yvk8/HCm3XGRvIdKNglR7jIEylwLAc8rRFfOfKeXveJzghI67bwJq+KZuMzSvwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359524;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xEjM5zJidBzdPFqNpaSYVonTbbeNy+ombaiAVoJedoc=;
+	b=YWkm6ZTd1kiVBk8EdtNEoZlXUBtnHg1F4Z/Dv2zYLmdgYJarMAjraq856coj72/K1ojf
+	 a8srklEN2l+GYjXamSl0UVJ7R+kV8Emse/husEz86v2vxAtzR/HhGd5Yi88e5BVApTxrB
+	 4ANAYgyqL7ug0UTbZTIzNFNmxCSOxwFrkB82KZOA+pUuqpwKf6IbSJQFzF34nc5Dmvs9j
+	 IEkynx2eoKa4xiiXWxArpW0jJbhAfNILPFW6oeINwz2yboaWbBdGTf9awNxhwT57ZxYrG
+	 uZzAIBstqWQ0gAU7yQ4G9kO9yJGMx1QgSEJqYGkPJxoJl9nh7HUcj6J2wg+iYRUtgbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0j6zwTJ;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C434606A31F;
-	Tue, 15 Dec 2026 18:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C434606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD1A606A33C;
+	Tue, 15 Dec 2026 18:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD1A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9D35C22702;
-	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
-	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
-	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
-	XyaJ7RZCoaSVdkAA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
-	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
-	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
-	XyaJ7RZCoaSVdkAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3022E1344F;
-	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yWbsCP2BIWvUawAAD6G6ig
-	(envelope-from <dsterba@suse.cz>); Tue, 15 Dec 2026 18:07:57 +0000
-Date: Tue, 15 Dec 2026 19:07:55 +0100
-From: David Sterba <dsterba@suse.cz>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: kernel test robot <yi1.lai@intel.com>, oe-lkp@lists.linux.dev,
-	lkp@intel.com, linux-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>, llvm@lists.linux.dev
-Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
- a queued writer
-Message-ID: <20261215180755.GA1008238@suse.cz>
-Reply-To: dsterba@suse.cz
-References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
- <202612080935.7463565b-lkp@intel.com>
- <axf1QXPmOhWJg5UA@gremlin>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0j6zwTJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797359524; x=1828895524;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=xEjM5zJidBzdPFqNpaSYVonTbbeNy+ombaiAVoJedoc=;
+  b=G0j6zwTJRc4+myMYZojVseFvxyO2EiN8lRLZTxf7Sd3MlJYBfooYvXO7
+   DiZQib35tF/k8Kkbj9sQS1CJJoyMKqX4xsMUmrFdQJXrRcQe9k3QAfe/C
+   vz83yMRAIBVRmM4aGwqJC/LHS50hQ+YKFyeO7TzVuUgYXNoHmhxEmEgEc
+   ED3tFHf0z6kzj38RfgBoFfpG0JupT+n8NcU5fnM50fJtb7vpwCD+Ik6/d
+   OLcZNFA/0c+y5AhUjRBLTkeJ9ExzyT6iNbaXhqQ87KvqiYKjYd/KxsCsV
+   5iSdSQFecTgPtLA/T6UjULZK0S43/L3rhVGuSDwWAEeON7FjTRbs0Tvae
+   Q==;
+X-CSE-ConnectionGUID: T6uTaeBnSzOeEXBuDVspEg==
+X-CSE-MsgGUID: 5p6KxymYRhCCGP1FcBgP0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6446535"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6446535"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 10:31:52 -0800
+X-CSE-ConnectionGUID: kiDcPgqBTUiiVP7URxHlCA==
+X-CSE-MsgGUID: N7H49V4zQxScVRFdVS49iQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16986483"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 10:31:49 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdXJS-00000000Jd9-2vmA;
+	Tue, 15 Dec 2026 18:31:46 +0000
+Date: Wed, 16 Dec 2026 02:30:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
+	matthew.auld@intel.com, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	christian.koenig@amd.com, alexander.deucher@amd.com,
+	Pierre-eric.Pelloux-prayer@amd.com,
+	Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+Subject: Re: [PATCH v2 1/2] gpu/buddy: track the dirty ranges of partially
+ clear blocks
+Message-ID: <20261216022027.kjLvyt1o-lkp@intel.com>
+References: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -127,72 +88,53 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axf1QXPmOhWJg5UA@gremlin>
-User-Agent: Mutt/1.5.23.1-rc1 (2014-03-12)
-X-Spamd-Result: default: False [-13.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	HAS_REPLYTO(0.30)[dsterba@suse.cz];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	REPLYTO_ADDR_EQ_FROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.00
-X-Spam-Flag: NO
-X-Spam-Level: 
+In-Reply-To: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
 
-On Tue, Dec 08, 2026 at 12:35:54PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 08, 2026 at 10:57:05AM +0800, kernel test robot wrote:
-> > 05441d697f7f9a92 38bd80d9177fe074c62293387f2
-> > ---------------- ---------------------------
-> >          %stddev     %change         %stddev
-> >              \          |                \
-> >     441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
-> >       6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
-> >       9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
-> >       0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
-> >       1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
-> >       0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
-> >    1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
-> >      27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
-> >      32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
-> >       8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
-> 
-> The bigger deltas seem scheduling-related?
-> 
-> The fact that I can't even get this test to even delta on this _at all_ let
-> alone this much makes me wonder if there's something else at play here.
-> 
-> I do note that btrfs seems to be relying on rwsem implementation details
-> though (!)- 'The rwsem implementation does opportunistic spinning which
-> reduces number of * times the locking task needs to sleep.' - which seems
-> to not be a great strategy.
+Hi Arunpravin,
 
-We used to have own locking primitive for b-tree nodes which did more
-than spinning (reader preference, recursive). Removed in 196d59ab9ccc97
-("btrfs: switch extent buffer tree lock to rw_semaphore") with
-explanation. The switch to common locking was desirable for many reasons
-and the optimistic spinning is the only thing we rely on. In general a
-heavy seamphore does not need to go to sleep for possibly short locked
-sections, which we do have and I guess many other subsystems too.
+kernel test robot noticed the following build errors:
 
-I do not see it as implementation detail but semantics of the locks, a
-soft promise that short locked sections will not cause sleep and
-potential delays or latency spikes. An implementation detail would be
-something like how long it will spin and such.
+[auto build test ERROR on a7adef83e9f82291b13f1fa9b6effbb06c2d925d]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Arunpravin-Paneer-Selvam/drm-amdgpu-clear-only-the-dirty-ranges-of-partially-clear-blocks/20261214-152933
+base:   a7adef83e9f82291b13f1fa9b6effbb06c2d925d
+patch link:    https://lore.kernel.org/r/20261214095933.791794-1-Arunpravin.PaneerSelvam%40amd.com
+patch subject: [PATCH v2 1/2] gpu/buddy: track the dirty ranges of partially clear blocks
+config: arm64-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216022027.kjLvyt1o-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216022027.kjLvyt1o-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216022027.kjLvyt1o-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> error[E0609]: no field `link` on type `gpu_buddy_block__bindgen_ty_1`
+   --> rust/kernel/gpu/buddy.rs:522:34
+   |
+   522 |                 __bindgen_anon_1.link
+   |                                  ^^^^ unknown field
+   |
+   ::: rust/kernel/interop/list.rs:332:35
+   |
+   332 |             |p| &raw const (*p).$($field).+;
+   |                                   ------ due to this macro variable
+   |
+   = note: available fields are: `__bindgen_anon_1`, `dirty_extents`
+--
+>> error[E0609]: no field `link` on type `gpu_buddy_block__bindgen_ty_1`
+   --> rust/kernel/interop/list.rs:335:66
+   |
+   335 |         const OFFSET: usize = ::core::mem::offset_of!($c_type, $($field).+);
+   |                                                                  ^^^^^^
+   |
+   = note: available fields are: `__bindgen_anon_1`, `dirty_extents`
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
