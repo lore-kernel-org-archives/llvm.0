@@ -1,84 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344548;
-	b=Sn0XAxVYnhkhPI+zO8b8zzMhSwRb6DTc0QrMx7728SnoFlSQ9PStum8MPeb8Qi2ptF8C
-	 hM9jdlT+mN5oTcn1OIyo7WB6cYFNUn8ck+4POCi2fHe3K2Cn4rpfDk36uinAjwjF5/39+
-	 Wc4TNGbiNyA+f233Ef+4R7Q6qeIr/pJ79xcTnT+g5QmBnhnIttV86npner1X6Fy6Pk9/L
-	 kwSGhJ0Sqhpomk4fm8SEX3UwB9vlUhyErrCZKr107baScm4X6FJ/Q6zUAy92xUQrgPujL
-	 1anPPuYQiVwJ6DpsmHq8sLtx0rnWNLuQnrvnubJfp41I8BHjO5L4rY9e9EfvCNSwIkQ==
+	t=1797347970;
+	b=b5/xQISRqOBoI8FM4/6JPylB6AzMHwOl5W6BXinUlWa1WwqCsRoShMyGY5U/n1GxKbRc
+	 mOFVnW/tj2zNqwqPHIW/+XUxkJKX4D5L5lQFDFZ2H6OTuyZEZ5k7Jd44NNeDy+Nt9pVnJ
+	 9lA90QKVjbvrVTTLHJ5u2xFNDhKxAc5cFTCDasYheeVXxHmA3sjb2Bopuae4ly1txn3Ba
+	 CJSKPBMvHwflaKuXiO8ZmUEZunKTXENErSAsxa8wIUJaj9asrsJ0mHsXbfnd6IbRklAt0
+	 LoJDHurqUPrUUi+HW1EzrSyvVwTVZr6iXd7GoWL+spmEbNPfFEFxa/7HeVt3oQGs5xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344548;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WglO8TmZ7llKFkHEAE/2UAHpMXVQHWFyrDoFmb1Iu3c=;
-	b=ckum2/6CgGzVVWr2xBxMnsOYlADkjyGy0k7dnYXssHyLsFZSu/hOmfWS+pe2pMFHPHO3
-	 WEVcrgdk1hppfFCnn6nb4olr1fAtALZgFcld04XDb7f+Vm9MM22QKIXD9Nocw+TWEYjOE
-	 w0WXaef+AM2+vCrE7Ggv221yzEa18RsK9PAc73Ho84gKy0D9c1BFpiUd8tsvg8Yrjrqtq
-	 +m95r++zr9Gi6iJ3rs5sZE82DpGRzn5cqF/U3I6OEp68JuFiFxJf+f+GKjm1Xma9XtOSo
-	 5gq9i220Q2ZfZjn6hfo/Y2u+n9mUYVOaLNVXVMoStJr6aL26feqAYBQuumuKqZYHuhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347970;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FG4Q1D5CuW7gf9eifbN5GjQyNVvfe6uEfcET1wv3rSc=;
+	b=XAL7N+hi/IqbjfoT0APr8Nep/5EjG7Srto+OeecQ7hoFYsM82WGUZz60l3nTDc3fokcz
+	 D6eQbErI4ho7sJxPBMNL/f7d204q+oYHhHkxFiiZPj5BEVj3amakK8YwVJXkR0jQKKL7r
+	 K+jqKfUkaAN335A/Clc/tPIbjw0AbhQMCxSTrqIapd1nRDCoBywWAJh/WOhQ/msdZR+2D
+	 LNE/ET0EFC/VCFibcI3Q64bQpVwll+LrBdbyPukytO7ZeZxmNhv6Mj13phhu8q8KntKv9
+	 Zv9KS3robvvJwm2/TcDmaWupfNsToai6Wgz/5PXgkqu3382Fb/Wzf55Xn+w17vG4IHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY;
-	arc=none smtp.remote-ip=95.215.58.212
-Received: from mta1.migadu.com (out-212.mta1.migadu.com [95.215.58.212])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aTSOlm8r;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F769606A322
-	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 14:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F769606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4457606A331;
+	Tue, 15 Dec 2026 15:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4457606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jGrEn1tY
-X-Envelope-To: llvm@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=yWMHaLZPBXwlro0YhtuwdiHH2VScTldPMBp6rMveE+M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344545; v=1; x=1797949345;
- b=jGrEn1tY+F8ZN/XfCiUow4zO+ClccaFhv8Po0SV9MLe2n3MiI6ZCr200Ar3aI/C+1NWUM2wg
- gc9hoMEa1LVevcQYQNLR2Q2woOIUrExCnUm9qKQcxNzdkS09XOIVEtnoFhI6XrzPsc+hNuNbeeI
- DWyX5NgJgi9itx3rTnF9b2SI=
-X-Envelope-To: llvm@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2ce52d5def030333;
-	Tue, 15 Dec 2026 14:22:25 +0000
-X-Mizu-Trace-ID: 2ce52d5def030333
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	jpoimboe@kernel.org,
-	peterz@infradead.org,
-	jikos@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: kernel@xen0n.name,
-	puranjay@kernel.org,
-	rostedt@goodmis.org,
-	ardb@kernel.org,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	yangtiezhu@loongson.cn,
-	jiaxun.yang@flygoat.com,
-	wangrui@loongson.cn,
-	liukexin@kylinos.cn,
-	guodongtai@kylinos.cn,
-	xry111@xry111.site,
-	wangyuli@aosc.io,
-	loongarch@lists.linux.dev,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 19/19] objtool/klp: Adapt the klp test fixtures for LoongArch
-Date: Tue, 15 Dec 2026 06:19:16 -0800
-Message-ID: <20261215141916.16384-20-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
-References: <20261215141916.16384-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aTSOlm8r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797347969; x=1828883969;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FG4Q1D5CuW7gf9eifbN5GjQyNVvfe6uEfcET1wv3rSc=;
+  b=aTSOlm8rdxgv1YPZ0LWQPJ4yn2+fSCAwWrC9kVQ6yuRBpIPKnAuXFLfk
+   ew2m9FHoMCU1MbCPgTO9TiJNOtxLs8oePajruoETkLtSXEyzDfH6XE1Ky
+   kxYek1R/fUMK31dbezyTHZclPbUTVLmP1JUwmoYgUP27FePrNmpNXfJj8
+   t113F+U5zc1HC4FwRc4k0pO7hSyQlLAupHEm5lYg238QekIh7nE3gAoyB
+   oaCYL5BI7AQz9vjB5kOGOFQWdIIk4mHu5Uw1mMc3xzZB2DTHD0qtbeLJa
+   A1IesllStJA/4jN0iMG2qlslK+F8VT36oDuZROxWIb0e3HzbDFPgtLH2A
+   g==;
+X-CSE-ConnectionGUID: cZR8vDZPTs+Ku+0Vrme3EA==
+X-CSE-MsgGUID: jEyIqcTCQjSOoOro+TLsVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6423128"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6423128"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:19:28 -0800
+X-CSE-ConnectionGUID: 4yi4oK0GT1asGlzOrFXSCA==
+X-CSE-MsgGUID: yoTsSfShQwi/9PUKS+HqtA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16945710"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 07:19:21 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdUJB-00000000JGt-2kNh;
+	Tue, 15 Dec 2026 15:19:17 +0000
+Date: Tue, 15 Dec 2026 23:18:28 +0800
+From: kernel test robot <lkp@intel.com>
+To: Geert Uytterhoeven <geert@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	David Lechner <david@lechnology.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Michal Simek <monstr@monstr.eu>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Wolfram Sang <wsa-dev@sang-engineering.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev()
+ callback
+Message-ID: <20261215231242.4MT4KdDa-lkp@intel.com>
+References: <20261211100733.562390-1-geert@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,128 +107,38 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211100733.562390-1-geert@kernel.org>
 
-From: George Guo <guodongtai@kylinos.cn>
+Hi Geert,
 
-jump_label.c and static_call.c print the key's address with "%c0".  x86
-needs the c modifier to drop the '$' of an immediate, but LoongArch GCC
-rejects it on a symbol operand:
+kernel test robot noticed the following build warnings:
 
-  error: invalid 'asm': unsupported operand for code 'c'
+[auto build test WARNING on next-20261210]
+[cannot apply to geert-renesas-drivers/renesas-clk clk/clk-next geert-renesas-devel/next rockchip/for-next xilinx-xlnx/master rafael-pm/linux-next rafael-pm/bleeding-edge linus/master v7.4-rc6 v7.4-rc5 v7.4-rc4 v7.4-rc7]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-LoongArch prints the operand as a bare symbol without it, as its
-<asm/jump_label.h> relies on.  Use "%0" there.
+url:    https://github.com/intel-lab-lkp/linux/commits/Geert-Uytterhoeven/pmdomain-Pass-genpdspec-to-attach_dev-callback/20261211-110733
+base:   next-20261210
+patch link:    https://lore.kernel.org/r/20261211100733.562390-1-geert%40kernel.org
+patch subject: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev() callback
+config: arm64-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215231242.4MT4KdDa-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215231242.4MT4KdDa-lkp@intel.com/reproduce)
 
-The ThinLTO tests build their objects themselves rather than with
-build_one(), so they miss KLP_TEST_ARCH_CFLAGS.  On LoongArch the static
-variable in thinlto_local.c then gets a direct load, which klp diff
-rejects.  Pass the flags there too.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215231242.4MT4KdDa-lkp@intel.com/
 
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- tools/objtool/tests/generic/fixtures/jump_label.c   | 13 ++++++++++++-
- tools/objtool/tests/generic/fixtures/static_call.c  | 13 ++++++++++++-
- .../objtool/tests/generic/test-thinlto-ambiguity.sh |  3 ++-
- tools/objtool/tests/generic/test-thinlto-local.sh   |  6 ++++--
- 4 files changed, 30 insertions(+), 5 deletions(-)
+All warnings (new ones prefixed by >>):
 
-diff --git a/tools/objtool/tests/generic/fixtures/jump_label.c b/tools/objtool/tests/generic/fixtures/jump_label.c
-index ecd3c06912af..18166bc45674 100644
---- a/tools/objtool/tests/generic/fixtures/jump_label.c
-+++ b/tools/objtool/tests/generic/fixtures/jump_label.c
-@@ -28,6 +28,17 @@
- #define MODNAME "vmlinux"
- #endif
- 
-+/*
-+ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
-+ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
-+ * <asm/jump_label.h>.
-+ */
-+#ifdef __loongarch__
-+#define KEY_OPERAND "%0"
-+#else
-+#define KEY_OPERAND "%c0"
-+#endif
-+
- #ifndef KEY_NAME
- #define KEY_NAME klp_test_key
- #endif
-@@ -58,7 +69,7 @@ int target(int x)
- 		".long		912b - ., 1\n\t"
- 		".popsection\n\t"
- 		".long		1b - ., %l[l_yes] - .\n\t"
--		".quad		%c0 - .\n\t"
-+		".quad		" KEY_OPERAND " - .\n\t"
- 		".popsection\n\t"
- 		: : "i" (&KEY_NAME) : : l_yes);
- 
-diff --git a/tools/objtool/tests/generic/fixtures/static_call.c b/tools/objtool/tests/generic/fixtures/static_call.c
-index 4a0c4c25321e..a31850883ea4 100644
---- a/tools/objtool/tests/generic/fixtures/static_call.c
-+++ b/tools/objtool/tests/generic/fixtures/static_call.c
-@@ -26,6 +26,17 @@
- #define MODNAME "vmlinux"
- #endif
- 
-+/*
-+ * The key's address as a bare symbol: x86 needs %c to drop the '$' of an
-+ * immediate, LoongArch prints it bare and rejects %c on a symbol, as in its
-+ * <asm/jump_label.h>.
-+ */
-+#ifdef __loongarch__
-+#define KEY_OPERAND "%0"
-+#else
-+#define KEY_OPERAND "%c0"
-+#endif
-+
- static const char __modinfo[]
- 	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=" MODNAME;
- 
-@@ -47,7 +58,7 @@ int target(int x)
- 		".long		912b - ., 1\n\t"
- 		".popsection\n\t"
- #endif
--		".long		1b - ., %c0 - .\n\t"
-+		".long		1b - ., " KEY_OPERAND " - .\n\t"
- 		".popsection\n\t"
- 		:: "i" (&__SCK__klp_test_call));
- #endif
-diff --git a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-index 73740c804d54..4c0eed7ac9a5 100755
---- a/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-+++ b/tools/objtool/tests/generic/test-thinlto-ambiguity.sh
-@@ -38,7 +38,8 @@ build_thinlto()		# $1 output object, $2 extra flags
- {
- 	local t
- 	for t in "" -DTU_B -DTU_C; do
--		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS \
-+		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+			$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS \
- 			$2 $t -c "$FIXTURES_DIR/thinlto_ambiguity.c" \
- 			-o "$workdir/tu$t.o" 2>/dev/null || return 1
- 	done
-diff --git a/tools/objtool/tests/generic/test-thinlto-local.sh b/tools/objtool/tests/generic/test-thinlto-local.sh
-index 090c6df75ad6..fcd19d900cce 100755
---- a/tools/objtool/tests/generic/test-thinlto-local.sh
-+++ b/tools/objtool/tests/generic/test-thinlto-local.sh
-@@ -15,9 +15,11 @@ find_thinlto_toolchain ||
- 
- build_thinlto()		# $1 output object, $2 extra flags
- {
--	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 \
-+	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 \
- 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_a.o" 2>/dev/null || return 1
--	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS $2 -DTU_B \
-+	$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections \
-+		$FTRACE_CFLAGS $KLP_TEST_ARCH_CFLAGS $2 -DTU_B \
- 		-c "$FIXTURES_DIR/thinlto_local.c" -o "$workdir/tu_b.o" 2>/dev/null || return 1
- 	"$THIN_LD" -r "$workdir/tu_a.o" "$workdir/tu_b.o" -o "$1" 2>/dev/null || return 1
- 	record_mcount "$1"
+>> Warning: drivers/pmdomain/xilinx/zynqmp-pm-domains.c:154 function parameter 'genpdspec' not described in 'zynqmp_gpd_attach_dev'
+
 -- 
-2.53.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
