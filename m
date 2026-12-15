@@ -1,84 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359524;
-	b=mBf1+n9lGP1vvDzLF1Y4U7jcixuv23Uwv62V7YGcjvRB9+jZmNc+MercIfJTH4maTXMl
-	 nIklVBZEBaUhL5IevNHrT+lXKJ40pFVjL1S9U2osGQxNMbOia9Ki4wa7r2B9W07qypc7C
-	 3WL9ka6JdJDF3w1HA11vkv8K0TrIIt2Yd2Tt1yvnMcta8nt05Y6xqBWNUlX2gyOiLUj1U
-	 2JtzRWKh/WOjZ22USUkuUIucUXm6DfMrNQhu92KWHCk0IqOGG4Orwa7cyhvOEoF2EcSAh
-	 YEUsxwF2iGzS9091FFs8g9XIjQLVHzkx/7Xt74yGlyJjOBDZ3ACgmKL8uLahTTfNHgQ==
+	t=1797360965;
+	b=tluNL1tkcCgdYb10eqZa4dvG3dCx9+NUU4Kqp11TdMI4RQcvsJkv6NiIw5cfOOQoM3NM
+	 FQf0FxVEDi0XYJ8te30WPZZRS08a77QnTR1eZro0UPEXN0m1CpE6WSltE+E3MirqmnzKM
+	 kCQY7raaruXj9AsMsdg/+ZwKL9lHug50MAaJKhn9VJOQ3I3GCgfydTRXjD368tLs47c/p
+	 NXMarpKFl6KijQjXkOt6v8P3gXlpVhs7Mkm7FyDF5ZRIQSwlsPhThZQOXe7yIXKrdU0DV
+	 kFvpw5e5jZFwGi5fCdc/w8PfVW/6cy/iMKgKB60g9VPfk03nOrz8JkCNnDx8azhofuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359524;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xEjM5zJidBzdPFqNpaSYVonTbbeNy+ombaiAVoJedoc=;
-	b=YWkm6ZTd1kiVBk8EdtNEoZlXUBtnHg1F4Z/Dv2zYLmdgYJarMAjraq856coj72/K1ojf
-	 a8srklEN2l+GYjXamSl0UVJ7R+kV8Emse/husEz86v2vxAtzR/HhGd5Yi88e5BVApTxrB
-	 4ANAYgyqL7ug0UTbZTIzNFNmxCSOxwFrkB82KZOA+pUuqpwKf6IbSJQFzF34nc5Dmvs9j
-	 IEkynx2eoKa4xiiXWxArpW0jJbhAfNILPFW6oeINwz2yboaWbBdGTf9awNxhwT57ZxYrG
-	 uZzAIBstqWQ0gAU7yQ4G9kO9yJGMx1QgSEJqYGkPJxoJl9nh7HUcj6J2wg+iYRUtgbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360965;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=WgVJE7DcAVFsQwD/Ghg0LSArPF5ceEXAoaTGWscup/k=;
+	b=WyuaUMDeSO1fphR/mHKsEQlhsMKFSHZFfKAUVVMTL3FzfyXDmjdGlvnMlxt9FrJgz5EC
+	 BgLfERZ7bmHGUpXtkQqoiLCPskQZc7D45nQ5QsSs4UoUNATTw/yifqYrmGUOAvXANsRrx
+	 MSczjqRc2PZNDbg+HFhL14XqODiiw7pDdlov9DeYRraFTaVOAdR8pblNuv7IY6lnVxNnY
+	 F8lK1cOTx5GpqVincX1gt08Q+P1EGq24IYzZfI/CNskntppZXmY0EHvp542Y1iSYzX32O
+	 5md1ibIXFCLzlSreFAA29X1TKlz1OLlUissakFpz0ElIkSkDGB9sTRUuIM/wpx+AH3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0j6zwTJ;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2gGo+FG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD1A606A33C;
-	Tue, 15 Dec 2026 18:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD1A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00849606A321
+	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 18:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0j6zwTJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797359524; x=1828895524;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=xEjM5zJidBzdPFqNpaSYVonTbbeNy+ombaiAVoJedoc=;
-  b=G0j6zwTJRc4+myMYZojVseFvxyO2EiN8lRLZTxf7Sd3MlJYBfooYvXO7
-   DiZQib35tF/k8Kkbj9sQS1CJJoyMKqX4xsMUmrFdQJXrRcQe9k3QAfe/C
-   vz83yMRAIBVRmM4aGwqJC/LHS50hQ+YKFyeO7TzVuUgYXNoHmhxEmEgEc
-   ED3tFHf0z6kzj38RfgBoFfpG0JupT+n8NcU5fnM50fJtb7vpwCD+Ik6/d
-   OLcZNFA/0c+y5AhUjRBLTkeJ9ExzyT6iNbaXhqQ87KvqiYKjYd/KxsCsV
-   5iSdSQFecTgPtLA/T6UjULZK0S43/L3rhVGuSDwWAEeON7FjTRbs0Tvae
-   Q==;
-X-CSE-ConnectionGUID: T6uTaeBnSzOeEXBuDVspEg==
-X-CSE-MsgGUID: 5p6KxymYRhCCGP1FcBgP0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6446535"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6446535"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 10:31:52 -0800
-X-CSE-ConnectionGUID: kiDcPgqBTUiiVP7URxHlCA==
-X-CSE-MsgGUID: N7H49V4zQxScVRFdVS49iQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16986483"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 10:31:49 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdXJS-00000000Jd9-2vmA;
-	Tue, 15 Dec 2026 18:31:46 +0000
-Date: Wed, 16 Dec 2026 02:30:54 +0800
-From: kernel test robot <lkp@intel.com>
-To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
-	matthew.auld@intel.com, dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	christian.koenig@amd.com, alexander.deucher@amd.com,
-	Pierre-eric.Pelloux-prayer@amd.com,
-	Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-Subject: Re: [PATCH v2 1/2] gpu/buddy: track the dirty ranges of partially
- clear blocks
-Message-ID: <20261216022027.kjLvyt1o-lkp@intel.com>
-References: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2gGo+FG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024DB1F01564;
+	Tue, 15 Dec 2026 18:56:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797360964;
+	bh=WgVJE7DcAVFsQwD/Ghg0LSArPF5ceEXAoaTGWscup/k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=C2gGo+FG+IXIFSAh3KOIaCfdYrpGG2a5tM3axbpdWw5YjG3KQRtQPLbgX8h1WN9ad
+	 o+2eoXVUzIODkUcNg/QDFpRDa/kAeI1alcvf0A56bY0mc+6qYbgPQh/B5wTMQIGwu+
+	 FlzS7ukCJRdFgx8rd06vnsNWNydNop9z/IB13e2pc1yRKDR787D6P6m5P232MNVPh0
+	 N45BH7CzhhLHT8la2l8Ss6vrABAMlGQ714kpnNzeJlUNKIbohqMflixl0bHHTxWk9x
+	 aI0f6iZkVwpxh6zcI3eWyp+rvmax34Csg7uaPvZJh+y/OGuMA05D6ZjgRPsaokDi86
+	 yUrdPvjJeYTaA==
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfauth.ams.internal (Postfix) with ESMTP id F2FAF198004A;
+	Tue, 15 Dec 2026 13:55:59 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 13:56:02 -0500
+X-ME-Sender: <xms:P40ha8oaVSYQXS1Dgn-cAbrKWu7FKCn0gthAb_96nNbmUPPCo5uxzw>
+    <xme:P40haz03qePRKinhvjk0rHdIRK1AtQyPwQNLjrH0VOwcZ4xdb6fV-7dvTXyg-_ijQ
+    AV0kXPCjygJsuIKMZ9cR16ZPvCjpXUrD8xufgIpv56SySrioiPRjkPJ>
+X-ME-Received: <xmr:P40haxo9pK3dIDYhXU0D7bEuOKJ8UtcdLiRsaJijXYBiZYgPi3hCBNMYgw>
+X-ME-Proxy-Cause: dmFkZTEp6/U3V+uIDg/7GFrDtwFo3OI1QSshaTF5aP0sg2HA+5W7FX7Fug0j7cByAnDRoh
+    YyBISBbvuOH0rYqPU+iWEdsu5eBb6X9EzBIlhRxosUtDKta4Q1BoIvRZLR2Tmt+Le/J9i8
+    5ej5qwI93q5rJM15/JRRVtJ1stxXxZj1RKpT46jAH8dA3x3R5Tkqe2Ry6mU2jj5pexU3c6
+    8x6np4y7ii3RdVZXs66EuxKCjv1k1qAAeO4sOPtMSCRLIbc98CUaGJugxBCpmvHqL1R1FK
+    LEciKJ0HKbBUIdAWIfnslLlHEF9aD1RqHggFsQvX2/c8bjmlwGyGMMzfO41iXKhaCDPfFY
+    26LF6FUx5RU97Pbv/Vr4s5xK5bqQuRmAU1lk1b7hFa2M1eaV0wPw51oCUY0O3TrOiJWMyS
+    qbjWspnPCcxG2C5gs+kfJAZ+SVXR4okhUUM27H62BPMqAbBcLvuDyccXB2tIZs7sijydPR
+    YY/zr6mFTJavvJbbYv85KeE6ar6riU/bCwP3hR0cDCzd8XLYztWRbmJkMSCOf5cSvjR+su
+    PqJ6umgNnRXdP50NOjkyvTFB+pvKMqjQgmZxBVuILNKDhxQjNH9NnMiZm9VwtXxBYj7m04
+    c3rybnQtc03TP2TOd/9VcKFgjkyi8zIBndF9bjhKr/9R67AlAzuOZyGeBagw
+X-ME-Proxy: <xmx:P40ha9TjFtqJrUgzAb8GINmTddHtL5svbztxCFKTa6TOFiyMqPIj1w>
+    <xmx:P40haxrhRHi6G9KhVlr2n3v0BPI6-JSAgUWLtFbp3vXzjskFs6cikg>
+    <xmx:P40hazwUkZXNXE16IPDlkj3Gu5JVUSpNcV0OvOjXa42vOGu3mUtWSA>
+    <xmx:P40ha8DjGbFu8xgvUXYZJ7v2XaWodqLJ7et3zDZzdS49uU6fA0GmZg>
+    <xmx:P40haxK4mbPrzsSpuEJYiHYuR1iU2h3y4zU6ArLKyQ4oRAPx1TzPWWpW>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 13:55:58 -0500 (EST)
+Date: Tue, 15 Dec 2026 10:55:58 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, live-patching@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kernel-team@meta.com, Yabin Cui <yabinc@google.com>, 
+	Rong Xu <xur@google.com>
+Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
+Message-ID: <ayGNGosxpsqG6Qck@shutemov.name>
+References: <20261214193703.143922-1-kas@kernel.org>
+ <20261214193703.143922-2-kas@kernel.org>
+ <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,53 +91,34 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
 
-Hi Arunpravin,
+On Mon, Dec 14, 2026 at 11:56:37AM -0800, Nick Desaulniers wrote:
+> On Mon, Dec 14, 2026 at 11:37 AM Kiryl Shutsemau (Meta) <kas@kernel.org> wrote:
+> >
+> > Clang does not mark cold subfunctions STT_FUNC.  elf_add_symbol() marks
+> 
+> Oh, hey, we have a patch out for fixing that.
+> https://github.com/llvm/llvm-project/pull/237893
+> Please help review that; then we update this patch to have a version
+> check for fixed versions of clang and link to that PR from a git
+> trailer.
 
-kernel test robot noticed the following build errors:
+The version is in .comment, but there is nothing to gate on it.  objtool
+has to fake the type for every clang without your fix, and on one with
+it the fake-up does nothing.
 
-[auto build test ERROR on a7adef83e9f82291b13f1fa9b6effbb06c2d925d]
+Your fix does not make the objtool change unnecessary either.  With the
+cold part typed STT_FUNC, current objtool demangles foo.llvm.<hash>.cold
+to foo, its parent's name.  A changed function that loses its cold part
+in the patched build then finds no twin, is reported as new and does not
+get patched.  I checked this by retyping the symbols in a test object.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Arunpravin-Paneer-Selvam/drm-amdgpu-clear-only-the-dirty-ranges-of-partially-clear-blocks/20261214-152933
-base:   a7adef83e9f82291b13f1fa9b6effbb06c2d925d
-patch link:    https://lore.kernel.org/r/20261214095933.791794-1-Arunpravin.PaneerSelvam%40amd.com
-patch subject: [PATCH v2 1/2] gpu/buddy: track the dirty ranges of partially clear blocks
-config: arm64-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216022027.kjLvyt1o-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216022027.kjLvyt1o-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216022027.kjLvyt1o-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> error[E0609]: no field `link` on type `gpu_buddy_block__bindgen_ty_1`
-   --> rust/kernel/gpu/buddy.rs:522:34
-   |
-   522 |                 __bindgen_anon_1.link
-   |                                  ^^^^ unknown field
-   |
-   ::: rust/kernel/interop/list.rs:332:35
-   |
-   332 |             |p| &raw const (*p).$($field).+;
-   |                                   ------ due to this macro variable
-   |
-   = note: available fields are: `__bindgen_anon_1`, `dirty_extents`
---
->> error[E0609]: no field `link` on type `gpu_buddy_block__bindgen_ty_1`
-   --> rust/kernel/interop/list.rs:335:66
-   |
-   335 |         const OFFSET: usize = ::core::mem::offset_of!($c_type, $($field).+);
-   |                                                                  ^^^^^^
-   |
-   = note: available fields are: `__bindgen_anon_1`, `dirty_extents`
+v2 keeps the .cold, so the demangled name is foo.cold whichever type the
+symbol has.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+  Kiryl Shutsemau / Kirill A. Shutemov
