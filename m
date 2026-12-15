@@ -1,103 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341002;
-	b=QNjMyaU6xh1Ii2HUqA8QtKv3rzCHU+rxBNcYJutC3mMZUAWgnI+HdXj9VzHJnkmuzeLs
-	 rjO8xf7jLlKLVvdAYsXZhiSHVfkJUVnId2tIaTeUp3yDfec5wXjTFTBwSdXDeGKofvPDD
-	 q+kVNGhdyKGRXL6zYFmg0clbiigP+wpLn/7/zILxFhW4W5kb3wIZmwIInKQ39IqmAuVHT
-	 BfXom/HJEEqBA0bjAQqwH7RU9JajB+JWnFi0Zk/BKdWVtZgv/UL+k0/wu1XLZ0lKbuQfI
-	 2m+9DAHEy2dJ7bD09mKsRejcQKZZx+YpccDFGlLe2qpxTFvyBdwVpBhdeEjQi+oZDGQ==
+	t=1797342234;
+	b=i0VPogRPGbEEoOIjTjufCEhkSjKSMac1DK+hW1MzYQWUXLSj4c3Q+eAFiy7Bfj7q/Hvh
+	 j6E+sL9DDtQoCNTlmMzlxUuzfbOwxGC0Yhng++zhvMEaYeDUnj2Xv4sTNALdvhjrklxUU
+	 ORyM4dg84WczTykNVTzpZLdCygbHYSm4kM635GaX1RbXF9Uba3fVSiCQXp93TZpPMVz20
+	 QUoV9VRM5O+rSkPJS71R4T5FLBcwtPyc6YxgJJdxnJWFCzGiexM7dQ8kT6JytuG/YWe6G
+	 9Cs1wTnqIiwK4PB34XXAUgm8heiA7Lps5T1S8ga1FZOEsKIilopnCxgBKdiE2GPIxCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342234;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
-	b=NB4i8ayTtvsPC/QEuiGdmzqdi9KFdwntgY/dktqURHn3DHJEBojOZy3dz/cS3sX6WJmW
-	 lkpdHzT5gKnkVvuDmvtGyg+64ljt75MKL7Xv3IKYUGS1RJsDGerNIt7YiepQyPwKCQJ1k
-	 lb1WpJd5DB5LPrylaPVIzwrkeQvkTrKbDBiJ56zSiNTX8MoZBJ23sbYoIaUlpzi7KYeyJ
-	 b4WHTYmAd0z1iJHhpNPaRSoUzvWrXTiAX0aR9ibsG5MBvYKRjSMcHk42U+HYRdi2CTabm
-	 56rI0wMCGrBHJe62kLEsC60M3EuWtPRWwTt+hb8EzKspP+T8C72dv0rphUQ3l/qCNwg==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=/enf0UX/5YkH/G/H6edqruG9W3FA5v2du3AfkSlHjMQ=;
+	b=39wR+EmE7glW+Y30pI/RBY/G9sBBrT8vOuHp4d4xJtHDZbZmFGOaU0S8uuI5G70ABXl6
+	 jOn3thl8L4IWMRHCh+LIeKARaHMM7zqfdeTz65XP5OJut2J43qmpxSa444DPlSqh/o4i1
+	 2EMsyBtW1XAAdHaSWIMeZqw3gJl2uXGci2Wcqo+oqDIGRfr0kuOj6YvJtfwPWiRqH9p4d
+	 yu5yi0DtxVh6kZ761D8yuMArj4c8ZSBOMRL/MQArMAxR0DT2zYYOk32VDaxEH5blCwrjv
+	 PV3wbK1F8sQCw3ItN/4djjbrIfbd+HUXGJsuUQunZ17HbUhVsSxvsUtpwJQWQ2YlGmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="b/rHCvw2";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABA7606A321;
-	Tue, 15 Dec 2026 13:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABA7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A9A606A682;
+	Tue, 15 Dec 2026 13:43:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A9A606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b/rHCvw2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797341001; x=1828877001;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
-  b=ZYgi+iTCjIfm66zfqKWtJHdvgUTkRUi550ZpHV8MgK3xobfOJOurLj9R
-   pmsuECadE81V/E/YO6UqRQay0ZGsWsCBsaiJqoI0Z8RgTf04TMQnsionb
-   srJgZiLoaGSdoomPlM/x2yu2lUxFnNS8LYiCXrN8heKzcSz0ACm13u7f5
-   SdlxuAvIXDbO+LpuNrH61DNSkwW9Csl5uhE5UCUVPQa1CqIxX7c9H3CtZ
-   jZzkLPX69w8gS5sjqUj/yEJ2ukHhfIWBaEPAOH1zG3VAcOOB8aqhWBMjG
-   hmFg8W42kxp0SdSNNErThTY8ZIfFGkE3rTppC4ToUER9Flo5jvGjHlzmc
+  t=1797342233; x=1828878233;
+  h=date:from:to:cc:subject:message-id;
+  bh=/enf0UX/5YkH/G/H6edqruG9W3FA5v2du3AfkSlHjMQ=;
+  b=b/rHCvw2tk2bEwSNhdAb20UaQl5aQpc4mzChZtxlFrJIgPUONUJajc6b
+   oUq//aLggTEjuIeJldK72rfD+mePVyvU6eDakK+aDXTyvzddHbi1fUvqg
+   PqMU2V9cS/duNyS8QL9EQmGsW20/NPhWNs5v/7MVlpcuB5cuIzr3LsrLf
+   B6vgdeGOSkSk+VzmNiz0jEDVyKPZ7GmyUFdbW11bNvYipUVTpXjoa1iLh
+   +EdTYWphMLS2NZeiAGgYBGQVV4QPWe9duDEbPD66IrOf64+ktaHA74IOl
+   nxkzPq+1ZwbUMnQXFwUEN9/jQ/38jmb2u1LoRZAjSRFUv9l6f+k018jc7
    w==;
-X-CSE-ConnectionGUID: MYCYyspPQCqixX0Rty+UDw==
-X-CSE-MsgGUID: 2v16bRFiQjuO0WqrqN7uIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6324566"
+X-CSE-ConnectionGUID: r5ICJl8nR3qiid6IgCsN3g==
+X-CSE-MsgGUID: B6LGSCQwTAabN++uafmyQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6520186"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6324566"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:23:20 -0800
-X-CSE-ConnectionGUID: jDVb0QUmTsSR7vjtv6Nw2A==
-X-CSE-MsgGUID: +e4nHvf3TTmOhUnSE4SMyw==
+   d="scan'208";a="6520186"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:43:53 -0800
+X-CSE-ConnectionGUID: 9tVl7/u4TYuG2cfroCuQdQ==
+X-CSE-MsgGUID: 8Z4vEFv4QMC+sdvN+8b7xw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17217364"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 05:23:14 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+   d="scan'208";a="16958849"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 15 Dec 2026 05:43:52 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xdSUo-00000000J4F-1XNR;
-	Tue, 15 Dec 2026 13:23:10 +0000
-Date: Tue, 15 Dec 2026 21:22:41 +0800
+	id 1xdSoo-000000003Jd-030T;
+	Tue, 15 Dec 2026 13:43:50 +0000
+Date: Tue, 15 Dec 2026 14:43:17 +0100
 From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261215211023.dGpgLg9P-lkp@intel.com>
-References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [libata:for-next 9/13]
+ arch/arm/mach-spear/spear1310.c:14:10: fatal error:
+ 'linux/pata_arasan_cf_data.h' file not found
+Message-ID: <20261215143529.EnAdi9E0-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,105 +80,43 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 
-Hi Sebastian,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
-base:   af472be82873f9e0f184a44ec22aabb3a88c9577
-patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
-patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/config)
-compiler: clang version 21.1.8 (https://github.com/llvm/llvm-project 2078da43e25a4623cab2d0d60decddf709aaea28)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/libata/linux.git for-next
+head:   8f8fd3e90c13bf49d47a8293348ed67164fe2102
+commit: 783ea2eff53315be78d88d61030aa9970a8af8b4 [9/13] ata: pata_arasan_cf: delete include/linux/pata_arasan_cf_data.h
+config: arm-defconfig (https://download.01.org/0day-ci/archive/20261215/20261215143529.EnAdi9E0-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215143529.EnAdi9E0-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215211023.dGpgLg9P-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215143529.EnAdi9E0-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   In file included from kernel/sched/build_policy.c:58:
->> kernel/sched/deadline.c:4303:8: error: call to undeclared function 'sched_rt_global_validate'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
-         |               ^
-   kernel/sched/deadline.c:4303:8: note: did you mean 'sched_dl_global_validate'?
-   kernel/sched/deadline.c:3855:12: note: 'sched_dl_global_validate' declared here
-    3855 | static int sched_dl_global_validate(u64 period, u64 runtime)
-         |            ^
+>> arch/arm/mach-spear/spear1310.c:14:10: fatal error: 'linux/pata_arasan_cf_data.h' file not found
+      14 | #include <linux/pata_arasan_cf_data.h>
+         |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    1 error generated.
 
 
-vim +/sched_rt_global_validate +4303 kernel/sched/deadline.c
+vim +14 arch/arm/mach-spear/spear1310.c
 
-  4270	
-  4271	#define SCHED_ATTR(_name)					\
-  4272		static struct kobj_attribute sched_attr_## _name =	\
-  4273		__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
-  4274	
-  4275	DEFINE_MUTEX(sched_dl_update_lock);
-  4276	int sched_dl_try_boundary(int *period, int *runtime)
-  4277	{
-  4278		u64 period_ns, runtime_ns;
-  4279		int ret;
-  4280	
-  4281		lockdep_assert_held(&sched_dl_update_lock);
-  4282		if (runtime) {
-  4283			if (*runtime < 0)
-  4284				runtime_ns = RUNTIME_INF;
-  4285			else
-  4286				runtime_ns = (u64)*runtime * NSEC_PER_USEC;
-  4287		} else {
-  4288			runtime_ns = global_dl_runtime();
-  4289		}
-  4290	
-  4291		if (period)
-  4292			period_ns = (u64)*period * NSEC_PER_USEC;
-  4293		else
-  4294			period_ns = global_dl_period();
-  4295	
-  4296		if (runtime_ns != RUNTIME_INF) {
-  4297			if (runtime_ns > period_ns || runtime_ns > MAX_BW)
-  4298				return -EINVAL;
-  4299		}
-  4300	
-  4301		sched_domains_mutex_lock();
-  4302	
-> 4303		ret = sched_rt_global_validate(period_ns, runtime_ns);
-  4304		if (ret) {
-  4305			sched_domains_mutex_unlock();
-  4306			return ret;
-  4307		}
-  4308	
-  4309		ret = sched_dl_global_validate(period_ns, runtime_ns);
-  4310		if (ret) {
-  4311			sched_domains_mutex_unlock();
-  4312			return ret;
-  4313		}
-  4314	
-  4315		if (period)
-  4316			sysfs_dl_period = *period;
-  4317		if (runtime)
-  4318			sysfs_dl_runtime = *runtime;
-  4319	
-  4320		sched_dl_do_global();
-  4321		sched_domains_mutex_unlock();
-  4322		/*
-  4323		 * After changing maximum available bandwidth for DEADLINE, we need to
-  4324		 * recompute per root domain and per cpus variables accordingly.
-  4325		 */
-  4326		rebuild_sched_domains();
-  4327		return 0;
-  4328	}
-  4329	
+e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  12  
+e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  13  #include <linux/amba/pl022.h>
+300a6856324a56 arch/arm/mach-spear13xx/spear1310.c Vipul Kumar Samar 2012-10-15 @14  #include <linux/pata_arasan_cf_data.h>
+e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  15  #include <asm/mach/arch.h>
+e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  16  #include <asm/mach/map.h>
+2b9c613c4ee175 arch/arm/mach-spear/spear1310.c     Arnd Bergmann     2012-12-02  17  #include "generic.h"
+c164620ae2f4d7 arch/arm/mach-spear/spear1310.c     Arnd Bergmann     2022-04-28  18  #include "spear.h"
+e3978dc7dfcb9e arch/arm/mach-spear13xx/spear1310.c Viresh Kumar      2012-04-19  19  
+
+:::::: The code at line 14 was first introduced by commit
+:::::: 300a6856324a56955ab909e1dca93dabb8464c8a ARM: SPEAr1310: Fix AUXDATA for compact flash controller
+
+:::::: TO: Vipul Kumar Samar <vipulkumar.samar@st.com>
+:::::: CC: Viresh Kumar <viresh.kumar@linaro.org>
 
 -- 
 0-DAY CI Kernel Test Service
