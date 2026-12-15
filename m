@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363213;
-	b=d1ucHSNdnTrpOi/g953Y04a/kh+yYk1rp6U/5R7yhiw3SYUjieoEdqfNWgcKzJx9DHl5
-	 Q+NO8z4TP5hJ4gca7kKcwVBQ11NhC7EsXtF2QQ9m0UuAuPvEsd+ql+f3+5/9hNRgEs34I
-	 FVoxo7Jui+LjbqFVluI1UaeDCZX8YpFjDWRjKeNaYH5umGot3Ha8EwwBpMQqhPPqC/Cca
-	 SuQPqHbivx1A5W+uXMbOMGcFARXCKR7B34TNRzOR/7suqS1Wk442oPswSTO67/I+VxJUx
-	 +NrUkQQcm1jjIvaSbLzDB/cVt4Nqpm3Y3rxCmK7fVYhG4nGyhw66N8snH3nDtpQd7KQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363213;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Vw2EiEH4Rv3c7rszyzeshisNcITYYVEjQoskHDzMvHI=;
-	b=n48JjRFFmiEF9KF/7sTCve+t5rDUuRfIHYxyqWYfcclTRGKsT3n/1lTQTKjVTDXpaGzV
-	 Wm1kNOquSS/q4htEE5oKM5Al8Pbn5zcRpekNGCY1blf8RWDjBbrRVERkoHqWzsNPFTzMI
-	 w1LB6/laggQmI3i05PwNIjr3XljnzoKqSKMrud3+bEb2yFSJJtWV2XUuPX7l//O/BY4ff
-	 m/mwdO+u/giCW11a3GWoYRgz9O5IpjDZ4tX3iNv7t9qM6YnqXgmErkJ1G+DuEat6dqESj
-	 RywtxYP98QFIAHx9f8pT0ieN/E6Ma/nXS0u0bVK0K7D456dgHusZkfMF/NZtO6Rh0lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIYGn+kj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797363656;
+	b=GRzelLq3PpVl0UjgFdIVEtYpKmK8ubCpQPC++65Po4U4Xpmha45YeHNtxQukT+uq99oA
+	 JStz/MkNkpolII1PE2guJe87whKPsS85SoBawb29cDDKW2TzfHeHwnrnGFXB2VD2bth5w
+	 hU0/BCz+aR7HEYBhkPWYPyPkAF5rnuBMEI1WY5sOJENw1hCeWKjqbZT0ogbVXhbS3zIJm
+	 b6Zd+8keovpGrtp8thYzXliKwfXF/5TMC0nUOu0141/HZE/Prkr6fHhE+GfG6CGaM5QeX
+	 0XyDYfnAiOxZC2UhOOC9PXcH0PPCTlkBrVcUGUF84nwxeMtWrUIc35qyGeucezojljg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pGFWontiWWW5unmHMj3r5/89SIiS3bEZJNnn8QvcjKk=;
+	b=KcX7m93HkULmQTQrDp0q4kW7RLaliqDGKex7EW47+8TX+4muyRcFqVHEx1blqx+dEq2b
+	 As4RoowcBLbauwYnxqQDbwM6HxqClfT8i/AwHwQ9ylWM65USMRPU8U6IxWVZzuZkoONHp
+	 eiMfgf2vPK66walEudg4A+WAP9b1sHr/t4DcxWq6B2Q2nXBZiDCZyMwtc5I82wLPviDfW
+	 HMxntyrzetKErvOiUtvaAQ1jy7ntbRxezKmb0dnlzGoY5IDZGRQGp6qX9p9cL7z0bNiWA
+	 TkxK1F3SW7jPoeb5yvwqD8clxhIw75N+Z34wkw7e2ZdCCFBgq9GhZsePakqu1fj7z5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZASZv9D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CEC606A33D
-	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 19:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F80606A32F
+	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 19:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2F80606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LIYGn+kj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3981F0156C;
-	Tue, 15 Dec 2026 19:33:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363212;
-	bh=Vw2EiEH4Rv3c7rszyzeshisNcITYYVEjQoskHDzMvHI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LIYGn+kjNle3tfRiBj6sSitczKLKizLPTmzj3DN91Rtq5g9v/9GWCqUDfV+YN+fJL
-	 zOg3KZKYKYr46HpjmejvB5f1eUpdGQb9M9rEApwRoYs0Yaasat64xuAXJNOpiAxuvD
-	 LWL6ZQnlBNBTv/UAuOsef+Qr1U0tmEQGEtUJu44UaODcONh7bHOk0C1ABHNlsRxU4u
-	 ObbgcOOFJFS5ccvXpsTeQUa+48jP6CO20+6OYa0pywHEIVQjASBoXUVMU9OWuKn5pt
-	 UoYSqR3ZldcmqxJxLDdunfrG1R80N/dGz47pzAY/6jegB2q+vxUU6/H+VVS5pdVXlr
-	 QuqR2DZ08kYxg==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 4293B1980047;
-	Tue, 15 Dec 2026 14:33:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 14:33:30 -0500
-X-ME-Sender: <xms:CJYha9XbzEW65xgWqcVUyUZzgWUmAfv1fUTxM1_vi0VFhfgt9XMpcQ>
-    <xme:CJYha6RDwTGuLY1gBBnJ66MyESXEqvJPRM_qrR-QOOF05qJBG0WVqWjn0LyCzi0Wp
-    9BbqVswcHT27G74AcGEL63O_mn2VWvlN-DXTxNkzZoktAnvraEY2Vh9>
-X-ME-Received: <xmr:CJYha9QHLd-S2TNEJLDGC6nNC3VI24mWGeyBqQQ85qX2_ljEVg3og-vmrg>
-X-ME-Proxy-Cause: dmFkZTGacPaL8m4wx82fIFhYwgeW5SKx4RO9Jv3JND0CxJTlZLGH3dtV50W3EVXOil6hMR
-    UdpV6KxwngJe7i/YXdiKsraQVHwie0sBS4q11pc04uEXq+GH8keGb4IKffCLwK++7e2OyL
-    kDAdpoXX4kQ8RldKAc1QVuV5JkJvtivbGGL8+UFKXhN1A03avUxOSGY04IXAd1xx4hwyyK
-    2J5oFezRDSDxevla+YpvoOHplv1WlefF3dRmCH7FBa2L8X+UPHRNfzMBVaRqPSVTf1dRNF
-    ev4ubOGtulJubia2LAwn5K1UtIYlTi4U1HjlD7NzdCHr7OvaeUJ/BtlV2AOBZPSMVV0CWw
-    TKlP7rRx1cn8Z7awRoF3W2AMsJBqP8we25MU9OOFXlL0FxZ6VW03TtKBCMPrfEJyRoRZ+h
-    m4sIFdHu+/iV7l8T5Bpc8TvIF2NIHtRETJmCKBVguXKgZ+puGOtDcbGwNeZlBf5hH0W4ga
-    Okd3Z01WbIs9FrfQlNnPZy1LtALr0BQ1axoGRuETXZFT3RSJcJpWrFx4100kyCedTqTVBo
-    G43uVft9U/l9bnX8QmplWqh5nUJ1AMWoQE1hLzSOMKWtU+UfnsOHfysZogj1+/2pGcfkdN
-    7tVuGKqG3iY8tvIeU6IeCHXGOVRLJreqVNIymZKx6B7GjOnDPMb7Dpn6DJGA
-X-ME-Proxy: <xmx:CJYha6fAaig6Ui7ujAACxT8VZgmpHfIGGfjfBtJzLmZjLZ4V6qzeqQ>
-    <xmx:CJYha7de9VGT92senqL1kJ0OVyUmoUowZF1_N9MYl6FkncW954tAHQ>
-    <xmx:CJYha2YFxouoq8mnBKcLrjL8-O8UfZLllaksa0aSjhYHsufSjjVPCg>
-    <xmx:CJYha354nPkWJAQThQdfgWZByMbDeNtHsS53Z7a0zg9D9A51-4raaw>
-    <xmx:CJYha8fAJtIO-5iYxwqnsqxV2I1Ul5F2IhLArz-BeIp001xbeq2v2ibx>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 14:33:28 -0500 (EST)
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>
-Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com
-Subject: [PATCH v2 3/3] objtool/klp: Add test for ThinLTO-promoted .cold subfunctions
-Date: Tue, 15 Dec 2026 11:33:12 -0800
-Message-ID: <20261215193314.676198-4-kas@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215193314.676198-1-kas@kernel.org>
-References: <20261215193314.676198-1-kas@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZASZv9D
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c1ad0d0b72so93053e87.0
+        for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 11:40:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797363654; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aHWctrNzKyvRegbj2yWLLbDbHjA9+ayRJFtshLDbmC1lo04x9P2XKYsiboK8z0LBqJ
+         XiaWhP3Sth71houSyttDFlI4SFVcndPbYlu4swWrmKDV/E60mdBik7OFA11pt8g1LpeQ
+         Nouu2PELb1n8l1wuS6rzhtp7pljAVF26fcTJYnjijgqbGbfqzEUPx/c7PQYWhSdMvJMH
+         nArqqgaxQucj40SB+pwo34weHo0U2MpmO/JG9Cm9cYUo9eWbfqpchxuZOXFnVtRovRtS
+         0BiULN/H2YLv0HhBpWaq7vwwzLcJX41b5FQhKRM2W8mv5gDEH1dLm9E1Gghxk1tTFRuo
+         3oqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pGFWontiWWW5unmHMj3r5/89SIiS3bEZJNnn8QvcjKk=;
+        fh=+osfa/ezuuSfuuZMXmgz8ac8SZN09C5wygH0v9KJtT4=;
+        b=RUFhVrGRQ5QjY0WWxrJ4ywINxkvJeWcqY7j+VLqCO0gEYOV60w/SRHMnIQ4VbOZijS
+         f7T5KOoP+/CD5z42goaP6yDCpQot2sV87CZITQATr7G1n5PJTCxGKwyi7/laPggpAOh3
+         /78og/rfBR+4lq9YpwIJ1rSW+dLm2fvwNfm9UU1I9p1BwND3H+0H7wjZ7XqG+TzUHjrK
+         dX0sD24VOffMlUQYu57FN97Ox/TG1O961gBhc3Q388EtK4ChOq68WMDf2I197Syla+qc
+         e7iku+6OVp6WwQuvKO211b/VJrQPifxbSu+MW2/fsashDLUUYQ6pTjIk9iHWHt8urnGE
+         WssA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797363654; x=1797968454; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pGFWontiWWW5unmHMj3r5/89SIiS3bEZJNnn8QvcjKk=;
+        b=yZASZv9DyPkWRpEf6ICgDcxZZlW9HTxxTA0u/J06M1QrfCJ2QpJHsBCR5oLqS7ImFU
+         iS1IrEGMGbQ7em/9RqSYVqqJc2Xfnnf+IpFjPJQoMWuieidWV7D4QKG06TODkyYqagOa
+         O9J7XDjzmduEu5nVsiB16bcUAjjvBr6WKWKUwbEPt+RpZw1Hvqbk0Q6aKwfWGCZlbX4r
+         n6/J+nxtR7mtfXEBbmgBIM0KAycrtScgDVXtD9mNBW3l8oKKQkFroirK5eSQTrk6d+ii
+         QPWqKe69t5onjka3EWQwRO9EaS9iaU1FW+Ub455N4Ih2azOvw1eHHCE1gutggAMH6iI2
+         GeJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797363654; x=1797968454;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pGFWontiWWW5unmHMj3r5/89SIiS3bEZJNnn8QvcjKk=;
+        b=hSjj+QV4h9BUeCzjMlZtyBqqikg4rO5I4CwyFmRsa/d39WgZasYZAANDygmT8rrdy0
+         KgL6jGTWGR9+fcwPZ3OHWSHWfMTVm58K9sbW2b2ltKcUNp8el8vt3LPCnOrEeT+qubrk
+         uzc2J3bNV7kDTPJvPqPQj4c6qhaqqEttY0CSLxk2mPtvfYROXPRQK7lebhc1qUXz6W6v
+         6tAZJqEe6OhSSFm4o8+91EyFkazHMy8fJ2yJwpom56+AllZ/DgotUHOa7DNdPIztY2+U
+         Akw9dunSLxAlQj4V7wnpm3bMAIyW900N9XXoM7uIGtrDUZp2xyBR/PAa86bceu0oq8MS
+         +/YA==
+X-Gm-Message-State: AB4q+uE6pkYNepMuhTFR1lWHZUAvQSCKcIaQQ7y9KRYCceHVsY1RJnI7
+	BEzXy4XnEwYiQcQ9/lS6EJ0myP1zf9XDHd7fzYKDEAnxdd+efFNFn83LIteaJH7iY2nr2DDX9qi
+	1VtbkqSebaSQYQcw/bVy+PNcnPMNQV04=
+X-Gm-Gg: AZFdTZdxlN90cOO4Y9es19kRABHxkqlQMu/8PH87ugOqeaic3/yxndTpPNlxo/ecoSa
+	9MH5fzhZteRLFwr6Tne+H4UkM1CAZCrf+vxaK4qUsWkuyoR4SIXVSZ6YJmklcT9HMS0vNwYBqan
+	Wa9HA6JiawVOwaRq3sKzXe+Mwa5Fzj4V8kXnmCqSgzQCdfdCbeRU/muKcg/VNAAo65eApcfm7EE
+	6qxAY5wh6B81lmJPixxP8tjiObKgRmD7mPao93OLhwNYe178WRuTnr1rhIA3ABIhfERe7nvBzIN
+	uagtJrK9LXhO1RpE6FCG/ldR19KKv5pfEKPyUN6hqFIk4AFeP413NXg6Bs1DIMsKnTmXWKJ0r69
+	pasmy6nVVKihASnLvY3cLELoT9JiyEje/4QiPXagpxntw/AjM46UzCGkTkMsDQJGm0HpB+13L6F
+	JHFun+fEyEqI76bugizroI/sKnK7TThsf15ikUvr8jZ7Iw55RAWCGQrOnna4oXdFhtJp5yWopwP
+	jKrcOejEpAFeM6Wmm/MSrgohe1dnh+7o54pNO5KNx2Ox6D+TfXtBORw0sT6TackFVQX1eKU
+X-Received: by 2002:a05:6512:159d:b0:5c3:3a8b:9e9 with SMTP id
+ 2adb3069b0e04-5c54bfe37ecmr68730e87.4.1797363653938; Tue, 15 Dec 2026
+ 11:40:53 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -97,271 +105,34 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201224526.GA2131629@ax162>
+In-Reply-To: <20261201224526.GA2131629@ax162>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 15 Dec 2026 20:40:42 +0100
+X-Gm-Features: Aa3M54o2g8X_OllAE2vYcL5KNCjM66an-0IWcXD12j0KCP-BpR9_AurpOdDODIw
+Message-ID: <CANiq72ktdcWVO52_rUpgiLC+P28hQ0ZRrx5tFSJ3yLJtJpzemw@mail.gmail.com>
+Subject: Re: Prebuilt LLVM 23.1.7 uploaded
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: llvm@lists.linux.dev, linux-kernel@vger.kernel.org, ojeda@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Test a ThinLTO-promoted function that clang split into a hot part and a
-cold subfunction, in three cases:
+On Tue, Dec 1, 2026 at 11:45=E2=80=AFPM Nathan Chancellor <nathan@kernel.or=
+g> wrote:
+>
+> I have built and uploaded LLVM 23.1.7 to
+> https://mirrors.edge.kernel.org/pub/tools/llvm/.
+>
+> If there are any issues found, please let us know via email or
+> https://github.com/ClangBuiltLinux/linux/issues/new, so that we have an
+> opportunity to get them fixed in main and backported before the 23.x
+> series is no longer supported.
 
-- Only the translation unit's hash moved.  Neither part is cloned, and
-  the cold subfunction correlates.
-- The function changed and is no longer split in the patched build.  It
-  is listed for patching.
-- The function changed and is promoted only in the patched build.  It is
-  listed for patching, and the cold subfunction correlates.
+I noticed the .8 release announcement and recalled I didn't send this
+.7 one, but I have been testing it since then -- it has been working
+well, as usual! :)
 
-Clang splits the fixture only with a profile, so the test passes a
-sample profile and machine function splitting to the compiler and to
-the link, as an AutoFDO build does.
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
 
-Verified that the first and third cases fail without "objtool/klp:
-Demangle Clang .cold subfunction names".  The second and third fail
-without "objtool/klp: Keep what follows the .llvm suffix in
-demangle_name()".  The whole suite passes with gcc and clang.
-
-Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
----
- .../tests/generic/fixtures/thinlto_cold.c     |  73 +++++++++
- .../tests/generic/test-thinlto-cold.sh        | 151 ++++++++++++++++++
- 2 files changed, 224 insertions(+)
- create mode 100644 tools/objtool/tests/generic/fixtures/thinlto_cold.c
- create mode 100755 tools/objtool/tests/generic/test-thinlto-cold.sh
-
-diff --git a/tools/objtool/tests/generic/fixtures/thinlto_cold.c b/tools/objtool/tests/generic/fixtures/thinlto_cold.c
-new file mode 100644
-index 000000000000..21efd2de3348
---- /dev/null
-+++ b/tools/objtool/tests/generic/fixtures/thinlto_cold.c
-@@ -0,0 +1,73 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Two translation units (TU_B selects the second) linked with ThinLTO.
-+ * Importing bump() promotes the file-local helper(), renaming it
-+ * helper.llvm.<hash>.  The test splits helper() so its slow path lands in
-+ * helper.llvm.<hash>.cold.  The hash is content derived, so changing target()
-+ * alone changes it for both.
-+ *
-+ * Variants, each changing helper() in the patched build:
-+ *
-+ *   UNSPLIT        the slow path goes away, so helper() is no longer split
-+ *   LATE_PROMOTE   only the patched TU_B imports bump(), so only the patched
-+ *                  helper() is promoted
-+ *   CHANGE_HELPER  the fast path changes, so helper() stays split
-+ */
-+
-+#ifdef TU_B
-+
-+extern int bump(int x);
-+
-+int other_entry(int x)
-+{
-+#if !defined(PATCHED) && defined(LATE_PROMOTE)
-+	return x;
-+#else
-+	return bump(x) + bump(x + 1);
-+#endif
-+}
-+
-+#else
-+
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
-+
-+static int counter;
-+
-+static void __attribute__((cold, noinline)) slow_path(int x)
-+{
-+	__asm__ volatile("" :: "r"(x));
-+}
-+
-+static int __attribute__((noinline)) helper(int x)
-+{
-+#if defined(PATCHED) && defined(UNSPLIT)
-+	return counter + x + 1;
-+#else
-+	if (__builtin_expect(x < 0, 0)) {
-+		slow_path(x);
-+		counter += 3;
-+	}
-+#if defined(PATCHED) && defined(CHANGE_HELPER)
-+	return counter + x + 5;
-+#else
-+	return counter + x;
-+#endif
-+#endif
-+}
-+
-+int bump(int x)
-+{
-+	return helper(x);
-+}
-+
-+int target(int x)
-+{
-+#ifdef PATCHED
-+	return helper(x) + 2;
-+#else
-+	return helper(x) + 1;
-+#endif
-+}
-+
-+#endif
-diff --git a/tools/objtool/tests/generic/test-thinlto-cold.sh b/tools/objtool/tests/generic/test-thinlto-cold.sh
-new file mode 100755
-index 000000000000..34ed1b08d242
---- /dev/null
-+++ b/tools/objtool/tests/generic/test-thinlto-cold.sh
-@@ -0,0 +1,151 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# The cold part of a ThinLTO-promoted function must keep a name of its own,
-+# with no hash in it, so that both parts correlate.
-+#
-+# Clang splits helper() into helper.llvm.<hash> and helper.llvm.<hash>.cold
-+# and, unlike gcc, does not type the cold part as a function.  Three cases:
-+#
-+#   - Only the TU's hash moved.  If the cold part's demangled name keeps the
-+#     hash, the parent's checksum changes and the cold part looks new.  The
-+#     livepatch then carries functions the patch never touched, and if one of
-+#     them is notrace, klp diff rejects it.
-+#
-+#   - helper() changed and is no longer split, or changed and is promoted only
-+#     in the patched build.  If the cold part demangles to its parent's name,
-+#     the parent pairs with the cold part or with nothing, and is reported as
-+#     new.  It gets no klp_funcs entry and is silently not patched.
-+#
-+# -fsplit-machine-functions and the sample profile stand in for
-+# CONFIG_AUTOFDO_CLANG with CONFIG_LTO_CLANG_THIN; scripts/Makefile.autofdo
-+# passes them to the compiler and to the link.  -fprofile-sample-accurate is
-+# the fixture's own: with it, code the profile has no samples for is cold, so
-+# a profile of entry counts alone splits helper().  A profile with line
-+# offsets would tie the test to the fixture's layout.
-+
-+. "$(dirname "$0")/../lib.sh"
-+
-+setup
-+clang_only "ThinLTO requires clang"
-+
-+find_thinlto_toolchain ||
-+	probe_skip "no matching clang/lld pair for a ThinLTO link; set THIN_LD to one"
-+
-+# lld renamed -split-machine-functions to -function-splitting=all; try the new
-+# name first, as scripts/Makefile.autofdo does.
-+for opt in -function-splitting=all -split-machine-functions; do
-+	"$THIN_LD" -r "-plugin-opt=$opt" "$workdir/probe.o" \
-+		-o "$workdir/probe.elf" 2>/dev/null && THIN_SPLIT="$opt" && break
-+done
-+[ -n "${THIN_SPLIT:-}" ] ||
-+	probe_skip "$THIN_LD takes neither name of the machine function splitting option"
-+
-+build_thinlto()		# $1 output object, $2... extra flags
-+{
-+	local out="$1" t
-+	shift
-+
-+	# As in build_one(): a fresh object needs its checksums taken again.
-+	rm -f "$workdir/.checksummed"
-+
-+	for t in "" -DTU_B; do
-+		$THIN_CC -flto=thin -O2 -ffunction-sections -fdata-sections $FTRACE_CFLAGS \
-+			-gline-tables-only -fsplit-machine-functions \
-+			-fprofile-sample-use="$workdir/sample.prof" -fprofile-sample-accurate \
-+			"$@" $t -c "$FIXTURES_DIR/thinlto_cold.c" \
-+			-o "$workdir/tu$t.o" 2>/dev/null || return 1
-+	done
-+	"$THIN_LD" -r --lto-sample-profile="$workdir/sample.prof" \
-+		"-plugin-opt=$THIN_SPLIT" \
-+		"$workdir/tu.o" "$workdir/tu-DTU_B.o" -o "$out" 2>/dev/null || return 1
-+	record_mcount "$out"
-+}
-+
-+# helper_sym <object> <suffix regex>: the helper symbol with that suffix
-+helper_sym() { in_symbols "$1" | awk -v re="^helper$2\$" '$NF ~ re { print $NF }'; }
-+
-+# check <variant flags>: build the pair and name helper()'s parts in it
-+check()
-+{
-+	cleanup
-+	setup
-+
-+	cat > "$workdir/sample.prof" <<-EOF
-+	helper:1000:1000
-+	bump:1000:1000
-+	target:1000:1000
-+	other_entry:1000:1000
-+	EOF
-+
-+	build_thinlto "$workdir/orig.o" "$@" ||
-+		probe_skip "ThinLTO build with a sample profile failed ($THIN_CC, $THIN_LD)"
-+	build_thinlto "$workdir/patched.o" "$@" -DPATCHED ||
-+		probe_skip "ThinLTO build with a sample profile failed ($THIN_CC, $THIN_LD)"
-+
-+	orig_cold="$(helper_sym orig.o '([.]llvm[.][0-9]+)?[.]cold')"
-+	patched_cold="$(helper_sym patched.o '[.]llvm[.][0-9]+[.]cold')"
-+	patched_helper="$(helper_sym patched.o '[.]llvm[.][0-9]+')"
-+
-+	[ -n "$orig_cold" ] ||
-+		probe_skip "$THIN_CC did not split helper() in orig.o"
-+	[ -n "$patched_helper" ] ||
-+		fail "helper() was not promoted in patched.o; the fixture tests nothing"
-+}
-+
-+orig_promoted() { [ "${orig_cold#helper.llvm.}" != "$orig_cold" ]; }
-+
-+no_correlation_warning()
-+{
-+	diff_log | grep -q 'no correlation' &&
-+		fail "$(diff_log | grep 'no correlation' | head -1)"
-+	return 0
-+}
-+
-+# The changed helper() is listed for patching and not taken for a new function.
-+helper_patched()
-+{
-+	assert_reloc_sym .init.klp_funcs "$patched_helper"
-+	diff_log | grep -q 'new function: helper' &&
-+		fail "$(diff_log | grep 'new function: helper' | head -1)"
-+	return 0
-+}
-+
-+# Only the hash moved: neither part of helper() is cloned, and the cold part
-+# finds its twin.
-+check
-+orig_promoted ||
-+	fail "helper() was not promoted in orig.o; the fixture tests nothing"
-+[ -n "$patched_cold" ] ||
-+	probe_skip "$THIN_CC did not split helper() in patched.o"
-+[ "${orig_cold%.cold}" != "${patched_cold%.cold}" ] ||
-+	probe_skip "$THIN_CC gave the same ThinLTO hash for both builds"
-+run_diff
-+# With the profile, target() may sit in .text.hot.target.
-+out_sections | grep -qE '[[:space:]]\.text\.(hot\.)?target[[:space:]]' ||
-+	fail "target was not cloned"
-+out_sections | grep -q 'helper\.llvm\.' &&
-+	fail "helper was cloned: $(diff_log | grep helper | head -2)"
-+no_correlation_warning
-+
-+# helper() changed and lost its cold part.
-+check -DUNSPLIT
-+orig_promoted ||
-+	fail "helper() was not promoted in orig.o; the fixture tests nothing"
-+[ -z "$patched_cold" ] ||
-+	fail "helper() is still split in patched.o; the fixture tests nothing"
-+run_diff
-+helper_patched
-+
-+# helper() changed and was promoted only in the patched build.  Both parts
-+# find their twins.
-+check -DLATE_PROMOTE -DCHANGE_HELPER
-+orig_promoted &&
-+	fail "helper() was promoted in orig.o; the fixture tests nothing"
-+[ -n "$patched_cold" ] ||
-+	probe_skip "$THIN_CC did not split helper() in patched.o"
-+run_diff
-+helper_patched
-+no_correlation_warning
-+
-+pass "ThinLTO-promoted function and its .cold part correlated"
--- 
-2.54.0
-
+Cheers,
+Miguel
