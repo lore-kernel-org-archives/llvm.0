@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309540;
-	b=NSyWkNrWDBX+cXP9VaJLQRrGd2l5xBwSChZ6k/2rPC6IZL8/wp3j8vVeIn1vX9ny6Lrp
-	 KB5ZabmWPkPOyop51JCB6awxwCXCu7mFxw6KV8794GlKKcyU7jLb18zVB7FXgOgBbCK6E
-	 6ZS8aqblQUOtjFMXLCo53sRVT0TOWsyzQGRgdWAG1h2RTIt4Dx2uOJTiAa12gUzekajR6
-	 ojnryHUvO87WHPqwbj0OPoJPKlK8g170qgyh+nrbx/K2BuFkvGkk811VjnkwFmfORjQSQ
-	 af+IsKI69y8BbUvZR812cvQlOuYl27nP0bv/kBlao+cFuL1PuBWm/Apgn0Ssz201ymQ==
+	t=1797320880;
+	b=Uu/185kuKrzm3eERepz4EyMvZ6n8vGudJlq2rqsQW/JNIRvm444McDKGKFiXf+36X1hl
+	 y2vJBrjGfxnJ00+3UUdfGAMVJE9fsNKKTAZSB+mWkEzJsCilZ0aHXf8UNjgxjfZNCnhTH
+	 20xb4WS92J6ZJtOXlzOFQq1srLwcYkoPVyRzHl1aARNK65BQ0TXyNK4PAi3DQ9+E9kUBM
+	 QW5Y2ovXPoY+P3pklMe55ZOmVrP1yN8F1yf6IKEoRnAPc5eXAHE5Vs19DZZ/6BBzm41Lq
+	 84Hf8uXSaNG+2ttfLOZ7jpXXEKTcseeebpl+XuePZXhAPQbgHyfYhfxQ0J1o9m+2cjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309540;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rE9/aRBvLRHW9ZpYCV7kgyLeMrcaifmE8zDLq4KArbs=;
-	b=QtKv9MIFFnOm+TJ9njKVprqGudmGBV2ZeN6XBAnqcIV9E3tNBvDGO7GgagUdaM74RTtg
-	 P23gKgwRg7ttDqO1VU+3DTYqsZvMZmgAvHT9ybsluNIeVRPzPHJJP/XF2nhtTwVY/SZgV
-	 +pU9nf7JdFtsTINvlcxt1EYCC5eTgxL1S0ci1jYMbv/9L/TJsIn2qRlV77pdSBwMdoNjd
-	 oUqzMlq0b04McD94efhsJ4kHpdo07l1xd6IlarPY83aMaN0hFgnxmzt1EhH+yVbuM9eg6
-	 Z9Ds2/ZpDTxcYqetU340kwcasG3mB4WPQ4haYDaEaO5S0/x7E7XmUZzuOWihpg140IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320880;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=s5AotTAmUWiiEzVzdPeKYVERckiRjgdS8sd4v/r7TuM=;
+	b=pMQwBkLGUQ3jg6FDjfsijWetTz7P14/z2+R5PMNkn+7S4Zlg5HqqmZ71/LiYEIcHn3A+
+	 ZFJVa0TzJ4+3y+Q5f+xMsSLp4CHzl+DDgqsDkF8UUU53kc11FvKnrn23SwJlTxeGrBV9I
+	 WgJiGn/IEewOG/tVt5j/JYXo4LSXi8+YfXMzNVeEtmWaOx9RQbkNKz5/YNMSTtdjYqhSu
+	 6IIviXRiNZyj4V4klyeFLcu6kMaGflRhg1/aHgI+eEdXxMrAQHxPaUvTXtPfKyuuvuG2a
+	 qUOlX9qtGXmmvx9CPg0cizaQ6j3WuBVYohRMyGSmmwXhlSHl8SGaVK2LI2ES+JQsnnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqsH6ycW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzop2f5N;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF5E606A31D;
-	Tue, 15 Dec 2026 04:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF6D606A31D;
+	Tue, 15 Dec 2026 07:47:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqsH6ycW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE7E1F00936;
-	Tue, 15 Dec 2026 04:38:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309539;
-	bh=rE9/aRBvLRHW9ZpYCV7kgyLeMrcaifmE8zDLq4KArbs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NqsH6ycW3K82nwLedp22Dx79lUjiKn0/27BA0rdSXXHASh9ooQaQpctbDIY8WugV4
-	 URf4DHRqxjpZMuiWk7jNH+GKbhEvkD4nIjJ72q8awH9berBFuzWZNMf8j5sKfu0ps0
-	 u81BysnCW6swt9nY2XievslkX7HusPppSnLzy46qgPT8NpusXuLT6n3FmaUC4wpakL
-	 xqAV0w1shjTvVRIhRELa+V5sOYDsYjfYtaJmFD7jxFMTsetsiszpUl6h2jkXiMeomj
-	 PttNIXS/9rqq9g4sTP/b9L4l/IuiXITkbe0T7HRKOuR4XfNCCZxEl2oVCKxf5TdyG5
-	 r/s8+3gwTZgyw==
-Date: Mon, 14 Dec 2026 20:38:59 -0800
-From: Kees Cook <kees@kernel.org>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Usama Arif <usama.arif@linux.dev>, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
-	peterz@infradead.org, hpa@zytor.com, gustavoars@kernel.org,
-	ardb@kernel.org, hca@linux.ibm.com, nathan@kernel.org,
-	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
-	linux-hardening@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, riel@surriel.com,
-	shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com,
-	atish.patra@linux.dev, dgreid@meta.com
-Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack
- fills
-Message-ID: <202612142037.3DA1709B0@keescook>
-References: <20261123174703.133167-1-usama.arif@linux.dev>
- <20261123174703.133167-3-usama.arif@linux.dev>
- <20261207193524.6bdda201@pumpkin>
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzop2f5N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=s5AotTAmUWiiEzVzdPeKYVERckiRjgdS8sd4v/r7TuM=;
+	t=1797320879; x=1798530479; b=lzop2f5N/2aE50Rcv6BgOYSr/IZ/w3XSa+T9JX3VegjRoTr
+	qTmeshclcCVUlXSUG2XGWh3H8ydopBcpm4nZ2Qmc5ZvEphkQRrCczFGSEbZQKhrKSTU4RjiC2Nj8K
+	8i2a2K1zBA4fp00+qkkBgKdpQ8dDklR+IXRvkwhqgyrQgbLYk5hE5xcErYCkzFO4e1EKfi7xjNxDR
+	AHRMoz/Ntwd2+5mnGFKAoI/DJnil91ustzyNKhx5T3h6Pf7ispY4PginoF7sjkP5q4/qoNOCNeHg+
+	5bio2JXrsVWx6OS/MyA7R2IYCN+OlAKm7DstQTFiTcSwcJTLxRDNFzkF3xI20aEw==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xdNGH-00000003BdO-2CDn;
+	Tue, 15 Dec 2026 08:47:49 +0100
+Message-ID: <8b81891e8b57b9f09a2da754c2ed577f0da86e38.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless] wifi: mac80211: fix use-after-free in
+ ieee80211_rx_h_data()
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Elkin Cruz <elkin@google.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com
+Date: Tue, 15 Dec 2026 08:47:47 +0100
+In-Reply-To: <20261214222909.2478813-1-elkin@google.com>
+References: <20261125221536.1417085-1-elkin@google.com>
+	 <20261214222909.2478813-1-elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -66,32 +70,16 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207193524.6bdda201@pumpkin>
+X-malware-bazaar: not-scanned
 
-On Mon, Dec 07, 2026 at 07:35:24PM +0000, David Laight wrote:
-> I've done a whole load more benchmarking since I last commented on this code.
-> In all my tests 'rep stosq' beat the code loop (even one that writes twice
-> as fast as yours) for all lengths on all the cpu I tested provided that the
-> loop count is different from the previous value.
+On Mon, 2026-12-14 at 22:29 +0000, Elkin Cruz wrote:
+> Hi Johannes,
+>=20
+> Friendly ping
 
-Shouldn't the compiler be lowering this loop into a rep stosq already?
+FWIW, I consider all pings unfriendly since you can easily know that the
+patch is still pending by checking patchwork. Reading your mail and
+replying just took time out of whatever little time I have to _actually_
+look at patches.
 
-> For long lengths it is much faster if the destination is aligned.
-> This isn't really a FSRM (or FSRS) feature - since they refer to short
-> lengths and 'rep stosb' wins on Haswell.
-> 
-> (If anyone wants the test program I can send them a copy.)
-> 
-> For fast stack clearing you really do want do align the base address.
-> Either by using the same 'magic value' for the stack limit or rounding up
-> and ignoring that fact the the lowest word might not be cleared.
-> (You might manage to use a CMOV to avoid the stack limit, but you don't
-> really want a branch the might get mispredicted - costs 40 clocks....)
-
-All of this I would really expect the compiler to notice the word-size
-assignments.
-
--- 
-Kees Cook
+johannes
