@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306869;
-	b=bgQt+zuAVTOJi01OJqLfOjUOo6CFv8TYh76jYUEqTUu/wAWUH5SL2RoczcK1r9sDf9WY
-	 OSo7RpieOJ6UTuRNsP7sr3P7ukar2QyP0ZQn5m63Nfr9MwrPLfDbwNaphk76FQwV3RmIK
-	 rbG9sdgTwBPwODIWwGR2kHkdp3oCDp4vnWp+gRZ9vl/PZxZkqmX2CBIyGUJUzRvyeKEnh
-	 2XoWC1KvC1NwPSJUZ7JQhAKFhEoyaETi/fM1oFhpxLLzs4a9gv/dcIfo2HBIQmYf1cKEm
-	 sc8mPkFzr1AyixlO5RbfLUWUPY8z5IPZ4YLQFVqELZ4S4Gthh3l0s42LorfrXWf02oQ==
+	t=1797306928;
+	b=K4MdXR7zOrAky6WFYQ7yKSZ9r2T/cruippooVZUV8KZ3sU6q4P4QUoWeTkwIoGYVHhCm
+	 DDtmFMpN7YG/C3wjRhIogDc/Qyqy2/aFsVmfK7kxm+WGCjpmAzOfUH0lyUFOdkrirqDP/
+	 pPF4NgqDF9SAE/8Yza0MuNVw83RHy3jtvJvyLdVUTfy6fNRnybXeS9NLobOSx3DjcqoeL
+	 YHdwem5nQ5lZf4irDb3Z2+4hZ4h71L4tJv/vOUfBfWicrAtSsW564VZ6TG4W1JoZt4svd
+	 aejTXuhwAUgdLG/2/0XJTAYjcWNR0u0YfqDmTlho0ov8ufm+WfhvrM0NKmrFjT968Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306869;
-	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
-	 References:Date:MIME-Version:Content-Type;
-	bh=taeaaUpDAlnEyDeRiwKWWkagLN8PMhqtEGsgxTXFYa0=;
-	b=deuj5Tfxs0CgsLNkchckpPXSwWUCbPuEPlw5doMim5FLWr5ySMsijZhZZdvs1Parb72G
-	 iwQZXgC2mZoxNCoxER8BqKTE9IngiyspZ/88n8hHQlCnS+6YYTL7zK2foWzxuIIKiUXub
-	 b1nF0UfLqhiMEJzAe5AJpXeF3hO4nk2fPvqM+1Fp8Btiuc/niYO5HbSkI39S/u5eUyj5d
-	 l/ZqHoWNb6xdbRuan0ZuMWYeqFPsiZ13+ho45W55CeRtPUTuS+sBnsrEM9pLjJojK7Pif
-	 NMKn1LiSur670p6n5R3sE7dGXNEN+yk1dhZlLKg6K1Ozp+slOERecVO3Vcisy8MkX5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306928;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=46Ozr9IajPP3jzXejBpBVaGq9Mlbo2gfsyWmj45YHHc=;
+	b=b8Hyi3rFPj6nTKP7W+1slkcU3tsFCKHloeYOrFWE6usq0i9T1G6ApUXkwLkLIkI4OW6N
+	 cY/HnkvQ+4FkMdpgxPezlrz863NBoc31cdMBih1jXmUEaNrqvOdcKp82razyY22x8slkL
+	 zgrdiR6DSS9q5e2rr2XCc1akQ41ODApsWEF+Xi+3wcPWaRPcxaGe8b3ITps6ZkRrXlac+
+	 RfWxeX4chA/CdLR0KyKuZizCKguKB14Z4LdPzg2ZMGKg8zlB0+O6mvCbzisbJK5HjvM1S
+	 4dwlmAg1Rw39tcPg7YFgxfa13AU/8uMTcnfuc/tVefXkOn8vRU+AEcTuW4fjxSSF9jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j6JR1Z/K";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWJCAu9Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AECC0606A31D;
-	Tue, 15 Dec 2026 03:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D540F606A31D;
+	Tue, 15 Dec 2026 03:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6JR1Z/K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6381F01564;
-	Tue, 15 Dec 2026 03:54:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWJCAu9Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7289E1F00936;
+	Tue, 15 Dec 2026 03:55:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306869;
-	bh=taeaaUpDAlnEyDeRiwKWWkagLN8PMhqtEGsgxTXFYa0=;
-	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=j6JR1Z/K8dsNGQQ9676fasIJaV30zRsN9pl7OqI+it+Y+tZ6neqG7TlfzchXY6IIA
-	 zINshAxkCm709OUFMiA6Ubl5Fu5DbOp+9Q5+62AMrrR7QomVwLSpyvkuSWTtoO0Y3i
-	 qcnplABxUnerx/+VFe54T5SE4FUP2GsuEA0NhnZggGVI4fGvoi00RvrBO5WmBJZYER
-	 8C6apUuP0tX1eflVhL4LfM3sLCX8RYEnQ1Oa75HA/GA+CCHLF63lf082rQolxZMCCI
-	 XYDgaTRIo5bTGp+LIR1ZeBmMeawqrC0ieRKVrMxNctwRGcF4HDbuynbD46ne1eylrQ
-	 /GEc49th5YiHQ==
-To: Ian Rogers <irogers@google.com>
-Cc: Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,  Kashyap Desai
- <kashyap.desai@broadcom.com>,  Sumit Saxena <sumit.saxena@broadcom.com>,
-  Sreekanth Reddy <sreekanth.reddy@broadcom.com>,  "James E.J. Bottomley"
- <James.Bottomley@HansenPartnership.com>,  "Martin K. Petersen"
- <mkp@kernel.org>,  Laurence Oberman <loberman@redhat.com>,
-  mpi3mr-linuxdrv.pdl@broadcom.com,  linux-scsi@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  llvm@lists.linux.dev,  Elkin Cruz
- <elkin@google.com>
-Subject: Re: [PATCH v2 0/3] scsi: mpi3mr: Fix error return, start_time, and
- timeout check in mpi3mr_bring_ioc_ready()
-From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261120190031.1587531-1-irogers@google.com>
-Message-ID: <yq17bhb5hcn.fsf@mail.kernel.org>
-References: <20261120190031.1587531-1-irogers@google.com>
-Date: Mon, 14 Dec 2026 22:54:27 -0500
+	s=k20260515; t=1797306928;
+	bh=46Ozr9IajPP3jzXejBpBVaGq9Mlbo2gfsyWmj45YHHc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dWJCAu9QMpqW1joUXEWkyIuHBBQynlYSBAWmuIXwF6hbqv3OtjPvgU0HIqCbyC2ef
+	 Ufv95OmX7L2PCI2OK3S4CdnLxxGtOQpR6Ov4cs3uvMpemo8WOJid7r/cH2+5ad1Uxa
+	 XCyzYJtmZrcrWel548NIltAiJcqQ8xCdjroXoPX14xNuEH3hQxw3MOe9pwF5Tf8ljP
+	 U85PJl6yfQJkkXJM2LHbdIyCfHa+p0mDoR7CwCiIcWhlAy9U2wB/qm2flToiqJIZNt
+	 FtAIQjfyaHIKyXhsywAyprwqO95uZm2SmXl0SXe8cZclDT9UO82dJmIIw6C8EgJ9GH
+	 fIHXjGXctnKJA==
+From: Kees Cook <kees@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Kees Cook <kees@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Petr Mladek <pmladek@suse.com>,
+	linux-hardening@vger.kernel.org,
+	llvm@lists.linux.dev,
+	oe-kbuild-all@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] seq_buf: always inline seq_buf_terminate() and the helpers around it
+Date: Mon, 14 Dec 2026 19:55:16 -0800
+Message-ID: <179730689678.3544338.10412772844099624794.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261116022004.2373108-1-sashal@kernel.org>
+References: <20261116022004.2373108-1-sashal@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -64,16 +66,26 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
+On Sun, 15 Nov 2026 21:20:04 -0500, Sasha Levin wrote:
+> Commit 7b8cd26b6aab8 ("seq_buf: Mark a seq_buf overflowed when terminating
+> it loses a byte") made __seq_buf_terminate() bigger, and clang no longer
+> inlines seq_buf_terminate() into its two callers in
+> kernel/trace/trace_events.c. Both pass bootup_event_seq, which is
+> __initdata, so the out-of-line copy sits in .text with that address in it
+> and modpost warns:
+> 
+> [...]
 
-Ian,
+Applied to for-linus/hardening, thanks!
 
-> Split the mpi3mr_bring_ioc_ready() error-handling and retry fixes into
-> three independent patches with individual Fixes: tags as requested by
-> Laurence Oberman:
+[1/1] seq_buf: always inline seq_buf_terminate() and the helpers around it
+      https://git.kernel.org/kees/c/47ddd141dad0
 
-Applied to 7.5/scsi-staging, thanks!
+Take care,
 
 -- 
-Martin K. Petersen
+Kees Cook
+
