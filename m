@@ -1,61 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355774;
-	b=gKAwES8GuOG/tCKwXhurMUHHXv1oXxbhoGzpmFvWMhVoPBbzGkRnrHgwBuJCzs7O7lLp
-	 YPrLWRueB98jl7Sw5OrBP/WA+Oy7JgyXatT4nqBEhb8Pl9V/4kC6KNL4l/61oiEyT4MC5
-	 u9LoztTOCI+wl6ui0GINnElIVBB+BrxHQJ9OagwB2FpAnPJ981qKe5gNzQLCrPopkk4S2
-	 JLceAf+Gutj+Y/iYJrjrib+h9mgG2fX8JCXllb1I5cZVtggiJnJRCoenAPZMznF95yBNw
-	 M2zcitIGc/+umipx38M0HXM42HVZ+IOvK4WjU1evR26ffViXoJZM9vvxLAYAwT/dq0g==
+	t=1797358080;
+	b=xuBgXck5n6miqC0dMr1oqFoN2XdTgL5PcAdXMRZ6nVnxDS9ZkiAw8uSEL4B9qvCF69mc
+	 At1PesvSB8B2Em70lOhKnkiUXrua/ZjCWJBm21YU7mDQNig5aeV22ORroKncNsNw5E4d8
+	 dOYMFfW69u0XYuu5+6gNaWwUHRuWqC0XfkAtPFEpgc4IyB7MIrIzrleusn4yJeqiaYYJm
+	 G+bFT3VxX7qxAMGyJvzI/gKqoIp/zNvCC5NvdEXN9bEGtYJ9j1GTscg/R5W4BKB2KGfK5
+	 Kt8PLGA189kLEPfYIAAo9jYLp2qspcgD/hnCBBJJayTcj4ihXyeyXg8aqt0F0Sq+iEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355774;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
-	b=T/PdPh2SyLNC3Lo1qnlAX+tRJ+B2fcCY78+7YksTZf4+8pZlNSsDX8n1o+Km8RAtfbtk
-	 7xE//EwfjXX4K0yXRjnVmTWnDyKD43bNpEPpBK2JfdLyyMD91CcvF3fgu0gK2o6yHXChR
-	 XxADSnJHZb21VvGZp3vnXMRAYeE+e5SspekaGhGEWvpqnBdU6wtAcvX0kLwpZwDt8eiTn
-	 d3w0TCL8Sdnhi1TGOf9Jealp1yEKefuyKCTRBaALBCaSn1LBoEBodR2quGFGzjs1tqTv+
-	 3gMZJPp1EYjgYTY5IX3eJ/3M4T09zZMGTCnYKRhVQ13qF1IKil92N2R4J6Jkf50iBAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358080;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
+	b=XRyZw+exi0tvhuBHmOgreiOMuEKhbUhaCBgPZVfbmzozsNCm9OxKPmIPU274SKdXCViC
+	 ISqNk+6TUvXll3zB9cVbyyGGt/veddeBsUM8vb8c1/7sZuQKX+ViTcP2Q0hJaLaV2AMKB
+	 3avb4nZo373QaIpIH5Qb8dKGQcX7GPLn/sF0F3Lp6Ieg4JVb7o1ezkcWOMJYfM2gip1iZ
+	 i8VFBxZPjt0O/TUAdag+yzPeud/6fw+9TwzRSgFAVuZ3rmon/ktUiExCTNGrHmtkzfYmQ
+	 W712Yvk8/HCm3XGRvIdKNglR7jIEylwLAc8rRFfOfKeXveJzghI67bwJq+KZuMzSvwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A92A606A31D;
-	Tue, 15 Dec 2026 17:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C434606A31F;
+	Tue, 15 Dec 2026 18:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C434606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE001F00936;
-	Tue, 15 Dec 2026 17:29:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355773;
-	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j9HerZWSas9Ueekjl8B+1VpY/RqOU8ixGFEKos7OrPbAwjhNRMGyv4jmsSzbCsyS1
-	 F3GTL7/gcJoDfE4TqMaSrYHzm3l4I0R0zSrxbwW2C8mHUJMsx9jsiErYrN0IFealbk
-	 q+r4Jh3Z3o55KtU0D8RTN0BMxrcCd6lsx4OV9SyIJrU1a3JorxkuaIAP/WeXgs+qqF
-	 77Ohuo246bdsvYJM3yXNNX+QjZrNLAU8wy0O899EK9bBEWtNQmIHrutV2uNmCUwNxH
-	 E+ERBL+U1TULLVKOSJZGGb+SjOjv9vV3u1YOC8pDh+5RneoXGfSgN11kDhfNmM0oZ3
-	 TtG3UPrPn4AYg==
-Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
- handlers
-From: netdev-bot+sashiko@kernel.org
-To: irogers@google.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- elkin@google.com
-Date: Tue, 15 Dec 2026 17:29:32 +0000
-Message-ID: <179735577218.3136.8749780307737485830@kernel.org>
-In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
-References: <20261211171106.2775243-1-irogers@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9D35C22702;
+	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797358077;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
+	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
+	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
+	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797358077;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
+	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
+	XyaJ7RZCoaSVdkAA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797358077;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
+	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
+	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
+	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797358077;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
+	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
+	XyaJ7RZCoaSVdkAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3022E1344F;
+	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id yWbsCP2BIWvUawAAD6G6ig
+	(envelope-from <dsterba@suse.cz>); Tue, 15 Dec 2026 18:07:57 +0000
+Date: Tue, 15 Dec 2026 19:07:55 +0100
+From: David Sterba <dsterba@suse.cz>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: kernel test robot <yi1.lai@intel.com>, oe-lkp@lists.linux.dev,
+	lkp@intel.com, linux-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>, llvm@lists.linux.dev
+Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
+ a queued writer
+Message-ID: <20261215180755.GA1008238@suse.cz>
+Reply-To: dsterba@suse.cz
+References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+ <202612080935.7463565b-lkp@intel.com>
+ <axf1QXPmOhWJg5UA@gremlin>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,127 +127,72 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axf1QXPmOhWJg5UA@gremlin>
+User-Agent: Mutt/1.5.23.1-rc1 (2014-03-12)
+X-Spamd-Result: default: False [-13.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	HAS_REPLYTO(0.30)[dsterba@suse.cz];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[18];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	REPLYTO_ADDR_EQ_FROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.00
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Tue, Dec 08, 2026 at 12:35:54PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Tue, Dec 08, 2026 at 10:57:05AM +0800, kernel test robot wrote:
+> > 05441d697f7f9a92 38bd80d9177fe074c62293387f2
+> > ---------------- ---------------------------
+> >          %stddev     %change         %stddev
+> >              \          |                \
+> >     441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
+> >       6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
+> >       9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
+> >       0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
+> >       1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
+> >       0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
+> >    1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
+> >      27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
+> >      32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
+> >       8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
+> 
+> The bigger deltas seem scheduling-related?
+> 
+> The fact that I can't even get this test to even delta on this _at all_ let
+> alone this much makes me wonder if there's something else at play here.
+> 
+> I do note that btrfs seems to be relying on rwsem implementation details
+> though (!)- 'The rwsem implementation does opportunistic spinning which
+> reduces number of * times the locking task needs to sleep.' - which seems
+> to not be a great strategy.
 
-Critical: 0 Â· High: 0 Â· Medium: 1 Â· Low: 0
+We used to have own locking primitive for b-tree nodes which did more
+than spinning (reader preference, recursive). Removed in 196d59ab9ccc97
+("btrfs: switch extent buffer tree lock to rw_semaphore") with
+explanation. The switch to common locking was desirable for many reasons
+and the optimistic spinning is the only thing we rely on. In general a
+heavy seamphore does not need to go to sleep for possibly short locked
+sections, which we do have and I guess many other subsystems too.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In net/sctp/sysctl.c, proc_sctp_do_auth() still parses
-  net.sctp.auth_enable with plain proc_dointvec() and no bounds, so itâ€¦
-
---
-
-sctp: Fix uninitialized new_value in custom sysctl handlers
-
-This patch fixes five SCTP sysctl handlers that pointed tbl.data at an
-uninitialized stack variable before calling proc_dointvec() on writes.
-rto_min and rto_max now use proc_dointvec_minmax(). The auth_enable,
-udp_port and probe_interval handlers now set new_value from the current
-setting and return early on reads, and the auth_enable and udp_port
-writes are serialized with sctp_sysctl_mutex.
-
-> diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-> index 2b94c211427de..1d89cb786be90 100644
-> --- a/net/sctp/sysctl.c
-> +++ b/net/sctp/sysctl.c
-
-[ ... ]
-
-> @@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
->  	struct ctl_table tbl;
->  	int new_value, ret;
->  
-> +	if (!write)
-> +		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-> +
->  	memset(&tbl, 0, sizeof(struct ctl_table));
->  	tbl.maxlen = sizeof(unsigned int);
-> +	tbl.data = &new_value;
->  
-> -	if (write)
-> -		tbl.data = &new_value;
-> -	else
-> -		tbl.data = &net->sctp.auth_enable;
-> -
-> +	mutex_lock(&sctp_sysctl_mutex);
-> +	new_value = net->sctp.auth_enable;
->  	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
-> -	if (write && ret == 0) {
-> +	if (ret == 0 && new_value != net->sctp.auth_enable) {
->  		struct sock *sk = net->sctp.ctl_sock;
->  
-> -		net->sctp.auth_enable = new_value;
-> +		WRITE_ONCE(net->sctp.auth_enable, new_value);
->  		/* Update the value in the control socket */
->  		lock_sock(sk);
->  		sctp_sk(sk)->ep->auth_enable = new_value;
->  		release_sock(sk);
->  	}
-
-[Severity: Medium]
-Since proc_sctp_do_auth() is being rewritten anyway, should the parsed
-value be limited to 0 or 1 here?
-
-proc_dointvec() accepts any int. The auth_enable entry in sctp_net_table
-has no extra1/extra2, so values such as 2, -1 or INT_MAX are stored
-unchanged in net->sctp.auth_enable. Documentation/networking/ip-sysctl.rst
-describes auth_enable as a BOOLEAN that only takes 0 or 1.
-
-The endpoint field is a 1-bit bitfield:
-
-include/net/sctp/structs.h:struct sctp_endpoint {
-    ...
-	__u8  ecn_enable:1,
-	      auth_enable:1,
-    ...
-}
-
-So after "echo 2 > /proc/sys/net/sctp/auth_enable", the sysctl reads back
-as 2, but the control socket gets ep->auth_enable = 0.
-
-sctp_endpoint_init() copies the value into every new endpoint the same
-way, so sctp_auth_init() is skipped:
-
-net/sctp/endpointola.c:sctp_endpoint_init() {
-    ...
-	ep->auth_enable = net->sctp.auth_enable;
-	if (ep->auth_enable) {
-		if (sctp_auth_init(ep, gfp))
-    ...
-}
-
-sctp_auth_chunk_verify() still checks the untruncated value:
-
-	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
-
-As a result, the netns-level and endpoint-level views of AUTH disagree.
-For comparison, sctp_setsockopt_auth_supported() normalises its input
-with !!params->assoc_value.
-
-The unbounded parse predates this patch. However, the commit message
-says the sysctls:
-
-    reject out-of-range and negative inputs
-
-Is that accurate for auth_enable? A write of -1 appears to succeed and
-read back as -1.
-
-Would parsing with proc_dointvec_minmax() and SYSCTL_ZERO/SYSCTL_ONE
-bounds on the temporary tbl, or storing !!new_value, fix this?
-
->  	mutex_unlock(&sctp_sysctl_mutex);
->  
->  	return ret;
->  }
-
-[ ... ]
-
--- 
-Sashiko AI review Â· https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211171106.2775243-1-irogers%40google.com
+I do not see it as implementation detail but semantics of the locks, a
+soft promise that short locked sections will not cause sleep and
+potential delays or latency spikes. An implementation detail would be
+something like how long it will spin and such.
