@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343776;
-	b=O69MoXhf4omiMXCk7fK8aKQqKxPLjQ5z30fpovgCyvWgKmZepi7hRxfbUcnNDEFq5zrp
-	 MH8tX8C6QQUXxZLZ9M5U/1Zighj8rHElD0AlqqCf512ISkfPud8mlwCbXTdjmv4G/XPgk
-	 J+m4Qsx0TRpwTOkpM4O6eRO/5A9hf5oyPdInAt0WNtsUt9zn5q6dZAD4g70vyO/LtHhK1
-	 b3eYhqmg2NCW9+HiC98Ej6ZSI1JRRi+eF+UIS1oC2A5dWWHjlgQhQc6oBzflC3AW8jlqc
-	 BgoS9kaoy2tfEan/9Aj0AlWD1ZGs7WH4ltww8iTXN8mXUC4dDQiBUq8B9eSuWdwHRiw==
+	t=1797344381;
+	b=wVDIdQ71FpoDOCFeNufRBJbStdCxTXvunwkHTpsAWLHe0l909iQXWLP02laxeJ5NxX4P
+	 2ZR2JakB+ZAKHVU0pGo3KCAjw3aqrA4kgeH17UciT9B1jGCGgyqu2Tpoz2h7wlzxh35Qr
+	 E1NKcnNnr8X7uNm0Pz8fpHZ2D4uR5862eS/dIcvYdKW1ctPmMiMKu4pK8UbVpV3FsPibF
+	 slLIMLpD8TX3IhUHRZM2tTwwyxp+cYghsDpHFGA998X144hugGxhstzRlCa6Qto3p6+Pi
+	 TVuSkgXKx8i1BV+bapbvfxHe4Ax3Ge88ggRHcwcGirBG1Kcg5wrkyAvojCC5qd2Q1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343776;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
-	b=J0CoW45vDBWI9WKX+DB/DotXrx5rHp5oWJoZT34PTKOZYzdYm1R5wqKtQXTbsivyqqQu
-	 T5Y114dYgE9ea6tLV4X1MsO8fdNzBSeGq+8EfQChlu1L7lhmEBz2OLRBH3c/PGIzKE5cH
-	 vZmr+h7EL5TmhesY8dKw/p6qo6E27gFa9PXCG5BXAA07NiihBgOZh55eDXMd4DYGL53nL
-	 4SJgGMkVBMRNw47Q7wRcfBMkSehr3aa9wzz8gxejplkAqwaZsFYxpQunmKyWF33Z5tDFC
-	 4oMA4k6Qai3KauEn8k/+3x2Ddd8gvbzKuq4Fdg3rfoEczbwfsHlxQxXyZh5G2x6uF5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344381;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6aOFztIPVHZHIFOAKJcqNm/DPnfp31Oy2/DqFjeHIBg=;
+	b=Gdlj/NAEKRMm1hH2DpW3S25pz5zjXEShD68JXSfurp3sGXiDNjP5fH9fWPBI3/GUqGt2
+	 YDA0WhPxk0VXPLOkyfKc3E6FalYIWA9CYAtZuS6Xq8MQT9i2P8L8dw5WD1HR7lLzBQ3GO
+	 wwB/bx37rWeJky/T2FRRSankRngWfB2Hnzf38CFNrTpD2RDBns2n58sBnJRHuHtMz6HSW
+	 qSxxfegoiQMxxgtp5y83K5nmhOQFJxZwAMQCU5ZKt5HVtx3hVWG+XMIStsGnejX7PriKM
+	 LQRSUUwb7xBesOLu/7vJyg68SfycFDbpMp053yvN5Bx8+mlRFLLzPbyAPsLonhP6qCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujPdZ244;
+	arc=none smtp.remote-ip=95.215.58.236
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61614606A31D;
-	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF87606A31D
+	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 14:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73E91F01565;
-	Tue, 15 Dec 2026 14:09:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343776;
-	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HnX1p+PajMEl26Yk2YQjdT60WYUaKapbhaMCe3ReCS+qgSI3NK92mlQXG8Wyx/C4N
-	 gjRkNPYEOBlFoiDFYwK3d1SYVwPTvME7GzAYcSo0IV9LJu4jWKiF6PvTtQonAGtG4T
-	 IwSQfUVGzsis9ipInFUQiCat/tqvZke3fb4a6jyxxZqRo0zHpjqzpjtC81z0yCCjH4
-	 ZsOwt8WV/yPFcn6U3qI8oTxo9XVxaXL+Vz2bo3pO4vF/SCsOxVZW242X2hIeC2SM7I
-	 2BvdAtsya/KcfBmbpiZsWRP+Us5stFg0hNqvaL24rz90wdnTMu83LCSRUQXfIfwT9Z
-	 nfNWeyWZpMhEA==
-From: Mark Brown <broonie@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ian Rogers <irogers@google.com>
-Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261214181211.524793-1-irogers@google.com>
-References: <20261214181211.524793-1-irogers@google.com>
-Subject: Re: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in
- static clock descriptor table
-Message-Id: <179727884153.34690.3045918608416227185.b4-ty@b4>
-Date: Mon, 14 Dec 2026 20:07:21 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujPdZ244
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=0RhJrCx0/v+yhcenqd4pKYyaOT84veQJL6vIp8zjtEw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797344377; v=1; x=1797949177;
+ b=ujPdZ2449M/uKrcheV58kbuj6/XZKE5hL0p9HW86e3MBLpN3smU2tUX/jJkLFgmB/CKR60dl
+ HQGR/UUmS3/PTwvP9q+h5NO6/F1fMp2h6+QPMwvFhtF30TWTJWhRkT8ADb/2POLt6SOLw8e/q3l
+ R5xLYg6vkNLm8NFKmwOI+9G4=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 5aa22e9a9bfaa521;
+	Tue, 15 Dec 2026 14:19:35 +0000
+X-Mizu-Trace-ID: 5aa22e9a9bfaa521
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	jpoimboe@kernel.org,
+	peterz@infradead.org,
+	jikos@kernel.org,
+	mbenes@suse.cz,
+	pmladek@suse.com,
+	joe.lawrence@redhat.com,
+	song@kernel.org
+Cc: kernel@xen0n.name,
+	puranjay@kernel.org,
+	rostedt@goodmis.org,
+	ardb@kernel.org,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	yangtiezhu@loongson.cn,
+	jiaxun.yang@flygoat.com,
+	wangrui@loongson.cn,
+	liukexin@kylinos.cn,
+	guodongtai@kylinos.cn,
+	xry111@xry111.site,
+	wangyuli@aosc.io,
+	loongarch@lists.linux.dev,
+	live-patching@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 00/19] LoongArch: Add livepatch build (KLP) support
+Date: Tue, 15 Dec 2026 06:18:57 -0800
+Message-ID: <20261215141916.16384-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -63,46 +85,172 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1180; i=broonie@kernel.org;
- h=from:subject:message-id; bh=WXTrVVu8U4eM5ncetnxseA6is/9w21XqK2G9rW2cBYY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvWSkbeR+vFLb2B0vXewn2sTyqH5F9y9DK8lLR/72L
- in+cCWmo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOpWMLI8N3mwuXccmcf7wam
- I2EJoqkZqo9Uyjacap5/LWFG4venxUAVKYeE7d/xnvkuU8Ul39K1xftabdJXxqRj8QdupZ2Yk8A
- LAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 10:12:11 -0800, Ian Rogers wrote:
-> ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
+From: George Guo <guodongtai@kylinos.cn>
 
-Applied to
+This series adds LoongArch support for the klp-build livepatch tooling,
+enabling automated livepatch module generation using objtool on
+LoongArch.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+It is based on Josh Poimboeuf's klp-build series [1] (see base-commit
+below) and extends it with the LoongArch-specific objtool and build
+pieces, plus the toolchain and relocation fixes required to make
+livepatch modules load, generate, and run correctly under both GCC and
+Clang.
 
-Thanks!
+Prerequisites
+=============
 
-[1/1] ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
-      https://git.kernel.org/broonie/sound/c/a1035c895f6c
+Two fixes were sent on their own and are listed as prerequisite patches
+below:
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+ - "LoongArch: Fix PCALA64 relocations that cross a page in modules" [3]
+   fixes the module loader for mainline and is marked for stable. The
+   livepatch modules this series builds reach vmlinux static data with
+   these relocations.
+ - "objtool/klp: Find ftrace call sites in __patchable_function_entries"
+   [4] fixes klp-build-arm64. Without it klp diff rejects every changed
+   function on LoongArch, as on arm64.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+Overview
+========
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+ - Patches 1-7: objtool/klp-diff support and fixes found by running the
+   full klp-build flow under GCC and Clang.
+ - Patches 8-10: the LoongArch objtool hooks.
+ - Patches 11-13: klp-build: the build flags, the syscall patching macro,
+   and the data code model plugins.
+ - Patches 14-17: special-section marking (including the inline
+   ALTERNATIVE() replacement), EFI linking, and wiring up LoongArch
+   klp-build.
+ - Patches 18-19: run the objtool klp self-tests on LoongArch.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Static data
+===========
 
-Thanks,
-Mark
+A livepatch module is loaded too far from vmlinux for the normal code
+model to reach vmlinux data. v4 turned address references
+(pcalau12i + addi.d) into GOT loads, but a direct load or store of a
+static variable cannot be converted in place. The special-static test
+livepatch found this: it changes copy_signal(), which GCC inlines into
+copy_process(), and klp diff rejected it at the load of
+task_struct_cachep.
+
+v5 gives static data the extreme (64-bit PC-relative) code model in
+klp-build's two builds, using a GCC plugin and an LLVM pass plugin that
+klp-build builds and loads itself (patch 13). objtool keeps the
+resulting sequences (patch 7), and the module loader relocates them
+correctly when they cross a page [3]. The running kernel is built as
+before and needs no new option.
+
+Neither compiler has an option to use the extreme code model for data
+only (-mcmodel=extreme changes calls too). Such an option would replace
+the plugins.
+
+special-static now builds on LoongArch with GCC 16 and with Clang 21,
+and both modules load, and disable and unload cleanly. Cross-built on
+x86_64 with GCC 15 and Clang 22, the modules reach task_struct_cachep
+and signal_cachep with PCALA64 relocations.
+
+Clang often puts the result of the last instruction of the sequence in
+another register, which patch 7 also accepts. A livepatch that changes
+proc_taint(), which reads tainted_mask that way, builds with Clang 22
+too.
+
+Testing
+=======
+
+The klp-build integration tests cmdline-string, proc-version, data-new,
+gcc-static-local-var-6, syscall, new-globals, new-function and
+shadow-newpid pass on LoongArch with GCC 16 and with Clang 21: each
+module builds, loads, shows the patched behaviour, and disables and
+unloads cleanly.
+
+The objtool klp self-tests pass on LoongArch, cross-built with GCC 15
+(41 pass) and with Clang 22 (43 pass), and the x86 results do not
+change.
+
+Changes since v4 [2]
+====================
+
+ - Rebased onto the current klp-build-arm64 branch [1].
+ - Reordered the series by subsystem: objtool/klp, objtool/LoongArch,
+   klp-build, LoongArch. (Huacai Chen)
+ - Patch 6 (GOT rewrite): accept pcalau12i/addi.d pairs that the
+   compiler scheduled apart. Each %pc_lo12 is matched to the nearest
+   preceding pcalau12i that writes the register it reads, and all
+   references to the same target are converted together or rejected
+   together. copy_process() needs this for the address of the static
+   function mmdrop_async_fn(). Errors now point at the instruction that
+   cannot be converted.
+ - Patch 2: reworded the changelog and a comment; no functional change.
+ - New patch 10: add arch_alt_ignore_new_reloc(), which klp-diff in the
+   new base calls. Without it objtool does not link with klp support.
+ - New patches 7 and 13, and the loader fix [3]: reach vmlinux static
+   data (see above).
+ - New patches 18-19: LoongArch support in the objtool klp self-tests.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/jpoimboe/linux.git/log/?h=klp-build-arm64
+[2] https://lore.kernel.org/all/20260724114128.31451-1-dongtai.guo@linux.dev/
+[3] https://lore.kernel.org/all/20261210153535.45227-1-dongtai.guo@linux.dev/
+[4] https://lore.kernel.org/all/20261215025438.40243-1-dongtai.guo@linux.dev/
+
+George Guo (19):
+  objtool/klp: Convert local label references
+  objtool/klp: Fix ANNOTATE_DATA_SPECIAL parsing for local label
+    references
+  objtool/klp: Add LoongArch jump opcode bytes support
+  objtool/klp: Fold LoongArch paired ADD/SUB relocations into PCREL
+  objtool/klp: Keep LoongArch tablejump annotation table entries
+  objtool/klp: Rewrite PC-relative data references to GOT on LoongArch
+  objtool/klp: Leave LoongArch 64-bit PC-relative sequences alone
+  objtool/LoongArch: Add arch_adjusted_addend() for KLP support
+  objtool/LoongArch: Enable inline alternative cloning for KLP
+  objtool/LoongArch: Add arch_alt_ignore_new_reloc()
+  livepatch/klp-build: use -fPIC and drop direct-extern-access on
+    LoongArch
+  klp-build: Add LoongArch syscall patching macro
+  livepatch/klp-build: Use extreme code model for LoongArch static data
+  LoongArch: Mark special sections for KLP support
+  LoongArch: Fix EFI linking with -fdata-sections
+  LoongArch: Add livepatch build (KLP) support
+  LoongArch: Select FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY
+  objtool/klp: Match LoongArch test fixtures to the kernel build
+  objtool/klp: Adapt the klp test fixtures for LoongArch
+
+ arch/loongarch/Kconfig                        |   2 +
+ arch/loongarch/include/asm/alternative-asm.h  |  10 +-
+ arch/loongarch/include/asm/alternative.h      |  11 +-
+ arch/loongarch/include/asm/asm-extable.h      |  10 +-
+ arch/loongarch/include/asm/bug.h              |   1 +
+ arch/loongarch/include/asm/jump_label.h       |   2 +
+ arch/loongarch/kernel/asm-offsets.c           |  18 +
+ arch/loongarch/kernel/vmlinux.lds.S           |   2 +-
+ include/linux/livepatch_helpers.h             |  22 +
+ scripts/livepatch/klp-build                   | 138 ++++++-
+ .../loongarch_model_extreme_pass.cpp          |  80 ++++
+ .../loongarch_model_extreme_plugin.c          |  75 ++++
+ tools/arch/loongarch/include/asm/inst.h       |  13 +
+ tools/objtool/Makefile                        |   3 +-
+ tools/objtool/arch/loongarch/decode.c         | 390 ++++++++++++++++++
+ .../objtool/arch/loongarch/include/arch/elf.h |  37 ++
+ tools/objtool/arch/loongarch/special.c        |  28 ++
+ tools/objtool/klp-diff.c                      | 109 ++++-
+ .../tests/generic/fixtures/jump_label.c       |  13 +-
+ .../tests/generic/fixtures/static_call.c      |  13 +-
+ .../tests/generic/test-thinlto-ambiguity.sh   |   3 +-
+ .../tests/generic/test-thinlto-local.sh       |   6 +-
+ tools/objtool/tests/lib.sh                    | 134 +++++-
+ tools/objtool/tests/run-tests.sh              |   3 +
+ 24 files changed, 1095 insertions(+), 28 deletions(-)
+ create mode 100644 scripts/livepatch/loongarch_model_extreme_pass.cpp
+ create mode 100644 scripts/livepatch/loongarch_model_extreme_plugin.c
+
+
+base-commit: be0790732a9e9c69f465b0543b91cc69c5ad02f5
+prerequisite-patch-id: cdb7dcfed3a7450ca073bfaf63db585442e9a6cd
+prerequisite-patch-id: 612329e0dcdb9d90461ee8444f1bed6c6e77bf8f
+-- 
+2.53.0
 
