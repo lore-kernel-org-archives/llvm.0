@@ -1,71 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330461;
-	b=4kLaDOTtYFdKvFRt+yEQtdwehAibTiC5nA8XZ3aE8xsO7wZ4Ggl/NNOfUwpE2k7gPK29
-	 rqmz+4T9RQnNbpKDG63AKVbqJu5CAniDp1HD9MUe/LkeFHm9KQuXGZtg7OnBFVvBaNc0o
-	 EV1byZFoitEUhkRiajKVFb15xbIIZ76pHVX2ffPbSMCsg1Y7+B7DjGJPqGe7IG781lZ+N
-	 HpeYRitvVDLB1hLf8a0ymw/d0ARmhbvd97txbGPdWSlfrI8VfBmlDh+P39eXZ4JLU6VuM
-	 Fx0ocCufP9FnOtoRBK61mAwOhi3v8nB/IDo32RVfHPM9v3bWzbTOfueb5lcuNbx9uLw==
+	t=1797341002;
+	b=QNjMyaU6xh1Ii2HUqA8QtKv3rzCHU+rxBNcYJutC3mMZUAWgnI+HdXj9VzHJnkmuzeLs
+	 rjO8xf7jLlKLVvdAYsXZhiSHVfkJUVnId2tIaTeUp3yDfec5wXjTFTBwSdXDeGKofvPDD
+	 q+kVNGhdyKGRXL6zYFmg0clbiigP+wpLn/7/zILxFhW4W5kb3wIZmwIInKQ39IqmAuVHT
+	 BfXom/HJEEqBA0bjAQqwH7RU9JajB+JWnFi0Zk/BKdWVtZgv/UL+k0/wu1XLZ0lKbuQfI
+	 2m+9DAHEy2dJ7bD09mKsRejcQKZZx+YpccDFGlLe2qpxTFvyBdwVpBhdeEjQi+oZDGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330461;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=huMKzXyNiq4OC6Zl+klNCoTinxbUS7QKulriF2TS+bo=;
-	b=OStzctlMXVI9UCqYXiS9uHK6W3RTLywQ9hQa+ZnFiDX0OwFdhtwrMy7GmoIfcALZQF2e
-	 8r+JafiV2CSkzoUBp5JeRtH7r0evQ5QTHg6URjUT7sFoRXxihHqsVsE3NQ5Tk+rqZKxLK
-	 fpMuhg5SEqWXCxsMnJAXfknump/l/PWlt1Z83vbM3W/uESmHtANa3oIjhfMgQrb5RuzAb
-	 pk2xj1Qco62O1C6+rCFdAEcllsPZL19T0pEL/EOofmPVQZzEdM/g8KX1m303wPQ+FBsWs
-	 hHpj+yXJTGAMdwPEmRjlWBYy+mZf5p09HiW5+gfDj7iOoFmSbdBHOpKPliXDDJLOrsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341002;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
+	b=NB4i8ayTtvsPC/QEuiGdmzqdi9KFdwntgY/dktqURHn3DHJEBojOZy3dz/cS3sX6WJmW
+	 lkpdHzT5gKnkVvuDmvtGyg+64ljt75MKL7Xv3IKYUGS1RJsDGerNIt7YiepQyPwKCQJ1k
+	 lb1WpJd5DB5LPrylaPVIzwrkeQvkTrKbDBiJ56zSiNTX8MoZBJ23sbYoIaUlpzi7KYeyJ
+	 b4WHTYmAd0z1iJHhpNPaRSoUzvWrXTiAX0aR9ibsG5MBvYKRjSMcHk42U+HYRdi2CTabm
+	 56rI0wMCGrBHJe62kLEsC60M3EuWtPRWwTt+hb8EzKspP+T8C72dv0rphUQ3l/qCNwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GHuv+/ik";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5F9606A31D;
-	Tue, 15 Dec 2026 10:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABA7606A321;
+	Tue, 15 Dec 2026 13:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABA7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHuv+/ik
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635001F00936;
-	Tue, 15 Dec 2026 10:27:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330461;
-	bh=huMKzXyNiq4OC6Zl+klNCoTinxbUS7QKulriF2TS+bo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GHuv+/ikZgsQk/uxLidwM7bFkSfXA6eEbEZBHFvCWqrK1cxP+9o6Vo4/4TeET4chT
-	 9NkE//2IwXC19JYNappwDNOrwbaCOq6aI1FBXETbPXreFwyfcaFQ/EmPSMiluPwYAa
-	 jbq+X3wPBx9KXXXTptbGvt9y62lRRMFbynjipMxdYry7NMcF7bMml12H3sAbgKmwEW
-	 kS8Zv2kJashF6E7hLeI8aOJ2EhdwJ1mnKoS9QnOcTt3frOnWL9IPRF+X/yaYV4y1Sh
-	 i7jIb/wG4dKDEL10M5HlZrkVLZ4wzkmrzMrztmsyKRS8GE9dz0PpvZOTw93yTzx1OB
-	 kG1xhPnEvlGfg==
-Date: Tue, 15 Dec 2026 10:27:27 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Nicolas Schier <nsc@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
-	Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
-	"John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
-Subject: Re: [PATCH v8 0/7] kbuild: significantly speed up kernel builds
-Message-ID: <ayEUlzrTU_y_s8PA@gremlin>
-References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
- <b73d3c30-d059-47b6-a282-4b007edae9aa@app.fastmail.com>
- <ayAOvkPr6bOMI4iA@gremlin>
- <20261214225413.GA1245957@ax162>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797341001; x=1828877001;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
+  b=ZYgi+iTCjIfm66zfqKWtJHdvgUTkRUi550ZpHV8MgK3xobfOJOurLj9R
+   pmsuECadE81V/E/YO6UqRQay0ZGsWsCBsaiJqoI0Z8RgTf04TMQnsionb
+   srJgZiLoaGSdoomPlM/x2yu2lUxFnNS8LYiCXrN8heKzcSz0ACm13u7f5
+   SdlxuAvIXDbO+LpuNrH61DNSkwW9Csl5uhE5UCUVPQa1CqIxX7c9H3CtZ
+   jZzkLPX69w8gS5sjqUj/yEJ2ukHhfIWBaEPAOH1zG3VAcOOB8aqhWBMjG
+   hmFg8W42kxp0SdSNNErThTY8ZIfFGkE3rTppC4ToUER9Flo5jvGjHlzmc
+   w==;
+X-CSE-ConnectionGUID: MYCYyspPQCqixX0Rty+UDw==
+X-CSE-MsgGUID: 2v16bRFiQjuO0WqrqN7uIw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6324566"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6324566"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:23:20 -0800
+X-CSE-ConnectionGUID: jDVb0QUmTsSR7vjtv6Nw2A==
+X-CSE-MsgGUID: +e4nHvf3TTmOhUnSE4SMyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17217364"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 05:23:14 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdSUo-00000000J4F-1XNR;
+	Tue, 15 Dec 2026 13:23:10 +0000
+Date: Tue, 15 Dec 2026 21:22:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>
+Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+Message-ID: <20261215211023.dGpgLg9P-lkp@intel.com>
+References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,39 +109,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214225413.GA1245957@ax162>
+In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 
-On Mon, Dec 14, 2026 at 03:54:13PM -0700, Nathan Chancellor wrote:
-> On Mon, Dec 14, 2026 at 03:46:47PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > Yeah sorry, there's a mismatch I think maybe in how mm typically does series
-> > (respins resend everything) vs. perhaps what other subsystems do where a respin
-> > might subtract already applied patches, + I'm rather used to the former.
->
-> Yeah, in general, rebase series on kbuild-next-unstable or
-> kbuild-for-next, which will flow into -next, as that is where I expect
-> other people will generally be applying series. I think it is much
-> easier for us to take incremental patches and squash them ourselves in
-> git as we see fit than sub out a whole set of commits in our history
-> wholesale, especially since there are times where we do want to see the
-> incremental fixes with full justification if they were subtle problems.
->
-> > In general I wanted to keep all of the 'not yet upstream' stuff in one series so
-> > somebody without it could apply all of it in one go.
-> >
-> > If it makes people's lives easier, future revisions can just do the incremental
-> > bits + I can say that in the cover letter? Nathan - what do you think?
->
-> I think that would make our lives easier as maintainers and it is easy
-> enough to tell people to pull one of the aforementioned branches before
-> applying (if they don't just want to use -next directly) with a note in
-> the cover letter.
+Hi Sebastian,
 
-Ack, will do for any future respins!
+kernel test robot noticed the following build errors:
 
->
-> --
-> Cheers,
-> Nathan
+[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
 
---
-Cheers, Lorenzo
+url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
+base:   af472be82873f9e0f184a44ec22aabb3a88c9577
+patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
+patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/config)
+compiler: clang version 21.1.8 (https://github.com/llvm/llvm-project 2078da43e25a4623cab2d0d60decddf709aaea28)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215211023.dGpgLg9P-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from kernel/sched/build_policy.c:58:
+>> kernel/sched/deadline.c:4303:8: error: call to undeclared function 'sched_rt_global_validate'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
+         |               ^
+   kernel/sched/deadline.c:4303:8: note: did you mean 'sched_dl_global_validate'?
+   kernel/sched/deadline.c:3855:12: note: 'sched_dl_global_validate' declared here
+    3855 | static int sched_dl_global_validate(u64 period, u64 runtime)
+         |            ^
+   1 error generated.
+
+
+vim +/sched_rt_global_validate +4303 kernel/sched/deadline.c
+
+  4270	
+  4271	#define SCHED_ATTR(_name)					\
+  4272		static struct kobj_attribute sched_attr_## _name =	\
+  4273		__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
+  4274	
+  4275	DEFINE_MUTEX(sched_dl_update_lock);
+  4276	int sched_dl_try_boundary(int *period, int *runtime)
+  4277	{
+  4278		u64 period_ns, runtime_ns;
+  4279		int ret;
+  4280	
+  4281		lockdep_assert_held(&sched_dl_update_lock);
+  4282		if (runtime) {
+  4283			if (*runtime < 0)
+  4284				runtime_ns = RUNTIME_INF;
+  4285			else
+  4286				runtime_ns = (u64)*runtime * NSEC_PER_USEC;
+  4287		} else {
+  4288			runtime_ns = global_dl_runtime();
+  4289		}
+  4290	
+  4291		if (period)
+  4292			period_ns = (u64)*period * NSEC_PER_USEC;
+  4293		else
+  4294			period_ns = global_dl_period();
+  4295	
+  4296		if (runtime_ns != RUNTIME_INF) {
+  4297			if (runtime_ns > period_ns || runtime_ns > MAX_BW)
+  4298				return -EINVAL;
+  4299		}
+  4300	
+  4301		sched_domains_mutex_lock();
+  4302	
+> 4303		ret = sched_rt_global_validate(period_ns, runtime_ns);
+  4304		if (ret) {
+  4305			sched_domains_mutex_unlock();
+  4306			return ret;
+  4307		}
+  4308	
+  4309		ret = sched_dl_global_validate(period_ns, runtime_ns);
+  4310		if (ret) {
+  4311			sched_domains_mutex_unlock();
+  4312			return ret;
+  4313		}
+  4314	
+  4315		if (period)
+  4316			sysfs_dl_period = *period;
+  4317		if (runtime)
+  4318			sysfs_dl_runtime = *runtime;
+  4319	
+  4320		sched_dl_do_global();
+  4321		sched_domains_mutex_unlock();
+  4322		/*
+  4323		 * After changing maximum available bandwidth for DEADLINE, we need to
+  4324		 * recompute per root domain and per cpus variables accordingly.
+  4325		 */
+  4326		rebuild_sched_domains();
+  4327		return 0;
+  4328	}
+  4329	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
