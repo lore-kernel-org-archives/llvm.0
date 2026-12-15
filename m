@@ -1,135 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797323949;
-	b=JCqtVyzUMbL2Pzyykaa2Mr6t9c3KJrpB4XL7p6KGepYMoUfiij6F3vvUkhZm0Eg5zHJT
-	 2MzPAkAlbn6UM70lUGeL0tskRF34V28JxInHeWWTB01EsyPMntnhKYZUbnxTjeHOMXJk6
-	 3bRZFBRcLu8gGfJ7mFxSdmAGSLnERXkOc/bGrYgeL9Ycr5w19trkoBTVNKdbkcMJVWihx
-	 SD5jpVmcFsXAUyj0W2lCb/kuPMECRWejWG3fRLT89uY6N+4ekMG50kugDgyrEcB9nAlV2
-	 T14xwddmcUJQSJ12yaRHXpvNWV+zfVRfGyVI8YvgdZjsXfYGInSE7hjckQ4gXmmVjew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323949;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797328682;
+	b=kdERJDcO7N+IKhQ1CnEVDrbbWy7T/OeUHYvBsqa0PFK8QTpb5yG92p+Jga5orUmNZ43B
+	 0E8Oo55RfmUveAGozqPNfxfJxpB2G52yxfiENDg6x+/3LXygTAzgdm5pIi1+TU8+uKI5k
+	 F4C1PI1bRSLLMGE1vXezm1h6rvUtFeAvVnBzLz6MoWbUvehrvC6F3DvZSJg2m2eo4v1mt
+	 Y6NtCc0LcSv4T0pZO3n2FeUiAzLe4E3vMs05XaiZyjaAvBoZ7S9GKyBuyFLKiUWaqXIJi
+	 Dtd84J7gfpDgZJL5u3oQS5SFv7kiFmaDyeTcCA1He6GPZodoUcXkAJAT12ZZB1uatCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328682;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=2L5Yp+M6MCV4Urt3ivlK15tqvRPvsqEcVioQJcgZ4BM=;
-	b=mLTgMpcS2YQBPkzBUZ8Nap84c67bBjm73WbW4paMgbqbaOpAEM9Xf1q+s6LR9dj3LqPG
-	 ZdE+gT0eN0nV0ogru5ytqQWN5SuaiQjjdXLVR5D2BMnBr/KvlrTVN31MD+TvgyP4n3H8x
-	 UGRVtkMzxtRYJyTFomQORc55zgwgS9iQuLNa/irin4zrBa4UJwANEWnoLNM2hlyqG4GfY
-	 U5SlVPAq9Ftmuz9DzTMSa+ChWIyvzA5CyHj14/e2HCppMHa3DfoveCehotIQIkR957flq
-	 JjuPZmngdG2kRgUGkyNMawaWdAlqxa/4fiq6spQBWsIVncns7pSiqFwKT44MQDP/pCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=F0n6XWlIU0OfmuGUw77cL0VnYGZ/xcrhIjDLaNpnngY=;
+	b=NVDVPs3RkORQwGgm/LEr8Jv7S4z/oxggL2273qeLIuIL+2R61i9qTrXkg91G8rU1+yrI
+	 noFkUIr1cjcVCmPF+b0EnBnuXddK6NJjl0+uAUpP13gJ2mcN0BlqE8FAFQsRdbD6IfyHq
+	 ahZrWre5q9h2VWwIbTZbr9ZEFi7MSvuLZ+DE0RIK+Nl608Us2/Go8kFu0UGFBc9lEJr3l
+	 rGueX8swpBUn0ZkclRrKCuhEiHBrJCpfn7oboDJkZ2KRosnKIBnra36mZ4Gi3zx3G4qGh
+	 5GEYtyUF1tK3miP76QL9odARwiUYnCor+ozwj8bQwVgvNuaaTAJGK6zMgoCF0GGLq/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=er4uhKew;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W9jMSgNR;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9827F606A321
-	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 08:39:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9827F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA91606A68E;
+	Tue, 15 Dec 2026 09:58:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CA91606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=er4uhKew
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W9jMSgNR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797323948; x=1828859948;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=2L5Yp+M6MCV4Urt3ivlK15tqvRPvsqEcVioQJcgZ4BM=;
-  b=er4uhKewd430lfFVEmFSUuTqYhno1Hwv4mYaIjIpsDg+U/14ta1WMYBM
-   XYgcG7p2yc3ORhH9V1BL7vlGUCKRjLxbQ7oJ7jb3BKzMcyYJi6mfV6+d1
-   WwlJo0DuRJ2Lqly1cJfb2k6DT5Yms7gL1+vQpgBxW2BOOraZJ9vtp0O0j
-   WaS2cLdbuTXv8kAFHoc66mJ2yUt7LpId9uqSDNIvU4RTMsRR8J/cnlpav
-   wV1PKz0NSV38m1tHoWveVjV0SONuqb/PJX5sgFafJ/lpWD69+DpIZKNxq
-   WadoDncWatvP+OWCkGzdRoZYzpHqZEKXGe9fJQ/Gm/p+q5iRnvzggZ5dx
-   A==;
-X-CSE-ConnectionGUID: j78PiEvgTNe9KGAvwdtG0w==
-X-CSE-MsgGUID: mKqX4uT1RkmA7LdF9c4Ghg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6366104"
+  t=1797328681; x=1828864681;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=F0n6XWlIU0OfmuGUw77cL0VnYGZ/xcrhIjDLaNpnngY=;
+  b=W9jMSgNRQFrSHx1p5oBZU7Cq9kzaAC96W6d7L/bg9wPsvdu1I3FVpm7P
+   /vNcdYqAgX6beFFX8q5f5iYwMlwXZPVtV2TwJRKdigpD+NuqdrFlEYvjl
+   o3hBp6i+70luPOX+UlsBdYinlflnw1bFETspdF0ksBSDK+kod0RaMsxus
+   hfv1k2qH8aSmWbAhkzQtTc2wxWIicZVe3nFH3CblfO7keAzZ5KaSVME4m
+   +6kXGgBFxGCNK+jCHgdjmP1fyMw29xDUUDHx7a6qLjd2tqW5Tc6s5pEkz
+   H4TAZkS6/ziECQDyjkxtcSiXqkgILkTEWKZZni3tHZbs9X07M8Ctu7Mih
+   g==;
+X-CSE-ConnectionGUID: faAIn7QOSQGLIq1sZXiI7Q==
+X-CSE-MsgGUID: fK6QQVjbROCrwLpfcPPR7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6345969"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6366104"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:39:08 -0800
-X-CSE-ConnectionGUID: HzWSXqnwQ2Oskqv/D+c6ZQ==
-X-CSE-MsgGUID: 3FNmeU7IQCqM+CPewDeBeA==
+   d="scan'208";a="6345969"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:58:00 -0800
+X-CSE-ConnectionGUID: bvjfZAaoRZK/IimYaCv/Ow==
+X-CSE-MsgGUID: TQEIyysURaOwLEwOmZ+WTw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18554770"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:39:08 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 00:39:07 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 00:39:07 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.23)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 00:39:06 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=setUA88SfVIrf3/FByIBtdYNOsDRsEf2n5eoZeU+J5j96M2GuKlo5to48+K4rtTh7a9tZEYQMYu/ANzhE0x6QPSa4kQLIna0IqtaWK0ndw0kLzS5WqceQJRFDKFAAoJbRdkMkuGlJV29irxji4gmx/98gbKYYTfj2AvU6WdFITKXbmgyjEQPreYFJtSUZRTH0H8DJR1R06AVW6+V9MNKv+jXvOPmweNqU18gfWBZC4OtukQSj46+LwsEbeOfIGbdAIQ2Ej3CZhBFnhOT2H5uEJnPKU3XwKG79bI632/n7A9NSZNhPcC3J1oEJagXFIT/dV3bnyQBFiPV2S76YoXnLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2L5Yp+M6MCV4Urt3ivlK15tqvRPvsqEcVioQJcgZ4BM=;
- b=G2tmZJQWjgXV72lp2KokdFKeQO+qhLZeGkxwBhdvXbyJP/7rI6FXhWxseMUWckEqdmnfeU/OK+cruXCMiJGAGDSh/0NXk/hzHMBTnkm2kHuG4fnJRXu8R0Nqcwzi42S7SJ3s9Ye+XeYwrOMB+Nv7pPu7qgEzbgtGB+iYw5ZyqItCyYS0w6QyQGmkDt63BE/CfC/cOo2pUHEUWOlyf/HtOIxcgtajZ+Et/HrfoYCG85yJD5TXGU9anzUIJoSdB1i7A0oxkeoVtVpVHFW/4LK4wQ7slLfzp5NNfUTNsjxA7HAjsf07BHv3SDdYhixbrx8yTA6g6fUvhIq7owzDLVXBKA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV3PR11MB8508.namprd11.prod.outlook.com (2603:10b6:408:1b4::8)
- by SA2PR11MB5115.namprd11.prod.outlook.com (2603:10b6:806:118::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 08:39:04 +0000
-Received: from LV3PR11MB8508.namprd11.prod.outlook.com
- ([fe80::a1e8:1786:e5d1:8e51]) by LV3PR11MB8508.namprd11.prod.outlook.com
- ([fe80::a1e8:1786:e5d1:8e51%5]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 08:39:04 +0000
-Message-ID: <f5eebd5f-b634-4b3f-b49e-0be37a0ad622@intel.com>
-Date: Tue, 15 Dec 2026 09:38:58 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ice: fix stack-use-after-scope of temp in
- ice_sched_add_nodes_to_layer()
-To: Ian Rogers <irogers@google.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>
-CC: <llvm@lists.linux.dev>, <intel-wired-lan@lists.osuosl.org>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261214181219.525367-1-irogers@google.com>
-Content-Language: en-US
-From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-In-Reply-To: <20261214181219.525367-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DB9PR01CA0029.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:1d8::34) To LV3PR11MB8508.namprd11.prod.outlook.com
- (2603:10b6:408:1b4::8)
+   d="scan'208";a="16762040"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 15 Dec 2026 01:57:58 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdPIB-00000000Iiv-2dMA;
+	Tue, 15 Dec 2026 09:57:55 +0000
+Date: Tue, 15 Dec 2026 17:57:32 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Thomas =?utf-8?Q?Wei=C3=9Fschuh?= (Schneider Electric)" <thomas.weissschuh@linutronix.de>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [thomas-weissschuh:b4/auxclock-nanosleep 45/46]
+ kernel/time/timekeeping.c:2391:27: error: use of undeclared identifier
+ 'TK_AUX_MONO_CONV_REFRESH_PERIOD'
+Message-ID: <20261215174900.4XlF8LHb-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -139,128 +81,75 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV3PR11MB8508:EE_|SA2PR11MB5115:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7fdab436-2e59-44f7-05bf-08df5a86dff7
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|11063799006|56012099006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261102123227099003|261021121427099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Wfn2Pxi/etMfKsFurC5lwOtoORgAR99wnXrTzXyjLmPyNZGIwwSZM9oMh+vvqEgDNw0DvRpd/Ma7p2OoyAz32zvbHQknW2fvE2Bq+bsnPxfLZbnKvBSdk6UaNAiyV6blZmxNX0HBekgx6aEljofUbsS6amnV27YSDq/uEHW2vUOIxNqiZGfJ2nRbN9emVrc1NQn3dr+yY6QJaYycd+G9MUWlcK//ngB2gnZusbhX3L1Bx4PYYftzkLd6VoQcBLwNKU4G1K3hK5rlVCxamE24+NajuJ5XCdzDhvyUQ2hyUVXot/XvKsbxsiS/2WBbDoEHfjIE2Iuwj6EnctNQyZkYCOwY2CDfnOVYB2WJ7K1pOWKiclIPElvawrc+9wg1K/oAohztmiRacwxqsFoLyZ5/WcRinKvOdZ/lpXDQ5mXW96ABiCy1vILcEnVK4Ab4PY5uhZnLXjU1R3LVEgkLtd274QUNa87nAxna4A8U1SGuU8WtT8nwro1kxqh9pujjmCiEGw9T+F3pYquhOrsUnDssFW89w/bJNviGw9c2ta16mOqC25G4z+fe0Ge8i4D0yEOvV9asJnE+kMQttXdGjcxzPeU5Zfz8hQiBAosjl8Qc5Rjb3rloN5jkaVsBuM+AFTSIUgct6tOHfs0evazjJOzQ3Q==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR11MB8508.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ckhmWkVZMkhsM0FWOVRYSFFoVWlIK0gwaXhGUUFuM3BydXJyV0NDcHdBc0N4?=
- =?utf-8?B?M0JXR3phcFRYTmRZdWpCbFlGUy91VDRvdkZiNXZuVjN0VEg0OXZPMk5PZENX?=
- =?utf-8?B?QkNlVHFvb3c3MTRjSlQrWmcwb1dEZC8vRFNQazdmdmt5cG83ZXRyb0h1T2lj?=
- =?utf-8?B?TGg3UURFcUFWK1lGWDh5TEl6dk5tTGJmaTJqbURsMk05SGhVQVRBWjJKYTVu?=
- =?utf-8?B?aysvN0xZMVNheUt3dHQ2ZXVNbFJwUEIveHFTaXQyZkdRTHlJRjBIRkljRW5h?=
- =?utf-8?B?U2Z4SUFJYTNKZmNHak5ybFV6T2plaHdwVWptSVlHR3NEZlduT3hYaWlHeW5X?=
- =?utf-8?B?WVl0SjNta3YzdFY1TWl1dkJFcmhWNGlMZFFBYlJheUs1Y3FrY2h2MzBoUjBP?=
- =?utf-8?B?M0hvQkxiQ2tmR1V0dkh6UmowWElyZWp1c1dmRVdDcmVGUDE2bi9ueGtxV3ls?=
- =?utf-8?B?U1dGUDR4eno1U0tiajlvWDB6Y1JibFhML09RMWpUU21kSFRhVHRlOGpydXpF?=
- =?utf-8?B?MTlDMXlBNHJMcTJ6cVR0TGRreDJpbmxEZzFaamM3aENXOUZSU0VBalA3cWc1?=
- =?utf-8?B?V0hYNFpoNlRycU1LdWVWWHN0L3gwWEhIQngyWHhoaXo5Mkt6V1ZSSEE3aGlS?=
- =?utf-8?B?UFNGZkVWQ2I0WW96bTNwdzFKRmV0MHg0ejZVLzhMVWdvU3k0VW1OMXBYU3M0?=
- =?utf-8?B?ZHFQQWgxbjRZK1ZZYXpuQnFDclE3TEZnNE1xWDF3U00xNmJTZDNLVU9OMjRn?=
- =?utf-8?B?RTVHZHhlMm9LLzRzMjFUUzFRVjFqZy9pRTNNYzZRcnowYXZtRlpYb2dMZ2Vy?=
- =?utf-8?B?VnY0RVNyYndpeGtrc3Q0SnhvSkczYXBzT2NuZXR5Wnl3bHJYc1BnT2I3TllO?=
- =?utf-8?B?UGg3dmp2WVFrRHlMM09FQ011bUJQcy80OGNtd09DS0xyTUFvUUNXNWVsT0hV?=
- =?utf-8?B?ZC9uUW5IRXVlZm9raFVoVWVPdWpIeUJoWi8wTitsTXQ2ZytuRmpKQkJpTHZ6?=
- =?utf-8?B?bzFkczlsa0NLWExTc3FkZk5LTyt3UG1pTElhNUUzMEJ4THNLQ2VqamVnaXdC?=
- =?utf-8?B?UzQ1STlSWm42WGhjTlNoWk1hNklPVFVLdmpETG1nWEl2UVlycGpMMXAxSys1?=
- =?utf-8?B?YnpnVkpXTGZHb1Y0SDUzY0dSSWg4TjYwVWJndlFOUFBWZlRkNHhDZjhqR3lG?=
- =?utf-8?B?bXR3bVd2eFJUa2tWbmZKdTJnMkhPc0UvSGpHQ1FOcEhySkpKNGhkWm1wRlkv?=
- =?utf-8?B?MlZMeU1sOG5iVGc2VDY4WDdJT1dFUUM0MUdvZTdFOWlIMVF1YWZwK3ZMYW8v?=
- =?utf-8?B?d3VhaDVLM1VxTE95bDJTNVV2dDlQRG9FSzVFcVRRNDUzL21VaXFwck5zS0da?=
- =?utf-8?B?UUxrTjJxOUZRUWg1T3lhRG9VVzVCNlNVNk5HaGxsT3RtaTdTK0lEM1Irc25G?=
- =?utf-8?B?N3V3QmNXdlZ2dW1XeC80OVVlZEI5VVZRbFZXU3J2MXBuUmtrcnM0Qld6Ykl0?=
- =?utf-8?B?anN5MXFoZ3g4M21UQXJ5N3ZRODViakMvMkdlSVFwYjJkL2hWN3R2QUNsUWg3?=
- =?utf-8?B?YXJLbTJNaXpEaEVuTnUycUdhd0hlb0NZak5WOUFkdFBlRUhnZm9aZDFGbnQ1?=
- =?utf-8?B?VjdiSDhQYm12dmFoaE5LZ0NDeCtMUG9VQ2ZaTVhPOWNBdGZic2dXYzJKQXFy?=
- =?utf-8?B?OUQrRnBSckF6U2ZiMVFQRUZYWkhjVzhvejh3dWhMTVBkY3BZY1RzclNhalFq?=
- =?utf-8?B?Um9sRThNUEUzS1grL0huQ2xCQlJnRU40U3o4M1liL1hBN1RCUlZXY281d21j?=
- =?utf-8?B?Tm1GSTlDWXNLSmNwdGlydUVuMDhjV3BUQ3I2WWxhcElJelhFZlEySDU2Nmkv?=
- =?utf-8?B?VTlLQytIL2x2cmdDaFBsandqaE5QazlkalJub3VwQmpjTVlsM2dXTFd4REhr?=
- =?utf-8?B?MXAxejFtTnFnVzd4YnJsRlFMRHFoRGtaak5OMEJNUlI3Z3FtTzNpNDVxNDlI?=
- =?utf-8?B?T09GY3pnekpoamc1OFFYQmtXQ2c1ekZlUE0vSjJSS1pOMVQ1U1FIZWdmQTdX?=
- =?utf-8?B?Qkl4b1N3MnJzTUxrWVBSZnVQbXcxeFp1TVIxdXlBVmplSTVBWUpHaFFpQi9P?=
- =?utf-8?B?T29QdjFTRHh4aWJ0N0hPRGFSNFRSYW1HWklOMC9JQWpoeFVvRkxSdE51NFFP?=
- =?utf-8?B?QVIrVEhYNjRNQTRXVGxOTHR6aXFNbFVkdE55OWFwQ1hxUlZjVDYxYkhYb0ox?=
- =?utf-8?B?VXF3SXAyOHhhK0ovWEtHR3I4U1dHNzdVVFFHc1cvTEtZOW5VaStkWkRNL3BL?=
- =?utf-8?B?cS84NFA3TkZLY29IdHd4c0NIaTl1bjBpWkxPYmthb1dnZGZ1ZTRpOGtTeHBs?=
- =?utf-8?Q?sLiU0o6WJfZCVilc=3D?=
-X-Exchange-RoutingPolicyChecked: kEg55aB5W9oAqPyHqqS6fWqTcgKILHpPxSI7+bYX8ISiqg0nXGV3tLBH+m3wh7vQmQr6kFnEuM0HxuQkoM2kLda0i32JueDHn/ss9WG43klIyGBcUk1KBvbBTGN/bANaG7vk9Csh8grBMOYMoSwYNHtwqeJH9AgRLBEYZk7pXLj2anFV25vljF7jq+nMIlDGYQLkoIA2g5cR98P5X4SY6GbKHEg6tNoCAWxsAvZppCgXzr6e8SH0ht6uU00C045aJ68YBY4z0g6OQ0Guk11+oX1t0KQFMBwg+FggrXjlAX/rEO04IJHmdOy2JuyacipLVJmMR8zCnSxgj7GjU7sv3Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7fdab436-2e59-44f7-05bf-08df5a86dff7
-X-MS-Exchange-CrossTenant-AuthSource: LV3PR11MB8508.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:39:04.0713
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gadZMZbfWxpgn2PZEQbiKs0UYrtTrHb8OLdJaIntdH4za8VmqlofIMp5X++5bnWuCFPE1fXMzoWvm31yv/W9CP0LC4jHauglYfIMwXnQjUc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB5115
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
 
-On 12/14/26 7:12 PM, Ian Rogers wrote:
-> In ice_sched_add_nodes_to_layer(), `u32 temp` is declared inside the
-> `while (*num_nodes_added < num_nodes)` loop body, but its address is
-> stored in the outer-scope `first_teid_ptr` when advancing to a sibling
-> parent node:
-> 
->      if (num_added)
->          first_teid_ptr = &temp;
-> 
-> At the end of the loop iteration, `temp`'s lifetime ends, so on the
-> next iteration ice_sched_add_nodes_to_hw_layer() ->
-> ice_sched_add_elems() writes through `first_teid_ptr` to an out-of-scope
-> stack object, which is undefined behavior under C object lifetime rules.
-> 
-> Hoist `u32 temp;` out of the `while` loop so its lifetime covers all
-> iterations of the loop.
-> 
-> This issue was discovered by Clang's -Wlifetime-safety-use-after-scope
-> warning on an x86_64 allyesconfig build (audited with AI assistance).
-> Intel E800 hardware is not available, so it was validated in QEMU
-> (x86_64 + KASAN/UBSAN, with ice_sched.o built with
-> -fsanitize-address-use-after-scope) using a temporary KUnit harness
-> that mocks AQ add/query helpers to exercise the sibling-parent spill
-> path: disassembly confirmed `temp` was 0xf8-poisoned at loop-body exit
-> before the patch and stays live across all iterations after the patch,
-> with multi-parent node addition passing cleanly (no kernel selftests
-> cover this driver path).
-> 
-> Fixes: 7fb09a737536 ("ice: Modify recursive way of adding nodes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ian Rogers <irogers@google.com>
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/thomas.weissschuh/linux.git b4/auxclock-nanosleep
+head:   72cac890598ac7e944948d2244156d0297be3f6f
+commit: 2ac1fe685f38a33488ffa9662ddca03ebac0fed4 [45/46] nohz
+config: x86_64-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215174900.4XlF8LHb-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215174900.4XlF8LHb-lkp@intel.com/reproduce)
 
-thank you!
-code w/o your fix is clearly wrong, and temp just happened to be still
-on the stack
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215174900.4XlF8LHb-lkp@intel.com/
 
-Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+All errors (new ones prefixed by >>):
 
-> ---
-> Gemini helped audit the warning and draft the patch.
-> 
->   drivers/net/ethernet/intel/ice/ice_sched.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_sched.c b/drivers/net/ethernet/intel/ice/ice_sched.c
-> index a5c7a4e1ceba..befca4e49377 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_sched.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_sched.c
-> @@ -1069,11 +1069,11 @@ ice_sched_add_nodes_to_layer(struct ice_port_info *pi,
->   	u32 *first_teid_ptr = first_node_teid;
->   	u16 new_num_nodes = num_nodes;
->   	int status = 0;
-> +	u32 temp;
->   
->   	*num_nodes_added = 0;
->   	while (*num_nodes_added < num_nodes) {
->   		u16 max_child_nodes, num_added = 0;
-> -		u32 temp;
->   
->   		status = ice_sched_add_nodes_to_hw_layer(pi, tc_node, parent,
->   							 layer,	new_num_nodes,
+>> kernel/time/timekeeping.c:2391:27: error: use of undeclared identifier 'TK_AUX_MONO_CONV_REFRESH_PERIOD'
+    2391 |                                 ret = min_t(u64, ret, TK_AUX_MONO_CONV_REFRESH_PERIOD);
+         |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   kernel/time/timekeeping.c:2457:13: warning: variable 'suspend_timing_needed' set but not used [-Wunused-but-set-global]
+    2457 | static bool suspend_timing_needed;
+         |             ^
+   1 warning and 1 error generated.
 
+
+vim +/TK_AUX_MONO_CONV_REFRESH_PERIOD +2391 kernel/time/timekeeping.c
+
+  2358	
+  2359	/**
+  2360	 * timekeeping_max_deferment - Returns max time the clocksource can be deferred
+  2361	 */
+  2362	u64 timekeeping_max_deferment(void)
+  2363	{
+  2364		struct timekeeper *tk = &tk_core.timekeeper;
+  2365		unsigned int seq;
+  2366		u64 ret;
+  2367	
+  2368		do {
+  2369			seq = read_seqcount_begin(&tk_core.seq);
+  2370	
+  2371			ret = tk->tkr_mono.clock->max_idle_ns;
+  2372	
+  2373			/*
+  2374			 * Skew introduced for phase offset is intended to be
+  2375			 * recalculated each second, as is the proportional
+  2376			 * ntp_error drain. Ensure a tickless kernel wakes up
+  2377			 * for that and does not overshoot.
+  2378			 */
+  2379			if (abs(tk->skew_delta) > 1 ||
+  2380			    tk->ntp_err_mult < 0 || tk->ntp_err_mult > 1) {
+  2381				u64 nsec_in_sec = tk->tkr_mono.xtime_nsec >>
+  2382						  tk->tkr_mono.shift;
+  2383				u64 remaining = NSEC_PER_SEC - min_t(u64, nsec_in_sec,
+  2384								     NSEC_PER_SEC);
+  2385	
+  2386				ret = min_t(u64, ret, max_t(u64, remaining, TICK_NSEC));
+  2387			}
+  2388	
+  2389			if (IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS)) {
+  2390				if (!bitmap_empty(tk_offsets.conv_aux_valid, MAX_AUX_CLOCKS))
+> 2391					ret = min_t(u64, ret, TK_AUX_MONO_CONV_REFRESH_PERIOD);
+  2392			}
+  2393	
+  2394		} while (read_seqcount_retry(&tk_core.seq, seq));
+  2395	
+  2396		return ret;
+  2397	}
+  2398	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
