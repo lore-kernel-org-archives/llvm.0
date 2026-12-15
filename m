@@ -1,78 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376523;
-	b=5aYMvj0tQHAbTkXbFhyDb6sGDG4R4QzhLVKYEWtDXNoBIYYvfnhzFTR0JrP1T/sfOf8i
-	 0Hn6CjUxWYBJsUe8XfdQcEav/D4vvVRCc/+ItxoPQIn2r/cKAlkv9MLXGq9/Pb3RYx8K3
-	 jueHwR7lPe3D/bu/smOYcNa4dL3Z9YMxkWjDIKwgrVwF/ch7ZP3pVHrjH6pLYawDR0Ocm
-	 NzkottCumRsr9DWeEtUVPkH9Usoitv1SdywGDgJHTgk9nSi5f4I+rtc5w1boYg5s0nkRP
-	 qUJhM7HRXFFUpCXjaleoF/W5EA9owTmxv1Wh2MGzWLYA33+kj3WXGS4oI3UgNiyKkKg==
+	t=1797377137;
+	b=UzZJNw5ErD/K+Bdy65gVYsELuNwT0GlXu1Q6xi3kNQEKDjQz+LuXDbTRq+4CcOO3T8Tw
+	 RodtLkWnRrfwO/1fpGAoxTTr4YWJYk3LCvEckIYzypkRtHP3Twt4TNuHNWjIjAJ+2gwln
+	 bsgQhJSEGSN1wMolN1gKbXbDD1fq48j4A4fSmk3sgqTlB8MPTso14yw42epoKRR8YBa/z
+	 TtBv/6UCW9GGpV/nwFHJ1Oi/ccZcJks0ZFxw31QtPlfolw251wooL8IyByvHS+HrbQbu4
+	 VHbsrT/2HigshuJZLeoZ0N0lH3zxWJ5JzX96LFnmjx8uHod+dLnLlL2l6ANSDXZPBPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376523;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Cm+zqRKnWzjFYgHEA3EcGfCW4qqPfzCQ2bNFUA/J6p0=;
-	b=HKTVDpOSlXeDPL/BU/9sCw3Aiayurc4fPXiYMchNbI75zEePCdYReVhYbAdog6WpcR0M
-	 L90bw39mQTxlA/PeSozlVBNEmBfO0N0GyA0ZzNfJeP7zRnlla0OtHRb7Ya+raRMT8CUPY
-	 c4MSoAuyJlUFBNWDCsJhFby/bIH6uW/8km7An6c3vPRoajIBUBvx9msI/dBXunsiF+eFY
-	 Xzi3HbsQF6al3isLhgMxvSGBJMJi4p4GAfX1YDaP4aOX8f1dYXnJmCn/3C0kFKDHYnlwe
-	 xL8U9Vwvnn4cml8m2HZJ6RFBYUdsNEP0CAsZ7og2w9dGZPRo3OZiUE6bhlp7M/pfrPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377137;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:
+	 Cc:From:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=;
+	b=jalv2Xoh/7ylzsry2sU5kZ1AEHtwzR2IQChOGLYeUjOK0BkDsj+73MDAFQziKqD6nJEq
+	 yWxNcdnUzOnw7C66ady5ZMbCQXTlT3b/I5aTvSGJBeBMhy8lXJq092QIYxYfTw9HHnbK4
+	 pEfZQFfJDeif8T+l5R9BrP6IviLtGgcgFm9X43g+0X2wUQeGUF5aWIV1gkKqkCjbHnGsr
+	 EUO8LTndU/l5Ykqx+k6HvUJXZ2V5JBBDQLIx14jPVJIbMPPVRytICNN6jXVosAGiyXbIY
+	 zgrVAuXkGcIWuybFq4hI3wzwC8e2dl/hXPb4jSsjlMAMk1eypNXZmJ4hJYmbGDQlIXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hdJdMtqB;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="JC4/vVgb";
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF312606A31D;
-	Tue, 15 Dec 2026 23:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF312606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB98606A31D
+	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 23:25:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB98606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hdJdMtqB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797376523; x=1828912523;
-  h=date:from:to:cc:subject:message-id;
-  bh=Cm+zqRKnWzjFYgHEA3EcGfCW4qqPfzCQ2bNFUA/J6p0=;
-  b=hdJdMtqB6XSpQ/skFcyX9YK4PUitW1YQ56mVv3AF9CWH6mgro1qskm6D
-   pI6coWMMvfHw0auxcUl0ZoTeIEXU8zr4d2eWw6dSe2/bV9nc67X745zIK
-   AweRZY++TtcTGDxSqGUComStxviW4ahRQ/ueBrUwJfSG9cp/MkC1Qtsvk
-   /t3WpbBzvnhWMu9K1je+NcYcoLAHrMIDctuChI3kQahfT85qxzCJtmJDN
-   FfNvCe5/nE5Sv/Dt4IS3BjNCiJdASHLqKrtJBKwMtcmJxrXKIIkZ8CUDT
-   75yFRrxV/5FP6uybEfPOdeileX68skO3tfOdeQ/sHNiR9yHIID/z9QAWh
-   g==;
-X-CSE-ConnectionGUID: EKd8Fo8gS6GGXiHzpyzyDg==
-X-CSE-MsgGUID: 1eahi+BXQ6qXCRDOCfrG8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6525481"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6525481"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:15:23 -0800
-X-CSE-ConnectionGUID: Jjnd22qjROu3sK0wIvA8OA==
-X-CSE-MsgGUID: HPD2Ns/wR3qQIrrx35ALpg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="19148589"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 15:15:20 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdbjq-000000003Rh-3MaS;
-	Tue, 15 Dec 2026 23:15:18 +0000
-Date: Wed, 16 Dec 2026 00:14:22 +0100
-From: kernel test robot <lkp@intel.com>
-To: Marc Zyngier <maz@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org
-Subject: [arm-platforms:kvm-arm64/simplify-wfi 5/5]
- arch/arm64/kvm/arm.c:1302:4: warning: label at end of compound statement is a
- C2x extension
-Message-ID: <20261216000948.iv4RbxIr-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JC4/vVgb
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jptSv6FZLz1XLX6n;
+	Tue, 15 Dec 2026 23:25:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:subject
+	:subject:from:from:content-language:user-agent:mime-version:date
+	:date:message-id:received:received; s=mr01; t=1797377129; x=
+	1799969130; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=; b=J
+	C4/vVgbf2qsSL6fWKWKCWUYSU+U0GyUoCBF2yIxgEkTmUSJ4cuCBknrnVxLyJB0l
+	Ehjc4IA9VHS+ny6qmkJCvyiElWINvaIhZCEHuiiuwpn99KdDKCSWR5lG9ZwBlKHg
+	rf+5bZRpPCRrEy6T8qFxLaYMvTqb6nyyCGBHHVEDahOIz6xKUhzlV/Rg24/uSyZJ
+	7Sl4m28pELG0r0LFNjfOYF4ytgAKV9zH8d6AM8Ous/aaiWGaF90RSO2rxLHdbnbP
+	iwDI4JYObzHdnp/Crsssi5Sh1FsyDVRE749zKhV3DjWThO4w1uU+wChGzV38Iy6k
+	lpx3EsdMJWKEwPcyutFZA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id C2Igkf9o3_2s; Tue, 15 Dec 2026 23:25:29 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:572e:9480:39b:1543] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jptSn07yVz1XMYJp;
+	Tue, 15 Dec 2026 23:25:28 +0000 (UTC)
+Message-ID: <3666576e-e12f-4811-8ebe-8c501691d463@acm.org>
+Date: Tue, 15 Dec 2026 15:25:28 -0800
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -81,100 +68,123 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-ide@vger.kernel.org, linux-nvme@lists.infradead.org,
+ llvm@lists.linux.dev, Marco Elver <elver@google.com>,
+ Peter Zijlstra <peterz@infradead.org>
+From: Bart Van Assche <bvanassche@acm.org>
+Subject: [LSF/MM/BPF TOPIC] Advancing compile-time thread-safety analysis
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/maz/arm-platforms.git kvm-arm64/simplify-wfi
-head:   20c032bb84da40c393d5859c9254f61d78276ee5
-commit: 20c032bb84da40c393d5859c9254f61d78276ee5 [5/5] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC request
-config: arm64-randconfig-2003-20261215 (https://download.01.org/0day-ci/archive/20261216/20261216000948.iv4RbxIr-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216000948.iv4RbxIr-lkp@intel.com/reproduce)
+During the Linux 7.0 merge window compiler-based context and locking
+analysis was merged into Linus' master branch [1, 2]. That series
+replaced the Sparse context tracking with Clang's more advanced 
+capability analysis. In addition to the existing __acquires(),
+__releases() and __must_hold() annotations, __cond_acquires() has been
+improved significantly and __guarded_by() has been introduced to support
+capability analysis. Since my 2026 LSF/MM/BPF topic on this subject [3],
+adoption has grown from 7 Makefiles to more than 70, including block/,
+drivers/scsi/, drivers/ata/, drivers/nvme/host/, drivers/ufs/, and fs/ext2/.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216000948.iv4RbxIr-lkp@intel.com/
+While Clang's capability analysis has already proven useful for
+finding locking bugs at compile time, experience with enabling it
+across more subsystems has revealed that several features considered
+essential by the Linux kernel community are still missing from Clang's
+thread-safety analysis. These features are:
+    * Annotating functions that return an ERR_PTR() value. ERR_PTR() error
+      values fall in the range [(unsigned long)-MAX_ERRNO, (unsigned 
+long)-1].
+      This is not yet supported by Clang. Today Clang only supports two 
+sets of
+      return values for conditional locking functions: zero and not zero.
+    * Supporting idiomatic return value checks such as
+      `if (mutex_lock_interruptible(&lock) < 0)` without having to
+      rewrite existing callers to test `!= 0`.
+    * Verifying that the implementation of a function annotated with
+      __cond_acquires() or __cond_acquires_shared() is consistent with
+      its annotation. Even with the latest development version of Clang,
+      annotating a function with __cond_acquires*() suppresses analysis of
+      the function body, just like when adding the __context_unsafe()
+      annotation.
+    * Expressing that a function requires that at least one of a set of
+      synchronization objects is held. Since Clang 23, __guarded_by() 
+accepts
+      multiple arguments for variables.
+      Reads require holding at least one listed lock (shared or exclusive),
+      while writes require holding all listed locks exclusively. By 
+contrast,
+      __must_hold(...) and __must_hold_shared(...) already accept multiple
+      arguments on functions with AND semantics; what is missing for 
+functions
+      is OR (disjunctive) semantics.
 
-All warnings (new ones prefixed by >>):
+To support the first three use cases, I am proposing to (a) modify Clang
+and (b) add support for two new thread-safety attributes and the 
+return_range
+attribute in Clang. A Clang prototype that verifies the consistency of
+conditional locking code with conditional locking annotations is 
+available in
+[4]. Additionally, I'm proposing to add the following Clang attributes:
 
->> arch/arm64/kvm/arm.c:1302:4: warning: label at end of compound statement is a C2x extension [-Wc2x-extensions]
-    1302 |                         }
-         |                         ^
-   1 warning generated.
+* try_acquire_capability_range(first, last, cap, ...) and
+     try_acquire_shared_capability_range(first, last, cap, ...)
+   Declare that the listed capability or capabilities are acquired
+   exclusively or shared if and only if the function's return value lies
+   in the closed range [first, last]. For example functions that return
+   an ERR_PTR() value can use [0, (unsigned long)-MAX_ERRNO - 1] so callers
+   checking IS_ERR() are analyzed accurately. Functions
+   returning non-negative values on success and -errno on failure can use
+   [0, INT_MAX].
+* return_range(first, last)
+   Declare that a function's integer or pointer return value is always 
+in the
+   closed range [first, last]. For example, combining 
+return_range(INT_MIN, 0)
+   with try_acquire_capability_range(0, 0, lock) on
+   mutex_lock_interruptible() tells the analyzer that positive return
+   values are impossible, so both `if (ret < 0)` and `if (ret != 0)`
+   work without modifying callers. A range cannot express that
+   mutex_lock_interruptible() only returns 0 or -EINTR, so callers that
+   test `ret == -EINTR` still have to be converted.
 
+During the session I would like to discuss:
 
-vim +1302 arch/arm64/kvm/arm.c
+* The design and semantics of try_acquire_capability_range,
+   try_acquire_shared_capability_range, return_range, and a syntax for
+   expressing that a function requires holding at least one of a set
+   of synchronization objects.
+* Next steps toward broader adoption across storage, filesystems,
+   memory management, and eventually tree-wide checking.
+* Whether or not to introduce support for OR (disjunctive) semantics for
+   annotating functions.
 
-  1254	
-  1255	/**
-  1256	 * check_vcpu_requests - check and handle pending vCPU requests
-  1257	 * @vcpu:	the VCPU pointer
-  1258	 *
-  1259	 * Return: 1 if we should enter the guest
-  1260	 *	   0 if we should exit to userspace
-  1261	 *	   < 0 if we should exit to userspace, where the return value indicates
-  1262	 *	   an error
-  1263	 */
-  1264	static int check_vcpu_requests(struct kvm_vcpu *vcpu)
-  1265	{
-  1266		if (kvm_request_pending(vcpu)) {
-  1267			if (kvm_test_request(KVM_REQ_VM_DEAD, vcpu))
-  1268				return -EIO;
-  1269	
-  1270			if (kvm_check_request(KVM_REQ_SLEEP, vcpu))
-  1271				kvm_vcpu_sleep(vcpu);
-  1272	
-  1273			if (kvm_check_request(KVM_REQ_VCPU_RESET, vcpu))
-  1274				kvm_reset_vcpu(vcpu);
-  1275	
-  1276			/*
-  1277			 * Clear IRQ_PENDING requests that were made to guarantee
-  1278			 * that a VCPU sees new virtual interrupts.
-  1279			 */
-  1280			kvm_check_request(KVM_REQ_IRQ_PENDING, vcpu);
-  1281	
-  1282			/* Process interrupts deactivated through a trap */
-  1283			if (kvm_check_request(KVM_REQ_VGIC_PROCESS_UPDATE, vcpu))
-  1284				kvm_vgic_process_async_update(vcpu);
-  1285	
-  1286			if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
-  1287				kvm_update_stolen_time(vcpu);
-  1288	
-  1289			if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
-  1290				/* The distributor/IRS enable bits were changed */
-  1291				preempt_disable();
-  1292				switch (vcpu->kvm->arch.vgic.vgic_model) {
-  1293				case KVM_DEV_TYPE_ARM_VGIC_V3:
-  1294					vgic_v4_put(vcpu);
-  1295					vgic_v4_load(vcpu);
-  1296					break;
-  1297				case KVM_DEV_TYPE_ARM_VGIC_V5:
-  1298					vgic_v5_put(vcpu);
-  1299					vgic_v5_load(vcpu);
-  1300					break;
-  1301				default:
-> 1302				}
-  1303				preempt_enable();
-  1304			}
-  1305	
-  1306			if (kvm_check_request(KVM_REQ_RELOAD_PMU, vcpu))
-  1307				kvm_vcpu_reload_pmu(vcpu);
-  1308	
-  1309			if (kvm_check_request(KVM_REQ_RESYNC_PMU_EL0, vcpu))
-  1310				kvm_vcpu_pmu_restore_guest(vcpu);
-  1311	
-  1312			if (kvm_check_request(KVM_REQ_SUSPEND, vcpu))
-  1313				return kvm_vcpu_suspend(vcpu);
-  1314	
-  1315			if (kvm_dirty_ring_check_request(vcpu))
-  1316				return 0;
-  1317	
-  1318			check_nested_vcpu_requests(vcpu);
-  1319		}
-  1320	
-  1321		return 1;
-  1322	}
-  1323	
+Linux kernel code annotated with try_acquire_capability_range*
+annotations is available in [5] (return_range() annotations have not yet
+been added).
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+
+Bart.
+
+References:
+[1] Marco Elver, [PATCH v5 00/36] Compiler-Based Context- and
+     Locking-Analysis, LKML, 2025-12-19
+  
+(https://lore.kernel.org/lkml/20251219154418.3592607-1-elver@google.com/).
+[2] Jonathan Corbet, Capability analysis for the kernel, LWN.net, 2025-03-10
+     (https://lwn.net/Articles/1012990/).
+[3] Bart Van Assche, [LSF/MM/BPF TOPIC] Compile-time thread-safety analysis
+     for C code, 2026-02-27
+  
+(https://lore.kernel.org/linux-block/d132a95f-8a24-4cea-b09f-68db804c137b@acm.org/).
+[4] [clang][ThreadSafety] Add try_acquire_capability_range, trylock body
+     verification, and return_range
+     (https://github.com/llvm/llvm-project/pull/250738)
+[5] Bart Van Assche, Linux kernel annotated with thread-safety attributes,
+     November 2026 (https://github.com/bvanassche/linux/tree/thread-safety).
