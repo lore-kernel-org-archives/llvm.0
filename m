@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353969;
-	b=eBwgMYxqIjGG7N+qnedjVckpewBAJOafiNMvGmd+xsekFEWM9CtiyLDBrXgd3m53K9vn
-	 9KnQo9r2MizuBq5dd2AT2FCKl6RZ0HSt+a7ZyR2iOk+9QyzQmJWtdlcqr1Oz/RBKS0wX+
-	 nItMdvxtmjl8VfvE6kG1k8ySrUipkhSFoIFOvPaP2NsWKww8LBeefsDzJQgv2gYnnAdG4
-	 o1IyxJXZcsyS2upb/MQTeNgB3jxqsyMDh9//tN3n4xZA/tmEZDkW25/0vn3JbMKC8Wnjn
-	 3M3jTqUWLx72Tky3d59SNsPjV2cXNOloR3Jkc+CkhmivvuQWGdwqSSOdLm2asIutlLw==
+	t=1797355774;
+	b=gKAwES8GuOG/tCKwXhurMUHHXv1oXxbhoGzpmFvWMhVoPBbzGkRnrHgwBuJCzs7O7lLp
+	 YPrLWRueB98jl7Sw5OrBP/WA+Oy7JgyXatT4nqBEhb8Pl9V/4kC6KNL4l/61oiEyT4MC5
+	 u9LoztTOCI+wl6ui0GINnElIVBB+BrxHQJ9OagwB2FpAnPJ981qKe5gNzQLCrPopkk4S2
+	 JLceAf+Gutj+Y/iYJrjrib+h9mgG2fX8JCXllb1I5cZVtggiJnJRCoenAPZMznF95yBNw
+	 M2zcitIGc/+umipx38M0HXM42HVZ+IOvK4WjU1evR26ffViXoJZM9vvxLAYAwT/dq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353969;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Received:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:X-Sender:User-Agent:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GW6WlL46+fzTVJAUg+wEwnvCicBi6AfSqKgiV6bhDMs=;
-	b=gTiehcNzYBQKqE7l8emDeD9LKHxxP9A988HoJ+Dg6mUe/d2giTfNOKM5q+MIn02a9NoE
-	 nbmsgwLjnzeJakX31hvmjJjasSAWVqtkEEka6Yy65NJaeDvawaYg3ISN6PCAFnZFoBALI
-	 pUpihagd0DuTjqzZ1OyRPsubUb1GbfByPGDhIg5vmBc5ihPP7t/yzJvt7xJtMSvrjWge9
-	 bwq9Lm/QhOxUdnyPPyWUGdo3R6WdUl4fqP+pAJktULGgkqWVthCvJKbWrwB7JhpHwNDEV
-	 +ID7EOaZS8Zk2rAbAg1C432yAw+VqqRx2ucjJehwza/a7HWLDC3h40jV8zAjtu/RKug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355774;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
+	b=T/PdPh2SyLNC3Lo1qnlAX+tRJ+B2fcCY78+7YksTZf4+8pZlNSsDX8n1o+Km8RAtfbtk
+	 7xE//EwfjXX4K0yXRjnVmTWnDyKD43bNpEPpBK2JfdLyyMD91CcvF3fgu0gK2o6yHXChR
+	 XxADSnJHZb21VvGZp3vnXMRAYeE+e5SspekaGhGEWvpqnBdU6wtAcvX0kLwpZwDt8eiTn
+	 d3w0TCL8Sdnhi1TGOf9Jealp1yEKefuyKCTRBaALBCaSn1LBoEBodR2quGFGzjs1tqTv+
+	 3gMZJPp1EYjgYTY5IX3eJ/3M4T09zZMGTCnYKRhVQ13qF1IKil92N2R4J6Jkf50iBAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ens-lyon.fr;
-	spf=pass smtp.mailfrom=ens-lyon.fr;
-	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=EUUaFBjv;
-	arc=none smtp.remote-ip=140.77.167.80
-Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49858606A31D;
-	Tue, 15 Dec 2026 16:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49858606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A92A606A31D;
+	Tue, 15 Dec 2026 17:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=EUUaFBjv
-Received: from localhost (localhost [127.0.0.1])
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 73F21221649;
-	Tue, 15 Dec 2026 17:59:27 +0100 (CET)
-X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
-Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
- by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
- with ESMTP id 2wevpifMuil9; Tue, 15 Dec 2026 17:59:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
-	t=1797353967; bh=GW6WlL46+fzTVJAUg+wEwnvCicBi6AfSqKgiV6bhDMs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=EUUaFBjvVEcOGT+v5TMkP21meqKU8SXUSVIQCF2nvHv7h0rjuvgIxCUaa8Vsy9t+Z
-	 kyWE/X+1baVuTlM4nf7vIB6ZqbpnOSf1+TApmGhJv2mKvsyX6qOydtogJByKXZ19Hn
-	 Tsfo5tygXFEgz0+v/gp982J0Piu6pTBsnD45V1s5aUIdJCkAZmIYJ8TY5PrePPXPf3
-	 1f9Ic9m1e4VSAQxxSq96Qw/tTkEVftQkGeDX9aqR8Khc8ZD4vhHGL/rGe5j69swC78
-	 wNx0kw3+Dpjrm1UAydQB/FZ2DpS4iLwtkBLjlZ/FNlpxge/DzJVOSQTSB4yd7LzvIG
-	 EiF2yuX0+3jwQ==
-Received: from webmail.ens-lyon.fr (lxc-m2-webmail1.ens-lyon.fr [140.77.167.52])
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 222E7220C3A;
-	Tue, 15 Dec 2026 17:59:27 +0100 (CET)
-Received: from butineur (par  []) by  [140.77.167.50]
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE001F00936;
+	Tue, 15 Dec 2026 17:29:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355773;
+	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=j9HerZWSas9Ueekjl8B+1VpY/RqOU8ixGFEKos7OrPbAwjhNRMGyv4jmsSzbCsyS1
+	 F3GTL7/gcJoDfE4TqMaSrYHzm3l4I0R0zSrxbwW2C8mHUJMsx9jsiErYrN0IFealbk
+	 q+r4Jh3Z3o55KtU0D8RTN0BMxrcCd6lsx4OV9SyIJrU1a3JorxkuaIAP/WeXgs+qqF
+	 77Ohuo246bdsvYJM3yXNNX+QjZrNLAU8wy0O899EK9bBEWtNQmIHrutV2uNmCUwNxH
+	 E+ERBL+U1TULLVKOSJZGGb+SjOjv9vV3u1YOC8pDh+5RneoXGfSgN11kDhfNmM0oZ3
+	 TtG3UPrPn4AYg==
+Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
+ handlers
+From: netdev-bot+sashiko@kernel.org
+To: irogers@google.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
+Date: Tue, 15 Dec 2026 17:29:32 +0000
+Message-ID: <179735577218.3136.8749780307737485830@kernel.org>
+In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
+References: <20261211171106.2775243-1-irogers@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -63,155 +65,127 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:59:27 +0100
-From: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
-To: kernel test robot <lkp@intel.com>
-Cc: netdev@vger.kernel.org, llvm@lists.linux.dev,
- oe-kbuild-all@lists.linux.dev, thomas.begin@ens-lyon.fr, jhs@mojatatu.com,
- jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Subject: Re: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow
- to drop from, if multiple are equal
-In-Reply-To: <20261215070049.GGMUTIC4-lkp@intel.com>
-References: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
- <20261215070049.GGMUTIC4-lkp@intel.com>
-Message-ID: <a411e94d160b53809ad232807b8619df@ens-lyon.fr>
-X-Sender: carina.deaconu@ens-lyon.fr
-User-Agent: Roundcube Webmail/1.3.17
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
 
-I have submitted v3 as a fix.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Regards
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 2026-12-15 00:05, kernel test robot wrote:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Hi,
-> 
-> kernel test robot noticed the following build warnings:
-> 
-> [auto build test WARNING on net-next/main]
-> 
-> url:    
-> https://github.com/intel-lab-lkp/linux/commits/carina-deaconu-ens-lyon-fr/net-sched-fq_codel-choose-random-fat-flow-to-drop-from-if-multiple-are-equal/20261211-191054
-> base:   net-next/main
-> patch link:    
-> https://lore.kernel.org/r/20261211181054.3255-1-carina.deaconu%40ens-lyon.fr
-> patch subject: [PATCH net-next v2] net/sched: fq_codel: choose random 
-> fat flow to drop from, if multiple are equal
-> config: loongarch-allmodconfig 
-> (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/config)
-> compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 
-> 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-> reproduce (this is a W=1 build): 
-> (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new 
-> version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: 
-> https://lore.kernel.org/oe-kbuild-all/20261215070049.GGMUTIC4-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>):
-> 
-> net/sched/sch_fq_codel.c:169:23: warning: variable 'drop_idx' is used 
-> uninitialized whenever 'for' loop exits because its condition is false 
-> [-Wsometimes-uninitialized]
-       169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
-          |                                     ^~~~~~~~~~~~~~~~
-    net/sched/sch_fq_codel.c:183:19: note: uninitialized use occurs here
-      183 |         flow = &q->flows[drop_idx];
-          |                          ^~~~~~~~
-    net/sched/sch_fq_codel.c:169:23: note: remove the condition if it is 
-always true
-      169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
-          |                                     ^~~~~~~~~~~~~~~~
-    net/sched/sch_fq_codel.c:145:29: note: initialize the variable 
-'drop_idx' to silence this warning
-      145 |         unsigned int pick, drop_idx, i, threshold, len;
-          |                                    ^
-          |                                     = 0
-    1 warning generated.
+- [Medium] In net/sctp/sysctl.c, proc_sctp_do_auth() still parses
+  net.sctp.auth_enable with plain proc_dointvec() and no bounds, so it…
 
-vim +169 net/sched/sch_fq_codel.c
+--
 
-    137
-    138    static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned 
-int max_packets,
-    139                      struct sk_buff **to_free)
-    140    {
-    141        struct fq_codel_sched_data *q = qdisc_priv(sch);
-    142        struct sk_buff *skb;
-    143        struct fq_codel_flow *flow;
-    144        unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos 
-= 0;
-    145        unsigned int pick, drop_idx, i, threshold, len;
-    146        unsigned int mem = 0;
-    147
-    148        /* Queue is full! Find the fat flow and drop packet(s) 
-from it.
-    149         * This might sound expensive, but with 1024 flows, we 
-scan
-    150         * 4KB of memory, and we dont need to handle a complex 
-tree
-    151         * in fast path (packet queue/enqueue) with many cache 
-misses.
-    152         * In stress mode, we'll try to drop 64 packets from the 
-flow,
-    153         * amortizing this linear lookup to one cache line per 
-drop.
-    154         */
-    155        for (i = 0; i < q->flows_cnt; i++) {
-    156            if (q->backlogs[i] > maxbacklog) {
-    157                maxbacklog = q->backlogs[i];
-    158                first_idx = i;
-    159                ties = 1;
-    160            } else if (maxbacklog > 0 && q->backlogs[i] == 
-maxbacklog) {
-    161                ties++;
-    162            }
-    163        }
-    164
-    165        if (ties <= 1) {
-    166            drop_idx = first_idx;
-    167        } else {
-    168            pick = get_random_u32_below(ties);
-  > 169            for (i = first_idx; i < q->flows_cnt; i++) {
-    170                if (q->backlogs[i] == maxbacklog) {
-    171                    if (pos == pick) {
-    172                        drop_idx = i;
-    173                        break;
-    174                    }
-    175                    pos++;
-    176                }
-    177            }
-    178        }
-    179
-    180        /* Our goal is to drop half of this fat flow backlog */
-    181        threshold = maxbacklog >> 1;
-    182
-    183        flow = &q->flows[drop_idx];
-    184        len = 0;
-    185        i = 0;
-    186        do {
-    187            skb = dequeue_head(flow);
-    188            len += qdisc_pkt_len(skb);
-    189            mem += get_codel_cb(skb)->mem_usage;
-    190            tcf_set_qdisc_drop_reason(skb, QDISC_DROP_OVERLIMIT);
-    191            __qdisc_drop(skb, to_free);
-    192        } while (++i < max_packets && len < threshold);
-    193
-    194        /* Tell codel to increase its signal strength also */
-    195        WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
-    196        WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - 
-len);
-    197        q->memory_usage -= mem;
-    198        __qdisc_qstats_drop(sch, i);
-    199        qstats_backlog_sub(sch, len);
-    200        WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
-    201        return drop_idx;
-    202    }
-    203
+sctp: Fix uninitialized new_value in custom sysctl handlers
+
+This patch fixes five SCTP sysctl handlers that pointed tbl.data at an
+uninitialized stack variable before calling proc_dointvec() on writes.
+rto_min and rto_max now use proc_dointvec_minmax(). The auth_enable,
+udp_port and probe_interval handlers now set new_value from the current
+setting and return early on reads, and the auth_enable and udp_port
+writes are serialized with sctp_sysctl_mutex.
+
+> diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
+> index 2b94c211427de..1d89cb786be90 100644
+> --- a/net/sctp/sysctl.c
+> +++ b/net/sctp/sysctl.c
+
+[ ... ]
+
+> @@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
+>  	struct ctl_table tbl;
+>  	int new_value, ret;
+>  
+> +	if (!write)
+> +		return proc_dointvec(ctl, write, buffer, lenp, ppos);
+> +
+>  	memset(&tbl, 0, sizeof(struct ctl_table));
+>  	tbl.maxlen = sizeof(unsigned int);
+> +	tbl.data = &new_value;
+>  
+> -	if (write)
+> -		tbl.data = &new_value;
+> -	else
+> -		tbl.data = &net->sctp.auth_enable;
+> -
+> +	mutex_lock(&sctp_sysctl_mutex);
+> +	new_value = net->sctp.auth_enable;
+>  	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
+> -	if (write && ret == 0) {
+> +	if (ret == 0 && new_value != net->sctp.auth_enable) {
+>  		struct sock *sk = net->sctp.ctl_sock;
+>  
+> -		net->sctp.auth_enable = new_value;
+> +		WRITE_ONCE(net->sctp.auth_enable, new_value);
+>  		/* Update the value in the control socket */
+>  		lock_sock(sk);
+>  		sctp_sk(sk)->ep->auth_enable = new_value;
+>  		release_sock(sk);
+>  	}
+
+[Severity: Medium]
+Since proc_sctp_do_auth() is being rewritten anyway, should the parsed
+value be limited to 0 or 1 here?
+
+proc_dointvec() accepts any int. The auth_enable entry in sctp_net_table
+has no extra1/extra2, so values such as 2, -1 or INT_MAX are stored
+unchanged in net->sctp.auth_enable. Documentation/networking/ip-sysctl.rst
+describes auth_enable as a BOOLEAN that only takes 0 or 1.
+
+The endpoint field is a 1-bit bitfield:
+
+include/net/sctp/structs.h:struct sctp_endpoint {
+    ...
+	__u8  ecn_enable:1,
+	      auth_enable:1,
+    ...
+}
+
+So after "echo 2 > /proc/sys/net/sctp/auth_enable", the sysctl reads back
+as 2, but the control socket gets ep->auth_enable = 0.
+
+sctp_endpoint_init() copies the value into every new endpoint the same
+way, so sctp_auth_init() is skipped:
+
+net/sctp/endpointola.c:sctp_endpoint_init() {
+    ...
+	ep->auth_enable = net->sctp.auth_enable;
+	if (ep->auth_enable) {
+		if (sctp_auth_init(ep, gfp))
+    ...
+}
+
+sctp_auth_chunk_verify() still checks the untruncated value:
+
+	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+
+As a result, the netns-level and endpoint-level views of AUTH disagree.
+For comparison, sctp_setsockopt_auth_supported() normalises its input
+with !!params->assoc_value.
+
+The unbounded parse predates this patch. However, the commit message
+says the sysctls:
+
+    reject out-of-range and negative inputs
+
+Is that accurate for auth_enable? A write of -1 appears to succeed and
+read back as -1.
+
+Would parsing with proc_dointvec_minmax() and SYSCTL_ZERO/SYSCTL_ONE
+bounds on the temporary tbl, or storing !!new_value, fix this?
+
+>  	mutex_unlock(&sctp_sysctl_mutex);
+>  
+>  	return ret;
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211171106.2775243-1-irogers%40google.com
