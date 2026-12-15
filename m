@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374465;
-	b=yR5VECHCAmPL/452Ym5ALBnzQ/WQia9PekPnC02Fokq1mvbkD8xjCtzvcs1lHV+PC35R
-	 JM5/7xc9C63gBBVnwBk2XvFiyM3c6c38F0u696XXHyQ34BKWQyUFIZAF6NTsC5akIWQCR
-	 eWgOBMdTCF2vCK5ZddUf3PCdUf93kmdKsy42iiOJ+QChuKegnCvoOrg9MTMdeYsMNqplg
-	 ouPkTOX9RSM3TcFgMCWYVpoWyo6vj2xrjYiQPxrmL4YCFSg6PiEvCkPyRDvKRfquYOCzH
-	 Mh5QGczfKB/cBZimlu85xbttoSOwkgDjMLq/zqsEwIN6LPC6APSAYx2BUdMUG8Z00zw==
+	t=1797374470;
+	b=a/MDcZqGKu9lWMQlvZgFIGcQKwPqD64ANqCCDb2Y5xzFbsXzk5MBPq3Pm8ZA++RVoKlV
+	 TPMhFEkf7LLFlM/FbEGgkBv9+G5xT10kPTnF0biWe7mZrlm+HccVr7p7/I3kYx+0urDaT
+	 9dBNS0bKkAyLZFh+KYk7vXZNQyiyNyJLPMdJqrat9Y79dWrUFKjgjjOMe6Tl3QOIqTpRU
+	 IS4OwvTpqBQbqcv2Rs5Qnmd3ii+LD84Dcfju5kG84ennEq3gQD8kzOgZqRPkdzlrMGuZ+
+	 eF+L8lTDdgTO7ZSCBnLQl9SFQrSDvGR2Q+QTux39de/pMVmZ9/so3PmPIMtpVFtZ9Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=gnhgh3yBqAshZa/ou/eKGjzZopXiqsyXib9q28hXoXc=;
-	b=L9WV0JmKif6D0wo4CWeRnOnZxS3nNZWsavkkMW24tG604nCG2sHZfHDNrfhEvJ75KtRw
-	 MdhZ/9bSgklsylLrXAiu6x5lHSCuNGARZK+eLEFn5wfQV+5SnsbKpUWfrpqcZ6JZVg8LE
-	 mfPfnRYTVri79IBBlso+pNmQN+59Hy5ODtpQlkH/pu26LqyHoy23i8lkSu5J+u8e1WoNs
-	 07blOHf5EvTd/lcl3QlNH2i1CDI0D8l14UOmEdR2d8Xsl3t3sLA3CR9cGdCjJfYnAk/u3
-	 dnjRQbWX11D3HpEVr6RKgWb9jfClykzfmlqSBkthgx7DOJ3GKwp9j3/NRMg2tH5I5OA==
+	bh=Gt0yc9uFNCisTECz2HuW51RfkryrjhlnkLR9Gck/urM=;
+	b=U3lhKvoA3QgWQ3aDQ+jDc1mppSVqITa8pjTbSbNo8YfiVraWZL4jytywkChUIHURzQCx
+	 vLIepWkmAtxPO2xuGs3uaYb2FKh9dGjyznnq/E2XQAM0gV8wcqgsWVO/ENw6hB2M16WbE
+	 CSGpP2cZzks36zpQ2pWQGubNS5BdVEpq1Yxz2W9KL1tTWoohIBCVOLljYL14WcRgmAEZQ
+	 X8NRl4UdV9oRadHigdq0XgNwvedmIbiZW2vBDgITOnxFbz8GsPN5O/hkvpN4KQvAvDp6e
+	 uYCFQHURmQg9E+IIDE+t+iI7hULfuitK7MEOGe3maE59hJR3q9QlnOyK1gZDFRm69pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PNqZxt2F;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E6ilOXg9;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF16E606A68D
-	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 22:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF16E606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EF7606A6A2
+	for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 22:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1EF7606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PNqZxt2F
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-46617932071so758069fac.0
-        for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 14:41:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E6ilOXg9
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71e0362f735so910589eaf.0
+        for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 14:41:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797374464; x=1797979264; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797374469; x=1797979269; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gnhgh3yBqAshZa/ou/eKGjzZopXiqsyXib9q28hXoXc=;
-        b=PNqZxt2Fwln8ZuwpB/fNnRtduCh7+6mmyDFM2LNnkg7XBSjiLHAjTbHi8pdg0bedG7
-         m4ZuKfy4nSQ6fC+A+vC3PjZDVw4sgo+QTUzdQwQEJQJXBktEZ6Ienb2vo3dERRmgr46Q
-         XO2E9pX8xVGzSu6z+1vYXMSgxWgoAAMzvWnaUhecuIelsP1eB0wldhEVDO7Db9Mpmugx
-         dT+/pekNrFlGjIvE+8wvxH5O+zOASR1jl10lHZM914mZyCRomQ8lrhgv9fX70VdSfBSy
-         lxydTW+t3xToNuyL3cG94KlxZiOm6v9mlRDMBA8sNDzOaBlmn8Bx0Gz9qOueHNyvqt+1
-         S07w==
+        bh=Gt0yc9uFNCisTECz2HuW51RfkryrjhlnkLR9Gck/urM=;
+        b=E6ilOXg9wp1ln28MwxFxoyDmkJ4F1R+woOb+UeAQ2OCgX+3FrZbQSwrQJPfG+a8CE9
+         WDoYcF9AOOYrgKJqFZuMLWO2mQigVhxAmLbcCbXQ8ouM9EwZgXgClnSqx+EAM9xiEQVC
+         2Kot1CLKCJ61TRWZVpsQB72l+tNS9EDML/yiEBm1Lzi0Pu1XOJoJPZGRRjODqjU0N5Vx
+         YHiNjEXBZtjYGF8UPnP5G+wJGMW+64RB+Wn2atH4BjsW942EYzbt8/cbVIOFUV6wayZl
+         2hb+xuzA8Pi9a3t/NyCSbcaKZjg/3/zAGV2ezwO50sNK5zR6Cplut/hm0tSxU0kzscCd
+         JWmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374464; x=1797979264;
+        d=1e100.net; s=20260707; t=1797374469; x=1797979269;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gnhgh3yBqAshZa/ou/eKGjzZopXiqsyXib9q28hXoXc=;
-        b=jP9lvs4sM/qL/EP11UJx1qkU7n5zKkzUE9Cmx/FgF0Qt1p6ic/krkiuDKSHvQk0i5e
-         aVga5D2ai3RtFxrQnQYwuuYaEhtvVh0p15gpba2ARgGQtDfnWpW0ogcGkkepw12fmjCb
-         vRzA4hHft8XG/mZl5GV139fyETcJHqqvTf1WLMeavGN9GXY+XZH9LiGWMB9WzKilx5qE
-         ueAcw0XsBaBRHPKxDsUJozuAP+/tK963CVfjZaeD3lQzrH2ACUD3HKyh0JAIvEQoXlKT
-         k0gFKZtPDDi+2NfBqU4+0iZnaAIKLmNKbAzzvCsMOUKJFPd14toSNbshzJdJrlSGnB5+
-         81uQ==
-X-Forwarded-Encrypted: i=1; AL+hErEuhoLaQ3peKmRpFS7/Dx41DPE3fKUPZHBBx29+EokYVGpMsb/uI4NJ+IMMf6MEcsmko0cr@lists.linux.dev
-X-Gm-Message-State: AB4q+uGJ+DJ1ZDl7lWR9LR27+hBE1CwqsaMy3pMT/pa8/gUdccg8TPSl
-	285GPok/Ngl/6+BNu+IOnGGMv/cEQ61cXaKEv3fH0Nc3u1yFnYgilTkH9aybifJDC8y//Aq/Ook
-	DjGBU5IX6jw==
-X-Received: from oous23.prod.google.com ([2002:a4a:db97:0:b0:6fe:4373:3c39])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c3d7:b0:716:cf08:d22c
- with SMTP id 006d021491bc7-71f6b754925mr313970eaf.69.1797374463514; Tue, 15
- Dec 2026 14:41:03 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:40:54 -0800
+        bh=Gt0yc9uFNCisTECz2HuW51RfkryrjhlnkLR9Gck/urM=;
+        b=RZXHjlYG4i2oo+DtxU5Ju8iQ3fpXFuHCk3LH8Ao2SzLVLyVo5b2j7/Xq5L+Gb1BIL3
+         dvU6oY+rX9Vp0nY7s9GdfmnEZMljHpLFOv/KQCB1H52zRyu5EqNmtr4FpywD5nn1jnpv
+         C9SMt6HO47gpT+tt/QZwN4elAyIsQctU4XAbY6kVTGuW45EjjTWpAmini/X6+JWxW296
+         FvB2UZOJB7LLz6GjtGlT7eB7kmcDbBGTGtbz0q+9jQJHQqU9g2LqtF4gvGhuptVHGjVu
+         YOlQsUl78zzKNhu2jiF26OgKj3GX4osHjihVEGdtmnDd8AqrCm+lJY2S/f71yEz9MGsj
+         3hUw==
+X-Forwarded-Encrypted: i=1; AL+hErF6A9OojxSrGQqhZ1JbhCPlKdswvipDEljCsedo4vrAeKPW50elUPyNpAHPw+3s80AMDuQA@lists.linux.dev
+X-Gm-Message-State: AB4q+uHVFBK32dgK2yfdALfkZ4+WKP3SFFXtwpG/gZMU06JsNoXwLwGS
+	J0cDyGoFXq7CUeWP78O0LWvlbq5t9IF2qTTRUrRa949eEbhiilH7f6jS7yWTKm6uDu4coHQpmZ2
+	31XEDX6NBNA==
+X-Received: from oovx17.prod.google.com ([2002:a4a:e791:0:b0:71a:ef5f:73d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c3ca:b0:71b:87ac:6ec8
+ with SMTP id 006d021491bc7-71fe5292f6emr162035eaf.6.1797374468453; Tue, 15
+ Dec 2026 14:41:08 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:40:55 -0800
 In-Reply-To: <20261215224055.2181602-1-irogers@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215224055.2181602-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215224055.2181602-2-irogers@google.com>
-Subject: [PATCH 1/2] tools/compiler.h: Add __must_init
+Message-ID: <20261215224055.2181602-3-irogers@google.com>
+Subject: [PATCH 2/2] perf: Annotate command and test structs with __must_init
 From: Ian Rogers <irogers@google.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
 Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -95,36 +95,66 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Define __must_init in tools/include/linux/compiler.h (matching the
-__must_init attribute macro queued for include/linux/compiler_attributes.h
-using Clang's require_explicit_initialization attribute) so userspace
-kernel tools such as perf can enforce explicit initialization of
-mandatory struct fields at compile time.
+Annotate mandatory fields in struct cmd_struct (cmd, fn), struct
+test_suite (desc, test_cases), and struct test_workload (name, func)
+with __must_init to catch incomplete command or
+test registrations at compile time.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/include/linux/compiler.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ tools/perf/perf.c        | 4 ++--
+ tools/perf/tests/tests.h | 9 +++++----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/tools/include/linux/compiler.h b/tools/include/linux/compiler.h
-index 505fbb0080d0..cf404e2211be 100644
---- a/tools/include/linux/compiler.h
-+++ b/tools/include/linux/compiler.h
-@@ -112,6 +112,14 @@
- # define __weak			__attribute__((weak))
+diff --git a/tools/perf/perf.c b/tools/perf/perf.c
+index d60bc929c257..9adc25bc6812 100644
+--- a/tools/perf/perf.c
++++ b/tools/perf/perf.c
+@@ -90,8 +90,8 @@ DECLARE_LIBELF_SUPPORT_STUB(probe)
  #endif
  
-+#ifndef __must_init
-+# if __has_attribute(__require_explicit_initialization__)
-+#  define __must_init __attribute__((__require_explicit_initialization__))
-+# else
-+#  define __must_init
-+# endif
-+#endif
-+
- #ifndef likely
- # define likely(x)		__builtin_expect(!!(x), 1)
- #endif
+ struct cmd_struct {
+-	const char *cmd;
+-	int (*fn)(int, const char **);
++	const char *cmd __must_init;
++	int (*fn)(int, const char **) __must_init;
+ 	int option;
+ };
+ 
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index 1cef7de18183..5c5eabeeec4f 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -3,6 +3,7 @@
+ #define TESTS_H
+ 
+ #include <stdbool.h>
++#include <linux/compiler.h>
+ #include "util/debug.h"
+ 
+ enum {
+@@ -44,8 +45,8 @@ struct test_case {
+ };
+ 
+ struct test_suite {
+-	const char *desc;
+-	struct test_case *test_cases;
++	const char *desc __must_init;
++	struct test_case *test_cases __must_init;
+ 	void *priv;
+ 	int (*setup)(struct test_suite *suite);
+ 	/*
+@@ -247,8 +248,8 @@ DECLARE_SUITE(vectors_page);
+ typedef int (*workload_fnptr)(int argc, const char **argv);
+ 
+ struct test_workload {
+-	const char	*name;
+-	workload_fnptr	func;
++	const char	*name __must_init;
++	workload_fnptr	func __must_init;
+ };
+ 
+ #define DECLARE_WORKLOAD(work) \
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
