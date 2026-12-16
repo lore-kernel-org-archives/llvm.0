@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797446872;
-	b=PW2bFE0tIZQR17z5+IFQ4NFOJFkWTcaBewhciBo2dGo69GZIqGJz/HVvuxGc0R8MFZEs
-	 0bzNRjpHRWMXAyPyHdlE3KcrNroNCuS2Dw7ncX9tY2fiuCyTPsmmG4j086k65lkmxLTVZ
-	 QT0Jbb9qxdyLti0Q2Jn94gyr/5kw80ysbDner0zwh7khNFI9W9pqGBmaY3HVpwKAjYeaz
-	 zGNpu7E4/VUiQgSS84HYHomveEIcdNVpviqfjGSN9EbTQQmGsIFCPotOQdS+fhUujLr1B
-	 mvqid9upgeT6ij/V+j0jHcpruTRTbDGKyDn6gUjvBjC/mu9YqekHmysu+9Tdfnl9soQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
-	b=LMPwaPx4QvuMZPbfJS7ARKNdeilxOzYqMYeIDNh13TnU8ItiV6v4YXHswkj32BIMQKvp
-	 RHF8zFg9jD4A5EIIhIcXsm4L3IwturyftS2BfPb3T/fpFOPcITWutb0dWn4HBZjLVfCQa
-	 lxWUW6Xtc7PuMCE/6S9DlWTJ8LuqojDj/l2EzzxIfZrCmA18Bp7DbKy1SvugqTL/iYgLn
-	 /dKdee+ysWzT0pHoG+hAyko9LK37bYujxeNHeazeERBTAK6Zj7lljpQQsg4tdZYIinXxT
-	 mDwEVutdN1QzvFEKVbDK7m3r6aZ8QCkdzhIvzO4iHIHDn6tuOQbXhQyns5xt+4BqlvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dl3TKYbb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797452479;
+	b=lM9nMuH0aPDz5khQnzG/NfzHnC9Yl1XXBpEij6w/nmAFova9j/DrikJxQL1eFFfWtLRj
+	 QonCBuOrgbm7gJkwpY8oFLYpYyYg/VVo3L7s2suVO3hHdzigmonGT0ENypyAfeUU7W4OZ
+	 8lPdHOXUOTYiKa2wcdYNb2UdLQ1gxojE8TUCeqMS3/DV9tXv7wi+idHXsxI0N8XmrTYoX
+	 VIm+g/qZAzHmhtcvE/ouqD+ME6aRnrkqDGgxXp11qV2X6KVtVFz/qLwFnxvvHKufDzOzs
+	 Oa2F6WtkLn3TEp94Ua2EbFoTdaSqA/Ld3XGI8Okc5FQLouAw6Ayz2B2h0t/IaK4dgDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452479;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+	b=MwNP9+uVxDzf6O3E3WZ2kzkSoOa/gVNsgytkeJjnsvIpvsT0ptaFMtg/TkuJZEqNLG4B
+	 6CN+9YKdEJgqQEgyuSvUz+w4E6HsMYDaVGP/6wmQzXL5N0Rzlpgo+DMG5txabsvGH8L0i
+	 jUof77Fz/VKlxEM8RpZgewrP9azaEiWyH7uXFvVkMAL7zsTUdSERXXbXpuX0Q6jmXAn+X
+	 2I7dJoGcYRBI7JTlk/3BW6wnWno02qrpigA93p0f4H2d1R9hS6au9BE71OFHky4q7dgpI
+	 kLd8XbNDWSG4gz69V+ubUT7MqIj9QZYYTRR/juriTxmxRh3pU/fLb99ze59J3uZtyDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01592606A320
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 18:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01592606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CD960A6F5E;
+	Wed, 16 Dec 2026 20:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05CD960A6F5E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dl3TKYbb
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so17785945e9.3
-        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 10:47:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797446870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HxXx32cn2LUF3oZEDGmZvrr6M0biCejvVNpVRbKgNz/8WEdF764yWuiK/JhZbaTUbA
-         r2lu+EvfEj32knbluhTfZIMDm9/IwtbBW2Vp3rU5fe4YACmvvuy07+IoamOG1dEG88hT
-         vR5388D9wu7Fi7hmo6ZoLWwpsB84r9+G9NOR8TTtguF5fonayhngbtB8tW2xmhhWpvzn
-         91BtiXTIuziJgwFYERRUQpu1bKKr2B8hucYDu2zK+fw/pJi6vlN4sfnKXEOlQN0okhHd
-         MFNX/v0XS4pvC6rR10Vws6r62hfmAjWQHUsQXTsa7K6Ly9o3p9vFoPsuWobsA+h+0JCt
-         sgCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
-        fh=QfcFU51CPEGsZ3WJ2Aw+BvwnPzLcfdxSjEE4uegkXgw=;
-        b=rjzpVhG7OpQwgjVAQnU6lF95UrT9V0oGcyvAKGm/7zXJkctAFm52IQ3WU5OcwvnJvX
-         baqdpO90oz8r4gpXwv2w6Jzv6Zvp0UdI/xuRAJYhn+kYCvz5On1BOaqcwJ+cDGKF97tO
-         9gHZGg291hDon4X3Nw0IijKeBLuexLQHS9ephwpl9NhjGt0Gg/X+e45Ysc3N2x4TLN6n
-         sZ1HoPMuzykriWklnXmymLqVjKHFzmVr2rlTY5BEOMSMrN03MKnme0lSX7zp4lQfhIwu
-         MtCB9kRWkTvlXNpEs23e30BLGzbwjy9kwnCfh9ezq+piC5HHUwD8LI6gpD0lLEUFynfc
-         c+pA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797446870; x=1798051670; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
-        b=Dl3TKYbbm4GwYpWOph1OTpWrU2CT5o5qekC1u1TwZjQ4tKI9fAdNEE1jjWN0n44OL5
-         4COab4xia/PUmUS6Dqnv0jpfnKYPhS6A5f5qx2FML65Ow2w2xd5kND3HLW3279IpDS1T
-         IKbKveJ6xzS4yyTO4mbKyHQk1yt9p7n71rHL1JIJ/jona3kid+C7RygDisyGLDVcc5QW
-         Ora/AhvfksJcL/1B8UQ7rzmoCtdnS8CEwVGFTAJ82SmPO7h3ZkwL1jCwL81ebbkdzU4y
-         LBtbfmvHJ9ikglhsOVVznRQwu7kOlaLpdoiEDvmmoTTomD14HQ1gnyikwQz8PrMk48Gr
-         72EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446870; x=1798051670;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
-        b=w0Dhlgq+fsY15p7iO/CPYKxoDv3lHEK8A1k3pr1rgqlblzWJ8FC288PqKiPij/1Xpw
-         sj2D4y+UHCeujLz1W8j3AOuXBcPkOpS6OHq4TrhXmCenRj26OU+RRWTu3viwjgQgp59R
-         mf/54ZnqwZLcfS/NXutknSQtnECKbj1qExi05egljDx7a1LDEWTspcfH+yxA0E7zXRe5
-         VEhKpm8PDZFHUN51okPK0yNHIfbFLHO4XTQeoD++gIdGrowc9VLPQNZ1ROLJdGt3ObJO
-         vcAonGmye+6n/9kBxeqZm76N7SCFXDq/iehsWJZDnO6Fr02mAtybUtgBEyxMPstAbUEN
-         PRIQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5U/ciN4D6su2WYDz6B0KthZu0xagSOZUlRTe0jVAYyUyMgEU9MparX60KmxkyyvKa8rA8@lists.linux.dev
-X-Gm-Message-State: AB4q+uF+4VSMFdkukAva3UTgNVICnTZl6klu6a9e6z0vUzr/R5nAKSdl
-	atbnk/LqHYACdTGUlxbAIGWqmF7vldnfP8CgShf8d/CrmYzKqQgQft/UHrgC8N1aMCAWgmw75Zf
-	97JYibDKsfj4yGXonIJvNhOJJYY3Epe389wv4mdUf
-X-Gm-Gg: AZFdTZdjG7ww7PxRoCXtIZD83ltcHIRPthgSpd3EpEU/wSKJs/79rr6HFm1PuWqqTCx
-	FPRV7lC3RV/v/l2JoGvIaDg76tkvYfFTKzTRw807stLoGDYYq6C8YH/3EwJwjXN5WZYa6/48xy3
-	0TVNQRvu0aBb/1ZHFElSNCurubBVRgb6fYTC8H2XpDukM2rRF4Fenu5TstWDG86okwHFkHbkimF
-	xm+gxpCXugUmDUoePF/kB+OuTCsoDWJvFxpmvQIT+63nbTHKwi3nohbMBDw7qgJ5OHhho3o+AFZ
-	IsbftKYGV/Z0niim//t1Qi+FozuqgWZIlyHTP8bqjVkgboDzcdt6/HBUc8hACzjMjnf2bUwBAt6
-	zINAJ6MZRXpb17/UwXI+UkOuCCMFEV/ZMow320n3AVxWeKvVVZb8mdj5aGcc7B585b1Aqinr+4W
-	UtjJ6lzRDvoNVeS1HILIRD8FE3niviI2qhtRu2p4DWC+tdwmqQHltSSeQ+o71zVsyaTQMW3/AyK
-	QrBaiC2gy84kBbs3yHMwmzmE+TuRfjp+eGMQO+KSdU4WLngtN1ivPmEQlpr
-X-Received: by 2002:a05:600c:a47:b0:4bc:3399:c9bb with SMTP id
- 5b1f17b1804b1-4bd936bc304mr65763815e9.14.1797446869807; Wed, 16 Dec 2026
- 10:47:49 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797452479; x=1828988479;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
+   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
+   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
+   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
+   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
+   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
+   g==;
+X-CSE-ConnectionGUID: zcgE5UxETgOJ2I+FGe0atg==
+X-CSE-MsgGUID: sp8d/S4SR3mPojGlDCg30A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464436"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6464436"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
+X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
+X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17407042"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdvUo-00000000Lop-3bdS;
+	Wed, 16 Dec 2026 20:21:06 +0000
+Date: Thu, 17 Dec 2026 04:21:02 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
+Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
+References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,59 +100,109 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216152913.51fb22c6@pumpkin> <CAFULd4Y_Abca0Jh+xy1rn3aNux4c=0wGeHvHaTgY0atm9iMXNA@mail.gmail.com>
- <20261216164631.49f6b255@pumpkin> <CAKwvOdmLAOceGAu0SjxzWDfYYU7ps5XqPNQXCit4xPNO_5eR8w@mail.gmail.com>
- <20261216183410.4e29c3a4@pumpkin>
-In-Reply-To: <20261216183410.4e29c3a4@pumpkin>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Wed, 16 Dec 2026 10:47:38 -0800
-X-Gm-Features: Aa3M54qlvmTLDBVkk2gHxxv6UK1xgx8x0rNEFMywg3Dbrw_dKiKc3KGdtR0XP-k
-Message-ID: <CAKwvOdkeGrLaamUGcO2pZe+_qdnWX6dhK-YZizgP3Jf5=B=v=w@mail.gmail.com>
-Subject: Re: gcc sometimes spills the value of asm "m" constraint arguments to stack
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Uros Bizjak <ubizjak@gmail.com>, linux-kernel@vger.kernel.org, 
-	Ard Biesheuvel <ardb@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, x86@kernel.org, 
-	Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 
-On Wed, Dec 16, 2026 at 10:34=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed, 16 Dec 2026 09:57:07 -0800
-> Nick Desaulniers <ndesaulniers@google.com> wrote:
->
-> > On Wed, Dec 16, 2026 at 8:46=E2=80=AFAM David Laight
-> > <david.laight.linux@gmail.com> wrote:
-> > >
-> > > On Wed, 16 Dec 2026 17:07:15 +0100
-> > > Uros Bizjak <ubizjak@gmail.com> wrote:
-> > >
-> > > >
-> > > > I will submit a GCC PR for the issue.
-> > >
-> > > Thanks.
-> > > I looked at doing that but would need to create an account.
-> > > You'll make a better job of it :-)
-> >
-> > My hope is that one day, kernel developers just start using the issue
-> > trackers for the toolchain bugs they find (rather than cc'ing folks on
-> > threads and expecting them to deduce a sensible bug report).  Christ,
-> > if creating an account is a bridge too far...
-> >
-> > Is it a matter of "I can't be bothered to leave emacs" kind of thing?
-> > One wonders...
->
-> Automatic account creation for gcc bugs is currently disabled.
+Hi Michael,
 
-https://gcc.gnu.org/bugzilla/createaccount.cgi
->> contact gcc-bugzilla-account-request@gcc.gnu.org to request a GCC Bugzil=
-la account.
+kernel test robot noticed the following build errors:
 
-c'mon
---=20
-Thanks,
-~Nick Desaulniers
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261215]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
+base:   linus/master
+patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
+patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1280 |                         ClearPageReported(page);
+         |                         ^
+   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
+   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
+     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+         | ^
+   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
+     481 |         __CLEARPAGEFLAG(uname, lname, policy)
+         |         ^
+   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
+     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
+         |                             ^
+   <scratch space>:105:1: note: expanded from here
+     105 | __ClearPageReported
+         | ^
+   1 error generated.
+
+
+vim +/ClearPageReported +1280 kernel/power/snapshot.c
+
+  1243	
+  1244	static void mark_free_pages(struct zone *zone)
+  1245	{
+  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
+  1247		struct list_head *free_list;
+  1248		unsigned long flags;
+  1249		unsigned int order;
+  1250		struct page *page;
+  1251	
+  1252		if (zone_is_empty(zone))
+  1253			return;
+  1254	
+  1255		spin_lock_irqsave(&zone->lock, flags);
+  1256	
+  1257		max_zone_pfn = zone_end_pfn(zone);
+  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
+  1259			page = pfn_to_page(pfn);
+  1260	
+  1261			if (!--page_count) {
+  1262				touch_nmi_watchdog();
+  1263				page_count = WD_PAGE_COUNT;
+  1264			}
+  1265	
+  1266			if (page_zone(page) != zone)
+  1267				continue;
+  1268	
+  1269			if (!swsusp_page_is_forbidden(page))
+  1270				swsusp_unset_page_free(page);
+  1271		}
+  1272	
+  1273		for_each_free_list(free_list, zone, order) {
+  1274			list_for_each_entry(page, free_list, buddy_list) {
+  1275				unsigned long i;
+  1276	
+  1277				/*
+  1278				 * Free page contents are not preserved across hibernation.
+  1279				 */
+> 1280				ClearPageReported(page);
+  1281	
+  1282				pfn = page_to_pfn(page);
+  1283				for (i = 0; i < (1UL << order); i++) {
+  1284					if (!--page_count) {
+  1285						touch_nmi_watchdog();
+  1286						page_count = WD_PAGE_COUNT;
+  1287					}
+  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
+  1289				}
+  1290			}
+  1291		}
+  1292		spin_unlock_irqrestore(&zone->lock, flags);
+  1293	}
+  1294	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
