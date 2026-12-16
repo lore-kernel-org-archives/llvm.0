@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426270;
-	b=gwlakR5VPzBUCGy4TGAsgoQjaYXLFx7pxMaKIlifOAG3We7bmZ5DAMd/Likp3nVNqyOj
-	 F0LLeH1Nh9KuelyPQKwsABWngm0W9KkdV9RQSpXaAy1Lv6tid6l1IQILFHy2t6AoSgFDn
-	 x39A4LyKiflmLikjgLv2jNVsGCwyqh797KdlHfGC952XWjVpR7lroqoJXtJTp4zfaRulf
-	 qmJKanHNg6oPaN/gIuMnHWiLfGhzn5hGBC5pdkoNy2KtuHLYITS/uiFTkIOeJJT0+eQrV
-	 sXlVKULcp5Q8N+LqPL2hSOhyD3BMAfbT+63HXlO+b1xlBDxeYuCALj0Q21KBFWeOLHg==
+	t=1797426614;
+	b=bpV+3Wg8kIb3Ty2tvhbtMSf10jh8AAebUvZwbew/kj5oWHSyEb2WIoTo5xaD5Cs4bjni
+	 UCnTaDy8NFa6mygWpKKZxs75J73hGO7Ch+sagWITp3TruEatHxb5cDjV3hbr7Ov146CAx
+	 O0GUjm2HmuTTHOWMg3OB3NGNZRstUXnSq/rI1VeOlVom8878n72GPqlt16BMNjDdX/zL+
+	 si9DS+7+ccgcls/O9FaqRXfG93hglpZflWfYCSnfxDccG/n6LKKM/nCYB4v4MSQD0dcQ/
+	 hULjuhUBlIPz1bJvJ6ZlINE34b/V/ZGk1Rtms7IOBKsFtMaWcuw5Yq8s/Ax+nnrTpYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426270;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=25h7M7f79WLUUvhS4DorZHyXxa58z5haoR1FHA4vyD8=;
-	b=PEoE77g0gExdb1V7RtjNp6YVc1/5S75dNAxZ40hsh/gQ2JjC9Ro7TMCOHHVjkMj4xJ5N
-	 gr4Vt38JQiqxmnOe5oNulO+LVgHwfCJWa5aZWO+qPwPmqOh8ZNf2uSPpFe+IG2Cy5uRqk
-	 Wu++BnJR/XOARPMgTeKyjdktJjOjqyi/2io/vpUVRxPr9rS7OZHu+vBoNOpi9YyuwOniV
-	 ZW5hC7h9R5UIuiLHqCSXQUIeZA0J2l5JLjE82YvDHPZINHcjop4jSHXz8ucYvYWoOf4nW
-	 C3LFMP3MZCfY3SH7yUjrR2OcYWZDw18wfeKqHvHCzc3mbR4lC2AQyp8PUhWc+jY/Ssg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426614;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dbfYWhGmbuEWhMeEpNH5mgA6LHc9ZiS9bhSrThAPXOc=;
+	b=0zxFFLGnPyL7XqR/ZNjbUHAWvOgS1xDwIPjkyFLT7ESrWL3d5UOHFF3DbYiPXddVRVzq
+	 kQZMiO+ldwwEyckq+AAIXOUZ4JL/MFrNfuRQeQKMwMsMMuGq7T1Myha1IPeozSucRtKqx
+	 s4t3IrvTmyZ/srbhWS1RLlMJzf9firQrWqhs8AW4RApTK4oUEfULV69ynZaQgVmvmKiS9
+	 sJgxq5bchxukX+51CBVEOJjI4f/EKXwPGi4/DJswXDc1jgpp5pBZeTDBEhTc0gtl2OVH2
+	 Ytiv8xGPOq2R0cCJM1NLnUzr08sLKetzR0j3h1YMIOl16Rj7TIVzScpqH9jJQQEwtog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZ1UFMTy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QX6HtQB5;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDDF606A31D;
-	Wed, 16 Dec 2026 13:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B386606A320;
+	Wed, 16 Dec 2026 13:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B386606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZ1UFMTy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA721F01566;
-	Wed, 16 Dec 2026 13:04:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426269;
-	bh=25h7M7f79WLUUvhS4DorZHyXxa58z5haoR1FHA4vyD8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cZ1UFMTy7XLUpPqXFUaMqM3lfFPszY+tkug0Jmqsjn37tKKOpdBkUO1mTCgr802rD
-	 +v4GkF9bjcEfIEQhWpiPhKiBH73jDsCjCANWLF/HQzSIwdt0n/MYDJeUgGXa7dSTZh
-	 NQqbXAmDsG0spI1KS/Wl1NgfieQLGBSpjR+4rg8XQfkIZMvL/vL3FA964RVvRcplLQ
-	 o79Bj2voAlkOqdJhbnW42FswPwVxoBUUn5ktI9bYSiJLCosUEzVCRu4lNTntTewM1k
-	 220HOaisd5b0+yG/NcASuiWr7IByl8mCFnj2+YlfpmqaTkuSzw0MFt/BtCpXdXiteG
-	 cqjdMckrfeuWw==
-Subject:
- Re: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
-From: netdev-bot+sashiko@kernel.org
-To: elkin@google.com
-Cc: harald.mommer@oss.qualcomm.com, mvaralar@redhat.com, mkl@pengutronix.de,
- mailhol@kernel.org, virtualization@lists.linux.dev, linux-can@vger.kernel.org,
- mst@redhat.com, llvm@lists.linux.dev, irogers@google.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Wed, 16 Dec 2026 13:04:28 +0000
-Message-ID: <179742626857.3133.14554490153873412559@kernel.org>
-In-Reply-To: <20261214224801.2508494-1-elkin@google.com>
-References: <20261214224801.2508494-1-elkin@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QX6HtQB5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797426614; x=1828962614;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dbfYWhGmbuEWhMeEpNH5mgA6LHc9ZiS9bhSrThAPXOc=;
+  b=QX6HtQB5OwkqPEI7vVM7xxy4Z33VcwZBa0aWBq5CBJ9blKgbBajR12WQ
+   7okIrpQNlWHjoigktCn2ebC1lFS0UK54XRR3O863S3q/kwTkzVtjFQ3LD
+   5s6ZlYvqBCjehA9QOJw1EiZJjFbzdLB8LvmHOqQDlIKIxxixHC7/iGEaq
+   SU9pq6LA9ZSCfJJwYAsdKi/fwIdd2GbIdgC2mR2O0MONoFxb0ROeLzHPm
+   hSNARMgSC4My1dIzmHnH8Y+iF57P9ld/bGdluiFsIIUnGShq23AsZiJD8
+   k9z0GCZfF4rZSrmopi9r9IKk5CELYQMD+jbL1EcFFO4AeR8W5eXnOBDaQ
+   g==;
+X-CSE-ConnectionGUID: fnbF1lx1T6qs/icfkBuABQ==
+X-CSE-MsgGUID: qloofTvxQma+fM4GkQxlAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6416493"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6416493"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:10:13 -0800
+X-CSE-ConnectionGUID: dds3WPtsSnq5K/TfvHa2Vw==
+X-CSE-MsgGUID: 41ITB098SCm1kVpouahJvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19063834"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:08:37 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdokD-00000000LAh-3X4a;
+	Wed, 16 Dec 2026 13:08:33 +0000
+Date: Wed, 16 Dec 2026 21:08:13 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>, jikos@kernel.org,
+	bentiss@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-input@vger.kernel.org, kernel@lists.opengamingcollective.org,
+	linux-usb@vger.kernel.org, pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU
+ settings
+Message-ID: <20261216210153.HjZRsIlx-lkp@intel.com>
+References: <20261215181251.742256-6-derekjohn.clark@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -64,127 +86,161 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215181251.742256-6-derekjohn.clark@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Derek,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+kernel test robot noticed the following build warnings:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+[auto build test WARNING on 47d0d5ce3cfca63a04eabcbeef7086d06240ff97]
 
-- [Medium] This patch stops the crash but leaves the device un-reset on
-  unbind after a failed resume.
+url:    https://github.com/intel-lab-lkp/linux/commits/Derek-J-Clark/HID-hid-msi-Queue-the-RGB-work-item-on-system_dfl_wq/20261215-101243
+base:   47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+patch link:    https://lore.kernel.org/r/20261215181251.742256-6-derekjohn.clark%40gmail.com
+patch subject: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU settings
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216210153.HjZRsIlx-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216210153.HjZRsIlx-lkp@intel.com/reproduce)
 
---
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216210153.HjZRsIlx-lkp@intel.com/
 
-can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+All warnings (new ones prefixed by >>):
 
-This patch clears priv->vqs[] when virtio_find_vqs() fails in
-virtio_can_find_vqs(). Transports can leave ERR_PTR() or freed virtqueue
-pointers in the array when they fail. Without the clearing, a later
-virtio_can_remove() or virtio_can_freeze() after a failed restore passes
-those pointers to virtqueue_detach_unused_buf().
+>> drivers/hid/hid-msi.c:1939:1: warning: unused label 'update_kobjects' [-Wunused-label]
+    1939 | update_kobjects:
+         | ^~~~~~~~~~~~~~~~
+   1 warning generated.
 
-> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
-> index f67d0bf09681f..bcfa53ef0c02b 100644
-> --- a/drivers/net/can/virtio_can.c
-> +++ b/drivers/net/can/virtio_can.c
-> @@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
->  		{ "can-rx", virtio_can_rx_intr },
->  		{ "can-state-ctrl", virtio_can_control_intr },
->  	};
-> +	int err;
->  
->  	/* Find the queues. */
-> -	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
-> -			       vqs_info, NULL);
-> +	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
-> +			      vqs_info, NULL);
-> +	if (err)
-> +		memset(priv->vqs, 0, sizeof(priv->vqs));
 
-[Severity: Medium]
-If the driver is unbound after a failed restore, is the device left
-without a reset?
+vim +/update_kobjects +1939 drivers/hid/hid-msi.c
 
-Suppose virtio_can_find_vqs() fails when called from virtio_can_restore().
-By then, virtio_device_restore_priv() has already set ACKNOWLEDGE, DRIVER
-and FEATURES_OK. It then adds FAILED:
-
-drivers/virtio/virtio.c:virtio_device_restore_priv() {
-    ...
-	if (restore) {
-		if (drv->restore) {
-			ret = drv->restore(dev);
-			if (ret)
-				goto err;
-		}
-    ...
-err:
-	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
-	return ret;
-}
-
-The device stays bound to virtio_can with that status. Now that vqs[] is
-all NULL, a later unbind goes through
-virtio_dev_remove()->virtio_can_remove()->virtio_can_del_vq(). That
-function returns before it reaches the only device reset on the remove
-path:
-
-drivers/net/can/virtio_can.c:virtio_can_del_vq() {
-    ...
-	if (!vq)
-		return;
-
-	/* Reset the device */
-	virtio_reset_device(vdev);
-    ...
-}
-
-The core expects the driver to have reset the device by this point:
-
-drivers/virtio/virtio.c:virtio_dev_remove() {
-    ...
-	drv->remove(dev);
-
-	/* Driver should have reset device. */
-	WARN_ON_ONCE(dev->config->get_status(dev));
-
-	/* Acknowledge the device's existence again. */
-	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
-}
-
-Would this WARN_ON_ONCE() fire on the stale ACK|DRIVER|FEATURES_OK|FAILED
-status?
-
-After the WARN, ACKNOWLEDGE is ORed into the stale status. On a rebind,
-virtio_dev_probe() adds DRIVER and negotiates features without resetting
-first. At that point the device still reports FEATURES_OK|FAILED from the
-earlier session.
-
-Before this patch, vqs[VIRTIO_CAN_QUEUE_TX] was non-NULL, so the reset did
-run, but the bad pointer was used afterwards.
-
-Could virtio_reset_device() be moved ahead of the if (!vq) check in
-virtio_can_del_vq()? Another option is to reset unconditionally in
-virtio_can_remove(). Either way the new NULL guard stays and the reset
-that virtio_dev_remove() expects still happens.
-
-A similar WARN can already happen after other restore failures, such as
-devm_krealloc() or virtio_can_open() failing in virtio_can_restore(). In
-those cases virtio_can_del_vq() resets the device and clears vqs[], and
-then the core adds FAILED. Remove then skips the reset again. Moving the
-reset in the same way would fix both cases.
-
-> +
-> +	return err;
->  }
-
-[ ... ]
+0e2aa35846f9ec Derek J. Clark 2026-12-15  1832  
+a9517958e82842 Derek J. Clark 2026-07-20  1833  static void cfg_setup_fn(struct work_struct *work)
+a9517958e82842 Derek J. Clark 2026-07-20  1834  {
+a9517958e82842 Derek J. Clark 2026-07-20  1835  	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+a9517958e82842 Derek J. Clark 2026-07-20  1836  	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1837  	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1838  	bool commit_registered;
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1839  	bool dirty;
+a9517958e82842 Derek J. Clark 2026-07-20  1840  	int ret;
+a9517958e82842 Derek J. Clark 2026-07-20  1841  
+a9517958e82842 Derek J. Clark 2026-07-20  1842  	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
+a9517958e82842 Derek J. Clark 2026-07-20  1843  				    NULL, 0, 25);
+a9517958e82842 Derek J. Clark 2026-07-20  1844  	if (ret) {
+a9517958e82842 Derek J. Clark 2026-07-20  1845  		dev_err(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1846  			"Failed to read gamepad mode: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1847  		goto prep_rgb;
+a9517958e82842 Derek J. Clark 2026-07-20  1848  	}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1849  	gamepad_ready = true;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1850  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1851  prep_rgb:
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1852  	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1853  	dirty = smp_load_acquire(&drvdata->rgb_dirty);
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1854  	if (dirty) {
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1855  		rgb_ready = true;
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1856  		goto try_gamepad;
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1857  	}
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1858  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1859  	ret = claw_read_rgb_config(drvdata->hdev);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1860  	if (ret) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1861  		dev_err(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1862  			"Failed to read RGB config: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1863  		goto try_gamepad;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1864  	}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1865  	rgb_ready = true;
+a9517958e82842 Derek J. Clark 2026-07-20  1866  
+a9517958e82842 Derek J. Clark 2026-07-20  1867  	/* Add sysfs attributes after we get the device state */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1868  try_gamepad:
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1869  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1870  		/* Pairs with smp_store_release from below */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1871  		gp_registered = smp_load_acquire(&drvdata->gp_registered);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1872  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1873  	if (!gp_registered && gamepad_ready) {
+a9517958e82842 Derek J. Clark 2026-07-20  1874  		ret = device_add_group(&drvdata->hdev->dev, &claw_gamepad_attr_group);
+a9517958e82842 Derek J. Clark 2026-07-20  1875  		if (ret) {
+a9517958e82842 Derek J. Clark 2026-07-20  1876  			dev_err(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1877  				"Failed to create gamepad attrs: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1878  			goto try_rgb;
+a9517958e82842 Derek J. Clark 2026-07-20  1879  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1880  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1881  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+a9517958e82842 Derek J. Clark 2026-07-20  1882  			/* Pairs with smp_load_acquire in attribute show/store functions */
+a9517958e82842 Derek J. Clark 2026-07-20  1883  			smp_store_release(&drvdata->gp_registered, true);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1884  			gp_registered = true;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1885  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1886  	}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1887  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1888  try_rgb:
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1889  	/* Add and enable RGB interface once we have the device state */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1890  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1891  		/* Pairs with smp_store_release from below */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1892  		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1893  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1894  	if (!rgb_registered && rgb_ready) {
+0e2aa35846f9ec Derek J. Clark 2026-12-15  1895  		claw_rgb_seed_led_state(drvdata);
+0e2aa35846f9ec Derek J. Clark 2026-12-15  1896  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1897  		ret = led_classdev_multicolor_register(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1898  						       &drvdata->led_mc);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1899  		if (ret) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1900  			dev_err(&drvdata->hdev->dev, "Failed to create led device: %d\n", ret);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1901  			goto try_commit;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1902  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1903  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1904  		ret = device_add_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1905  		if (ret) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1906  			dev_err(&drvdata->hdev->dev, "Failed to create RGB attrs: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1907  			led_classdev_multicolor_unregister(&drvdata->led_mc);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1908  			goto try_commit;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1909  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1910  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1911  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1912  			/* Pairs with smp_load_acquire in attribute show/store functions */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1913  			smp_store_release(&drvdata->rgb_registered, true);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1914  			rgb_registered = true;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1915  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1916  	}
+a9517958e82842 Derek J. Clark 2026-07-20  1917  
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1918  	/* The commit attribute serves whichever interface registered */
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1919  try_commit:
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1920  	if (gp_registered || rgb_registered) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1921  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1922  			/* Pairs with smp_store_release from below */
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1923  			commit_registered = smp_load_acquire(&drvdata->commit_registered);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1924  
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1925  		if (!commit_registered) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1926  			ret = device_add_group(&drvdata->hdev->dev, &claw_commit_attr_group);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1927  			if (ret) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1928  				dev_err(&drvdata->hdev->dev,
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1929  					"Failed to create commit attr: %d\n", ret);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1930  			} else {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1931  				scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1932  					/* Pairs with the loads in cfg_setup_fn and claw_remove */
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1933  					smp_store_release(&drvdata->commit_registered, true);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1934  				}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1935  			}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1936  		}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1937  	}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1938  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20 @1939  update_kobjects:
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1940  	if (gp_registered)
+a9517958e82842 Derek J. Clark 2026-07-20  1941  		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1942  	if (rgb_registered)
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1943  		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1944  
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1945  	/* Arming through claw_rgb_schedule_locked here would bump the
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1946  	 * generation and force a second pass.
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1947  	 */
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1948  	if (rgb_ready && smp_load_acquire(&drvdata->rgb_dirty))
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1949  		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1950  				 msecs_to_jiffies(50));
+a9517958e82842 Derek J. Clark 2026-07-20  1951  }
+a9517958e82842 Derek J. Clark 2026-07-20  1952  
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214224801.2508494-1-elkin%40google.com
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
