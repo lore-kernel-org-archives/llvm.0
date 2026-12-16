@@ -1,102 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404310;
-	b=QRIClbAc1TIhTHJ9u0sUlC9kM9PPXxDtbug+WV+XQszolFrvLy+me2tZyRaAxhDF7WqG
-	 He3ptidz/xQrQLBRZoxsPO7X107nAND/VVK/bt0J1y5Oe17FlUjHn4QV3wDsARBkqQ4iP
-	 Mas/I/N4hw/lBSl7ynfTQaL9jqYjrbDXiHKLIXVmsddMQUEv1RC6Izu0GKgbzFBEU0Prh
-	 8wHjHzul4No7WjwZjAsG3jUsY5wKGpKakMOnSfSintK81/cyuCA/J+VhNTOQCdCdRHB+7
-	 k6WPdIXu29Pfz/AGrEgUMaruRJMiGUCAnUOyM2Dsc7nGEZYa4lXMveMLrx25lDRrewA==
+	t=1797405825;
+	b=zlZ5rG8c22Y4gWvicKnOypxEfbRU9iMz2r0zpErCL2ft6sp7w0A2jA5pf4kB0X4BLWdr
+	 6gds9IudmUGQZB402qHNAGjjYiCPAikPwdHrOyz4JKz8eq6SlEv8Oi33rznYBTw1DJQ2U
+	 HHX5rgOhO1PLFXuZkc9IljyO4/2cWxw8cVPCFXmNCq/lMYLloawbr0pXDv0E0GAIK9C7v
+	 zbbGISwPiiwjEHlTmeAusMgFwcYobNEAkNuD8zbneKLSCb8f5LWIZicWEjpriESApKf/8
+	 5AxHLUxWPfr+IFkRNj7euSacZATgwmyNgWe7tiYSKt8yUsAi4gRgkjeLhv7bv2ihUdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=w5bxSnBIw6tgV627UKlHqxrZRZ4S2PX96SjQ9LezaU0=;
-	b=xZjhK52oDjdA6PhzjnYjLapoy1I3qpaK64XS8T1jML3vxOENB2Q8GKAY3ROhVRvPinpy
-	 6c/EroBINzIhV78XJ4eRujA/paJ0eGLay0LpnDFTZBmvOWyNENXUiWEA9tJo8Oi0RrNZr
-	 bT02wipxrvEpj7Wa+Gy1argVkscdhewJ7FMNllaQv6hPZtUh+kDvUOvw6SxJpKNZdx6gx
-	 J6SFsNFKk4zSk8JD94GPJg9XKh2GNFxfKQFwSmLpni2WoYC+06HRlCt/jc1E48suBJFM1
-	 eBEMmhbIh+eB4Uu96yI4e0WA49XzNVitB9X0GlpeaGHXVTZhaqh/iHq1YCqfsLtaWRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405825;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
+	b=cNpFz2KJDJBil35pozlzlpNj6gOouukOQcU6ScbMCkPAkE1hUcjTKiqA9w11OTBwZYCE
+	 JILiA+o3l7s25shh5oqZpECWXPLTOjn2WrWGDCwWfxY5jMkso3pL8s6H89F2DveXsLGQx
+	 L+9NMkGMuAYtcZd9i4DsvixQq6svB8hWsJ2oB+ElvjsDK4jggvKa8WdsLare3R4U/ZeXM
+	 OX3sP7DOAqZuh4d7KcMg2ap/ndTm61I9ohfvQ1yOrgBeSXSj7hSsIN+mcU+Ka9198aZnM
+	 54DFMsfCHl76WkAixz1tshPwtjtcHT3VvoACYVZTVgie0A67i2KvPiK1ETRs3bEGeQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2WWtau6;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZbPUxcLQ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ch1TwDMZ;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D204B606A333
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 06:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D204B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338EA606A31F
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 07:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338EA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2WWtau6
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1011282b3a.1
-        for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 22:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797404309; x=1798009109; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w5bxSnBIw6tgV627UKlHqxrZRZ4S2PX96SjQ9LezaU0=;
-        b=A2WWtau6VPzH1FrWJ08AAWQIFEDfMYjXtmuEJxSQWGOMptf6F3IbMl+l3l7ypK3fUC
-         Y5nEVtDEesgox1irYB2Y8ntFTAQpjXuXaC5t55XiD5YUw6PTtAG9efSf9+TRUtmLBo6h
-         kX4drtmI7+0Irae25KLH+TJbn4MFxH4HF8GBxQaBUQy79vWU9D+UdUpx9otUnMpwGiCn
-         Ubl7SiY2vbFo2z9FCrKDqkBTsuV2NC7faGeu6gnHPVRkL8bJlPomOX4i3tGrgDSPnEag
-         7Np/l/ZCQJKL+edIg0SjnIGYI3gl6oHain3ECAAxmfB90wdfCqM35X5tnGEcxB29r2jN
-         lJqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797404309; x=1798009109;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w5bxSnBIw6tgV627UKlHqxrZRZ4S2PX96SjQ9LezaU0=;
-        b=I2j+N5D7OCyD97wGTZTyY6PJ7qWSqrKwbZPLcibjgTavP39kcChRGnKsWN6bvMI/53
-         VP2jFvlbCUrNWr9a0z2yncLL0lOmYcnhkpCIIKjl7CO3GN2Xz9FY6JMZED3N2XVzMiza
-         FBC0LLk3RaZMrAcKbvzBXXfNbLpDDUMq6Seosm+XwaLKrVPG9uDUvnFbuyCBImTldush
-         BmocQpPavyfV37zYf5/vFs2/EBb8QrzVL4s5Sco866FyLP8+xTYknKBvV3CXHV0NK5HL
-         /37JDCmTvPP9Zx9/0J3g01sbztBFVIOI+XF/ZMSJg+RcOFJN+j+PkGG571vGnAEudfSl
-         0Z3w==
-X-Forwarded-Encrypted: i=1; AL+hErFHfWnFcRYBCbECLdMDO9obpjoJJOXxE1SjOUdDnA0ks40La8/EoFrhdADv8B0S7nIPOmES@lists.linux.dev
-X-Gm-Message-State: AB4q+uEcBFcFtdd5PLF7awDsdPcxbsDSKpaeKQNjX9+eD+tllD13qcMU
-	H2ZOiMxG6YNui1oW9OcdWbpSO3u6wOuRlDkz7anNFMKjLCQQi5AX+dJ9
-X-Gm-Gg: AZFdTZe6MlpqhCrvbAwbSegWQw+ENHnQB6fzqToJY0BPXm7zyrdbUC0P0m7A3YnqZep
-	bNivnp0kL/ftUgj0xfy2HWnKddURf/1rKIwwa4GjTXXGO2VXLIQUHXg5a1XSdhd9aiuTq8EVHNU
-	zJZstsFrfLsVk9UEehbJQrQJhPJNgzw7p2dCGcHKbaQJuJTGCnIaKq4nMD69t8Zws1ucHisWVOV
-	7auUz8TtN+Zdrmr2LA2bcrFr1YmYCwditb4FL8pAnnrJbWPlO9pD7hVzjUHPGLyN6rb9AMlLiC3
-	TVB0weLRFKzlS1Zi0sMv+PLxxjYZcwcWhwvCoClTOfoOpcRob90Uj3GZrVTVbHVThu5sxdjfazw
-	O2Qv/AXrGXF8hikuDBTHKl0UxUcRPYqtUIU9OLQ/wpdlimhSE1P44029JHX4Rd941OEwuFjPpDA
-	Fvf6XpvOa1hyAbHxRZw+sTgWcjyd7AsXj4ydGyy6HL4WNBPApvX0JD2S6dOm8Q4lX71yA1LhK+/
-	BfcMSOAo86gG1SXdvyLfYm9rIF1tf1pDPFsuSoYXveR9fG4HXXsi4+3Th8gAJbVMP3SDZiGj7Id
-	QRaGF61/KNCtVGAsEV6YsmqaMyuMirk0Aq9Zq52ZeYmzTX2Xf1w8XNpyy6Urw9hinfW7KIu6Y2D
-	T
-X-Received: by 2002:a05:6a00:8007:b0:878:34d7:6a30 with SMTP id d2e1a72fcca58-8f0a3bed5fbmr1161920b3a.36.1797404309043;
-        Tue, 15 Dec 2026 22:58:29 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59fe63sm3978519b3a.51.2026.12.15.22.58.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:58:28 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Marco Crivellari <marco.crivellari@suse.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-mips@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] MIPS: Fix genex.S build with LLVM before 21
-Date: Wed, 16 Dec 2026 14:58:20 +0800
-Message-Id: <20261216065820.1707267-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261123025645.2385330-1-shingekinocore@gmail.com>
-References: <20261123025645.2385330-1-shingekinocore@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZbPUxcLQ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ch1TwDMZ
+Date: Wed, 16 Dec 2026 08:23:41 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797405823;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
+	b=ZbPUxcLQRKnHvF7sPUCW8zgBG3iNjfM+blNiK/LMf8pF2Rz2mb6wuEyp8Q3fvMoIG1bu5w
+	1XgwvPUxR26YgHQM8g5itMEe9eejHTkGFSqaHJny8tIg/mkupPjFiOuy1s7qh34zNHD3Me
+	i8aK2R8hIrk2IQJMACyVrIIECGjuXS1f9NQBOOSps5HPeBNyw7pXMhmokQrdyWnM9UDNv1
+	PNKzm8IjHKxqEvieMQpnHMXjwbfYq84NSe37U6I5ZiNGitO29qGnqHwiSlZCr7IG6DqyGp
+	s4mi2jCD6LRoKYmIiJGijgVFSHHYr+R9MaevCsJbYk8yheXPZvnom0EYsGYBgg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797405823;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
+	b=Ch1TwDMZu3h5cu1imDv/9JBHJZ/Vl9HaKDdvtDYlivzjZEuP6q8SlFrIm0Mfm16inTzeFP
+	l9of5vOnZjFOdiBQ==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, kernel test robot <lkp@intel.com>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] time: Gate the compat gettimeofday() definition behind
+ CONFIG_COMPAT
+Message-ID: <20261216081925-370502e1-c2eb-4c85-97d4-816f1334f436@linutronix.de>
+References: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
+ <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
+ <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,13 +80,41 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
 
-Hi Thomas,
+On Mon, Dec 14, 2026 at 10:32:16AM +0100, Thomas Weißschuh wrote:
+> On Mon, Dec 14, 2026 at 10:05:04AM +0100, Arnd Bergmann wrote:
+> > On Mon, Dec 14, 2026, at 09:12, Thomas Weißschuh wrote:
+> > > Compat system calls do not make sense without CONFIG_COMPAT. While the
+> > > related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
+> > > on CONFIG_COMPAT but can also be used on 32-bit systems.
+> > > On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
+> > > ENOSYS stub and the actual system call are defined.
+> > >
+> > > Clang with CONFIG_LTO_FULL detects this:
+> 
+> Of course I messed up the config name, this should be CONFIG_LTO_CLANG_FULL.
+> 
+> > >   ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding 
+> > > to STB_GLOBAL
+> > 
+> > I haven't been able to reproduce this on i386_defconfig with
+> > CONFIG_LTO_CLANG_FULL and using clang-22, but the patch makes sense.
+> 
+> I was able to reproduce this on v7.4-rc7, with clang 23.1.7 and
+> allnoconfig + CONFIG_LTO_CLANG_FULL=y + CONFIG_COMPAT_32BIT_TIME.
+> 
+> > Is that the only such error you get with LTO?
+> 
+> With the config above, yes. I did not try others. 
+> I intend to send a patch to make this case more obvious, too.
 
-Gentle ping on this build fix. Without it, LLVM=1 builds for MIPS fail
-with LLVM 17 to 20. It still applies to mips-fixes and mips-next, and
-Nick has acked it. Could you take a look?
+So I put a patch to fail the build when COMPAT_SYSCALL_DEFINE() is used
+without CONFIG_COMPAT set through 0day. It looks good except for the
+intentional cases in kernel/time/itimer.c on alpha: getitimer and setitimer.
 
-Thanks,
-Tzu-Ching
+
+Thomas
