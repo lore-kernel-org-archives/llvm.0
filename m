@@ -1,82 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426614;
-	b=bpV+3Wg8kIb3Ty2tvhbtMSf10jh8AAebUvZwbew/kj5oWHSyEb2WIoTo5xaD5Cs4bjni
-	 UCnTaDy8NFa6mygWpKKZxs75J73hGO7Ch+sagWITp3TruEatHxb5cDjV3hbr7Ov146CAx
-	 O0GUjm2HmuTTHOWMg3OB3NGNZRstUXnSq/rI1VeOlVom8878n72GPqlt16BMNjDdX/zL+
-	 si9DS+7+ccgcls/O9FaqRXfG93hglpZflWfYCSnfxDccG/n6LKKM/nCYB4v4MSQD0dcQ/
-	 hULjuhUBlIPz1bJvJ6ZlINE34b/V/ZGk1Rtms7IOBKsFtMaWcuw5Yq8s/Ax+nnrTpYw==
+	t=1797430160;
+	b=UjGEXRjdeIv5pgJcmJBwC/eMQoFnvoaqDSN3zE5vy50QFstv0ElxZG+fT0XmXuAlU+rF
+	 548DfbHkGJLT02VP18cDiuq7h6GoszzDO2qDEoFtG+t+B8O9n6K4B7vqONeejcjoBK9E2
+	 OQ3LeYkgZHHuA+T/g0CqGYd7GknZ+C8CfQRlei/bvA4xCYEZBJYwSiD5XAFZUq+Ak95td
+	 DNDymICbFOx0iyS7ZOm8XRcsaOj2hCxRj3rHV05xml4GzSKbZq/22C6VmmuJqKpbYJVTG
+	 pMGzrrySpvapH0w3mSHv/ibvCAvJ51Rpj91CE2QBBGQPlIXvkT4fKqxAK8kzQs5k/qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426614;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dbfYWhGmbuEWhMeEpNH5mgA6LHc9ZiS9bhSrThAPXOc=;
-	b=0zxFFLGnPyL7XqR/ZNjbUHAWvOgS1xDwIPjkyFLT7ESrWL3d5UOHFF3DbYiPXddVRVzq
-	 kQZMiO+ldwwEyckq+AAIXOUZ4JL/MFrNfuRQeQKMwMsMMuGq7T1Myha1IPeozSucRtKqx
-	 s4t3IrvTmyZ/srbhWS1RLlMJzf9firQrWqhs8AW4RApTK4oUEfULV69ynZaQgVmvmKiS9
-	 sJgxq5bchxukX+51CBVEOJjI4f/EKXwPGi4/DJswXDc1jgpp5pBZeTDBEhTc0gtl2OVH2
-	 Ytiv8xGPOq2R0cCJM1NLnUzr08sLKetzR0j3h1YMIOl16Rj7TIVzScpqH9jJQQEwtog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430160;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7+1CkjX+czYFcCLZPkuOu+6zhp7UZDj1XWFHS/eps00=;
+	b=S4gVIl8acI20sok1HBqmxyW4/Pqxhd6zrD5PdIhIpoa1jZKJ+d03GukfPa64VXvSJcWG
+	 8fbg6VL3mZBXNVegs93Er+0KCAES5QoC06PANfAFLV/s07p5J1mxez/29YydtIAh0Rh2o
+	 qNIdgylsgwVVOWGAxbFjzcWt1jo4nleHkASKeAqWwMQMAtWGsJD1x5dGsHSqHEV1yzVpS
+	 87OPFUjQVT3bfDVcq/7XRt3njr4jpv3+O1j6EOJRxgZL3tvlqlMMkDTARwvaTkCqD30XU
+	 Nj5HQZPP2SOn7ED03ShFVvEzQ1JotQgF5BpwGJ7c8lJm10J1BTipIvdd8X2UTNU9ArQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QX6HtQB5;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IUqMp2xs;
+	arc=none smtp.remote-ip=95.215.58.112
+Received: from mta1.migadu.com (out-112.mta1.migadu.com [95.215.58.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B386606A320;
-	Wed, 16 Dec 2026 13:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B386606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA714606A327
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 14:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA714606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QX6HtQB5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797426614; x=1828962614;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dbfYWhGmbuEWhMeEpNH5mgA6LHc9ZiS9bhSrThAPXOc=;
-  b=QX6HtQB5OwkqPEI7vVM7xxy4Z33VcwZBa0aWBq5CBJ9blKgbBajR12WQ
-   7okIrpQNlWHjoigktCn2ebC1lFS0UK54XRR3O863S3q/kwTkzVtjFQ3LD
-   5s6ZlYvqBCjehA9QOJw1EiZJjFbzdLB8LvmHOqQDlIKIxxixHC7/iGEaq
-   SU9pq6LA9ZSCfJJwYAsdKi/fwIdd2GbIdgC2mR2O0MONoFxb0ROeLzHPm
-   hSNARMgSC4My1dIzmHnH8Y+iF57P9ld/bGdluiFsIIUnGShq23AsZiJD8
-   k9z0GCZfF4rZSrmopi9r9IKk5CELYQMD+jbL1EcFFO4AeR8W5eXnOBDaQ
-   g==;
-X-CSE-ConnectionGUID: fnbF1lx1T6qs/icfkBuABQ==
-X-CSE-MsgGUID: qloofTvxQma+fM4GkQxlAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6416493"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6416493"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:10:13 -0800
-X-CSE-ConnectionGUID: dds3WPtsSnq5K/TfvHa2Vw==
-X-CSE-MsgGUID: 41ITB098SCm1kVpouahJvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19063834"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:08:37 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdokD-00000000LAh-3X4a;
-	Wed, 16 Dec 2026 13:08:33 +0000
-Date: Wed, 16 Dec 2026 21:08:13 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>, jikos@kernel.org,
-	bentiss@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-input@vger.kernel.org, kernel@lists.opengamingcollective.org,
-	linux-usb@vger.kernel.org, pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU
- settings
-Message-ID: <20261216210153.HjZRsIlx-lkp@intel.com>
-References: <20261215181251.742256-6-derekjohn.clark@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IUqMp2xs
+X-Envelope-To: llvm@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=nZH4bJzoI9dNnwnGkv4UT168XFTuBkJ8rUMBYCNkP1M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797430157; v=1; x=1798034957;
+ b=IUqMp2xsew7KC9rrXRzC6Ca8kkhO8VAOKr9fgSwfV9JoKASbDYIE3PSFfXd64kaxXTsYmR8O
+ gzlD0g8dUnL7Ru5YKjp3KUrlthihwfOSBQZsYJ/ly5icriHKc6+Yjk+ETuCuLoPaghkdR+lYTTY
+ oshMK8xyhmEGO4dtWJmFmtw0=
+X-Envelope-To: llvm@lists.linux.dev
+Received: by mta11.migadu.com with ESMTPS id bb21bfdc6a212c5f;
+	Wed, 16 Dec 2026 14:09:16 +0000
+X-Mizu-Trace-ID: bb21bfdc6a212c5f
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Kees Cook <kees@kernel.org>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	David Laight <david.laight.linux@gmail.com>,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	peterz@infradead.org,
+	hpa@zytor.com,
+	gustavoars@kernel.org,
+	ardb@kernel.org,
+	hca@linux.ibm.com,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	linux-hardening@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack fills
+Date: Wed, 16 Dec 2026 06:09:08 -0800
+Message-ID: <20261216140909.1386508-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <202612142037.3DA1709B0@keescook>
+References: 
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -86,161 +89,68 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215181251.742256-6-derekjohn.clark@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Derek,
+On Mon, 14 Dec 2026 20:38:59 -0800 Kees Cook <kees@kernel.org> wrote:
 
-kernel test robot noticed the following build warnings:
+> On Mon, Dec 07, 2026 at 07:35:24PM +0000, David Laight wrote:
+> > I've done a whole load more benchmarking since I last commented on this code.
+> > In all my tests 'rep stosq' beat the code loop (even one that writes twice
+> > as fast as yours) for all lengths on all the cpu I tested provided that the
+> > loop count is different from the previous value.
+> 
+> Shouldn't the compiler be lowering this loop into a rep stosq already?
 
-[auto build test WARNING on 47d0d5ce3cfca63a04eabcbeef7086d06240ff97]
+Hi Kees,
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Derek-J-Clark/HID-hid-msi-Queue-the-RGB-work-item-on-system_dfl_wq/20261215-101243
-base:   47d0d5ce3cfca63a04eabcbeef7086d06240ff97
-patch link:    https://lore.kernel.org/r/20261215181251.742256-6-derekjohn.clark%40gmail.com
-patch subject: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU settings
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216210153.HjZRsIlx-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216210153.HjZRsIlx-lkp@intel.com/reproduce)
+It doesn't: gcc 11 and 15 and clang 22 and 23 all leave it as a loop
+of 8-byte stores (gcc 15 unrolls it by two). With clang 22,
+stackleak_erase() in the unpatched kernel has:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216210153.HjZRsIlx-lkp@intel.com/
+1:      movq   $0xffffffffffff4111,(%rdx)
+        add    $0x8,%rdx
+        cmp    %rdi,%rdx
+        jb     1b
 
-All warnings (new ones prefixed by >>):
+The most a compiler does with a fill loop is call memset(), which
+repeats a single byte, so it can't express this 8-byte poison. And in
+the kernel memset() is REP STOSB or an unrolled loop, not REP STOSQ.
 
->> drivers/hid/hid-msi.c:1939:1: warning: unused label 'update_kobjects' [-Wunused-label]
-    1939 | update_kobjects:
-         | ^~~~~~~~~~~~~~~~
-   1 warning generated.
+Even if a compiler did emit REP STOSQ here, it would do so for every
+length, as it can't know that most of these fills are only 64-128
+bytes. That is the case I measured as slower: getppid() got about 3%
+slower on bare-metal Cooper Lake than with either v2 or the generic
+loop. So the patch keeps the loop for short spans and calls memset64()
+only above 512 bytes.
 
+> 
+> > For long lengths it is much faster if the destination is aligned.
+> > This isn't really a FSRM (or FSRS) feature - since they refer to short
+> > lengths and 'rep stosb' wins on Haswell.
+> > 
+> > (If anyone wants the test program I can send them a copy.)
+> > 
+> > For fast stack clearing you really do want do align the base address.
+> > Either by using the same 'magic value' for the stack limit or rounding up
+> > and ignoring that fact the the lowest word might not be cleared.
+> > (You might manage to use a CMOV to avoid the stack limit, but you don't
+> > really want a branch the might get mispredicted - costs 40 clocks....)
+> 
+> All of this I would really expect the compiler to notice the word-size
+> assignments.
+> 
 
-vim +/update_kobjects +1939 drivers/hid/hid-msi.c
+The compiler can't round erase_low down to an aligned base: that writes
+below the range, which is only safe because those words are already
+poison (except STACK_END_MAGIC on a task's first erase). By hand it did
+not help: aligning the long fills gained nothing measurable, and REP
+STOSQ for every length from a 64-byte aligned base made getppid() 5.5%
+slower than v2. The full numbers are in my reply to David:
+https://lore.kernel.org/all/20261214154307.1884525-1-usama.arif@linux.dev/
 
-0e2aa35846f9ec Derek J. Clark 2026-12-15  1832  
-a9517958e82842 Derek J. Clark 2026-07-20  1833  static void cfg_setup_fn(struct work_struct *work)
-a9517958e82842 Derek J. Clark 2026-07-20  1834  {
-a9517958e82842 Derek J. Clark 2026-07-20  1835  	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
-a9517958e82842 Derek J. Clark 2026-07-20  1836  	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1837  	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1838  	bool commit_registered;
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1839  	bool dirty;
-a9517958e82842 Derek J. Clark 2026-07-20  1840  	int ret;
-a9517958e82842 Derek J. Clark 2026-07-20  1841  
-a9517958e82842 Derek J. Clark 2026-07-20  1842  	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
-a9517958e82842 Derek J. Clark 2026-07-20  1843  				    NULL, 0, 25);
-a9517958e82842 Derek J. Clark 2026-07-20  1844  	if (ret) {
-a9517958e82842 Derek J. Clark 2026-07-20  1845  		dev_err(&drvdata->hdev->dev,
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1846  			"Failed to read gamepad mode: %d\n", ret);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1847  		goto prep_rgb;
-a9517958e82842 Derek J. Clark 2026-07-20  1848  	}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1849  	gamepad_ready = true;
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1850  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1851  prep_rgb:
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1852  	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1853  	dirty = smp_load_acquire(&drvdata->rgb_dirty);
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1854  	if (dirty) {
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1855  		rgb_ready = true;
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1856  		goto try_gamepad;
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1857  	}
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1858  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1859  	ret = claw_read_rgb_config(drvdata->hdev);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1860  	if (ret) {
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1861  		dev_err(&drvdata->hdev->dev,
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1862  			"Failed to read RGB config: %d\n", ret);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1863  		goto try_gamepad;
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1864  	}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1865  	rgb_ready = true;
-a9517958e82842 Derek J. Clark 2026-07-20  1866  
-a9517958e82842 Derek J. Clark 2026-07-20  1867  	/* Add sysfs attributes after we get the device state */
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1868  try_gamepad:
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1869  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1870  		/* Pairs with smp_store_release from below */
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1871  		gp_registered = smp_load_acquire(&drvdata->gp_registered);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1872  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1873  	if (!gp_registered && gamepad_ready) {
-a9517958e82842 Derek J. Clark 2026-07-20  1874  		ret = device_add_group(&drvdata->hdev->dev, &claw_gamepad_attr_group);
-a9517958e82842 Derek J. Clark 2026-07-20  1875  		if (ret) {
-a9517958e82842 Derek J. Clark 2026-07-20  1876  			dev_err(&drvdata->hdev->dev,
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1877  				"Failed to create gamepad attrs: %d\n", ret);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1878  			goto try_rgb;
-a9517958e82842 Derek J. Clark 2026-07-20  1879  		}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1880  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1881  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-a9517958e82842 Derek J. Clark 2026-07-20  1882  			/* Pairs with smp_load_acquire in attribute show/store functions */
-a9517958e82842 Derek J. Clark 2026-07-20  1883  			smp_store_release(&drvdata->gp_registered, true);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1884  			gp_registered = true;
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1885  		}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1886  	}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1887  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1888  try_rgb:
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1889  	/* Add and enable RGB interface once we have the device state */
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1890  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1891  		/* Pairs with smp_store_release from below */
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1892  		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1893  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1894  	if (!rgb_registered && rgb_ready) {
-0e2aa35846f9ec Derek J. Clark 2026-12-15  1895  		claw_rgb_seed_led_state(drvdata);
-0e2aa35846f9ec Derek J. Clark 2026-12-15  1896  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1897  		ret = led_classdev_multicolor_register(&drvdata->hdev->dev,
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1898  						       &drvdata->led_mc);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1899  		if (ret) {
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1900  			dev_err(&drvdata->hdev->dev, "Failed to create led device: %d\n", ret);
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1901  			goto try_commit;
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1902  		}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1903  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1904  		ret = device_add_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1905  		if (ret) {
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1906  			dev_err(&drvdata->hdev->dev, "Failed to create RGB attrs: %d\n", ret);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1907  			led_classdev_multicolor_unregister(&drvdata->led_mc);
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1908  			goto try_commit;
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1909  		}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1910  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1911  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1912  			/* Pairs with smp_load_acquire in attribute show/store functions */
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1913  			smp_store_release(&drvdata->rgb_registered, true);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1914  			rgb_registered = true;
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1915  		}
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1916  	}
-a9517958e82842 Derek J. Clark 2026-07-20  1917  
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1918  	/* The commit attribute serves whichever interface registered */
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1919  try_commit:
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1920  	if (gp_registered || rgb_registered) {
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1921  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1922  			/* Pairs with smp_store_release from below */
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1923  			commit_registered = smp_load_acquire(&drvdata->commit_registered);
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1924  
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1925  		if (!commit_registered) {
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1926  			ret = device_add_group(&drvdata->hdev->dev, &claw_commit_attr_group);
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1927  			if (ret) {
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1928  				dev_err(&drvdata->hdev->dev,
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1929  					"Failed to create commit attr: %d\n", ret);
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1930  			} else {
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1931  				scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1932  					/* Pairs with the loads in cfg_setup_fn and claw_remove */
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1933  					smp_store_release(&drvdata->commit_registered, true);
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1934  				}
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1935  			}
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1936  		}
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1937  	}
-8af6dcb9d47bbe Derek J. Clark 2026-12-15  1938  
-f27e2e3c80edb2 Derek J. Clark 2026-07-20 @1939  update_kobjects:
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1940  	if (gp_registered)
-a9517958e82842 Derek J. Clark 2026-07-20  1941  		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1942  	if (rgb_registered)
-f27e2e3c80edb2 Derek J. Clark 2026-07-20  1943  		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1944  
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1945  	/* Arming through claw_rgb_schedule_locked here would bump the
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1946  	 * generation and force a second pass.
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1947  	 */
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1948  	if (rgb_ready && smp_load_acquire(&drvdata->rgb_dirty))
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1949  		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-0bd4f3908b0c9a Derek J. Clark 2026-12-15  1950  				 msecs_to_jiffies(50));
-a9517958e82842 Derek J. Clark 2026-07-20  1951  }
-a9517958e82842 Derek J. Clark 2026-07-20  1952  
+Thanks,
+Usama
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> -- 
+> Kees Cook
+> 
