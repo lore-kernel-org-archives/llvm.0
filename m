@@ -1,96 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406385;
-	b=xJsCkB8C1t0C74HcdPBvKZAo2oQzcfEDmrMcT4M6e4gfXUiZufwKYtSaihVcgzLJoxJu
-	 qR67lEgj+Wrfyg92sJlB7ANX3R2AJvJ7I2NGa6bKnd0rDFN7FY4df4E4Cuj8A4d/yBDIW
-	 1D4w9mzxlEmK/e78g8AnzzFsvwMJdHwfU/knK/YOsdhtc/upsjEVpIehVV7fDxuYx0bR3
-	 OGrJuXZGsvY01brUSfJVFX4Y3K2T+MqcwPcqCEGoIuF0yViezlqYjjNK0FUZ47vlXrO0c
-	 Eo40/GJjjcTXn2Ur29JsrWOmQQF1Bzf7vc1BTMhQU/5rW9TViemtCBUf9L5wTNjnTqQ==
+	t=1797406717;
+	b=X1ci+gXm0BKnjDzWsPMZCB977plPcDyg2FVY8u/RQn3Zbu4vBQ7o1zvq2HX2klfFdG7u
+	 cjCkbo+UkfjAU1GEpnL/mzIpjm04l/zsHdrWwAakZhmsVKZNsrZtoNJii8D1473H0jxyc
+	 cODhJEg/HQ3TiaeiT8TXEtNqbyPLYejYO873QX7wyWoSLwc/ZaXhlL0WyTb3LxmrI60wc
+	 i9smLDpIOvyDuN8mGvfiRuJWKjvHs60cUbyfYIh1+yU+JYEFs9/uiD061PbD4x4555tal
+	 T7XzfzEY4BwUIkP0Km+kGhXhn3+M+jfq5sNm/JEY0eZvf/z3vmynSmXA1j2m+AQS0rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZZLwAjQ5LrKxXmdPnCndjwK+7txur1BAvopc0jh91VM=;
-	b=qz6yut9Yi869nW3wsNc5xt6hjDTAQe29OC3graS3MeuYyztk0Qbz9Geb+mOoaVKOiML8
-	 5RjZ5cyyuSjEUSGYqPY/545g9UHaWRuXTAhFx8HUjablOfgMWCSGZy7dF6bLYeJeKj2iY
-	 J15Ui4faM8dIPdY0qsoJMqlBAY9s+TgVeClG7UQBZ5RL/f/MJBmrf2/yCVOdBxPeRvDLn
-	 LKw+edanLD/T2S9XTM66WujS0tVaXcOqMXLf5fuqcG6mDtg4yd9QHp9nyA9Ootvlls4LJ
-	 B1z3X/DrBAXXi6+SOiYPXhwFrwyTwf+1DX50q/IIuDhtVAE4L8Z71kXGaDo5wQ8crxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406717;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=C/isC0tO4rhReHw+IRZ8ChYLYDsQAiMorJUA7Qj28e4=;
+	b=OebepMEKGVQxJ5ei/SSbBnfX96euERri6h4xZ6DM7GmDn9Og8N16Kkt9esh/RDlcosu8
+	 FQ53JHjkJN1xGt8pGtekD4yj0c+pGABxA2eZDMaRCF2NnVdlYFAV3Q+G6jQNOFtDt2Vy8
+	 lz49wwZYGnGZZwxuQHk7RYuFpF9/fDJZ5J/9bx8cuEs3gruNJW+7XkNBtA3JeeNFJaZ1U
+	 5MROSIjIU9hJwevRKWzmb7Xx2nB97ApCcowfFfIEroeiFyp8n42kDPyomOazZuZkzlVeJ
+	 iErQs9HVEw3ne0Q1JvI7UX0XKo1TdCw2PC77z3ngyWH6P7dHV0GNYcMguTXtsy9YmmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS0K3MlD;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DK3w93o2;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4099606A320
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 07:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4099606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE6F606A31D
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 07:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE6F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS0K3MlD
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so915147b3a.0
-        for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 23:33:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797406384; x=1798011184; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZZLwAjQ5LrKxXmdPnCndjwK+7txur1BAvopc0jh91VM=;
-        b=jS0K3MlDfD2fM8FkhbTPUIP8ScDvzcQMhB2wYjN8AVjHa3Oq2XzAJ2o0DRst+TkX2+
-         IC+JqsgytagXMnVQ/nYEomuBnulrjSBDp4YDlOlBpMnStGiLI+E5a5y+3mBGYk4roKn7
-         Yv8ewtqVVTDoqjWr1XSuBn6Zdw5fPxTaPfyg3DRu5iri2Hitdi5c/V2SQxeZ+JxmEKYR
-         ZbxxXMfFrkL0KSJAMwmWi1xnMjKkl7t2LeyQ93Dy9x6rAlyTu6/F/alJiQB+Xk7P2OwK
-         Z2VfRqlvPhpRMA6sfMhHpmoQ07+0vDi1KNRnLj9Ji4OWSpo3qtmfgjUAakVxb8R5ewBW
-         foFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797406384; x=1798011184;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZZLwAjQ5LrKxXmdPnCndjwK+7txur1BAvopc0jh91VM=;
-        b=DF09kOUMiFxS6v0QapuFG3G4dAw/fgALvQTSCE4INtYkr84d7ZTWjIGV+7L4nzEZ7Z
-         A5B4f44nkJZ4RMv6uB8NL2Gur7/chA2XxOgKPVB0dSOJaTOgBnd4fQR8SbU3bsguKqkJ
-         GHSPgM9sCaO92rkXtiMhWE4GQXNndKOFqqfb5Wfb2SIEW5C8h/Lbf0IllzQvuwvm08qQ
-         TtyztgdfkMlK7/sADe46qBMIdHlqi1VGs5IuDHG2Yw+8ijhnYYQQ4xd26tKyfIs8Il3m
-         ZAmn8oxeqkJBLtKiVfzXWtPrkRRULmNkd4x3zIfmQe1RUv4M4G/JCSk6w0PZU0EEKePd
-         0iTA==
-X-Forwarded-Encrypted: i=1; AL+hErGhNKsIOCwP4Yh3Q527Fx62Mwg3uy3zp3wcOGOg0dOhRT60qkv4klt+d4ztDL9zJC/d/7l2@lists.linux.dev
-X-Gm-Message-State: AB4q+uGvaVRjRUT2y31BFEWdETL1UhOr52HtN4e8CdgY2BHG5zJ6jY+v
-	80K7yRh1JZyp4vdNmaW3FBiImv8Ic3dYC1T2VRO27K1thD9nW3f2LgIqGyshyIlNYPU=
-X-Gm-Gg: AZFdTZfbdrZrOjbTZaW2Oxiq+EUQWfL08dQh6f4EIKwpUj2ucEvbG8wwvy8GYtjygSL
-	eLcasqAJSapn9UipqWrScwiY7wGmDdbOl3JHC60VIhnvAwxDXedWbhekIkrpmcRT7JbXfZFdpJN
-	wA1rS0yTQOLoRM59VUTakMCPrkcMK7mC+dWdxw0//7KkFSNtouGxVT46DIVppj9h5lFFVcoxTk3
-	CyZMQgP9hAM0ure482DxBZoQRlGjipHLMDYnhai+IzVT6ToLZb7gtYuDnsS2ICenhjdV/KVSGtU
-	H+sliq53yL4iMTxap5zJkLescJd67WYiompfSRNhPnubioLvjA/Ijq2OmSC+lyKMYUIqe8VbYD5
-	Qh2uKYRh/1p/LjhUOqlU0qUz0hTXCU0tmEJ/ly9KD7AOhEFRYF65W+ZBsEolUXadG/lu3wLmfWD
-	wq3UsC5cEpa4A2TTf7AuaLAlvZJVExBygCYELYn9w1A2ndWtlHOCm5xQwsSQWhAB04ou8tssyZk
-	+onFt8SXOmasaRbEU/jGUcHCPma/B7jNaaSEQksWTvzGOYfBBs68XSyDZwZv16moqR6DPy4MdY/
-	Gx4oIlmWhIDogrsBLkvfDp5VkUP1K+QDGv1XFfoeJEcuoA235D5Qjgk=
-X-Received: by 2002:a17:90b:2681:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b945ee5361mr1511931a91.22.1797406384205;
-        Tue, 15 Dec 2026 23:33:04 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm7703958a91.0.2026.12.15.23.33.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:33:03 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Brian Cain <bcain@kernel.org>
-Cc: Brian Cain <brian.cain@oss.qualcomm.com>,
-	linux-hexagon@vger.kernel.org,
-	Nathan Chancellor <nathan@kernel.org>,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hexagon: constant-extend head.S calls to out-of-file symbols
-Date: Wed, 16 Dec 2026 15:32:55 +0800
-Message-Id: <20261216073255.2802636-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261121043636.1296130-1-shingekinocore@gmail.com>
-References: <20261121043636.1296130-1-shingekinocore@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DK3w93o2
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20HbW2476551;
+	Wed, 16 Dec 2026 07:38:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=C/isC0
+	tO4rhReHw+IRZ8ChYLYDsQAiMorJUA7Qj28e4=; b=DK3w93o2MPaekRxDo83xwi
+	C/3WDsl08qwT9u2A60cV6A5b/SNkLtXecCr6rxdP5BZAvZJtCwsKsyjzfnTNQ36P
+	QPdlaFRo5M5b1TbI/hMsn3KDS81jy4LuvdEgzEbb7G61bUb9NuyUqGmgyixBq2FQ
+	KwOZDO6tiIKzipqZhJEky/+RscM72vzlfhlh39C9DdGQANvZPKn+RFdIz41F3KKh
+	Tk1ZhNtNXFqbmJLrXU6BQAfiKBjASq7VVTCXUTBt0/BlBwaZliFOenCqpSz+nMyF
+	XBNavWv/7OgiXlA2ljcP+rBpZ1GxLQ+twVkeM3HJt//SaAjb7JgNKedOKZNMzFwQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjps5y9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:38:15 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7AoAO2257197;
+	Wed, 16 Dec 2026 07:38:14 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb9snm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:38:14 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7cCCn23724660
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 07:38:12 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B82615804B;
+	Wed, 16 Dec 2026 07:38:12 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DE1E458055;
+	Wed, 16 Dec 2026 07:38:02 +0000 (GMT)
+Received: from [9.124.218.215] (unknown [9.124.218.215])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 07:38:02 +0000 (GMT)
+Message-ID: <07a7961d-9707-45b5-b944-7680e8db0313@linux.ibm.com>
+Date: Wed, 16 Dec 2026 13:08:00 +0530
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -100,13 +86,143 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] powerpc: Implement cmpxchg128()
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+        David Laight <david.laight.linux@gmail.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        "David Hildenbrand (Arm)" <david@kernel.org>,
+        Ryan Roberts <ryan.roberts@arm.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+        Usama Arif
+ <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+Content-Language: en-US
+From: Shivani Nittor <shivani@linux.ibm.com>
+In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: GzRin_8WG5iIQyfogh_URh5xNrcg3r7p
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b223fe7 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=NEAV23lmAAAA:8 a=mDV3o1hIAAAA:8 a=N6iGPqatvn0fOt08pU4A:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX5fce98/PN2P5
+ VaP+XaZeHsJoPqx11pN9VE5ouYMwCCPEnRbM4NQ3/bYSt2ssA+C3O1mx82+kiGyQZWsu7yKc1nT
+ 3D5l+uMiDZ4EAd4RQlBkwkTz4JB8cHE=
+X-Proofpoint-ORIG-GUID: Dzl1bugM0KKRdshMDgh3JWBJXzjtvQgy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX/n+Mjw3sbkDZ
+ bIpsi2IWZ7XQ0FKjibIogT6iSLgRI9Jgi9mrHPqcRimqNaBxUVnxl9Jj6j5s3j8Q7b+qdSBME5j
+ b26QfEeIgJfRO2hk/WbR7BzqTXT9zQNtVPTnhljjmuspYLK/+z7YGO3VIXiG+hjwFEXb0me9Rr1
+ PIDwV9YF2LWMpK6SXyQgEZEkywAJsw8ZyRpGSc8yZKn6viknT2HkGb19L7U+IMfnKtcWDksCWMo
+ yw0SJEoc5+X0adButUcbix8Tb3aR4qOGPA6mldfcMO+nbNlbpOGLu7mztftfQ1ATzPigoY/ah53
+ YFsOGck4ABhYzCe3HU8Ym2f23/m+9bi1bCzvu0gbR5w70LpzgR1T8/19yq2cb05p0XqqEXSFh7z
+ 3O85VQ1SQOBYle+VlFRt1zCK1rjTTeDE2S/2X+uLnHxib2QyXII7xMNeYoaySKXlJ1/V/QW+OsB
+ 1PwBK68Gw96WBSMsPWA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160029
 
-Hi Brian,
+Hi Nysal,
+I tested the patch series on PPC64 in linux-ppc tree. The following BPF 
+selftests, which were failing previously, are now passing with the patch 
+series applied:
+- arena selftests
+- task_local_data
+- struct_ops_assoc
 
-Gentle ping. This is your head.S patch, rebased onto hexagon-fixes as
-agreed. It still applies there. Without it, allmodconfig does not link
-with LLVM 17 and 18. Could you take a look?
+Feel free to add:
+Tested-by: Shivani Nittor <shivani@linux.ibm.com>
 
-Thanks,
-Tzu-Ching
+On 12/10/26 19:11, Nysal Jan K.A. wrote:
+> This series adds arch_cmpxchg128() and arch_cmpxchg128_local() for
+> little-endian POWER8 and later, using lqarx/stqcx. This enables
+> HAVE_CMPXCHG_DOUBLE and HAVE_ALIGNED_STRUCT_PAGE, which gives us:
+>
+> * SLUB's lockless __update_freelist_fast() path (avoiding slab_lock()).
+> * kmalloc_nolock(), without which BPF task-local storage creation fails
+>    with -ENOMEM, and the selftests task_local_data_race and
+>    struct_ops_assoc (timer subtests) fail. BPF Arena kfuncs were changed
+>    to be callable from any context. kmalloc_nolock() replaced kvcalloc()
+>    in the arena allocation paths because kvcalloc() may sleep and take
+>    ordinary allocator locks, while kmalloc_nolock() can run in NMI or
+>    non-sleepable contexts.
+>
+> The lqarx and stqcx. instructions require the 128-bit operand to reside in
+> a consecutive even/odd register pair. In the Power ISA, the operand uses
+> big-endian register layout where the most significant and least
+> significant 64 bits are in the even and odd registers respectively.
+> Until now this could not be expressed in inline asm without hard
+> register constraints or local register variables [1].
+>
+> GCC now supports this through the PTI mode attribute [2,3] for PowerPC
+> and it will be available in the upcoming GCC 17.0.0 release and has been
+> backported to 16.2.0, 15.4.0, and 14.5.0. For older GCC releases and Clang
+> there is a fallback implementation with local register variables. A feature
+> request to add similar support in Clang has been opened [4].
+>
+> Additionally, this series enables PPC_HAS_LBARX_LHARX for Power10, which
+> was previously omitted in the Kconfig.
+>
+> Changes in v2:
+> - Leave the exchange from Big-endian to Little-endian in C for better
+>    code generation
+> - Switch to using volatile registers in the fallback case to avoid the
+>    save/restore sequence for non-volatile registers
+> - Add a comment in Kconfig about compiler versions supporting PTI mode
+> - Move usage of PTI mode variable into an anonymous union to work
+>    around an issue with BPF self test failures. GCC uses an internal type
+>    for PTI mode, which gets included in BTF and breaks BPF program builds
+>    with Clang.
+> - Select PPC_HAS_LQARX for Little-endian POWERPC64_CPU as TARGET_CPU
+>    defaults to power8 in this case
+> - Add link to Clang feature request for PTI mode
+>
+> v1: https://lore.kernel.org/linuxppc-dev/20261125174035.1412724-1-nysal@linux.ibm.com
+>
+> [1] https://github.com/linuxppc/issues/issues/463
+> [2] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+> [3] https://gcc.gnu.org/pipermail/gcc-patches/2026-April/712831.html
+> [4] https://github.com/llvm/llvm-project/issues/246292
+>
+> Nysal Jan K.A. (3):
+>    powerpc: Add support for 128-bit cmpxchg
+>    powerpc: Implement 128-bit cmpxchg fallback
+>    powerpc: Enable lbarx/lharx for Power10
+>
+>   arch/powerpc/Kconfig                   |  11 +++
+>   arch/powerpc/include/asm/cmpxchg.h     | 117 +++++++++++++++++++++++++
+>   arch/powerpc/platforms/Kconfig.cputype |   5 ++
+>   3 files changed, 133 insertions(+)
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
+-- 
+Regards,
+Shivani Nittor
+
