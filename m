@@ -1,102 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439594;
-	b=V9cGyJNbXwpL7TX/0RnJ/vSxLqZ2tGKiIqr6A0F6S2dE874ZNp+oCWY4DRv8Ph4+8DsR
-	 L2iTDRaBhzuJc1gNyuz8EcvV1MFf8sszUUwVUuf4doVk9BQSZ5q3pzITP/AI3g2NIp7Nx
-	 +iCzP4GYQzQUJkQyg83CZDenjyRo2vW4a6ytRkMhfE7PM0OGefjQuY3G1Ifa5MuLrt1kI
-	 1nSBek+GZbT9mNbkWt7uFSjCYSrIUbCck8cePorgLs9z2kUyalAztFCWTps5VxFF4JtTR
-	 HhIaqfEoxINMweUWhTstnWTPi/7DTsZLehHEFw7/sqC2FtOgCnoO9cmppQQb+Nv1pSw==
+	t=1797440069;
+	b=ZSx1bog9r9y1DUY08fDAqgNDgLMNWULimNHJ6piYDrJeearJ/Gt26MlAFTjpKqlGgUJ1
+	 iTUp+/p3WoJlYAcxFk6iv1JRBrTcGGU0/ugMDkLWlPCC0KfbEahip5+KsjvMOB2GatK6W
+	 3tN1eoLnu4IaIpDKrrE66Z2Z34x9LbLdh6VvR0+0nA/SeNfbtm49TRQcXCp88TF+EYSWR
+	 8qKfAzjV9Y9CdVtokVeiA36FL+6hVqQRHi40AoVOX0UKkaxi9PC/glMnx502OprE7XW07
+	 Vke56iRUShCv+tM5PRDoevg1B9E+iTsFnQz1C2wIUQroBp+8CTRrfPCkIqeth28gi7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=evUuj+qNnB2CYx11gEvp0FbEPK+H2RMIa0VwZ8RbVnw=;
-	b=po7uiZIPdhPxcJggdRpi2mXHYdL2srW3+NHi+Hvg9QHsIai5UH6JuJ9QemJ04+gpEQAM
-	 m9yy5GfWYog6z+o7u6pffqzMfqfmF8Sh60delzZxx19ykZfuSvPZ9Bpi9U5aygC5JxMME
-	 fNvBoQhdPwFZWtWAo11HP9/ZxALjDR7mvONA6sRwP9NNZ7KVBTtSJX2Ziz/a971JnjGge
-	 G/MMn3GN7YfeU5R0UyhikJA7I1rbsBQz9pPbTx5zqHU4gXgixDB4z7q+L7h9JFPB/YlIN
-	 bbpdPC8L/VKdNHbznJ2rZMX0Sqc37KtFSSub3I1Eqht7ik0+nNN+RORsEvLvO5bUuKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440069;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JKAVwj/MXIww/ogOfFqZETeEZk0fPLsVA4aopw8fwhw=;
+	b=mz3bBxQI9esDlNSxKF31PBHkSYe8grJUMZUVsAkBxA3yqR+jd1piSRg55XzUXO21hQNG
+	 UJQAYchQRQw6uADmgZngMLv+qg+egE7S0lEzx9Nliuww8N472yqVA23DH8T85CK6zfNWF
+	 QkvjAcTW9Gfzc7G8V0+pBTDV8Zkwl03f2O7cGcOsLD+0XTORkn2W8mLZVgr/prEUDwRCF
+	 tO+WlpAZFMJdcGcL/IN4a0u0LncNMgmavHNSoGuyVSaCYrS0xoCLwhMtyrpe9YAJDB6Cl
+	 ZudfhY91B3YukufvGurl2fyL6FXRfawzmAUoNyIdm3Hs/rJEJ9pIrTYQAipZK6aaWLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dar69Aje;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fo8/MLx7";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5724B606A31D
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 16:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5724B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4837B606A31D;
+	Wed, 16 Dec 2026 16:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dar69Aje
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-49d05d51553so16487035e9.2
-        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 08:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797439593; x=1798044393; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=evUuj+qNnB2CYx11gEvp0FbEPK+H2RMIa0VwZ8RbVnw=;
-        b=dar69AjeTcuovgx5rMCJr9O6qmFTRN/uoZuK6KC8tfDsTZODDGKz/UR9NpOIg3G2Z9
-         itz8zUBdiV2/c6Zr2NS/jcwSAzxWTIxgupM6mi3yUhtVRb9Isfpfuq4PVPrPZfwwpZCb
-         pKkc3FIhAtScdTKxpvTjVa3RYCXECWf1WXZz+6pb8dUT0PM99GgOqfpp4518aXvQz2H0
-         GAy9UtmjkGpm6zgEM1prGKiC6Pnb/K2ko7smgjpK5fkK6Sb0/YERwwaTZwOxjswgPZRr
-         MLbWcu6MKEfiUBH85m6vJ8/4kUyIHr9jzoYPNH6x/kUPi+kVomCtSMXuObo1nYxOI41c
-         N7gA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439593; x=1798044393;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=evUuj+qNnB2CYx11gEvp0FbEPK+H2RMIa0VwZ8RbVnw=;
-        b=obIimuCmR83iSCiTfU3giRtJ6QVdVdrvcOSCy4s1aTUqFrtIShhcEnW1PSFI2g9Y+4
-         c9sUfKwHUZQ8mux3iE19NRRIXs6SAF7ban+Mpzs5Pc/b5UmZVYStaU3vw8HeZtSCVYix
-         iH8ezqpnnc+UYX5PUaBCSYh4vluCT2fCrfPCB9su8nHkDd+7nbu3OE2NV/xZ/DilRe4t
-         5lGny269IWPL/u04SDQo2UxnEo+NtUa8WxzVzMR8rE+KacIoBlemCjJf0bYowj1C03bV
-         vGKr6QGVxZYOEByr1XfcuqLWNj5bEk9V5R/NLnYTWWqwPOdByzsx/m7v+siNyhdyRjnm
-         /fUg==
-X-Forwarded-Encrypted: i=1; AL+hErHe77O6TaGjI9KJY4xWyX4VEjaKJg8KsKe2ntE+wK9GTyCMQ1k9GJsQaL6RB+OrJ4M2SLpY@lists.linux.dev
-X-Gm-Message-State: AB4q+uGb7O2qTdfaLIl/oIYkKElRJyECKpUiT63IuLVvQhMoCcXYn4Oq
-	6NSFmT68S4cVeGdC4DsgS7AHROwXQbynlRscdXK4tAuafYwlE48c6MWf
-X-Gm-Gg: AZFdTZcL4u67WLMzLneNTRsovlWi3wQFq5nS5pKwEZCmicLY5MvVIEwuvU6CRFsPree
-	g4Xw27RzpkaPgoxGYci9tR6PThVyZvVbYfS5j3a6OaGEjQWGc9lg/Qid8xz0ja62FaeTmNDNBc9
-	NfQ/JuJrzWSN3cuG1yP98BR6N9yAj0X8ZtOzGQ0xuwzwILuKqzE+paAP006J3sWq2pHA82alg4y
-	WG1B+HT2ZpBF1RbxX7OG5ulYyBZn9H1wzKtmuOc0vuTNcHnac3lrmj6/SHI4XLdRQosheXD/z9S
-	SeWGG37e4lFD7O3aV74APhTW1G/+Vw82eNlI8S3W6UthBRLYMH6/iiWW7AxbRZ+aVEcQ8V9Ds96
-	GXQEYFA0tBPT9YDrdD1D0M0R/BnpzrHygrTbfltajpvxIu59iS+VgQyfQZb1HM3pXiay+iwzPjR
-	ob/qa3wfq48De0CqOH+LlTtZmdpUvjL7jf7czxpFXZYgBX07dXommgjMKhnkN7Z9ypF7GJ+8G72
-	cwu4edeKChp9bM0WlndH4LN3Ch0c5DMrxQhkWs/qrDfVYNlZ14ukUIT413vT/87hj1sUzcmAd8R
-	x0p6URypo5Az3a9rhBo9WaxceSH0EswDKvRBO72DwE0dyD6v40bxzuoFo8YF5eH32GnwoZPZX6M
-	1rBYkHBLkLMo=
-X-Received: by 2002:a05:600c:4f50:b0:4bc:549a:d5c with SMTP id 5b1f17b1804b1-4bd936c6cacmr64233715e9.12.1797439592661;
-        Wed, 16 Dec 2026 08:46:32 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm899985f8f.34.2026.12.16.08.46.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:46:32 -0800 (PST)
-Date: Wed, 16 Dec 2026 16:46:31 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Uros Bizjak <ubizjak@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Nathan Chancellor
- <nathan@kernel.org>, Bill Wendling <morbo@google.com>, Justin Stitt
- <justinstitt@google.com>, llvm@lists.linux.dev, x86@kernel.org, Alexander
- Potapenko <glider@google.com>, Marco Elver <elver@google.com>, Dmitry
- Vyukov <dvyukov@google.com>, Nick Desaulniers <ndesaulniers@google.com>
-Subject: Re: gcc sometimes spills the value of asm "m" constraint arguments
- to stack
-Message-ID: <20261216164631.49f6b255@pumpkin>
-In-Reply-To: <CAFULd4Y_Abca0Jh+xy1rn3aNux4c=0wGeHvHaTgY0atm9iMXNA@mail.gmail.com>
-References: <20261216152913.51fb22c6@pumpkin>
-	<CAFULd4Y_Abca0Jh+xy1rn3aNux4c=0wGeHvHaTgY0atm9iMXNA@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo8/MLx7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EBBD1F01562;
+	Wed, 16 Dec 2026 16:54:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440069;
+	bh=JKAVwj/MXIww/ogOfFqZETeEZk0fPLsVA4aopw8fwhw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fo8/MLx7cn+6mBy55hwWjc+m4se80hAp0Qcv4fnhmiMZNJnCOHYjkTjdCUBZFNLSp
+	 WzwbUCzBwpBAwcBZpmcygTSQEd2WtZ7ASAkmF+iUxgAO1rpG3RWbwGC5hSp9APAmqE
+	 G13jVZneRhqLLEAgUfjEh9lGirTql2HHkBcOU2Ucq3/e17ekUBHnJisGUlQvCX1s40
+	 KK/5xwnXR8l0oK8ZKsj+BJYuwcjUUTqeqi/ZOiHAJwRibuQhqZ1ZuPZxhyCrEdcGSC
+	 JbAWaxhVNPiCJpM39kFT1B3w+yYBHSgQsBAyByLw/Qy6cmcywM5cbw/zcXaGZEaLDg
+	 VYGPWvGV9IB4w==
+Date: Wed, 16 Dec 2026 18:54:17 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>, Yao Zi <me@ziyao.cc>,
+	Han Gao <gaohan@iscas.ac.cn>, Han Gao <rabenda.cn@gmail.com>,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev, kexec@lists.infradead.org,
+	linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Mikhail Zaslonko <zaslonko@linux.ibm.com>
+Subject: Re: (subset) [PATCH 0/5] riscv: kexec: fix kexec_file with
+ CMA-backed segments
+Message-ID: <ayLCObs5hRfsqUXV@kernel.org>
+References: <20261023-riscv-kexec-cma-fixes-v1-0-825b90ea23c4@iscas.ac.cn>
+ <179630992111.2072530.6357324258898333104.b4-ty@b4>
+ <20261216163621.768103A4e-agordeev@linux.ibm.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,74 +73,45 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216163621.768103A4e-agordeev@linux.ibm.com>
 
-On Wed, 16 Dec 2026 17:07:15 +0100
-Uros Bizjak <ubizjak@gmail.com> wrote:
+Hi Alexander,
 
-> On Wed, Dec 16, 2026 at 4:29=E2=80=AFPM David Laight
-> <david.laight.linux@gmail.com> wrote:
-> >
-> > The kernel contains many functions that access memory from inline asm.
-> > A trivial example:
-> > long f1(long *p)
-> > {
-> >         long v;
-> >         asm ("mov %[p],%[v]" : [v] "=3D&r" (v) : [p] "m" (*p));
-> >         return v;
-> > }
-> > which generates the expected:
-> > f1:
-> >         mov (%rdi),%rax
-> >         ret
-> >
-> > However if you stop gcc using the register that contains the pointer
-> > rather than move the pointer to a different register it can spill
-> > the value to the stack.
-> > So:
-> > long f2(long *p)
-> > {
-> >         register long v asm("rdi");
-> >         asm ("mov %[p],%[v]" : [v] "=3D&r" (v) : [p] "m" (*p));
-> >         return v;
-> > }
-> > generates the unwanted:
-> > f2:
-> >         movq    (%rdi), %rax
-> >         movq    %rax, -8(%rsp)
-> >         mov -8(%rsp),%rdi
-> >         movq    %rdi, %rax
-> >         ret =20
->=20
-> This is an LRA (register allocator) bug, and it is wrong-code rather
-> than a missed optimization: when an earlyclobber hard-register output
-> conflicts with the address of an "m" input, LRA reloads the memory's
-> value into a stack slot instead of reloading its address.
+On Wed, Dec 16, 2026 at 05:36:21PM +0100, Alexander Gordeev wrote:
+> On Thu, Dec 03, 2026 at 04:59:53PM +0200, Mike Rapoport wrote:
+> > From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> > 
+> > On Fri, 23 Oct 2026 15:33:13 +0800, Han Gao wrote:
+> > > I ran into these while doing kexec_file reboots in a loop on a Zhihe
+> > > A210 board. Things mostly worked, but every few rounds the next kernel
+> > > would hang or purgatory would spin, depending on where the segments and
+> > > the DTB happened to land. Most of it goes back to segments now being
+> > > allocated from CMA, which exposed a few assumptions that no longer hold.
+> > > They are separate bugs, so each one gets its own patch.
+> > > 
+> > > [...]
+> > 
+> > I'm taking kexec fixes via the kexec tree, they are relevant for !riscv too.
+> > 
+> > Applied to kexec-7.5 branch of liveupdate/linux.git tree, thanks!
+> 
+> Hi Mike,
+> 
+> kexec-7.5 branch is the base for s390 crashkernel CMA support series in
+> linux-next: 7f25ee99d571 ("Documentation: kdump: Add s390 to crashkernel CMA")
+> 
+> So far it looks like the branch is going to make it to 7.4, but in
 
-Does that mean it can only affect input parameters?
-And requires the 'register...asm' variable.
-I failed to find any register...asm near "m" constraints
-(but that doesn't actually mean there aren't any).
+You mean 7.5? ;)
 
-> The workaround is to use a single-register constraint instead of a
-> register asm variable:
->=20
-> long v;
-> asm ("mov %[p],%[v]" : [v] "=3D&D" (v) : [p] "m" (*p));
+> case you want to rebase or drop it, could you please let us know?
 
-That doesn't work for s390 when you need (say) r8 and r9 for a
-128bit read.
+I don't plan to rebase or drop anything from there.
 
->=20
-> I will submit a GCC PR for the issue.
+> Thanks!
 
-Thanks.
-I looked at doing that but would need to create an account.
-You'll make a better job of it :-)
-
-David
-
->=20
-> Uros.
-
+-- 
+Sincerely yours,
+Mike.
