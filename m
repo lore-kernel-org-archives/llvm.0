@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442543;
-	b=HMiPPZKscav2C41UdPwHBDjmfZqHxDCGY4XZ/O8H1H4lE2+y5Zp6REC7Q6r6an3VzKhg
-	 8tRD+rY06KhbYIWbP+vVgwMnKV2X0itAsJncgzbMurJMv91bMh3JilzmV5b5jxt+eYAWs
-	 wAmxdclkNhvy5kpZLDekJfOfdOJH6gf0MfrTMMiAFXzbw+hvRErloZDcdKav88TJjid4q
-	 mpKGz7pnBUQVPxBw+WGafY3vXDjD/bxSa20s3DAD0i5E4SWJ5MAHvX5nGtMMQfDf9el2i
-	 BLFAOwenTNAecplZv6aQXOvSQrjd/ku5n/kCbrLwMGk+gkxK/cElRUhv9sER9WLLCmg==
+	t=1797442704;
+	b=DxqwKKfVte3wawo/ztXdlSHkHYQa4ftFBkhIv49KlzBDUu7Wi7wknszog3Hey5XMyYCF
+	 IVfGSrjUg4euWzcTjADYiMddOG+ccjBJICxytojQqDtRfUwrWGDPfEr1QgZQfdPDDC0fE
+	 16m4k1tMkZGgxMlhM+j33GFhcZ2dErPGpZIY7F8k4dovz9uXDlCb6voDnPJ8lw5swms5s
+	 5IKBtlKBPIyGAO4KNW928Bitd2Po/wU8HD/iv3jZFF2krFftn5f90G5g7lHWYHBAbLuJU
+	 5Ys+zpumDOtMwCSy3qjGfTtNBoIjQvkQ9OrHZTR8JCsPacFdNuCclErKCPs7X2b/qWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=hzEB74shxHIFS4Ajnhmu1wSUVCeW8VjvaXruFd5Qf6A=;
-	b=xzYOXgY/RBGCejKVvW06LDxge8vvwDbXuYAOB4hQz7PlJnl3AFYZO/Gw7sUw+ojSsVRW
-	 IRslej+djFlFd9Nj2mQ6jBddW9dfS55NNg+B0C9YnVRDeCObpDCyf+vf+3JxouBYCPQR/
-	 SEoFyJBex1kl8Xtl1c9ZtyXlHIJauWc7iAaSbSIqEo2KrZHj5KEFOZmLdZYMZg/yx5VUF
-	 3mujlHAqTLC/JtmNIiIYtcJxtsjq69RaRE5vU1KtJX9Jmikam1tRMyl3bv0IHyQS83Pdq
-	 4nd451OWvHTIbZFbrzjnfLhYET8gk0OvsETclW54KozQBwi1VgTU0gCb4i0PirMNLMw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XEBi3eWcw91pzVzXvNIf/DWfZ2XqRDhIFlPZH20oSwY=;
+	b=FB0/bBlaupStE7rYQpR5JH3DS9U3uw+uu1eqaumV+IpdyJnqsRREB0N9GAxi/DMrbRUW
+	 QaLeezTfPdHtpnY9opUuthVyYjf6qlpr1o9Cmg0zbfBmUbbUtdgMUo7SVB1m+boWjc697
+	 ODQeJ7BVijpptjvlBTlxMqzw9dz/W5g4tkfUHGAa3KgDn/jA9+E19Ke2yursi0iwfgqOq
+	 p8QV7reoB7IryjUzRT+8qh9SY+NpqSTSl9mf9P2xdnMMTWgjknpfmtlI5ocpKo48P3JJr
+	 rXM4WKhCOSiQi4OeFilD0e0LMycenSXnK92MQH4RSCCjhlOQmcZoRK/G7luY64goiZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fEgyY8M3;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Su0f0rYP;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB85606A321
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 17:35:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB85606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03160606A324
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 17:38:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03160606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fEgyY8M3
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a486ff73aso5347863eec.0
-        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 09:35:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Su0f0rYP
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5f0e191so1703341c88.0
+        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 09:38:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797442542; x=1798047342; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hzEB74shxHIFS4Ajnhmu1wSUVCeW8VjvaXruFd5Qf6A=;
-        b=fEgyY8M3qIthzp63d5MB16oPcpIUb0FOMerC+lKSlYMfjk+uoHx7pWGrc3zSCLIhK+
-         sXmQgsiawQNuIj919aGRY5u6OrwY0G4TVMFUgqKRLSEQr3MG0LjAfF5mwCkgCjt0PW7O
-         R7ocJuOOY9uaFFVALpdkKn943msmzqnovoRz9J4VWc+RrlEkdO+E87nsV+dtTa+QSdJK
-         JJV2rU0rl4onZcEos50CNIUVplKpujXuv9XYvmO6ypcZNtoR5OhHZ4D/A5ffpbr7iC3h
-         tkZfcBflCv06H/eePz/EWsM5X5NbxfX5tOUYoBe9xulCpb5Qx5OZMhHRKi9spnJFm8Ib
-         xuUQ==
+        d=google.com; s=20260707; t=1797442703; x=1798047503; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XEBi3eWcw91pzVzXvNIf/DWfZ2XqRDhIFlPZH20oSwY=;
+        b=Su0f0rYPyyFLn4M4ATPHDAEYc39TnYIwSNFJDPO22kjjset6/4FZ7X4GKNi2JxXDjj
+         C64JECyFr0Y3wnOPNTLbQzOrUId7fNTdWQji5V/cwJhHWjImdBPLPoqp/ZWSascQL3JC
+         v/eg/bpKM5WsFe0RBRJxVUpPI3iirdCBmVjuUQz/LiMyk2QhikyQG3VphLaQUfEuz1db
+         t/lQ/B0yHx/UjMQ5nxXEkiHDahaXFO+O40w1gn6NyECF7assPsJHQGvQ871XkxHOScXo
+         BgTxBgzI+5eZRh3KrXLu3DlwfsIpCkPGMtilNd3+z43vgYjNhvSgwdsKYUZB1sweuAoJ
+         8Osg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442542; x=1798047342;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hzEB74shxHIFS4Ajnhmu1wSUVCeW8VjvaXruFd5Qf6A=;
-        b=DeEFkkQ133jvIoxKlnC5GjIiR3A5kFgiNoPsfThSwfxXFCS96EEsF3SAKOIPPf2Hto
-         1/CBguyH4DUJoVDSxlqF5YfTeIPLx++5D7+Ij1LNqty71urSTU9Rer3KS33dcdWrTpR0
-         nmAt6cm9MXhKjOOTzIfkgLbRFP/DKgJdutw46etDjPRf5sTBKLrZeBPhW6fpkvwDwNOJ
-         0Ig395OQtDmYgz2FZx8+X6BriGCLacLi+daU2PkD67PnPKui+94UNl1B7tlFIQJLz+1q
-         1zCbehjv7zANxX1pACXB1ytaKNMia4JWTE057gNEk1KbisZrCzeQRDp3jSZcsRYhvuhD
-         jVyw==
-X-Forwarded-Encrypted: i=1; AL+hErHuEAuaZIR/AfMBS6Cn9MeENFvXcRqGyqOnsWZSw1u9imZ5Nn4jCd/jOIW7rXpVNrLOJ3wK@lists.linux.dev
-X-Gm-Message-State: AB4q+uHEK9ouazRjQHLE8DH01J6Q5UVIDs0GvU5LE7kxAisKZQW22j0y
-	fhBZKGGgFe+b6cx+6Q94DoAb1XsjOG0VA6DAyMYiNhrht7WZGtoe8QnT//aKdYLr92eQrIgMFMN
-	wLQ==
-X-Received: from dyaw20-n1.prod.google.com ([2002:a05:693c:4154:10b0:387:4aa3:f8f4])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7483:b0:38a:42e6:f9f
- with SMTP id 5a478bee46e88-38a577d2bc6mr3539760eec.25.1797442541627; Wed, 16
- Dec 2026 09:35:41 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:35:39 +0000
-In-Reply-To: <f1b7eed8-025d-4885-bcc3-9b166c2f1313@amlogic.com>
+        d=1e100.net; s=20260707; t=1797442703; x=1798047503;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XEBi3eWcw91pzVzXvNIf/DWfZ2XqRDhIFlPZH20oSwY=;
+        b=RZF48A6gr0nFy73Hl/D/ac6QRM6ZvgsZPou41NZoPNp+NCnDs1MtliXa9IktCe+Ayu
+         1tXsyBuFlxzaMBWlpymrVP1wDYZ8M17p8Tpvz+tBhCs7U2FWPi+QtwaPgjCHHShPc439
+         +xUDLEYd51wh62qKfAtjb3BbEb9alBPcFISiZBPG1+nIxo9u+jmsSzm9vfJLtUb8UacQ
+         OrkvqRx/NQ0AWAFEjPpXs+m05iTVR+KRP88TndIm1jknfLHqeCtn729zcdSFP0egAJrc
+         /wZCqGr4uj6QbgwmPRFWkcG12ThPBo7tUsLIUa+v8XQ8RrR+t2/GsgSpuTzrFJJL3ccc
+         vt8A==
+X-Forwarded-Encrypted: i=1; AL+hErHWRO4j3bATIEjD8LjoTOJld5HLd1ASEJutlBxOE+sWNOT48O5DahIOM1X72rKVSs2eTxad@lists.linux.dev
+X-Gm-Message-State: AB4q+uEjVtHdFWLok19qhCsWGCqr8OuDpj6g02OaHfhEutZ3T96x3fzM
+	OGUiQNwjO+eqXTsThVxPIzUjK7pzfjtwtxsHvUqr4+YULq3Bw8HVrHkSDYCOrfHWMGdAkF+Wjpx
+	B9g==
+X-Received: from dlbro10.prod.google.com ([2002:a05:7022:158a:b0:1b2:4b00:1331])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc19:20b0:1b7:7e58:2643
+ with SMTP id a92af1059eb24-1b858f4d6f1mr3446693c88.14.1797442702801; Wed, 16
+ Dec 2026 09:38:22 -0800 (PST)
+Date: Wed, 16 Dec 2026 17:38:17 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -79,44 +76,45 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <f1b7eed8-025d-4885-bcc3-9b166c2f1313@amlogic.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216173539.55450-1-elkin@google.com>
-Subject: Re: [PATCH] media: amlogic: c3-mipi-csi2: clear csi->src_pad on error
- in enable_streams()
+Message-ID: <20261216173820.59433-1-elkin@google.com>
+Subject: [PATCH v2 0/3] media: amlogic: c3: clear src_pad on error in enable_streams()
 From: Elkin Cruz <elkin@google.com>
-To: Keke Li <keke.li@amlogic.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>
+To: Keke Li <keke.li@amlogic.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-02, Keke Li wrote:
-> Hi Elkin,
->
-> Thanks for your patch.
->
-> I think you are right.
->
-> Can you help check other device nodes?
->
-> Reviewed-by: Keke Li <keke.li@amlogic.com>
+Changes in v2:
+- Expanded into 3 patches: c3-mipi-adap (2/3) and c3-isp-core (3/3) after checking all other C3 device nodes as requested by Keke Li.
+- Patch 1/3 (c3-mipi-csi2): carried Keke Li's Reviewed-by (code unchanged) and shortened subject to <= 75 chars.
+- Patches 1/3 and 2/3: clarified commit messages as defensive cleanup and dropped Fixes: since the V4L2 subdev core currently guards .disable_streams() via sd->enabled_pads on single-pad subdevs.
+- Patch 3/3 (c3-isp-core): cleared core->src_pad and called c3_isp_core_disable() on media_pad_remote_pad_unique() failure (reachable via multi-pad pipe.start_count teardown; keeps Fixes:).
+- Rebased onto next-20261215.
 
-Hi Keke,
+v1: https://lore.kernel.org/r/20261120192432.2873409-1-elkin@google.com
 
-Sorry for the delayed reply! I checked the other device nodes under
-drivers/media/platform/amlogic/c3/:
-
-- c3-mipi-adap has the same issue in c3_mipi_adap_enable_streams()
-  (adap->src_pad left holding ERR_PTR on media_pad_remote_pad_unique()
-  failure).
-- c3-isp-core has the same issue in c3_isp_core_enable_streams()
-  (core->src_pad left holding ERR_PTR, and c3_isp_core_disable() is
-  also skipped on that error path).
-- The remaining nodes (c3-isp-resizer, c3-isp-dev, c3-isp-capture,
-  c3-isp-params, c3-isp-stats) look clean.
-
-I am sending a 3-patch v2 series covering all three drivers.
+These were originally flagged through a new Clang static analysis checks
+for kernel bug classes I am developing, and they flagged this code as
+possibly buggy. The findings were triaged/fixed and commit descriptions
+were drafted with help of AI, then checked against linux-next (not
+runtime-tested on hardware).
 
 Thanks,
 Elkin
+
+Elkin Cruz (3):
+  media: amlogic: c3-mipi-csi2: clear src_pad on error in
+    enable_streams()
+  media: amlogic: c3-mipi-adap: clear src_pad on error in
+    enable_streams()
+  media: amlogic: c3-isp-core: clear src_pad and disable on error
+
+ drivers/media/platform/amlogic/c3/isp/c3-isp-core.c           | 2 ++
+ drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c | 1 +
+ drivers/media/platform/amlogic/c3/mipi-csi2/c3-mipi-csi2.c    | 1 +
+ 3 files changed, 4 insertions(+)
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
