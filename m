@@ -1,86 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391695;
-	b=Uk5xtk1jxDpVaoF1VVn++pnN0E7CVOKc/YXGE3A9so7m2ox+LPk60wb5HyQMMgUv/707
-	 0XnEUrMm20DheOAxMISd1Ap7Pf5qpdASM9mAVIoJjJb2f+NoXIWZTNstCFUraYyw1Ptq2
-	 jNJ3Zb/+ABppHlU6d0roRpwnJd9HiM0vU+TBp3MA3OsSXGITz5Txr7/vXI/sQBuvC5cpi
-	 aw3txTeaR3RFrv8e7hZMeJZDBzJQ+2vntqmY873bolK7ViAYjQNdRHV19gnVEjEhORwGE
-	 j8IvQb7bFbrRvUzGHUGU4yKRMzwfOHE9JuZ3j5tv8SxFa+ECYoGl7C2tXwc/bqVyQzA==
+	t=1797404310;
+	b=QRIClbAc1TIhTHJ9u0sUlC9kM9PPXxDtbug+WV+XQszolFrvLy+me2tZyRaAxhDF7WqG
+	 He3ptidz/xQrQLBRZoxsPO7X107nAND/VVK/bt0J1y5Oe17FlUjHn4QV3wDsARBkqQ4iP
+	 Mas/I/N4hw/lBSl7ynfTQaL9jqYjrbDXiHKLIXVmsddMQUEv1RC6Izu0GKgbzFBEU0Prh
+	 8wHjHzul4No7WjwZjAsG3jUsY5wKGpKakMOnSfSintK81/cyuCA/J+VhNTOQCdCdRHB+7
+	 k6WPdIXu29Pfz/AGrEgUMaruRJMiGUCAnUOyM2Dsc7nGEZYa4lXMveMLrx25lDRrewA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391695;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wlsOiawVMr+0iCiRrKR6nC3Za15iTXhzf9EV0LYcP/I=;
-	b=RLPvaySYO0qGw/MdRDv/ys0q0U6UuSVMEyExANEJWu66KtdxXs0gFWwPFW1zabmoJ+tR
-	 At9jP7ICz3IAVqroMF1yMZip3J6pu44hLZODiydKw/AQwL+uNZOAjugjCWCb8pYSai0TE
-	 nNtwKpuOGLsVkE5YECoErVlu/4MNXBTKFBBLagIn6+APgjn+1UPUg7afLbp9I7KNnNr/F
-	 jcehTdn51T4duNj6VFJXWzgWzg1xi7buoBa7OV3NfSKojHlCBwcTCulRupkPVj/3KWpC0
-	 YzRfyBuTQ9FDaZ+r46exD7P5egzbJTavA7dZ+2djH+p3ZKAhe/abS2DMuuAAuOWgssA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w5bxSnBIw6tgV627UKlHqxrZRZ4S2PX96SjQ9LezaU0=;
+	b=xZjhK52oDjdA6PhzjnYjLapoy1I3qpaK64XS8T1jML3vxOENB2Q8GKAY3ROhVRvPinpy
+	 6c/EroBINzIhV78XJ4eRujA/paJ0eGLay0LpnDFTZBmvOWyNENXUiWEA9tJo8Oi0RrNZr
+	 bT02wipxrvEpj7Wa+Gy1argVkscdhewJ7FMNllaQv6hPZtUh+kDvUOvw6SxJpKNZdx6gx
+	 J6SFsNFKk4zSk8JD94GPJg9XKh2GNFxfKQFwSmLpni2WoYC+06HRlCt/jc1E48suBJFM1
+	 eBEMmhbIh+eB4Uu96yI4e0WA49XzNVitB9X0GlpeaGHXVTZhaqh/iHq1YCqfsLtaWRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQOztQ7K;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2WWtau6;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221CF606A32C;
-	Wed, 16 Dec 2026 03:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221CF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D204B606A333
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 06:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D204B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQOztQ7K
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2WWtau6
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1011282b3a.1
+        for <llvm@lists.linux.dev>; Tue, 15 Dec 2026 22:58:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797391694; x=1828927694;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wlsOiawVMr+0iCiRrKR6nC3Za15iTXhzf9EV0LYcP/I=;
-  b=PQOztQ7KEimb+44X5WJfNJrNMcbcETGvRcIgUtvqdbSl0hlE7Mg6LXxl
-   DwNqvHqgoXClz4CegYcF06JuYPus2mf46faVapBt3QugwAf8/UA8/h+YN
-   c/h6ps07HjjAfPTEUScGraP6oP1wYGpuGqy/vBOxWxNqo3lIZ/WGvlDwk
-   NDakCjlwazpeUj+QtZ/PvxlEC3hBS0JRbNFpLCJQUCfaYUepZfWlL19vG
-   2EN9dbAqtujxHyoDKxru0oXOKgo0irc7+OlW5AQ0Qd95xiWIGsiEjXeT9
-   Ngd9p0zT/lwPA24NU2nv44p5+TV67b1LcP5l20gvz2ikGPAxfpOTIbhXN
-   Q==;
-X-CSE-ConnectionGUID: 5vcmbbRaTEydLVgas6zU8w==
-X-CSE-MsgGUID: PfD74lxETICiquj77yZVaA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6490668"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6490668"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:28:13 -0800
-X-CSE-ConnectionGUID: gzVOUAstTdmrf9GX+6ubXw==
-X-CSE-MsgGUID: eSoMlm1JRvCTPYEV8UEzqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17309460"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 15 Dec 2026 19:28:11 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdfgW-00000000KIZ-1vJh;
-	Wed, 16 Dec 2026 03:28:08 +0000
-Date: Wed, 16 Dec 2026 11:27:52 +0800
-From: kernel test robot <lkp@intel.com>
-To: Harshal Dev <harshal.dev@oss.qualcomm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Matt Fleming <matt@codeblueprint.co.uk>,
-	Sylvain Chouleur <sylvain.chouleur@intel.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-efi@vger.kernel.org, stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>,
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Harshal Dev <harshal.dev@oss.qualcomm.com>
-Subject: Re: [PATCH] efi: efivars: Use uninterruptible down() in
- efivars_unregister()
-Message-ID: <20261216111559.OZyPW4xl-lkp@intel.com>
-References: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+        d=gmail.com; s=20260707; t=1797404309; x=1798009109; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w5bxSnBIw6tgV627UKlHqxrZRZ4S2PX96SjQ9LezaU0=;
+        b=A2WWtau6VPzH1FrWJ08AAWQIFEDfMYjXtmuEJxSQWGOMptf6F3IbMl+l3l7ypK3fUC
+         Y5nEVtDEesgox1irYB2Y8ntFTAQpjXuXaC5t55XiD5YUw6PTtAG9efSf9+TRUtmLBo6h
+         kX4drtmI7+0Irae25KLH+TJbn4MFxH4HF8GBxQaBUQy79vWU9D+UdUpx9otUnMpwGiCn
+         Ubl7SiY2vbFo2z9FCrKDqkBTsuV2NC7faGeu6gnHPVRkL8bJlPomOX4i3tGrgDSPnEag
+         7Np/l/ZCQJKL+edIg0SjnIGYI3gl6oHain3ECAAxmfB90wdfCqM35X5tnGEcxB29r2jN
+         lJqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797404309; x=1798009109;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w5bxSnBIw6tgV627UKlHqxrZRZ4S2PX96SjQ9LezaU0=;
+        b=I2j+N5D7OCyD97wGTZTyY6PJ7qWSqrKwbZPLcibjgTavP39kcChRGnKsWN6bvMI/53
+         VP2jFvlbCUrNWr9a0z2yncLL0lOmYcnhkpCIIKjl7CO3GN2Xz9FY6JMZED3N2XVzMiza
+         FBC0LLk3RaZMrAcKbvzBXXfNbLpDDUMq6Seosm+XwaLKrVPG9uDUvnFbuyCBImTldush
+         BmocQpPavyfV37zYf5/vFs2/EBb8QrzVL4s5Sco866FyLP8+xTYknKBvV3CXHV0NK5HL
+         /37JDCmTvPP9Zx9/0J3g01sbztBFVIOI+XF/ZMSJg+RcOFJN+j+PkGG571vGnAEudfSl
+         0Z3w==
+X-Forwarded-Encrypted: i=1; AL+hErFHfWnFcRYBCbECLdMDO9obpjoJJOXxE1SjOUdDnA0ks40La8/EoFrhdADv8B0S7nIPOmES@lists.linux.dev
+X-Gm-Message-State: AB4q+uEcBFcFtdd5PLF7awDsdPcxbsDSKpaeKQNjX9+eD+tllD13qcMU
+	H2ZOiMxG6YNui1oW9OcdWbpSO3u6wOuRlDkz7anNFMKjLCQQi5AX+dJ9
+X-Gm-Gg: AZFdTZe6MlpqhCrvbAwbSegWQw+ENHnQB6fzqToJY0BPXm7zyrdbUC0P0m7A3YnqZep
+	bNivnp0kL/ftUgj0xfy2HWnKddURf/1rKIwwa4GjTXXGO2VXLIQUHXg5a1XSdhd9aiuTq8EVHNU
+	zJZstsFrfLsVk9UEehbJQrQJhPJNgzw7p2dCGcHKbaQJuJTGCnIaKq4nMD69t8Zws1ucHisWVOV
+	7auUz8TtN+Zdrmr2LA2bcrFr1YmYCwditb4FL8pAnnrJbWPlO9pD7hVzjUHPGLyN6rb9AMlLiC3
+	TVB0weLRFKzlS1Zi0sMv+PLxxjYZcwcWhwvCoClTOfoOpcRob90Uj3GZrVTVbHVThu5sxdjfazw
+	O2Qv/AXrGXF8hikuDBTHKl0UxUcRPYqtUIU9OLQ/wpdlimhSE1P44029JHX4Rd941OEwuFjPpDA
+	Fvf6XpvOa1hyAbHxRZw+sTgWcjyd7AsXj4ydGyy6HL4WNBPApvX0JD2S6dOm8Q4lX71yA1LhK+/
+	BfcMSOAo86gG1SXdvyLfYm9rIF1tf1pDPFsuSoYXveR9fG4HXXsi4+3Th8gAJbVMP3SDZiGj7Id
+	QRaGF61/KNCtVGAsEV6YsmqaMyuMirk0Aq9Zq52ZeYmzTX2Xf1w8XNpyy6Urw9hinfW7KIu6Y2D
+	T
+X-Received: by 2002:a05:6a00:8007:b0:878:34d7:6a30 with SMTP id d2e1a72fcca58-8f0a3bed5fbmr1161920b3a.36.1797404309043;
+        Tue, 15 Dec 2026 22:58:29 -0800 (PST)
+Received: from arm-a100.. ([140.112.28.118])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59fe63sm3978519b3a.51.2026.12.15.22.58.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:58:28 -0800 (PST)
+From: Tzu-Ching Yang <shingekinocore@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Marco Crivellari <marco.crivellari@suse.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-mips@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] MIPS: Fix genex.S build with LLVM before 21
+Date: Wed, 16 Dec 2026 14:58:20 +0800
+Message-Id: <20261216065820.1707267-1-shingekinocore@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261123025645.2385330-1-shingekinocore@gmail.com>
+References: <20261123025645.2385330-1-shingekinocore@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -90,76 +106,13 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Harshal,
+Hi Thomas,
 
-kernel test robot noticed the following build errors:
+Gentle ping on this build fix. Without it, LLVM=1 builds for MIPS fail
+with LLVM 17 to 20. It still applies to mips-fixes and mips-next, and
+Nick has acked it. Could you take a look?
 
-[auto build test ERROR on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Harshal-Dev/efi-efivars-Use-uninterruptible-down-in-efivars_unregister/20261215-153405
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261215-efi-null-and-lock-fix-v1-1-f53be10a348d%40oss.qualcomm.com
-patch subject: [PATCH] efi: efivars: Use uninterruptible down() in efivars_unregister()
-config: loongarch-allnoconfig (https://download.01.org/0day-ci/archive/20261216/20261216111559.OZyPW4xl-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216111559.OZyPW4xl-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216111559.OZyPW4xl-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/firmware/efi/vars.c:108:2: error: statement requires expression of scalar type ('void' invalid)
-     108 |         if (down(&efivars_lock))
-         |         ^   ~~~~~~~~~~~~~~~~~~~
-   1 error generated.
-
-
-vim +108 drivers/firmware/efi/vars.c
-
-    96	
-    97	/**
-    98	 * efivars_unregister - unregister an efivars
-    99	 * @efivars: efivars to unregister
-   100	 *
-   101	 * The caller must have already removed every entry from the list,
-   102	 * failure to do so is an error.
-   103	 */
-   104	int efivars_unregister(struct efivars *efivars)
-   105	{
-   106		int rv;
-   107	
- > 108		if (down(&efivars_lock))
-   109			return -EINTR;
-   110	
-   111		if (!__efivars) {
-   112			pr_err("efivars not registered\n");
-   113			rv = -EINVAL;
-   114			goto out;
-   115		}
-   116	
-   117		if (__efivars != efivars) {
-   118			rv = -EINVAL;
-   119			goto out;
-   120		}
-   121	
-   122		pr_info("Unregistered efivars operations\n");
-   123		__efivars = NULL;
-   124	
-   125		rv = 0;
-   126	out:
-   127		up(&efivars_lock);
-   128		return rv;
-   129	}
-   130	EXPORT_SYMBOL_GPL(efivars_unregister);
-   131	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Tzu-Ching
