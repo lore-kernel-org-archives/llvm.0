@@ -1,76 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405825;
-	b=zlZ5rG8c22Y4gWvicKnOypxEfbRU9iMz2r0zpErCL2ft6sp7w0A2jA5pf4kB0X4BLWdr
-	 6gds9IudmUGQZB402qHNAGjjYiCPAikPwdHrOyz4JKz8eq6SlEv8Oi33rznYBTw1DJQ2U
-	 HHX5rgOhO1PLFXuZkc9IljyO4/2cWxw8cVPCFXmNCq/lMYLloawbr0pXDv0E0GAIK9C7v
-	 zbbGISwPiiwjEHlTmeAusMgFwcYobNEAkNuD8zbneKLSCb8f5LWIZicWEjpriESApKf/8
-	 5AxHLUxWPfr+IFkRNj7euSacZATgwmyNgWe7tiYSKt8yUsAi4gRgkjeLhv7bv2ihUdg==
+	t=1797406058;
+	b=Vthg6HREQUnGwuytVIxO5lvZPRW9IBp4I5GwhmCFxu2fYxVzEA4UDjXxrb+M6XDvRu7Y
+	 ceCR+/cZXc/9O0k9+qvkfPsKSy/4Z1Lt9f6JnVIz+UxTvxPOC8M5+H5YZkvlW2KLZ2K8H
+	 HYqPAXgTPVhKR3/wwNH57gZnK7aIhRoXu1EUNcqpXKFjo/1ocPLMBDwV5UcXhKHZ0eZtV
+	 mOSNaDxwscJIxqaziSq2/OxmOHAM3rBs5oKFjHVFDb5uhRe7UNIM5Ud3qwasaPlmj+Gql
+	 XHmjPC4C6OWGdDt1xIZDd5BjbS27Oug/9esyA6jGhtTTxEh1hFDjpv3SrpLiqSAai/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405825;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
-	b=cNpFz2KJDJBil35pozlzlpNj6gOouukOQcU6ScbMCkPAkE1hUcjTKiqA9w11OTBwZYCE
-	 JILiA+o3l7s25shh5oqZpECWXPLTOjn2WrWGDCwWfxY5jMkso3pL8s6H89F2DveXsLGQx
-	 L+9NMkGMuAYtcZd9i4DsvixQq6svB8hWsJ2oB+ElvjsDK4jggvKa8WdsLare3R4U/ZeXM
-	 OX3sP7DOAqZuh4d7KcMg2ap/ndTm61I9ohfvQ1yOrgBeSXSj7hSsIN+mcU+Ka9198aZnM
-	 54DFMsfCHl76WkAixz1tshPwtjtcHT3VvoACYVZTVgie0A67i2KvPiK1ETRs3bEGeQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406058;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=7SyyssDxU6/8NTkkEWgfIRGJ97ECtyA3/N6arWR/jVU=;
+	b=GZ4u/ZRxM1i7r4XyhoLin6jA+2f5tmG1o8q9ZQcXhmWEkX0B+EwGOCe6TaxQB/mDs2ea
+	 Ee71URzKI/8PMk9YqKsLZACP0d9qqy33o5W2d53oFYzsRaOn4fENiltHLNLXIYhdUcNtC
+	 pv3hihqp4uZUe6Lq27jsugy1lv/NxccceyjQ90tF41KTqpzTXXxW4EYIzRqeMp03bwcS5
+	 7ePdN0QE+7MCRNAPDBq04KRCdVgPDasSJL9fOv28xR9+Ue6SVC8IMCVFP/1rUHAUYG9qH
+	 hVmnf3F8+4S35t8V7swh+dT4A1v0lxPZbAHJbhrmNQYb8UA0zKgtdniayvRI/g4/vyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZbPUxcLQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ch1TwDMZ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZRfyBDP4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Wt9g3sEl;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338EA606A31F
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 07:23:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338EA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C24606A31F
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 07:27:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C24606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZbPUxcLQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ch1TwDMZ
-Date: Wed, 16 Dec 2026 08:23:41 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZRfyBDP4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Wt9g3sEl
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797405823;
+	s=2020; t=1797406056;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
-	b=ZbPUxcLQRKnHvF7sPUCW8zgBG3iNjfM+blNiK/LMf8pF2Rz2mb6wuEyp8Q3fvMoIG1bu5w
-	1XgwvPUxR26YgHQM8g5itMEe9eejHTkGFSqaHJny8tIg/mkupPjFiOuy1s7qh34zNHD3Me
-	i8aK2R8hIrk2IQJMACyVrIIECGjuXS1f9NQBOOSps5HPeBNyw7pXMhmokQrdyWnM9UDNv1
-	PNKzm8IjHKxqEvieMQpnHMXjwbfYq84NSe37U6I5ZiNGitO29qGnqHwiSlZCr7IG6DqyGp
-	s4mi2jCD6LRoKYmIiJGijgVFSHHYr+R9MaevCsJbYk8yheXPZvnom0EYsGYBgg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7SyyssDxU6/8NTkkEWgfIRGJ97ECtyA3/N6arWR/jVU=;
+	b=ZRfyBDP41b7DKFNukBlVpIxO9n7tryRfxGrX+e23oPcLrRh51HkGAI3rEIZ4l+dT3Ud/qz
+	P+X6spITHPpcTY6+iNPxVs41bUWVX7cE3xqTzNU97gykZsk9oG9xIwnG+NWlXCEw0Jsapn
+	HfmgEpZpA7o/kVf3Sl0/Mx9YTa84fp6IQgGefcMn2HPhMcsyvs86VBFRrnLnNeuZJ3Oc6y
+	OsthLs6IJEuYY6OyaB+iVLQ4g7/uRm0qNRmYn8ManEv0SALKoVzEoA8cJkdFmSB/gSI/tu
+	q+JO6535Qn8BaxkvYG5x8qx06xIJA1WQl85/CdMvVaCU6PrFG8/t/Lrw6V8ZPA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797405823;
+	s=2020e; t=1797406056;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5YwoN0ip2b/NLvqjwfsV11OKDPHDSY04KusgxRy/Qj4=;
-	b=Ch1TwDMZu3h5cu1imDv/9JBHJZ/Vl9HaKDdvtDYlivzjZEuP6q8SlFrIm0Mfm16inTzeFP
-	l9of5vOnZjFOdiBQ==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, kernel test robot <lkp@intel.com>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] time: Gate the compat gettimeofday() definition behind
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7SyyssDxU6/8NTkkEWgfIRGJ97ECtyA3/N6arWR/jVU=;
+	b=Wt9g3sEliBoPRTdoUVjPFOpyFnkoWZZXIY9fmiyeKk3nMTwSsu6KPNYM4lwW+5fBPygVUr
+	kv3sHHlVXi6OsbDg==
+Date: Wed, 16 Dec 2026 08:27:26 +0100
+Subject: [PATCH v2] time: Gate the compat gettimeofday() definition behind
  CONFIG_COMPAT
-Message-ID: <20261216081925-370502e1-c2eb-4c85-97d4-816f1334f436@linutronix.de>
-References: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
- <2937a51c-5d42-477b-9898-1deddeb5b374@app.fastmail.com>
- <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -80,41 +68,83 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214102929-85185aea-d873-48bb-abde-27c9ec2b41fc@linutronix.de>
+Message-Id: <20261216-time-compat-ifdef-v2-1-4482fa42617e@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jFMqwiu/A/DgsdUxmhL2kIwh
+ H8XcO/yJOeeO0NgLxzgmszgeZQgzq6gDgk0XWUfjNKuDCpVGSk6YZQ3Y+PefRVRTMsGz6xzdcl
+ NXegM1l3v2ci0N+/lj8NQP7mJW2gzOgnR+c9+OtLm/euPhIS6IlY6pSI3dHuJHaJ3VqZjy1Auy
+ /IFl5S8HcgAAAA=
+X-Change-ID: 20261214-time-compat-ifdef-5e38278fb936
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Arnd Bergmann <arnd@arndb.de>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ kernel test robot <lkp@intel.com>, stable@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797406055; l=2139;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=vYmajXrY0CMp4n6ZjdylWdjIGHLTfwbHl18eNFIC64s=;
+ b=FynXTtRy8CGQrmmT3rufGK0CTyZlXY20ogk5QJvJX8Sb1eUpZzSVyyAmDLy4RV3DZTv5MPrCV
+ YwE7NYFFpfvAj9/YYLUH7JYhDTwrvzsrq92R9lnDGirqOqtrqj6N+wM
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-On Mon, Dec 14, 2026 at 10:32:16AM +0100, Thomas Weiﬂschuh wrote:
-> On Mon, Dec 14, 2026 at 10:05:04AM +0100, Arnd Bergmann wrote:
-> > On Mon, Dec 14, 2026, at 09:12, Thomas Weiﬂschuh wrote:
-> > > Compat system calls do not make sense without CONFIG_COMPAT. While the
-> > > related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
-> > > on CONFIG_COMPAT but can also be used on 32-bit systems.
-> > > On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
-> > > ENOSYS stub and the actual system call are defined.
-> > >
-> > > Clang with CONFIG_LTO_FULL detects this:
-> 
-> Of course I messed up the config name, this should be CONFIG_LTO_CLANG_FULL.
-> 
-> > >   ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding 
-> > > to STB_GLOBAL
-> > 
-> > I haven't been able to reproduce this on i386_defconfig with
-> > CONFIG_LTO_CLANG_FULL and using clang-22, but the patch makes sense.
-> 
-> I was able to reproduce this on v7.4-rc7, with clang 23.1.7 and
-> allnoconfig + CONFIG_LTO_CLANG_FULL=y + CONFIG_COMPAT_32BIT_TIME.
-> 
-> > Is that the only such error you get with LTO?
-> 
-> With the config above, yes. I did not try others. 
-> I intend to send a patch to make this case more obvious, too.
+Compat system calls do not make sense without CONFIG_COMPAT. While the
+related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
+on CONFIG_COMPAT but can also be used on regular 32-bit systems.
+On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
+ENOSYS stub and the actual system call are defined.
 
-So I put a patch to fail the build when COMPAT_SYSCALL_DEFINE() is used
-without CONFIG_COMPAT set through 0day. It looks good except for the
-intentional cases in kernel/time/itimer.c on alpha: getitimer and setitimer.
+Clang with CONFIG_LTO_CLANG_FULL detects this:
+  ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding to STB_GLOBAL
 
+Gate the compat system call behind CONFIG_COMPAT again.
 
-Thomas
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@intel.com/
+Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Thomas Wei√üschuh <thomas.weissschuh@linutronix.de>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+---
+Changes in v2:
+- Pick up Reviewed-by from Arnd.
+- Fix reference to CONFIG_LTO_CLANG_FULL.
+- Link to v1: https://patch.msgid.link/20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de
+---
+ kernel/time/time.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/time/time.c b/kernel/time/time.c
+index 079ab34f61db..9d179ba93111 100644
+--- a/kernel/time/time.c
++++ b/kernel/time/time.c
+@@ -232,6 +232,7 @@ SYSCALL_DEFINE2(settimeofday, struct __kernel_old_timeval __user *, tv,
+ 	return do_sys_settimeofday64(tv ? &new_ts : NULL, tz ? &new_tz : NULL);
+ }
+ 
++#ifdef CONFIG_COMPAT
+ #ifdef CONFIG_COMPAT_32BIT_TIME
+ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
+ 		       struct timezone __user *, tz)
+@@ -253,7 +254,6 @@ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
+ }
+ #endif /* CONFIG_COMPAT_32BIT_TIME */
+ 
+-#ifdef CONFIG_COMPAT
+ COMPAT_SYSCALL_DEFINE2(settimeofday, struct old_timeval32 __user *, tv,
+ 		       struct timezone __user *, tz)
+ {
+
+---
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+change-id: 20261214-time-compat-ifdef-5e38278fb936
+
+Best regards,
+--  
+Thomas Wei√üschuh <thomas.weissschuh@linutronix.de>
+
