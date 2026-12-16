@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797443840;
-	b=oMSWUCZN1XR0/rAhc39C2kK+ruz/muW/bVOyMUiv/vZaJ2VqY39bFnYvq0c2HYLDF1Yl
-	 8h6f7eN/HHPSLVOQjB6YWTk9NHr53syMmlfsS5W2D4U26FWy/1DL09+F3Ml9Kf7guoRN2
-	 ZqopzXEd0BdhrKlkvG6GmpJrktUqlG6mmt97bfmZ0uiq6bvPBvqtC4ZVhuMg0TJnsCSLe
-	 XlvzA6pUS0dp7HWdGd1p7u1lAHeW0t/zUjxtmUrf/u30QLKOUwXUgsZxvze9PQiLjXc29
-	 uVtmOAQvMeEPBqFSAPnnkkHN0iIV+Tffog2ox51l9PHUR1CBdX4Y2teI9UJBW2FUl0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797444079;
+	b=yKe8712JkpMHWY+Lc1wTDW4447qhLTG2eFpAGx+lJzg4kE+L2E1SkWXIrITmZMKW4p34
+	 gpw3N5Kz6IWWPqmaj7K2LYIPgVlNTDpkCy3NS8FUdLNgORV3GTrL/+Xnx6zO0Uw2S/mG8
+	 hLMHqQ3QbrrokkTehDqGKujd9Qwf8lWDJY4qltTOeLHF07CMpLeGAm7xnewxB77h42DA/
+	 RY/RbhU+mqkdAcKLphMLBuOOoghAzs6c5CYD79rbvLk1E7bq5wM/FJsjaTMCobMUkttJI
+	 krtZqXkUI6M+h3eK+9wDjerp4QVCaqCUg9B4nUKzjkhYyZDamKEywo9+4DOS3xbUetw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444079;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VqxBnCyvVyDQRM68YrzXL2e8IIbgqQG+/ZZ+om99now=;
-	b=lglQsGI22Cq7rRD5UsJpNl74FINAqe0MmCrVkEe7Pl3SLOp4GBnN0UorX6LkELFXv+/S
-	 eFSeigdlNwJAml59//Xh5JLmL7jgD8wD7bxVAlgoCNM4n0p6LHpuMueiYjXZuG8NtvCxx
-	 sqRylUfVLiSozIZBU1YMrQRXu7TdXByjchwK6TSTbb2tk0LHKy3fmWlPEXgcdkwkJyyNR
-	 FXVr8ghKlkDJSHyxlXmyDLgeoGP2px4zvyn56xanAdRl2HwvoSFpDHFNDXTIkNje8jJaf
-	 TySv5BZucyyAwrpZkR3Ogrx8v75uFcqa4fqAbW+EfsD97LTCJjKuPiL7zh5n+zt8kAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sj+8l+7U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
+	b=EAfY7FirLlbwLYIxvVMLjDeL8wgFemR3FL8n9NuQRnB4wL6pdU25AYAbZ7O5Wkka3oB5
+	 J/dVLgEWjKb7W3Wp2oXLKls+gno/ilS+YdmNxQxV64z2QIc40vgY1Gq3g5Y7lgDRMuVvh
+	 l4IHJGt8pjIJDiFjO4aPuLITtl8mRDOi6XiPKlEYAtLV91tsoMIJUtLoQ3OzIEQcdIOga
+	 zDcDGOj6epCfgXOCRDL4ysR9bGCHlgwKOPFJWXBmxwVGdQEhvzNW3riUrYh6MT1aOg1AL
+	 pOOUoPZmz6IHqXoNTjQlymk+R+8wretbWpJDiWX0n7VN3x3nAZettBHQpiRg4rYqXog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G3e+k1S5;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621F2606A699
-	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 17:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621F2606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D595606A33C
+	for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 18:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D595606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sj+8l+7U
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so18333265e9.0
-        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 09:57:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797443839; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qUzt4KZPgjwEjoEnfSofIDT9WKONz5a2/OoTo2HkM4uvuzWNAMSc5pIkEKq1ky4imT
-         yVo+V/PYCRfZyu+vNoIsJP8gE8ddNp2aKPeL+M8xTrcSVF1pNMxJ8lujxlHW1vsBQ5eo
-         XYFuKlpvZkXROiY5d3p5GyKMEKhtKz6ymLwjp4RSraurHRCEMhGEOPauOuuXXs3J40Es
-         zl7EZgBQpm+VLh/+h/tEor2s86P+mUXHjaEFnuC0G2LHYrmTSNRAwlbaACG0hgNQiZ0N
-         jsUJ/eWQP9BvCuSvlkeOWMLJuQjrlb2sHn5f+ofnC8bof3n5Ega2FJeB+TBmLanJ/uLz
-         nsWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VqxBnCyvVyDQRM68YrzXL2e8IIbgqQG+/ZZ+om99now=;
-        fh=U1VGtw4C9rwCA4jjoy1RZ0utjIZWIQr0e8FTNeP/LhQ=;
-        b=qTEPHjQdx8+PznfLJR0mEaoeYWTk/rOS7fhd4ym3Co2f35NvqcUwgUd3mtMLMque9v
-         NktOYafic7uCl1D4RT9wJ3TVAoDkpH1vP9NQJSCk/o8A3IO0Zl/bQqPi0YxSRZnz681q
-         IqJXcMP4+zITaQfEYToF25CW0K/p4NykceR5Nu9vDGy6j1EbAQkq6QCXRr6ch634P6ZC
-         eECelwvt+uZJ0R6zOWMuA+mM7Mm86PQrgDPnCO00vwW1DL4Xc8e/oVzdIb34WgPCoKgs
-         TYEIhHRDkse2qD0V43bHyXdnBrgWND3uSiPrcdTalOjmFGdvRRUG4lWvrVFC0YeJRN8C
-         bYjA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797443839; x=1798048639; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VqxBnCyvVyDQRM68YrzXL2e8IIbgqQG+/ZZ+om99now=;
-        b=Sj+8l+7Ue2Yz0euBvYNb8dtpjzh74aux6Sr8FGwdQTjUGW3dnG7r+NuvYGXZNlWMPv
-         BPaP5f2GMz9yRnKwgpzhx8xVgzS4mdVygY0kSGMgvOMMYww9j80KkhHp75FBRfaFUPY/
-         7CJ959gMVDIJP3DNL/mpWfdfVT8z4b1uIVCJJFiG3xWFy2J48wFlSGy7p1RHaFVF7D5v
-         woV/oo3KLhAWGTnJRkPzAz7fuBXtNCXeFzlobk9lHHDXAHJfCzgwXBHbFep1+i44TlJL
-         h9gIwqbBzNKr9DP4nXrbUDdmsMcz5ipij2Ryu/KibWCvC5+KpKWlcLMNoxKZnabOo1S5
-         Zz0A==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G3e+k1S5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797444077;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
+	b=G3e+k1S5s3oqf1CA5UAhyuSPpMDKmnLGR6spo5rsctvfbjTTU+OuHX32FD5+HFDCq0r+LY
+	ioqAh8k4q2xCP7BiOB5PSYkIetTYVED5Vl7GkbDkxanWXRiRISHDwXE8P2XmeSGViAN4Cb
+	Q0V7mXC4/sq07TAwTMe1o6OoYYpXSvo=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-462-g339_YhOMl-NFAp5FFL1_w-1; Wed, 16 Dec 2026 18:01:14 +0000
+X-MC-Unique: g339_YhOMl-NFAp5FFL1_w-1
+X-Mimecast-MFC-AGG-ID: g339_YhOMl-NFAp5FFL1_w_1797444074
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a68703d177so1400126f8f.2
+        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 10:01:14 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797443839; x=1798048639;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797444073; x=1798048873;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VqxBnCyvVyDQRM68YrzXL2e8IIbgqQG+/ZZ+om99now=;
-        b=I5IMYtAQWpIbU87k64rZQDd/Qch2S8YW5Mo30u1FKRiBQKFhx6h6ne+wWvytnzjjj/
-         cL/mrD4jHYnkSncrL1nfGoq7vhCAI0q6xIiqMWB0nKBF0F9FZ1g2KfOYYHviO+GPvQDH
-         PD6uMqTLVZ7yarsHMxMijeXFuPSL2XhffCdbLT/iaCZQ1NbVAkqq4sVN7ZPkoHZ/HhKB
-         eItF3/0t/cEvAg95ajBYFhCywxdJjZHhcswqz2Fwn9Z4m4JNnbUkNbHvZ3BtZDQ1Qawj
-         3dPtzkyDIbdJwsXCG5mcLJn1vN1ICWA/6YQHKPG5BxBT+YRSSzj9lkhR7INQeLn/4Xb9
-         dcuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFD8dR5xQ1TjHNoVXSSHtASRBRpk0kDKItVCHatF85bdajw9dFFKwJ4pRzqltTyBqD2qO6@lists.linux.dev
-X-Gm-Message-State: AB4q+uEEgXrHmdWfFVBdmiTwYM/Nr5iDew05zZWMhsgSjRgzDz8zTHIv
-	WCW+Ystds9B0XjAReA9AvIJsFUQQfNx1lQ0G/5NWotSm++Bj2dZ+TUlyxXy0zKybIqK7EziVP0c
-	HiMU8apkfSFeFYpeZso6Z787sdwN9UPYomeQztnfg
-X-Gm-Gg: AZFdTZeo+DYGHrryIwgGIOhAT0CYWoDiScEI/zBcRyhKOBdG2nEuGem9WUpjWLOrj9u
-	Ld51DHG2HjPFoWkYx6OOwDFTKFw0uBHo5OhVp2rwkFrTyb6b86Bl0E6wka22F8WWi0j+WLyiRcL
-	D1KvXdARnbwc1y0TxjaguVleNcCRqG58eFLacGD9GQAGSXcV/44Kwl4d74lucyrGluBo8/jBFgd
-	fKFXSrmefe8O6/zVlBZdPMw0UJgBW1Gcagbtnq3NKFTNOFhWNpWBtq99FrcorogTw465rbz+LEW
-	4fvfRy2r6GWGK69/fXjYyKtfkK1iAJsjMGAHJpice16X5/0pl+k7+60oXbJUzKe3O06Z4vMdVr3
-	N3B7t1FugbUZ5b07k/SQ11MxY42XHdjfoYyFj2u6itw+I5lujRv6fbeDycwuuY2G2xaUNd91UdS
-	32kQYJe2wmpY0xrGnAIHO5WRZA1+Fms5otezhaXCZ9gmywkYiECPmAQQsuN1Pmq+Nh0HtedANy1
-	HaBfEyiB60geNS1cwRQJDw3vJTpqa2OB1vrVD1PHiLKfcuPIteV/EUq4SZzu/THRgSId9zrjEVy
-	5XAI
-X-Received: by 2002:a05:600d:8402:b0:4bd:9417:dc50 with SMTP id
- 5b1f17b1804b1-4bd9417dd9amr43413695e9.15.1797443838334; Wed, 16 Dec 2026
- 09:57:18 -0800 (PST)
+        bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
+        b=hdMn1l8GyN+DaxBMbeU6Ln36s3/2Xw5KdQos+sUrA1vLOOfhdNDDqMKKblkiTgYcih
+         301MscGup3ylO4mL4R4pnNNWtjIMkabVSkFPR62XKMWUwW0Dfh+vLuZKf5us/Vq+lr+w
+         3ctGgLLFvTNUG++k10op9QC0G5cT4uIn/w9wsC/ajlCiN/LRMIvtKMGltcnM85aaY0jR
+         dd40GaOcID4GnbEcW7KgQS1lVgCQbmU6EZTah27ZOR6ID7xfW8y/tOVPIdxvy2bWKmio
+         Ndh9MbReSewxA+0lmHNezStN+yOzZ2Ex1jeBICFWSVINoWDXim9amVL294/oNa0Nm569
+         CLqA==
+X-Forwarded-Encrypted: i=1; AL+hErEK16y8OrR6jc24n8tpSlKjXWADTz/smB8u86d8OhpxKTqxgpEgxhD9dQfM+28X5zJd9vBG@lists.linux.dev
+X-Gm-Message-State: AB4q+uGcZkw+MzG5j6FC6RXEAHuT25QgYm/kwwya8KmLDJ8HednqWDy7
+	39f7IGgaVIU0ijJIBeDGHkmSfFZ7bxDMD11+ii0GNzBN245v12TA3lHN6hKcJa0CEva97jebkI3
+	ZCN6h/MQ9Z6ei6odI81FwWcK3k6aZpCk7Npzrj+jEB8ypBAMjQ/72fvg=
+X-Gm-Gg: AZFdTZe5rIKwqBPRpeOegA36rNBBoFrGyvYvZf3dpOHXNFz+tYbKnltmsNkfHJRxkRC
+	plPmnEcNV2eKy6TF70N0rb6heQf6UI9lhABA6vycfdlKFo7UPLWFYulc26xjBdUroKAIcgpwg1m
+	OJnkAbJzTmCuaKE1/Jg0Qq/aaJjPcNUKHElnpfVFvZ1iQY5ApQBsGld4JhHkYqsLvfW9dfB+Hut
+	qm6rOOghVFeWMsxOS526u+zAc0yk4hBXHPxrdO5LF22y/rxgR4wbpp9f6mpqbg2o8X5H6wlZ4Gk
+	Bcv2JuD/EtCjDE6QOuy6ZILOXHdteHuwBoywRuOJ+maUdAF4Uh1zLi8KhX4h/l9zj79FihhyDiQ
+	a+VuHyyVQdwtcCN67bElJTTMm77jH06IXfzuW0jc5UAJSD17qNOg3
+X-Received: by 2002:a5d:584b:0:b0:4e1:af87:644e with SMTP id ffacd0b85a97d-4ea58d32872mr6974938f8f.1.1797444072832;
+        Wed, 16 Dec 2026 10:01:12 -0800 (PST)
+X-Received: by 2002:a5d:584b:0:b0:4e1:af87:644e with SMTP id ffacd0b85a97d-4ea58d32872mr6974830f8f.1.1797444072116;
+        Wed, 16 Dec 2026 10:01:12 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm6990469f8f.31.2026.12.16.10.01.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:01:11 -0800 (PST)
+Date: Wed, 16 Dec 2026 13:01:08 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Elkin Cruz <elkin@google.com>
+Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
+	llvm@lists.linux.dev, irogers@google.com,
+	linux-kernel@vger.kernel.org, kuba@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] can: virtio: clear vqs[] on error and reset device in
+ del_vq()
+Message-ID: <20261216125638-mutt-send-email-mst@kernel.org>
+References: <20261216175511.99239-1-elkin@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -107,44 +108,111 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216152913.51fb22c6@pumpkin> <CAFULd4Y_Abca0Jh+xy1rn3aNux4c=0wGeHvHaTgY0atm9iMXNA@mail.gmail.com>
- <20261216164631.49f6b255@pumpkin>
-In-Reply-To: <20261216164631.49f6b255@pumpkin>
-From: Nick Desaulniers <ndesaulniers@google.com>
-Date: Wed, 16 Dec 2026 09:57:07 -0800
-X-Gm-Features: Aa3M54rt2LxFVJzkb_94wmMCLBvLBSVXyX4fL-tLwlUnLn1Ja-nZB9_AAMDnHyE
-Message-ID: <CAKwvOdmLAOceGAu0SjxzWDfYYU7ps5XqPNQXCit4xPNO_5eR8w@mail.gmail.com>
-Subject: Re: gcc sometimes spills the value of asm "m" constraint arguments to stack
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Uros Bizjak <ubizjak@gmail.com>, linux-kernel@vger.kernel.org, 
-	Ard Biesheuvel <ardb@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, x86@kernel.org, 
-	Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261216175511.99239-1-elkin@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: b7pgTtSI2W1sz3Kb7PanfUjwy5ghtO2kymgYNL4Lhmo_1797444074
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Wed, Dec 16, 2026 at 8:46=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed, 16 Dec 2026 17:07:15 +0100
-> Uros Bizjak <ubizjak@gmail.com> wrote:
->
-> >
-> > I will submit a GCC PR for the issue.
->
-> Thanks.
-> I looked at doing that but would need to create an account.
-> You'll make a better job of it :-)
+On Wed, Dec 16, 2026 at 05:55:10PM +0000, Elkin Cruz wrote:
+> virtio_find_vqs() makes no guarantees about the contents of the vqs[]
+> array when it fails: transports such as virtio_pci can leave an
+> ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
+> failure.
+> 
+> If virtio_can_find_vqs() fails during virtio_can_restore(), the device
+> remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
+> subsequent virtio_can_remove() or virtio_can_freeze() calls
+> virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
+> ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
+> 
+> Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
+> virtio_can_del_vq(). Also move virtio_reset_device(vdev) ahead of the
+> `if (!vq)` return in virtio_can_del_vq() so a subsequent unbind after
+> any failed restore (whether in virtio_can_find_vqs(), devm_krealloc(),
+> or virtio_can_open(), after virtio_device_restore_priv() sets
+> VIRTIO_CONFIG_S_FAILED) still resets the device before
+> virtio_dev_remove() checks WARN_ON_ONCE(dev->config->get_status(dev)).
 
-My hope is that one day, kernel developers just start using the issue
-trackers for the toolchain bugs they find (rather than cc'ing folks on
-threads and expecting them to deduce a sensible bug report).  Christ,
-if creating an account is a bridge too far...
 
-Is it a matter of "I can't be bothered to leave emacs" kind of thing?
-One wonders...
---=20
-Thanks,
-~Nick Desaulniers
+
+Please rewrite commit log yourself. I just can't read this style
+extremely verbose and skipping important detail.
+Format to follow:
+
+	Currently ABC this is a problem if DEF because GHI but JKL as a result
+	MNO. To fix this do PQR as a result STU.
+
+
+> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+> 
+> Changes in v2:
+> - Move virtio_reset_device(vdev) ahead of the `if (!vq)` check in
+>   virtio_can_del_vq() so unbinding after a failed restore (find_vqs,
+>   devm_krealloc, or virtio_can_open) resets the device before
+>   virtio_dev_remove() checks WARN_ON_ONCE(dev->config->get_status(dev)),
+>   per netdev Sashiko+Claude review.
+> - Rebase onto next-20261215.
+> 
+> v1: https://lore.kernel.org/r/20261214224801.2508494-1-elkin@google.com
+> 
+> I am trying out new Clang static analysis checks for kernel bug
+> classes, and they flagged this code as possibly buggy. The findings
+> were triaged/fixed and commit descriptions were drafted with help of AI,
+> then checked against linux-next (not runtime-tested on hardware).
+> 
+> Thanks,
+> Elkin
+> 
+>  drivers/net/can/virtio_can.c | 15 ++++++++++-----
+>  1 file changed, 10 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+> index f67d0bf09681..2326b9bf4813 100644
+> --- a/drivers/net/can/virtio_can.c
+> +++ b/drivers/net/can/virtio_can.c
+> @@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+>  		{ "can-rx", virtio_can_rx_intr },
+>  		{ "can-state-ctrl", virtio_can_control_intr },
+>  	};
+> +	int err;
+>  
+>  	/* Find the queues. */
+> -	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+> -			       vqs_info, NULL);
+> +	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+> +			      vqs_info, NULL);
+
+so init directly with the declaration?
+
+> +	if (err)
+> +		memset(priv->vqs, 0, sizeof(priv->vqs));
+> +
+> +	return err;
+>  }
+>  
+>  /* Function must not be called before virtio_can_find_vqs() has been run */
+> @@ -792,12 +797,12 @@ static void virtio_can_del_vq(struct virtio_device *vdev)
+>  	struct virtio_can_tx *can_tx_msg;
+>  	int q;
+>  
+> -	if (!vq)
+> -		return;
+> -
+>  	/* Reset the device */
+>  	virtio_reset_device(vdev);
+>  
+> +	if (!vq)
+> +		return;
+> +
+>  	/* From here we have dead silence from the device side so no locks
+>  	 * are needed to protect against device side events.
+>  	 */
+> -- 
+> 2.98.0.rc1.299.g237ac43ce3-goog
+> 
