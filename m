@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495126;
-	b=zHzuc2UEdlqeykJtNGCADMRY7F8UErRyFmH1ZFar8lXW+Gcmrth71Y14NHIaWFufx++x
-	 +QBdwOUmMESx4ug/VMtMURDJ+woIhCuQpVA6fCOoCVsfTYVH18/EMOIMq0f9Am51fKE35
-	 0Xxg7wvUwLjRW4MNJWTh5rfyiyAsdHitap/hdMZ872BEK1m1c2doxBEz158rM1UmiEyoc
-	 CqUDEwkN1NzVmTWPMOkb1CEOZCM+wJcPftUhnGGeF1goJKqw8uwsiqU7brQWyXOFBv4CF
-	 g6cQpMQKyVGuY91WX23zRv0kZ/2fMlE59zHE3YRGVtm4IbwxC/DbO6fmuRpGY85rYfQ==
+	t=1797499984;
+	b=me74J2RNIU1VoaetYpfU98yFsSjDap5FCxwWi8zh9EYT43ox756IvYHLoYOEKzzJEEmn
+	 sw9JtA0Ebzc4Lm2aRCkIVjcYI1cAW7JeJmBh7AVDqM8m42LpqI5xL9XlERHXxs0U/XUx9
+	 7vrGk+c8VyUykqZjoMmtRsnyjao9Ddzg2RFxvgx4ssHBqsD+q/jaiF8/B8g5IJAkatoVa
+	 BvUybhySVonJXTc77+UQtIydrac0nJNkppJeB+vVMU8oVHqyXK++aDl7v5QJGTkna3kgz
+	 Yicgr4ymaAp/FTj33A9X5v4GHM3IJWqql/3eIm7QiJkhb8GI43JdCZxJhCdJfw5o9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495126;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
-	b=t4kKlmZCtj5SyOJ2lBKo+dd78ZEuZgsuak2/JstccXtRdE9edpeObu2BoH+6wuovZCST
-	 z1fHBd3rlOJPUdDCjzrgD+3fiB0d+c8L9sKW9Yfqh2XodSaXj4OSb3FcCXbXc1UjcIETi
-	 kaM5EobrRR+QFdgiwLyUjd6nGNwHZdoJmZ8n2rfidiLD6BuqYxAGJp9Nm//j1EgkKUwng
-	 39Cx/7qTqSr/8MBk0Uw6wAGK8Ri7veVUV3pU2QWhWIFvGf7Pgpz4eLVs/UIh7AXRBe32u
-	 MF6LE5T1sziDKRTWyFtsdyq/Kh3UeK38hGm0BDQN2zR9adBIGRzyCz9lSufD9P+cUiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=2ka7J8GEGmipu7oaV09gekShKmpyJ3GXYw1S0T2e8J0=;
+	b=BhgJLvfOQ3WOkOVFodpOPjyKquGcR/NagC9ZeC7ZWI8xH8fwcgHJpx9B7ns2Zttou5U3
+	 N7SYkOBeGgZlx+cma0tLvZ350FSwOIVxWcWBmdmI2q93lkVdU47rslI3VRGqMJmAKhdQ+
+	 6G9UPK2ixwPYE7JPBaxhgeCXZcXhcGTJ/Vo0YY2URy9GM+rZhtov1kOEoXdntZwc74e9U
+	 +7G+QGGVnwlMWOd/+/v8vCyerNKS+Ry4IC/3BYSsz9sTu9NewhlY3DxG8VOzYn0u/+OO7
+	 RDV3c714N2WXInI6m3eqw/dUpJVaFK6gaM137jf5L34lddXBY08/HUqa8GG2bipNEhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXE5DLHq;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AC9606A329;
-	Thu, 17 Dec 2026 08:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52AC9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245A1606A329
+	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 09:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 245A1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdtIj7GJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXE5DLHq
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f07a960666so5067195ad.1
+        for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 01:33:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797495125; x=1829031125;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QsBlwbrofB6I+IBMtuqmPekSi1RWvVU1/RgbbLsZ2qA=;
-  b=FdtIj7GJPfnCRrkpDHHYerldHe6Fz87dh9Z7w1l72vnN1JDVhNXHMWRn
-   uG9LqwH/B1VIqp7Mgf2bW9rG1EquCFpWZOeWKzap9RCWlMvMZxLfgOI53
-   zZT5ZS/1Hs2pzuLgat4U7Zp+eoCI1T9C+lmhDjjdVS07bLXJ+uSz01w58
-   YJD/vSaIHirY9ZIkK9mAkkzqAN0oJB30Nxji7Vb7rODN9GbXLHd++NPt6
-   VHHj6vbawoiZ9fwKdal31SHHxc6gVVGdtxb1XiPt+bbX00OrXahxrMXqI
-   IlFAhVeATEtc+AqxGIQ42kz/Swebp8o5IDRp84EwzekgVftgAVc679f8p
-   w==;
-X-CSE-ConnectionGUID: k4by9O3uQ76549/1uV8pQw==
-X-CSE-MsgGUID: lUBZgOdCSXS/fdz3H/iWLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6611926"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6611926"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 00:12:04 -0800
-X-CSE-ConnectionGUID: M91Ymrt3QQS9wvBpGjjDpA==
-X-CSE-MsgGUID: ctDC0k/RQ1aAZOWoZQwnOQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17465232"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 00:12:01 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xe6ak-00000000Mdj-0Cz9;
-	Thu, 17 Dec 2026 08:11:58 +0000
-Date: Thu, 17 Dec 2026 16:11:15 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-media@vger.kernel.org,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-Message-ID: <20261217160342.fHelcXqz-lkp@intel.com>
-References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+        d=gmail.com; s=20260707; t=1797499983; x=1798104783; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2ka7J8GEGmipu7oaV09gekShKmpyJ3GXYw1S0T2e8J0=;
+        b=UXE5DLHq6EgS9N18syGCIF75fStnct5CrG2SJLVXE40YSmDEhLXS/mtiCntJDnyDD8
+         KvObhiHOujdRfHqLHMdSjpaCBJFpwxzrFvqiLgf8I4o2marnWlUZOxlTdpd9I0ICDvDx
+         nnGbARrFK89jNz+fQ8WHkgKqoZ3QDF+XjXerFH8updBnjYNrJStaFDcgx+sGaQbEDL+Z
+         bj4ZOkrm0tZ3TJJggUtLTrRFDZ/hHNOdXmnYSXrhOqPdvN700aywvVFy1sNIv6WHcqC3
+         UWPkNWPZkzwPEr+jw6/HZR821K0gD3ppDm/OAZKoGKkIRSBGj2FddYoLhE+/LLPtdURb
+         KGwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499983; x=1798104783;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2ka7J8GEGmipu7oaV09gekShKmpyJ3GXYw1S0T2e8J0=;
+        b=Wq1ko0X+jjtZ8s+lYFUgHXGOhxRrSSk/d9IbdC5wRlHijQXuK57C5qjK88f90L0cu5
+         wL59kSB/PdVuKCs/VUFqmshhypYMn67K61bVqEH97S1/n2hMegZh3D2VnJ0VUUlAnflD
+         82YjRCkoq0H4wman1i2vdYnXC4mzNc/HGQctZlG4n3Y5znqsIykUzcb0fOwo0P0yWSVd
+         6HLLOHeMNNzXXRcMOELm9N/d79/lR7GdEhyzvZzqW0DCETGjf1XVUfI2jCPlzRsj10Ec
+         5zqxvzSp0ksNOs9pYqiQrhMx8emEQ2Bwhp7gyhNkHa/ZtR00He73rZhwDlYoZO/9fhzN
+         QwTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHKnacIINMtr50QuQNun4lpUDrcQjVio/a6/IVOl8gFUvjcEgVKVD3NiuKfwm/r9GpWR2I@lists.linux.dev
+X-Gm-Message-State: AB4q+uGuw2//DVST6cWUjLfCTkfocjom2G3U/99AKLk4jB79DZHVnVJC
+	4AePgHijZeqUitYcohafIn9DDRczHk7NQ6WOXDS3FPtPvZrHuYF8aY18
+X-Gm-Gg: AZFdTZc7q1RM6eLtW4eUulCTIaUfjQwd+DhNTtv6YKllrGDIHa/UECPhnBZ679ACmgX
+	LfyaqM7oUNt9VbW0sJhYjJBlUnn1Fnyx0RaYEatcxNw8U/JzHZo5bSoTLQn3br65J1QoJC3Zv+U
+	tRP8T6MP7KFkokqOddweRg79YAa1K7y7OgJWO3NRrTdpwPvPcJivzRKZ2I3/Ipn7F43yQlD5SYA
+	eptAk2CH/MOCmPtcx9EZ2HzExVQizJQTY5RTLNcAFN9sLfXNnLJM0lc12Hadrei7vrJRnHUptbS
+	KdH+Mt7zDvd+q29rL0ptfUTO+RjSF5e+XAGrGwq+PNe2ibBQq626YEsp7MzTKjNgfwHdbmyKJrD
+	9WCl16NZgQPWhJhbyXTJ21adF3XrNBktpZ0T81SakuSu03FmM25YMRl1ASHdt9eHX3dcPTC9A7w
+	nn5ipOqNiSuXKwS9pI1AkE5rDd0aJS46F6sELNmI3L+vinC7gC7xT6IbPB8qdiThEgWa71vr/nb
+	7liF85BmOAXIH/2qSMYzLX66WqjL9tlc4YKIR/iIauqeKGxOz9bmlnmnqd5Qs0MorI/YgSj/sJd
+	p27eyJoo329+du2uw1GURVsJDDnpEB2FOOt1SJSkxLJSmIm0Mmf4TSKOJf6Odf4poFlj94uBI0T
+	84uvjI+TEmOsgLo4TXFHq6yo8uYpw9UdZD1TQEcRX7Z097xmsI0ZRRFcXvcdMhCXpnbWE
+X-Received: by 2002:a17:902:ced0:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f5488e0745mr13061135ad.3.1797499982925;
+        Thu, 17 Dec 2026 01:33:02 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e39sm69185635ad.23.2026.12.17.01.32.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:33:02 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Vitaly Wool <vitaly.wool@konsulko.se>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH v2] rust: block: allow configuring DMA alignment in GenDiskBuilder
+Date: Thu, 17 Dec 2026 17:32:27 +0800
+Message-ID: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -93,84 +115,114 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-batch4-work-c6c764f75819
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Hi Justin,
+GenDiskBuilder leaves dma_alignment at zero, which the block layer
+replaces with SECTOR_SIZE - 1. Rust null block devices consequently impose
+sector alignment on direct-I/O buffers even though they do not perform
+DMA. The C null_blk driver uses a mask of one, permitting two-byte-aligned
+buffers.
 
-kernel test robot noticed the following build warnings:
+Add a DMA alignment mask setter and use the same value for rnull. Preserve
+the existing default for other users. Validate that the mask describes a
+power-of-two alignment smaller than or equal to PAGE_SIZE before passing
+it to the block layer, avoiding invalid queue limits and the block-layer
+warning for excessive alignment.
 
-[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+---
+Build-tested on x86_64 with LLVM=1 and CLIPPY=1 for rust/kernel.o
+and drivers/block/rnull/rnull.o. The source-derived setter test passed
+8,193 valid and invalid mask inputs. The exported patch email passes
+git am --whitespace=error on a clean v7.4-rc5 base.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
-base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
-patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217160342.fHelcXqz-lkp@intel.com/reproduce)
+Changes in v2:
+- Mark the DMA alignment setter inline for cross-crate driver callers.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217160342.fHelcXqz-lkp@intel.com/
+v1: https://lore.kernel.org/all/20261217-batch4-work-v1-1-9a7bcd818619@gmail.com/
+---
+ drivers/block/rnull/rnull.rs     |  2 ++
+ rust/kernel/block/mq/gen_disk.rs | 24 ++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-All warnings (new ones prefixed by >>):
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 13048cea8bb0..fca642238468 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -68,6 +68,8 @@ fn new(
+             .logical_block_size(block_size)?
+             .physical_block_size(block_size)?
+             .rotational(rotational)
++            // Match the C null_blk driver's two-byte alignment requirement.
++            .dma_alignment(1)?
+             .build(fmt!("{}", name.to_str()?), tagset, queue_data)
+     }
+ }
+diff --git a/rust/kernel/block/mq/gen_disk.rs b/rust/kernel/block/mq/gen_disk.rs
+index 0fe640f3aec6..40f658f8bc67 100644
+--- a/rust/kernel/block/mq/gen_disk.rs
++++ b/rust/kernel/block/mq/gen_disk.rs
+@@ -37,6 +37,7 @@ pub struct GenDiskBuilder {
+     logical_block_size: u32,
+     physical_block_size: u32,
+     capacity_sectors: u64,
++    dma_alignment: u32,
+ }
+ 
+ impl Default for GenDiskBuilder {
+@@ -46,6 +47,7 @@ fn default() -> Self {
+             logical_block_size: bindings::PAGE_SIZE as u32,
+             physical_block_size: bindings::PAGE_SIZE as u32,
+             capacity_sectors: 0,
++            dma_alignment: 0,
+         }
+     }
+ }
+@@ -106,6 +108,27 @@ pub fn capacity_sectors(mut self, capacity: u64) -> Self {
+         self
+     }
+ 
++    /// Set the DMA alignment mask for the device to be built.
++    ///
++    /// The mask contains the address bits that must be zero for a user buffer
++    /// to be accepted by the block layer. For example, `SECTOR_SIZE - 1`
++    /// requires sector-aligned buffers, while `1` only requires two-byte
++    /// alignment. A value of zero leaves the block layer default of
++    /// `SECTOR_SIZE - 1`.
++    ///
++    /// The mask must be one less than a power of two and smaller than `PAGE_SIZE`.
++    /// An invalid mask returns `EINVAL`.
++    #[inline]
++    pub fn dma_alignment(mut self, dma_alignment: u32) -> Result<Self> {
++        if dma_alignment >= bindings::PAGE_SIZE as u32
++            || !dma_alignment.wrapping_add(1).is_power_of_two()
++        {
++            return Err(EINVAL);
++        }
++        self.dma_alignment = dma_alignment;
++        Ok(self)
++    }
++
+     /// Build a new `GenDisk` and add it to the VFS.
+     pub fn build<T: Operations>(
+         self,
+@@ -123,6 +146,7 @@ pub fn build<T: Operations>(
+ 
+         lim.logical_block_size = self.logical_block_size;
+         lim.physical_block_size = self.physical_block_size;
++        lim.dma_alignment = self.dma_alignment;
+         if self.rotational {
+             lim.features = bindings::BLK_FEAT_ROTATIONAL;
+         }
 
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:40: warning: shift count >= width of type [-Wshift-count-overflow]
-    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-         |                                                      ^  ~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:35: warning: shift count >= width of type [-Wshift-count-overflow]
-    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
-         |                                                 ^  ~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:35: warning: shift count >= width of type [-Wshift-count-overflow]
-    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
-         |                                                 ^  ~~
-   3 warnings generated.
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-c6c764f75819
 
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
-vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
-
-  2296	
-  2297	/*
-  2298	 * Start the FD or the attribute engine. Both modes program the same set of
-  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
-  2300	 */
-  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
-  2302	{
-  2303		u32 loop_num, loop_reg_val;
-  2304	
-  2305		writel(0x0, fd->fd_base + AIE_START_REG);
-  2306		if (nr_pyramid) {
-  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
-  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
-  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
-  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
-  2311		} else {
-  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
-  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
-  2314		}
-  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
-  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
-  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
-  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
-  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
-  2320	
-  2321		if (fd->variant->hw_version == 31) {
-  2322			/* The base address registers only hold the low 32 bits. */
-> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
-  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
-  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
-  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
-  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
-  2329		}
-  2330	
-  2331		writel(0x1, fd->fd_base + AIE_START_REG);
-  2332	}
-  2333	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
