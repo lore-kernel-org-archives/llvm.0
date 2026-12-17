@@ -1,100 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797503836;
-	b=ugCszX1g0L+pthef7ar1Iu6ytAxPCeDYuOPoWZZM4IUJu3a33l0EMKEsubpPDKAs86Xp
-	 Jyrl7pv9+adGV6do6AuZKRMnPWO7hn5GGOFIDIJu+N97lw3gzDyFbHhcjHDUAXSvENolU
-	 IYaLddkNjmqXgqSVPPP2fafun4zGo14sAGpfXPCe9FDfr35UR0eJp3ZXEJ1KNCegjI9jB
-	 4Z7Ao2GROiZOdjG3LO7UepxH/dNaAygouUHIf4X7y68kUaCq7BJk+1SRgTILW6BykoOBE
-	 33hczwCat6ZDI87Up6LCmMZZkd+q2WkKNMMsj6CtZvD+teTcPfmuXvr7NJO9NXCeTWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-	b=akgxbLaMXqTH5R4WcYprOpuzFVabtjEH1ULzW++NPIdwWATrIVixWDPENF/azRf4C4Y2
-	 HaFpWiPNkjWTIIL5FKtxOnqMwfz94sTqXd1zpr+uJiL5Ac+vGACxFyg7FnteHqtAFvAze
-	 faJ42eSqVPCGt4p3hssHFszIu3CVcC2jOXr+Fq8kTwBS0Z7rZgce+aOkG93tNTxXNRcsb
-	 EynLWSnC9mOCNa1vsK9rUcciQPV9XjCZBBjSFhwTuIIe0NB7vh79D6PKVtgdtN4S9QTsm
-	 B0YBAR7W+v73PC5y3W1CUnhV5OkT4/ENf3eMFSDoCabhS4an1PkfEfLrrtTT++mYFDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qR4QY/JX";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.72.216
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797511647;
+	b=gdQHwshFL1uyZtXxk4MJOWLIBbvj9pj4k3/acsy+b96bZjghyOzpM7WILlO/nIkB83qL
+	 SH8TvET6Rvx9ppdOo64bhSA5qZjnDeKb6BzByNF9sc8Wfo9RoK047XX+jAjm7qL4GLIw8
+	 vHaxn5TWO+QiomHdM66k5I2Rkm4pRJTGwX8j0G6HkNWb3eCHqubZW7yYDq1x/gAHUJdTJ
+	 T/ib37cUI9apNZLJ7g7nzOmxkxTSGN9K5KJ/a2Ra7bwSxqLl2Hqsjqp4OD4EW35nVC0f9
+	 VNKzlRVSMAHViJ0MNvPTFZOrspj2nbcypg2bPMnM78eYyyKsvUOzXM+z8FJjEr9aFiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511647;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:MIME-Version:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:X-Sender:
+	 X-Originating-IP:X-Webmail-UserID:Content-Type:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=c7gtCrm/Ooo5rq0MueXgrGoF+IkcJQFZ1h9NGk6+lNg=;
+	b=YOUHHc8eXC5wjeSKmqvho2/mdOL565g+w8hIcNhsBKZAUwEVz411Xdf9wOS65kOfFiCc
+	 RFQ7IquxZhCQ1QA3Bd8IdkMyz6QyIue/CK7kQ84xQyosLX+hCsoZEw35D3VAwGeWXAADi
+	 uvSqolKFsmx9TUIkFo2vjTp/UOtZ+vqi0IBU+rtwe+CMR1teuFvGQ7+njf0glnyUexPLW
+	 1JU/wrwNCNZ9wJZs7dr1KOPN+rt3fGfp7cu+FSmLZBXImlQpP4hjFRM9q/RGuImHsfyfv
+	 tnAXq0v7YdEYqcibSg+2Qy5zBbXF1fJbLdTIMJszvdKWoVWPCIWu+3aZ7Vtg8AxNjPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gniadek.dev;
+	spf=pass smtp.mailfrom=gniadek.dev;
+	dkim=pass header.d=gniadek.dev header.i=@gniadek.dev header.a=rsa-sha256 header.s=ovhmo4746718-selector1 header.b=XNwQ4GWy;
+	arc=none smtp.remote-ip=46.105.72.216
+Received: from 16.mo581.mail-out.ovh.net (16.mo581.mail-out.ovh.net [46.105.72.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B80606A32D
-	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 10:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5B80606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C88606A31D
+	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 12:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6C88606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gniadek.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gniadek.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qR4QY/JX
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ebf0a48c3aso306202f8f.0
-        for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 02:37:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797503834; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rfYKpraIiO76tzZQ4wj/LletP5WeopX7aqvu9EA4NdG50125c1glCPKipGl8lBfOVx
-         c+p7RUrR5cwWmRWxBeuYXUziIogtUXWdH7j3m4asVuztYcRnIsqlMwV5NN1pXT/ktJq6
-         FRkfRSdLJcEfS9BSuq3XBUh43PyLGl/S49kmxqvc9oDsSuR3SkW0nYzYFH3zhUsfXU1t
-         FMDzmWfAVtO3wrrbkWIAiNP6Es87buBhkYra5J+PT1uZkhG+C33yHffXolHW3/dO+dNd
-         o2WpRpJVdO8ItPr3A156l+2Uk+SOjNPZH62mlHVJV7ExEUFJRIqOUBOw983S1ap7mfbn
-         rzKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-        fh=nAfYy4pRyNU4BGBvp1SzWcRRgLfwFrPvT1ifgPmSodo=;
-        b=VKiBGUgNxUg8T9MnPqT0s8QeRWwrmnQ/ZBIoyA10C3KohFu9UU1uBqqIOsSN1h9hJI
-         ZwTK86ijm5WIILBN8v9ewghWChU1unQDqtmqDz/dDWpm/gK8Jpzh3LrSUF0UIlPDUcF4
-         QpITQOwmEWgMRPV0h/czs7xVBuKeLjlg+D15UGIIJ2fkKBcKv3LoBlCUdiJwf6n1BIhc
-         oi1CJp3gWBZjf6c3ar3nxGIYtnz5ZNHt7tuOwexL/4JxkgoglbE4dVhqP9jn7DuOy4jO
-         YatJoMqizQnFkg8nYO78vBcIZOiwffvlKZBoXA7HRfrDFXakNz9S1OKYCtU3KxmUysk8
-         LL8Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503834; x=1798108634; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-        b=qR4QY/JXaUn+dWO5k9oiUQkDw5TOGExHP34THbuE5UsXPs3nxTwL7ghnBfJT2OUEA/
-         MEBP1qiDtf5x+ee9QyTKTh8rcaFPVi2NGJGFBmOSUJXRstKbDyIpfICaDqbyyTyRbgd/
-         GM9QXECCswWZZNthIcNjkCq5UIZcwi1dxUWnY4gZW9taUn7SV1e2NOgF/L3hUzIGXZ1q
-         H5EtTMeBOgfwYtGA6Ep++YW27gB1z+WCoZWFoy1wwbYCwfUwLWLNaJRGRCxCrwp72TQj
-         PgChclHAPFp2atPXOz/coKYXOWPn+MCEn8Uep7kHnHk/Dy9pmn2cYCR4z/YbMqyN9fHf
-         zWAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503834; x=1798108634;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
-        b=AFrVou9C8cdV7Xaosflu3SpgWsdr21HilgJ+88zdycNmSSIAtYP2xSCKXpWg0+mdOm
-         PWZfRtFfUmELvB5kFu+oBAGXV3INYyj5/N5PAMwwZeQJV49QnbLrmeX+UYnCHi/aUR7Z
-         qqFmAUljTBYPhxB4gXXHdYVnll8n09wKlj8nm+axMwQPZp5zqaph7kaIUa2vcFpbG3mx
-         A52kCUTcvuGlEWdp8dqdHcMwdjOf9Aim+9qLg5hckgzfMTpLBkrc4Q8ASm5vDYb3g/xe
-         PEEg8uH1CXHSjrhg7Oqwz2oIvtb0MldQhhvkFQfinEf1WBPC7v2p94fc8D1LWi6Tpsu5
-         gm0A==
-X-Forwarded-Encrypted: i=1; AL+hErH+aTLFwM9xcbCMpOfU78sEWM7iQ/Kdx51b22oEJJuXCHqImKTnD6cFV33bGIcBlfE1koCK@lists.linux.dev
-X-Gm-Message-State: AB4q+uGy0HkvTUI677i4VeJPC/+QWVaOdpx+bJOj5sfMNLGFHIR6W5rn
-	fi2glC2L86pj/8SXEHd3zlr+9/8daJY/xi9eg4XTseOmaW5hFQvOxYyZB/YcFOdILuD9UQzdLFX
-	TXa8xN/Tjhj5/0M72d5Cb3fEK/ZPgmK4=
-X-Gm-Gg: AZFdTZe7D9y5CvNTTA+Z8/t9plMnvgF22XGpgoW7SDUJ7lwWJK1EqKmWOI6VopF9k+H
-	DBnY0L9yxO2rS4pXeXHdIVWQ1jYKzyx2kBp/gtu0NwNiesx93Zy94ugSNwzH6tGWmg8n4/Oe3w6
-	mkwG+dvPFewj54aHYzIb5mojoV59YKSOgnxiCyXkkpWnfVppzqoutEMvzxwfGT6yAqJLYS7MEDJ
-	3rgHyceCuTRwyZgsD3A/yepXrRaV/VOnCSqysm+ZpGWX+/ZHEzM6OpHnD1k+f4AkC8dpu7RiNK+
-	xtGe/ZrF55H6vFnO9eQHWPNemvnwtNvI67ZYapxKsMBuBeVZBz1KwOoeQajaC7geA2p++WBXUda
-	jlGyVJm6TZwiBrBh83E6C8J/B16IfoQv+k46EMt/SncxjaFnm+8OMVI/e+8wSBAwMj69gEF0nYT
-	T/ZtG7FRs13Ot9spEDzFO1yobrSASIkBqSRPCnIA==
-X-Received: by 2002:a5d:5e8b:0:b0:4e4:c9e4:a45d with SMTP id
- ffacd0b85a97d-4ec1d0dcc05mr2644662f8f.30.1797503833766; Thu, 17 Dec 2026
- 02:37:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gniadek.dev header.i=@gniadek.dev header.a=rsa-sha256 header.s=ovhmo4746718-selector1 header.b=XNwQ4GWy
+Received: from director3.ghost.mail-out.ovh.net (unknown [10.110.43.45])
+	by mo581.mail-out.ovh.net (Postfix) with ESMTP id 4jqrCV2683z60HR
+	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 12:47:18 +0000 (UTC)
+Received: from ghost-submission-7d56dd4568-nx759 (unknown [10.110.37.128])
+	by director3.ghost.mail-out.ovh.net (Postfix) with ESMTPS id E6A49C0339;
+	Thu, 17 Dec 2026 12:47:15 +0000 (UTC)
+Received: from gniadek.dev ([37.59.142.114])
+	by ghost-submission-7d56dd4568-nx759 with ESMTPSA
+	id wrpQM9PZI2s+uAQAD5RMMg
+	(envelope-from <michal@gniadek.dev>); Thu, 17 Dec 2026 12:47:15 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-114S0087822e068-3446-44ff-a305-24c69604b636,
+                    9149018CC8E10552BC7E377B32C3B89411D48172) smtp.auth=michal@gniadek.dev
+X-OVh-ClientIp:51.77.4.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -104,44 +57,75 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com> <179750270610.3443699.15453206292673068815.b4-review@b4>
-In-Reply-To: <179750270610.3443699.15453206292673068815.b4-review@b4>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Thu, 17 Dec 2026 18:36:58 +0800
-X-Gm-Features: Aa3M54pnKb2REGScb0lPDAlhjPid8GyXIN9SmYj5lvGgJxNffwfoKQ2N36uRUqQ
-Message-ID: <CAGdLfDeUmBziKR=Xjxw7AV6RxGZRr0ZWJEMKYUTKw10F2+hrPA@mail.gmail.com>
-Subject: Re: [PATCH v2] rust: block: allow configuring DMA alignment in GenDiskBuilder
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Vitaly Wool <vitaly.wool@konsulko.se>, linux-block@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 17 Dec 2026 13:47:15 +0100
+From: =?UTF-8?Q?Micha=C5=82_Gniadek?= <michal@gniadek.dev>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Suren Baghdasaryan
+ <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato
+ <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor
+ <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
+ Morton <akpm@linux-foundation.org>, Peter Xu <peterx@redhat.com>,
+ linux-mm@kvack.org, linux-riscv@lists.infradead.org, llvm@lists.linux.dev,
+ Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Subject: Re: [PATCH 0/2] mm/vma: ensure VMA flag operations are
+ constant-folded
+In-Reply-To: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
+References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
+Message-ID: <4d2d0859f3a9305f7548c945d21fbb68@gniadek.dev>
+X-Sender: michal@gniadek.dev
+X-Webmail-UserID: michal@gniadek.dev
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 15696733552780610576
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGFHFKfaJ31RD91UOHCSGXvzk5jRBAh1XyW4Gzj2mD5avd24Dj/KYsPkY/lIVndxCr9RT9NJ4LNDbRCyKPnzU1tAvf621N4kElSbHwFoOAegGt237sgKr0eGgeofPvjithVmJFDiDsSE5QbQ0V5FynX+aHuf62RMY5y34rf27ZC184lii1RQ8+HyHzzvxpKJOnl8+AWEiiSCFU7NsTY8T5dQ2HcLpafRyBQWElWBqLcapUuSbrANTqVC5QD5NTt57RjvSVpz9b4jymmXL6yd4lssaLGEUeDfna7YYe+qJTi3Q4xCax9n9b4iBTENMSmBXJRz2dWGPV9aVY2eNwtQMH1K1tyHau5ATIJowQuGlHDGGDmXsjl+gdvbtOzbEbUUXBcuytj602dQLjnBgsd24teNJrCBCX5TLPQ0Ooi0jEKuSws1IdU2aF/aDnfBIm22mlyH9CDrtbS+28r7IIfScBOjRueo4IlrkB6N7USyFSTH5SM3S2BD7kWYht+vuwBinlu2SIUqfFemULThs5EhRh73dOVlMyaI4ZbHcYlHYYBiiRFvnsnNJftMZ5Ki2P/1pZqY/bnSICcmMTJgm6gwHyj2f4FDYMAQTdd3jfPkwm31+hntUgrBoS9zPHTtT8VSb/SlOIMnmzUJbKmAAhsTlm2qsw+crBVabUqv82FqY+c/w
+DKIM-Signature: a=rsa-sha256; bh=c7gtCrm/Ooo5rq0MueXgrGoF+IkcJQFZ1h9NGk6+lNg=;
+ c=relaxed/relaxed; d=gniadek.dev; h=From; s=ovhmo4746718-selector1;
+ t=1797511638; v=1;
+ b=XNwQ4GWyJSBFRtBNTdiOdvHMOIbog/1/gPMfHyEoku0u9jpkXMO0Ob2BOsVXhGKpJ+tnAFZS
+ X5j1MnwGbOZqca5QgSC9tUsXIrySu5zvGETFe69YGEKwHBCIzYUmt8mqT6pptF+tHo04gyWnEmW
+ I+O5AmKoToTN14CESdJLQW19NPq+1ODe6mdv+iwh00gB8MlqC4OvMoTs4AIq2/nVG7OS/O1tdyP
+ R9W5uPB5TucmOdRsB8XeRtzfo6OMnEc/PY+QOdbHtyYgcJX+bsJzrrXyq+Iu1H4SvKA/gtjeWvR
+ bEVDTfLWdKBOTpPo5GECzRLFNp63QncuxxodfgZCjSQ7Q==
 
-On Thu, Dec 17, 2026 at 11:18:26AM +0100, Andreas Hindborg wrote:
-> Please rate limit your re-submissions. Two versions in a few hours create
-> unnecessary noise on the list. Please allow people to have a look before you
-> resubmit.
+Hi Lorenzo,
 
-Sorry for the quick turnaround and the extra noise. I'll allow more
-time for review before sending future revisions.
+> Patch 1 has a Fixes tag but intentionally no Cc: stable - the generated
+> code is larger and slower than intended but is correct, and there is no
+> measured user-visible impact, so this does not meet the bar for stable.
 
-> Please also carry over the contract from the comment on
-> `queue_limits.dma_alignment` in include/linux/blkdev.h: drivers that
-> set a mask below 511 must be prepared to handle individual bvecs that
-> are not a multiple of SECTOR_SIZE.
+There is a measurable impact on fork() of large processes: it is about 45%
+slower on 7.3 and 7.4-rc7 than on 7.2, and this series fixes it. Would you
+be OK with it going to 7.4.y once it is in mainline, and to 7.3.y if that
+is still supported by then? I have backports tested on 7.4-rc7 and 7.3.9.
 
-Thanks for pointing this out. I'll document this requirement and the
-fact that the block layer may raise the mask, remove the comment in
-rnull, and address the other documentation and PAGE_SIZE comments
-in v3.
+I noticed it with Redis, which forks to write its snapshots and is blocked
+while the page tables are copied.
 
-Thanks for the review!
+Median fork() time for 1 GiB of anonymous memory in 4K folios, using
+David's benchmark [1]:
 
-Shengqiang Zeng
+                          time      vs 7.2.12
+  7.2.12                  14.2 ms
+  7.3.9                   20.9 ms     +47%
+  7.3.9 + patch 1         17.7 ms     +25%
+  7.3.9 + both patches    14.4 ms      +2%
+  7.4-rc7                 20.7 ms     +46%
+  7.4-rc7 + both patches  13.0 ms      -8%
+
+Built with GCC 14.2, timed in a KVM guest on a Ryzen laptop.
+
+AI (Claude) was used to find the cause, prepare the backports and run
+these tests.
+
+[1] https://gitlab.com/davidhildenbrand/scratchspace/-/blob/main/pte-mapped-folio-benchmarks.c
+    (pte-mapped-folio-benchmarks 0 fork 20)
+
+Thanks,
+Michał
