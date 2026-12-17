@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797528676;
-	b=zc1vKCRSeGhEIZgjj7Th6jpkMgM7NYmg5C1BsnLOgrOgz1X7Uqx+52sChghzxcr7wvFC
-	 An+Tyvr0LPQPg50rrd6cc2uXUKxh8aJWIGYZCJ6mVGIN1p9lyoYhfbPWPxE1AeSRmYOK9
-	 V1nKIXNuJcSonqXZ/hOldpM1iBolzXI2eKZ0c6k+gCkS7Doj6WgxJmCJdhF95TMWhYQgp
-	 fZVngUTa/9F4ZoKHPpexcm1NIQjJ4Jcag80roxXYSZ+17cdynWuUZzGywmRnzB2RiAheh
-	 8S4c/SQ00HgtKHZWKLpPHUK88hRF/ybNH4IyVDcsLESxRx2Fzg3y+eneIr2o5HO5+1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Uub2/sByDTyi9QidMpZQAFmijsW/tLD6cWUaCvmqzMI=;
-	b=q9IUBNRgogBtzge5WPzRPcPkPnbAMbhlxMTEANHA42yLtBkbl0Ul1SkIEeNjYsH8bYPW
-	 LlULrouS2MgHH9YgUdXZbN9HNbMBrC0nkntHQWxhyHruQ1yBZeCyVkSEdBGP5ldHF2fDF
-	 RDPCFcbNbzIqv3YkVts6F5Kaz855H/2nVQklj2HxCiTtCxZ1OO1rKzRDgPKd46eP3HhMu
-	 jl1uSCZxC1bqOJstAMBMVJDPdtRhR5avzE61seKIjNmYtG/UmdzTibKJzxDc4ngSZTTYe
-	 2G6Awks1uBmFIK6n+XkN0UE8m3f1c1bKyC1lwEg/C4fHuVLrrjtbGmly6/mclh0zYnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kh9C1A1D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797529531;
+	b=BTpRQS6IeFGQlI5Qftt7XtPUryy/zpJj2a0E05OtdmCUPyOH4buMtevyF148s41VAFHb
+	 AokdqTBudV8BMQJL5nh+xd9m608ksQBFLdKAu9tTLfI8LAFLH0OJ+5YtBJah6XO7MNryI
+	 BWEF4jevow18TNKESXb8cY+EbCJ3fgR9UeW7cRFtVw8o1YGjakKkmZqJMUrvxaBPUYY4Q
+	 WE14N97ezQFFmBzXn8xUbBaXumhDnrB498siHebAWFLuzBp/qPUXIkxC/jkEvtBq/H2Yl
+	 cZu3a2V+pxV+U6wjRtorYWrjCkq0eY3nVrWlAVoWEkCA9+g/88IGHMSJdNW70xsuvKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529531;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cPNKGN3ILqU4Z2lQPVomAht0krFq7zrJLtKi0RMmFUM=;
+	b=wHanRAL+Rf8nvhi7ep9f2yCpgKAesf+f8XcTGgZ0o6EkT05z3FEA8aNThFeX5qbGb/aw
+	 nLjwa3HRW6l8GtUagEYEVT+kWzGzE0mJLonL5A8nMALsRbgXFvV3RJQ8C9n/yTGz1TQZb
+	 ktdbKR7njzKl4Q9GanoALxh1VGqAc0Umrl6mpj4cAkv5qHfLBFwHrUHZPejsgJphUdSFp
+	 Em4x5eiHtXd8CiFKT4dOoM+KJ8liqA1y4zSyCzQOAk2d+Zml1F6RzQ549E3AEln7jfF+U
+	 9Y+SBvZf70IRguy7uWc1hUH1G9T/wQ42BKHfIXvb2OXhz2AXJkNkBojZ4dQeP2o/NMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLUkfZNU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566F8606A697
-	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 17:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 566F8606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FB6606A329;
+	Thu, 17 Dec 2026 17:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kh9C1A1D
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c567aacc198so179289266b.3
-        for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 09:31:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797528675; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aO9KsA/G5D/3I1NyYLYhMq1IAAt5p37VFQ+20nfaXjP3rB1B+yL/4972Gydd/RJQjk
-         oK6rR2LDEeaLaQESdYDBb0H3VHckTx0rEhYxrDo76LiEDocTj4QD8aBfs4sjahTwQ//7
-         e2rwuNdvqmYdVJu5WKGnwbFiOP8FDZvqTnDP9vYkgqAeeODAbaXyYM9GQjKUhUXykMbR
-         S7UsWaEfKBGgXVvg7EcHtR1LkAL33IRwI27VmsNoEUR/wsACm48UZZUg3D4MP2o1FWhy
-         Qp4GOJqI+cEQ26AXhMCD86mWN6Us3DoJ6Ky0u3uShDl14hYOpOYfbm6hZfJpZ16d+hoz
-         H3CA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Uub2/sByDTyi9QidMpZQAFmijsW/tLD6cWUaCvmqzMI=;
-        fh=hrcaBkFszJV/CIi98hesf8YLoeaqd1XeXwdL7vxcfVA=;
-        b=IQ8MoDY9zj4bPNWuQE8p7VWMv7UDEOdqdRois5WGUTRSOV5ma4qTWqk3TjjO+PUPXQ
-         a6p/jcuwAqtBrgJ4sYvRqtTBGWWGRUbHhid0Q8pdAg1kEBt2MGnsAeMGumxPmLniDQaA
-         CqB2+WRrRhDKHobmbUDSEkl197YG/FwxdoSzmYullxL+wXcubFJZWAqLfV/AtM8yNOZ8
-         zm4N8rTs3ge8wF3AWFp0SAxqHoXkO4BWza0n5AKLSmW10cw+G6GMOWGiIzRRM5MVJcGT
-         XXv1k0R6z4DNRpyrDVLAueq2jWOvds9HsCIaTyu5cEWvaNTXMfIPXAxBpfFKOTdQOds5
-         1+Qw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797528675; x=1798133475; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Uub2/sByDTyi9QidMpZQAFmijsW/tLD6cWUaCvmqzMI=;
-        b=kh9C1A1DzBzvZKyqty0DjuZ5YDyiQFApskQESL9pPVVH2mhYSs8P6uwgRaBZQeL/Z+
-         Ugy1/Kxid2SNHO9e3rLYTJIPkCsCeJj9Dr0YBobT9DPV9VPWpidenKWuOBALsf35nDrA
-         z/t2JXZrqia/WBcJuybAA3MZlcmMxzvWtPtPwQdY/gcBj2jZ5qLUiscCuzKhpuxmpAop
-         xF3GT1AI4E47/lWuhIE65duroigLBahNYS9ecDkYdAqaWphfdvKtNXh+I/GC1fX61UXh
-         Jq95UxFxJ7y+/omhv9vahNYgD6DXjpjRTOPH7kpFOjpfS9ifPBbWgkCtbMy1AbhSiTJK
-         N6xg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528675; x=1798133475;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Uub2/sByDTyi9QidMpZQAFmijsW/tLD6cWUaCvmqzMI=;
-        b=LhaRPQR2xixyqUqeuyDUCNrqeMux/sPrjETYhITmARSPFNjlh5oBtHMpd0C+BEAOnq
-         K8QZKL7J/tHZkyY1W1+7fSuEqStb4s9PxyJQ1ZU8MupDBsLeW6XysffCxUdo+5oS0Mf4
-         S0UfHzrKjJ296hb/4FgovpJSjg7OVoSlSDqctzepWo2nlX6cjsRCY9rD60IP01GlUZvC
-         vM9qu+LJ+ziwYZn11jLit7iPKiAFCBx1g63E48PuzeCR/HYai2VzQdXgW+On07ssV2Hh
-         xSc61SibbREh8n8NfA2AyfeTj8+M4ld6+uu+rfardYumuqfoACuoHHeGEpL1xSKcOaE+
-         biHg==
-X-Forwarded-Encrypted: i=1; AL+hErER7WyOhId3V4tPLwkUQrP+yv1TT0+aiFDbGB02iw4qzP/bucxgJ6mex34XgPxCFOwyFeNe@lists.linux.dev
-X-Gm-Message-State: AB4q+uHwok/yOoP+Ls4wbvyRUAx9mtkzeYLi+e+APrhdtEY4p2yf0ySE
-	9Sx034b9gXfeoDxgwLl/vA9agFVUrhYPvivorbG92ierxSv39tLpqf3yJGbICNP5PopVbQskmx0
-	9qY98zaLGWP6fc8LWEjWJvGglcqy0193yCR72oqkN
-X-Gm-Gg: AZFdTZd3Um3LDAv9alVa4Rbhx4cI8HIGzfNTK1eoF8hycbDzYGhBz9ben3fqpWGl9RN
-	Cg+VDuPrb7nvlDldHSFBv0dVA+nn6QUUuNkY+7CoJJUn0ol96ECWUGAUFjXrpMOQuCAgoJhPxiF
-	QL3BaPfqG3F6kX87PZAJkH5+3dwTCJCx90aWfz7f3Ij1JDaDZoJtMVxlJi4pPomflEdnI/1/iJJ
-	P7C84fk0LCon09QaE74r+TXkuftNle9hKg0jfHcvbh/RgvMSuhDLge/xUktH/ABGndzfpbnjInO
-	KqWh0iMhATSOoRfMb0Q5b93e1JPYhRs+NceBF55UQPH0vM2Cae+iX3Bw0qAHRkm37fPHmGpmRpM
-	zByv3swGWDswFK+zDCFZ/dWiGKml4AmJ2moktE96AVnFx9DkjjA0E0bH6G9AtXHratQPKz2MVEn
-	dnPPJ6zWniCfaI
-X-Received: by 2002:a17:907:3f9b:b0:c55:8918:ef26 with SMTP id
- a640c23a62f3a-c56a375b3c9mr187453466b.36.1797528674005; Thu, 17 Dec 2026
- 09:31:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLUkfZNU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338F11F000D9;
+	Thu, 17 Dec 2026 17:45:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797529530;
+	bh=cPNKGN3ILqU4Z2lQPVomAht0krFq7zrJLtKi0RMmFUM=;
+	h=From:Date:Subject:To:Cc;
+	b=QLUkfZNUU43VMv2OPiR5jsn0KqUQo54bz76KtzO8X8uBIVhdMOSGN+XM8qNrAlkQ8
+	 rjdNIfp2TnZ73YgEIZ8B5DaUFBF9k2cbTpJTDVLwNxi4smTwwkloK+FbevOwVYN219
+	 2ANC7x8GUGNGBLQ6It9Qdws5iCUFb5eCxfEV0tZKIxmcmja/Obau19CGWZiX7ghlQV
+	 vBp77hUf9/Af3SaDWzMZCc94f5MdaqLdxNR+6WRCovns9I1vmcY0i5FnH7XLkOsZjB
+	 aZBzbmDFiqZwWuuQssicOKj5ZvIBSRobzZth/Fbbfe0heZK5aZCXCBi1kPsevnivNJ
+	 eH9MssCkXEDrA==
+From: Nathan Chancellor <nathan@kernel.org>
+Date: Thu, 17 Dec 2026 10:45:13 -0700
+Subject: [PATCH v2] libceph: Avoid unsequenced accesses to jiffies in
+ dump_linger_request()
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -105,58 +53,96 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com>
- <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
- <CAG2Kctpx=dB6SvS812Ex+u20MhYqExMHu=jAb+0ix14L3=8HMw@mail.gmail.com>
- <20261210-unbeschadet-vagabunden-trugbild-319ad196026e@brauner> <CAEf4BzbVhQRvc4B8CWjnKKrnRf=vVy2ANmSgsCoA471Ha_2gwA@mail.gmail.com>
-In-Reply-To: <CAEf4BzbVhQRvc4B8CWjnKKrnRf=vVy2ANmSgsCoA471Ha_2gwA@mail.gmail.com>
-From: Samuel Wu <wusamuel@google.com>
-Date: Thu, 17 Dec 2026 09:31:02 -0800
-X-Gm-Features: Aa3M54o3g6DF4GvVrw2E5FnHAiw6ydfxfp_fhsxOUdOQMZh0hhl9mnYaFdQxXJM
-Message-ID: <CAG2KctpD8h8vZjAhQ8SiQ9eMXJvxTjN435d2GhrP-0oMvtt6GQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME
- and KALLSYMS_QUERY_BY_ADDR ioctls
-To: Andrii Nakryiko <andrii.nakryiko@gmail.com>, Christian Brauner <brauner@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, david.laight.linux@gmail.com, 
-	pmladek@suse.com, kernel-team@android.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/32NQQ6CMBBFr0JmbU2nQhNceQ/DopQpVE3BKaCG9
+ O4C7l2+5P33F4jEniKcswWYZh99H1ZQhwxsZ0JLwjcrg5JKI2IhLA2deE0h0nOiYKkReW6UxLJ
+ xJ+dg3Q1Mzr/35rX6cZzqG9lxC21G5+PY82c/nXHz/vVnFCh0idIWWtamrC934kCPY88tVCmlL
+ 23je6DFAAAA
+X-Change-ID: 20261115-ceph-wunsequenced-44a2019df3ff
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ Nathan Chancellor <nathan@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3134; i=nathan@kernel.org;
+ h=from:subject:message-id; bh=PTLv97Kc6CPea/ehr9a/JvG6GPAKJMkZEW/0up0fDsg=;
+ b=owGbwMvMwCUmm602sfCA1DTG02pJDNkq8lv2qT8w8+lr/Tnd2Gjt7OCwqtXfXEIFXFscV1fY7
+ aqdcDy8o5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEzkfDMjw0b/hKfnj7UtZ3ui
+ s+TQbBH+f4JpP9h37f5ntdHR+7FYoSAjQ08TS1r95gf3tgk/Uy5WnHBa5KLkVK2zxxkVg0o3NVe
+ XsQAA
+X-Developer-Key: i=nathan@kernel.org; a=openpgp;
+ fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-On Fri, Dec 11, 2026 at 10:27=E2=80=AFAM Andrii Nakryiko
-<andrii.nakryiko@gmail.com> wrote:
->
-> On Thu, Dec 10, 2026 at 2:35=E2=80=AFPM Christian Brauner <brauner@kernel=
-.org> wrote:
-[...]
-> >
-> > Let's split it instead. Please rebase 1-6 and 8 onto vfs-7.5.procfs and
-> > I'll take them through the vfs tree. The rest can go via bpf-next once
-> > the kernel side is in mainline.
->
-> yeah, works for me, thanks!
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appear in dump_linger_request(),
+which can break the build with CONFIG_WERROR=y / W=e:
 
-Hi Christian,
+  net/ceph/debugfs.c:269:42: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+    267 |                    req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
+        |                                           ~~~~~~~
+    268 |                    lreq->is_watch && lreq->committed && !lreq->last_error ?
+    269 |                         jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
+        |                                          ^
 
-Friendly ping- I split and rebased patches 1-8 onto vfs-7.5.procfs in
-v5 here (includes patch 7 since selftests/proc includes
-tools/include/uapi/linux/fs.h):
+Per C11 5.1.2.3.p2, accessing a volatile object is a side effect. Per
+C11 6.5.p2, unsequenced side effects on the same scalar object are
+undefined behavior. Per C11 6.5.2.2.p10/p12, the evaluation of arguments
+in a function call are only indeterminately sequenced with regards to
+the function call, not each other.
 
-https://lore.kernel.org/all/20261211013215.2443888-10-wusamuel@google.com/
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
 
-Thanks!
-Sam
+Fixes: a407f9961902 ("libceph: include current latency in debugfs osdc dump")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2200
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Reviewed-by: Alex Markuze <amarkuze@redhat.com>
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+---
+Changes in v2:
+- Update C standard references to be more accurate
+- Slightly reword commit message based on my improved understanding of
+  the standard
+- Pick up Alex's reviewed by, as there are no code changes
+- Link to v1: https://patch.msgid.link/20261115-ceph-wunsequenced-v1-1-6910c560ba9b@kernel.org
+---
+ net/ceph/debugfs.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index b068e25f2acc..82270f0e4d7e 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -259,14 +259,15 @@ static void dump_linger_request(struct seq_file *s,
+ 	struct ceph_osd_request *req =
+ 	    list_first_entry_or_null(&lreq->osd_reqs, struct ceph_osd_request,
+ 				     r_private_item);
++	unsigned long j = jiffies;
+ 
+ 	seq_printf(s, "%llu\t", lreq->linger_id);
+ 	dump_target(s, &lreq->t);
+ 
+ 	seq_printf(s, "\t%u\t%u\t%u\t%s%s/%d\n", lreq->register_gen,
+-		   req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
++		   req ? jiffies_to_msecs(j - req->r_start_stamp) : 0,
+ 		   lreq->is_watch && lreq->committed && !lreq->last_error ?
+-                        jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
++                        jiffies_to_msecs(j - lreq->watch_valid_thru) : 0,
+ 		   lreq->is_watch ? "W" : "N", lreq->committed ? "C" : "",
+ 		   lreq->last_error);
+ }
+
+---
+base-commit: a407f99619029b76548774af1006319f810bb345
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261115-ceph-wunsequenced-44a2019df3ff
+
+Best regards,
+--  
+Cheers,
+Nathan
+
