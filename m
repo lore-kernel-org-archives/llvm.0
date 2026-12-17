@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486808;
-	b=ybCUNv0+B4Zn/yy+T1CKT9d1GEBA3gMTOv4Na1P1sNQwj9cxBhVa6StLZ+h/Rb4cGwln
-	 2vAVrBLbAahkN1lifm1nRlDNLwy3oI39DNPl049wcHzLDir1KKNQVyvvRc715nONup3ie
-	 PdcgKkluUuI1wb/m7kqC60LXY30XJ1UR6bzICTN5d3B7RTtiTiMx0kAoHi7sxMvKQZKBU
-	 z0BrInNuFKfrUkoF0ZqILfSIz/V30yLLpYTLJqW/JptRjDxzBTcK4YvMVY07eHliIeKBl
-	 qT14TvCLfaqSZ47W/HVcPeqHyhWq9Ipnav5SPh8uE0mQ2JL7fDNDpvONa0XijwD9btA==
+	t=1797488920;
+	b=Ex/++sL1RRbigfgh0Rkc++GUEgp4zWYGaa+a4bBq1Le+5CPySfOWjlxJPtWKE6XazwXd
+	 ChLrv1MtEdj0+xWqb0V09sIm1C8S/NNU+SrMMVZSNYiZeVex9NT0j2edluhpXaLoGHFnH
+	 rJi2hMvNojjaohlOwCh+73OEAZrHHocAanEfVvdrwxmD61CiWBAv2KYi2nwEK7GH2wiX4
+	 5PC1QUtiYD4ChLtMiqHGiAAXKSB7HKnyxJFp5QkJnnfnrmW6Kfr6PmpPo/hqgK4oT5A/F
+	 IHwb+FYyxFjwm9qIzwR6Gqkmlm8DomvnH/ggzwAKlr1KFAoY2PMwT1nKMIEvYZfZ55Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=qtBmfXpqIN4aS1FZDwnAzhLnU6ieCzcjrp1bs8EFJBA=;
-	b=SpTr5Nij0mkkhwMPdGBwn12sR0uCfgufqL5dH1og80Joup1JwT83i88LTw7+4GdmLYLS
-	 Jc5gfS6dJB5ucFY6Z1eD/1xrUjEmYcy42NHU3bt7GI/fydybUoQ5BOjAdtocHzgs7aIHd
-	 fSCNRBMFJP7o4PVlicVgRCOG7RJQwkkQD6DUHqC8T3wzLOndonzg0Vh613kUtvjMY1umB
-	 TfNcA965Y2vzDDLki6SvJFg2+aCEl+XVFxb9HXbbQ9R5LSgr8cmxVfVVhL4CE63bb31Jq
-	 6jGlu0DWRBbW//iaDm36g6URihEjN2MAK5aKZfH1+4wku8I8wxrsyoW9BysP+tpQvQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488920;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uCTRtZEzkI+c7kHpf2MdYKbEYtyk5s4UDkYcx48Vc34=;
+	b=uXf7279LmMrgX1zwvbR7hGZe6MeJM2N9qgVeK1n9UVHDRH0oXB+34IG2fq0gKfeCLKUt
+	 gBYrfaTG65NS7ZkswuSqjuXdJoz+azcK8Mt2RMf447ukP0umCFxFYD6KMGPfio3OORrtR
+	 eE0c3CGoH9UVKjBbNSOzCW7ORsZ31S5xFia9hrSXeDgftoctpB5G6BKU+Hq0B7PyBVNSd
+	 ucHOchwRgRS2ayWu8sO32bfJYVyUl2VJZkbfQ0gLTq0RsDCvlo3c0QzrKgZJB3aU4Rpf0
+	 hY3i16bk4FPAcoBQlpo9FA3PzNqrkyf6wtnAE4JMftiGNWQqJIYSJ0GbI3nXibEHA0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ge5m4Avf;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZ69Q5Zi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BE9606A68B
-	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 05:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BE9606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98BF606A691;
+	Thu, 17 Dec 2026 06:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ge5m4Avf
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so418600eec.1
-        for <llvm@lists.linux.dev>; Wed, 16 Dec 2026 21:53:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797486806; x=1798091606; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qtBmfXpqIN4aS1FZDwnAzhLnU6ieCzcjrp1bs8EFJBA=;
-        b=Ge5m4AvfSmstm09L18UNR8Jiku4/aNCfAImi+z1M5HOgwkywCzX+AvwNo4Mg8hQ4wc
-         fFV6C1b9dGS9oxYcYuSqifuxYrudoOZTEaf8asTiVREPAEy5tYn93w2NdVCmRe5Orbii
-         G7zngvtramDefvf3fFK/9VR/esXdtnNaC75pWM7P9jUkFbieyWbrAiUaDpy/MPzF3Xoo
-         sivO8ZpW/hvWh5sZR/PSeLU9zbmaUEAIRwjgjoOobiYEUmNWJMRAWEsiz0Slxz2TjgyC
-         Pm3BIHjDPEmCdpivI3V/2GLhDOrFw34qx18tcH3M3LHiY8n9hd9ShKUgm5c2r2YLlqA6
-         Wc9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486806; x=1798091606;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qtBmfXpqIN4aS1FZDwnAzhLnU6ieCzcjrp1bs8EFJBA=;
-        b=N2x4NSVTszyIbgmNMu6/xA0GMD+DEvFlEyD5gvLL94AA2oTxTRCcCECW7YA3w4r4R1
-         LXip1+989ZfgHP66bEd7H1U6vvXNV4PpAR1VMdnudQa+tFWwiQCePr2RQx68hXpBIxPu
-         lKAwDz6Wr/b2K61lxkkOvL3CCAYePqm9czKX1ottg4rz00vMvb41FU2hDgMesrYN6rHV
-         muXEKs/FK+bcfZ+ZVkfNsCUBwwptOSa6ayY02GSIThVGd9WBRw4iBv/Xl7ip7K8a6Ore
-         c4+X/TRrVsk78gfy53sqg4QwI5jbM29Y6IC4Rvh/M2xHvksdrIEm6GjrRxe0Q+UdrZpc
-         wK4A==
-X-Forwarded-Encrypted: i=1; AL+hErEHsE0xGw3ZZtlHwOcSZYBZ5nlcG6So+aWgLDsKBrtlb9qoNlMzZng0GoSrUGnsmRPwXeiD@lists.linux.dev
-X-Gm-Message-State: AB4q+uGCkjmP9YKfUw0ExjihIDpuQLIJfdfKxLybLO1ieZq53MJo19ns
-	/fx5TyFAdaaEfi7RNl0C5tgtuuEjDZOC+SrO/t74oTKOrSq/gBgM8epy10UlZKPWSSGFNJd3F/D
-	r7piw9+97SA==
-X-Received: from dlgz27-n1.prod.google.com ([2002:a05:7023:d21b:10b0:1bb:22a9:4f3e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a145:b0:387:4c40:b7a0
- with SMTP id 5a478bee46e88-38a725b3710mr886444eec.14.1797486805831; Wed, 16
- Dec 2026 21:53:25 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:52:26 -0800
-In-Reply-To: <20261217055226.1748829-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZ69Q5Zi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90E11F01564;
+	Thu, 17 Dec 2026 06:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797488920;
+	bh=uCTRtZEzkI+c7kHpf2MdYKbEYtyk5s4UDkYcx48Vc34=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=LZ69Q5Zi9GdxlEUTKJVr1bO9V5c3MP0FSrKYqyx35y1/xZnKbBsf4LS6a8e271orC
+	 JoAIrNEuIe1FaZwBm9COKxpadL301XzG73EfzQgOU0YZJ86ZnZdwi061ESQVh5tAPO
+	 8WnMBl15WPjGlU965mPP8HXOg4SJmTX9iq95LHWtQL6Ty5hegVELZUoN22tuFX8eUJ
+	 fnqqrTPkNLk1FAewcL8E8LotHG5YKJku0PZzrcr5BjWaYPKQwbtqhNgg1Zp1wgytAE
+	 HAICxqFYuFHWPBlCOz251bzoicDXLvtABqYfMNIk5q5KsUWn6uGiCjOdb8aJHMQv6L
+	 Nm5gyynBE2oEQ==
+Message-ID: <8160c37a-6956-4bc7-9336-ae361a3ebde7@kernel.org>
+Date: Thu, 17 Dec 2026 07:28:30 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -78,469 +50,159 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217055226.1748829-1-irogers@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217055226.1748829-12-irogers@google.com>
-Subject: [RFC PATCH v3 11/11] tools/unwind: Add SystemZ target and symbolic
- lifter to verify_unwind
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	jremus@linux.ibm.com, rostedt@goodmis.org
-Cc: jpoimboe@kernel.org, peterz@infradead.org, mingo@redhat.com, 
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, pjw@kernel.org, palmer@dabbelt.com, 
-	hca@linux.ibm.com, gor@linux.ibm.com, linux-s390@vger.kernel.org, 
-	acme@kernel.org, namhyung@kernel.org, linux-perf-users@vger.kernel.org, 
-	llvm@lists.linux.dev, nathan@kernel.org, nick.desaulniers+lkml@gmail.com, 
-	wnliu@google.com, dylanbhatch@google.com, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/7] dt-bindings: soc: mediatek: add MMDVFS binding
+To: =?UTF-8?B?RWNobyBaaGFuZyAo5byg546JKQ==?= <Echo.Zhang@mediatek.com>,
+ "robh@kernel.org" <robh@kernel.org>,
+ "justinstitt@google.com" <justinstitt@google.com>,
+ "llvm@lists.linux.dev" <llvm@lists.linux.dev>,
+ =?UTF-8?B?TWluZy1GYW4gQ2hlbiAo6Zmz5piO5rGOKQ==?=
+ <Ming-Fan.Chen@mediatek.com>, =?UTF-8?B?S3lyaWUgV3UgKOWQtOaZlyk=?=
+ <Kyrie.Wu@mediatek.com>,
+ "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
+ "conor+dt@kernel.org" <conor+dt@kernel.org>,
+ "nathan@kernel.org" <nathan@kernel.org>,
+ "bmasney+clk@redhat.com" <bmasney+clk@redhat.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ "jbrunet+clk@baylibre.com" <jbrunet+clk@baylibre.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+ "morbo@google.com" <morbo@google.com>,
+ "ndesaulniers@google.com" <ndesaulniers@google.com>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+ "sboyd@kernel.org" <sboyd@kernel.org>,
+ "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>
+References: <20261125060037.649659-1-echo.zhang@mediatek.com>
+ <20261125060037.649659-3-echo.zhang@mediatek.com>
+ <22b88487-6445-4fe1-ab96-d46b303b7f9b@kernel.org>
+ <6d7ad59dde9c3db5145d6396f7bfc0546502ebb8.camel@mediatek.com>
+Content-Language: en-US
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <6d7ad59dde9c3db5145d6396f7bfc0546502ebb8.camel@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Jens Remus <jremus@linux.ibm.com>
+On 17/12/2026 03:40, Echo Zhang (张玉) wrote:
+> On 三, 2026-11-25 at 11:58 +0100, Krzysztof Kozlowski wrote:
+>>
+>>
+>> Best regards,
+>> Krzysztof
+> 
+> Hi Krzysztof,
+> 
+> Thank you for the review. We understand your concern that the
+> mmdvfs-mux node in v1 appears to exist only to instantiate a Linux
+> driver. We would like to clarify the hardware function that we
+> intend this node to represent.
+> 
+> On MT8196, MMDVFS uses the DVFSRC voter function within the shared
+> MM HWV register block. This function submits multimedia performance
+> votes, while other functions in the same block handle clock gating.
+> The proposed node is intended to represent this DVFSRC voter
+> function, rather than a separate MMIO block.
+> 
+> For example, the MDP channel uses SET/CLR offsets 0x118/0x11c.
+> Bits 0-6 encode its performance vote, while bit 7 is used for the
+> clock gate vote. A performance change triggers UPDATE at offset
+> 0x240, bit 20, and checks completion at offset 0x2c8c.
+> 
+> We would like to retain a dedicated node for this hardware function.
+> The MM HWV node would remain the owner of the shared register
+> resource. We will document the voter fields, update sequence, and
+> coordination with the other HWV users. We recognize that these
+> hardware relationships must justify the separate node; simply
+> renaming the existing node would not address your concern.
+> 
+> The HWV phandle provides access to the shared voting registers.
+> It does not describe an input clock or replace the standard clocks
+> relationship used by consumers.
+> 
+> We would also like to retain the CCF request-clock interface.
+> Multimedia consumers use clk_set_rate() to express their workload
+> requirements in Hz. Each exposed request clock maintains a separate
+> request, and MMDVFS submits the highest required level for users
+> sharing a mux. For example, VENC, JPEG decoding and JPEG encoding
+> can submit separate requests for the same VEN mux.
+> 
+> These virtual clocks represent frequency requirements, rather than
+> additional physical muxes or gates. Their reported rates represent
+> the rounded requests; the resulting hardware frequency can also
+> depend on other voters.
+> 
+> For additional context, a newer MediaTek platform already has a
+> dedicated DVFSRC hardware block for multimedia performance voting.
+> We intend to retain the same CCF consumer interface while describing
+> each platform's actual hardware resources. That platform is outside
+> this MT8196 series, and its dedicated block does not by itself
+> justify a separate node on MT8196.
+> 
+> For v2, we will revise the binding to describe the MT8196 DVFSRC
+> voter function and shared resource ownership explicitly, use a
+> generic node name, and include a real consumer example. We will
+> also rework the OPP description and explain the authoritative
+> Hz-to-level mapping, rather than carry forward the private
+> mux-opp-tables property unchanged.
+> 
+> We will simplify the common/SoC schema organization, remove
+> unnecessary select blocks, and keep the example focused on the
+> function being described and its consumer.
+> 
+> Would a dedicated node representing this DVFSRC voter function be
+> acceptable with these hardware relationships explicitly described?
+> 
 
-Teach verify_unwind about s390 64-bit (s390x / SystemZ).
+Feels like you pasted here LLM output as reply. Not interested in
+reading LLM text. Same for all other replies. Also you did not even
+reply in proper context (same in other emails), so not continuing the
+discussion.
 
-getArchSpec() now recognizes Triple::systemz and maps the s390 64-bit
-(s390x) ELF ABI: r15 is the stack pointer, r11 the preferred frame
-pointer, and r14 the return address.  The CFA is defined as the stack
-pointer at the call site plus 160, the size of the caller-provided
-register save area.  Consequently the CFA offset at function entry is
-160 and the caller's stack pointer is recovered as SP = CFA - 160.
-
-LLVM only decodes SystemZ instructions that the selected CPU supports,
-and its default "generic" CPU cannot handle instructions that are
-common in s390 64-bit (s390x) userspace.  Examples are the IBM z196
-distinct-operand (e.g. ARK) and load-on-condition instructions
-(e.g. LOCGR) and the IBM z13 vector instructions (e.g. VL).  To cope
-with this, struct ArchSpec gains a "cpu" member that is passed to
-createMCSubtargetInfo() instead of an empty string, and SystemZ uses
-"z17", the newest CPU level supported by both LLVM 21 and 22.
-Binaries that use instructions of a newer CPU level are reported as
-decode errors.  The other targets (x86-64, arm64 and riscv64) set "cpu"
-to "" and behave as before.
-
-For the symbolic lifter, clobberGenericDefs() now keeps the callee-saved
-registers of the s390 64-bit (s390x) ELF ABI (r6..r13, r15 and f8..f15)
-intact across calls.  A new stepInstructionSystemZ() in
-verify_insn_arch.cpp models stack frame allocation and deallocation
-(AGHI, AGFI, LAY, LA), register moves (LGR, LDGR, LGDR) and register
-spills and restores (STMG, LMG, STG, LG).  Everything else is handled
-by the generic register-def clobbering.
-
-Two special cases need care.  The first is SVC.  LLVM flags it as a
-call, which would clobber all call-saved registers, for instance f0,
-which GCC may use to save the entry stack pointer across a syscall.  The
-Linux s390 syscall ABI preserves everything except the return value in
-r2.  SVC is therefore no longer treated as a call in verify_insn.cpp and
-is modeled in stepInstructionSystemZ() as clobbering only r2.
-
-The second is the undecodable opcode 0x0000.  It is architecturally
-illegal and used on purpose as a trap after a syscall that must not
-return, such as in the vDSO __kernel_sigreturn() and in glibc abort().
-On SystemZ it is no longer reported as a decode error and simply ends
-the path.
-
-Signed-off-by: Jens Remus <jremus@linux.ibm.com>
-[irogers: require Obj.is64Bit() for Triple::systemz so 32-bit s390 ELFs
- are rejected, and add normalizeSystemZControlFlow() so conditional
- indirect branches/returns (BRAsm*/BAsm*), bcr 15,%r0 NOPs, and
- mask-encoded BCR/BRC/BRCL branches preserve CFG fallthrough properly]
-
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/unwind/verify_insn.cpp      |  19 ++-
- tools/unwind/verify_insn.hpp      |   6 +
- tools/unwind/verify_insn_arch.cpp | 204 +++++++++++++++++++++++++++++-
- tools/unwind/verify_unwind.cpp    |  17 ++-
- tools/unwind/verify_unwind.hpp    |  10 +-
- 5 files changed, 245 insertions(+), 11 deletions(-)
-
-diff --git a/tools/unwind/verify_insn.cpp b/tools/unwind/verify_insn.cpp
-index 5595f21c67c9..4226f9c6429b 100644
---- a/tools/unwind/verify_insn.cpp
-+++ b/tools/unwind/verify_insn.cpp
-@@ -331,6 +331,15 @@ void verifyOracle2Instructions(
- 			auto DStat = Disasm.getInstruction(MI, InsnSize, slice,
- 							   pc, nulls());
- 			if (DStat == MCDisassembler::Fail || InsnSize == 0) {
-+				/*
-+				 * s390: Opcode 0x0000 is architecturally
-+				 * illegal and used as deliberate trap, e.g.
-+				 * after a syscall that must not return.
-+				 */
-+				if (AS.llvm_arch == Triple::systemz &&
-+				    slice.size() >= 2 && slice[0] == 0 &&
-+				    slice[1] == 0)
-+					continue;
- 				func_ok = false;
- 				char loc_buf[160];
- 				snprintf(loc_buf, sizeof(loc_buf),
-@@ -347,12 +356,20 @@ void verifyOracle2Instructions(
- 				Desc.isReturn() || Desc.isIndirectBranch();
- 			bool is_uncond_branch = Desc.isUnconditionalBranch();
- 			bool is_cond_branch = Desc.isConditionalBranch();
-+			bool is_barrier = Desc.isBarrier();
- 			bool is_call = Desc.isCall();
- 			if (AS.llvm_arch == Triple::riscv64)
- 				normalizeRiscvControlFlow(MI, OpName, MCRI,
- 							  is_ret_or_ind_jump,
- 							  is_uncond_branch,
- 							  is_call);
-+			else if (AS.llvm_arch == Triple::systemz)
-+				normalizeSystemZControlFlow(MI, OpName, Desc,
-+							    is_ret_or_ind_jump,
-+							    is_uncond_branch,
-+							    is_cond_branch,
-+							    is_barrier,
-+							    is_call);
- 
- 			if (is_ret_or_ind_jump || Desc.isTrap() ||
- 			    OpName == "UD2" || OpName == "BRK" ||
-@@ -400,7 +417,7 @@ void verifyOracle2Instructions(
- 					enqueue(BranchTarget);
- 				if (is_cond_branch)
- 					enqueue(next_pc);
--			} else if (!Desc.isBarrier()) {
-+			} else if (!is_barrier) {
- 				enqueue(next_pc);
- 			}
- 		}
-diff --git a/tools/unwind/verify_insn.hpp b/tools/unwind/verify_insn.hpp
-index a5f9bd0d5094..403dde6872be 100644
---- a/tools/unwind/verify_insn.hpp
-+++ b/tools/unwind/verify_insn.hpp
-@@ -107,4 +107,10 @@ void normalizeRiscvControlFlow(const llvm::MCInst &MI, llvm::StringRef OpName,
- 			       bool &is_ret_or_ind_jump, bool &is_uncond_branch,
- 			       bool &is_call);
- 
-+void normalizeSystemZControlFlow(const llvm::MCInst &MI, llvm::StringRef OpName,
-+				 const llvm::MCInstrDesc &Desc,
-+				 bool &is_ret_or_ind_jump,
-+				 bool &is_uncond_branch, bool &is_cond_branch,
-+				 bool &is_barrier, bool &is_call);
-+
- #endif /* _TOOLS_UNWIND_VERIFY_INSN_H */
-diff --git a/tools/unwind/verify_insn_arch.cpp b/tools/unwind/verify_insn_arch.cpp
-index e8981dd45795..52cb9f5fcad7 100644
---- a/tools/unwind/verify_insn_arch.cpp
-+++ b/tools/unwind/verify_insn_arch.cpp
-@@ -1,7 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0-only OR MIT
- /*
-- * Per-architecture Tier-2 symbolic instruction lifters (x86_64, arm64, riscv64)
-- * and Tier-1 generic MCInstrDesc register-def clobber fallback for verify_unwind.
-+ * Per-architecture Tier-2 symbolic instruction lifters (x86_64, arm64, riscv64,
-+ * s390x) and Tier-1 generic MCInstrDesc register-def clobber fallback for
-+ * verify_unwind.
-  */
- 
- #include "verify_insn.hpp"
-@@ -141,6 +142,11 @@ void clobberGenericDefs(AbsState &st, const MCInst &MI, const MCInstrDesc &Desc,
- 				    d == 8 || d == 9 || (d >= 18 && d <= 27))
- 					continue;
- 				st.regs[d] = {VK_UNKNOWN, 0};
-+			} else if (AS.llvm_arch == Triple::systemz) {
-+				if ((d >= 6 && d <= 13) || d == 15 ||
-+				    (d >= 24 && d <= 31))
-+					continue;
-+				st.regs[d] = {VK_UNKNOWN, 0};
- 			}
- 		}
- 	}
-@@ -845,6 +851,140 @@ static bool stepInstructionRiscv(AbsState &st, StringRef OpName,
- 	return false;
- }
- 
-+/**
-+ * stepInstructionSystemZ() - Tier-2 symbolic lifter for s390 64-bit (s390x / SystemZ)
-+ * @st: Abstract register/stack state updated in place.
-+ * @OpName: LLVM MC opcode name (e.g. "AGHI", "LAY", "STMG", "LMG", "LDGR").
-+ * @ctx: Disassembled instruction context.
-+ *
-+ * Models s390 64-bit (s390x / SystemZ) prologue, epilogue, register saves
-+ * (STG/STMG), restores (LG/LMG), frame-pointer setups, GPR<->FPR leaf register
-+ * spills (LDGR/LGDR), and stack clash probe loops (LAY r14/r15 / LGR r15, r14).
-+ *
-+ * Return: true if @OpName was modeled; false to trigger generic clobbering.
-+ */
-+static bool stepInstructionSystemZ(AbsState &st, StringRef OpName,
-+				   const InsnStepCtx &ctx)
-+{
-+	const MCInst &MI = ctx.MI;
-+
-+	auto evalBDX = [&](unsigned base_idx, unsigned disp_idx,
-+			   unsigned index_idx) -> SymVal {
-+		int base = ctx.regD(base_idx);
-+		int index = ctx.regD(index_idx);
-+		int64_t disp = (disp_idx < MI.getNumOperands() &&
-+				MI.getOperand(disp_idx).isImm())
-+				   ? MI.getOperand(disp_idx).getImm()
-+				   : 0;
-+
-+		if (base >= 0 && index >= 0)
-+			return addSymImm(addSymVals(ctx.getRegVal(st, base),
-+						    ctx.getRegVal(st, index)),
-+					 disp);
-+		if (base >= 0)
-+			return addSymImm(ctx.getRegVal(st, base), disp);
-+		if (index >= 0)
-+			return addSymImm(ctx.getRegVal(st, index), disp);
-+		return {VK_CONST, disp};
-+	};
-+
-+	if (OpName == "AGHI" || OpName == "AGFI") {
-+		int dst = ctx.regD(0);
-+		if (MI.getNumOperands() >= 3 && MI.getOperand(2).isImm()) {
-+			int src = ctx.regD(1);
-+			ctx.setRegVal(st, dst,
-+				      addSymImm(ctx.getRegVal(st, src),
-+						MI.getOperand(2).getImm()));
-+			return true;
-+		}
-+		if (MI.getNumOperands() >= 2 && MI.getOperand(1).isImm()) {
-+			ctx.setRegVal(st, dst,
-+				      addSymImm(ctx.getRegVal(st, dst),
-+						MI.getOperand(1).getImm()));
-+			return true;
-+		}
-+	}
-+	if (OpName == "LAY" || OpName == "LA") {
-+		if (MI.getNumOperands() >= 4) {
-+			int dst = ctx.regD(0);
-+			ctx.setRegVal(st, dst, evalBDX(1, 2, 3));
-+			return true;
-+		}
-+	}
-+	if (OpName == "LGR" || OpName == "LDGR" || OpName == "LGDR") {
-+		if (MI.getNumOperands() >= 2) {
-+			int dst = ctx.regD(0), src = ctx.regD(1);
-+			ctx.setRegVal(st, dst, ctx.getRegVal(st, src));
-+			return true;
-+		}
-+	}
-+	if (OpName == "STG") {
-+		if (MI.getNumOperands() >= 4) {
-+			int src = ctx.regD(0);
-+			SymVal addr = evalBDX(1, 2, 3);
-+			st.store(addr, ctx.getRegVal(st, src));
-+			return true;
-+		}
-+	}
-+	if (OpName == "LG") {
-+		if (MI.getNumOperands() >= 4) {
-+			int dst = ctx.regD(0);
-+			SymVal addr = evalBDX(1, 2, 3);
-+			ctx.setRegVal(st, dst, st.load(addr));
-+			return true;
-+		}
-+	}
-+	if (OpName == "STMG") {
-+		if (MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+			int rL = ctx.regD(0), rH = ctx.regD(1);
-+			int base = ctx.regD(2);
-+			int64_t disp = MI.getOperand(3).getImm();
-+			SymVal base_val = ctx.getRegVal(st, base);
-+			if (rL >= 0 && rH >= 0 && rL < 16 && rH < 16) {
-+				int cur = rL;
-+				int64_t off = disp;
-+				while (true) {
-+					st.store(addSymImm(base_val, off),
-+						 ctx.getRegVal(st, cur));
-+					off += 8;
-+					if (cur == rH)
-+						break;
-+					cur = (cur + 1) % 16;
-+				}
-+				return true;
-+			}
-+		}
-+	}
-+	if (OpName == "LMG") {
-+		if (MI.getNumOperands() >= 4 && MI.getOperand(3).isImm()) {
-+			int rL = ctx.regD(0), rH = ctx.regD(1);
-+			int base = ctx.regD(2);
-+			int64_t disp = MI.getOperand(3).getImm();
-+			SymVal base_val = ctx.getRegVal(st, base);
-+			if (rL >= 0 && rH >= 0 && rL < 16 && rH < 16) {
-+				int cur = rL;
-+				int64_t off = disp;
-+				while (true) {
-+					ctx.setRegVal(st, cur,
-+						      st.load(addSymImm(base_val, off)));
-+					off += 8;
-+					if (cur == rH)
-+						break;
-+					cur = (cur + 1) % 16;
-+				}
-+				return true;
-+			}
-+		}
-+	}
-+	/* The Linux syscall ABI only modifies the return value in %r2. */
-+	if (OpName == "SVC") {
-+		st.regs[2] = {VK_UNKNOWN, 0};
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
- bool stepInstruction(AbsState &st, const MCInst &MI, StringRef OpName,
- 		     const MCInstrDesc &Desc, const MCRegisterInfo &MCRI,
- 		     const ArchSpec &AS, bool is_call, uint64_t NextPC,
-@@ -860,6 +1000,8 @@ bool stepInstruction(AbsState &st, const MCInst &MI, StringRef OpName,
- 		handled = stepInstructionArm64(st, OpName, ctx);
- 	else if (AS.llvm_arch == Triple::riscv64)
- 		handled = stepInstructionRiscv(st, OpName, ctx);
-+	else if (AS.llvm_arch == Triple::systemz)
-+		handled = stepInstructionSystemZ(st, OpName, ctx);
- 
- 	if (!handled)
- 		clobberGenericDefs(st, MI, Desc, MCRI, AS, is_call);
-@@ -902,3 +1044,61 @@ void normalizeRiscvControlFlow(const MCInst &MI, StringRef OpName,
- 		is_call = true;
- 	}
- }
-+
-+/**
-+ * normalizeSystemZControlFlow() - Classify SystemZ SVC and mask-based branches
-+ */
-+void normalizeSystemZControlFlow(const MCInst &MI, StringRef OpName,
-+				 const MCInstrDesc &Desc,
-+				 bool &is_ret_or_ind_jump,
-+				 bool &is_uncond_branch, bool &is_cond_branch,
-+				 bool &is_barrier, bool &is_call)
-+{
-+	/*
-+	 * LLVM flags SVC as call, but the Linux syscall ABI preserves all
-+	 * registers except the return value in %r2 (see stepInstructionSystemZ).
-+	 */
-+	if (OpName == "SVC") {
-+		is_call = false;
-+		return;
-+	}
-+
-+	/*
-+	 * Conditional indirect branches/returns (e.g. BRAsmE/ber %r14, BAsmE)
-+	 * set isIndirectBranch() without isBarrier(); they fall through when
-+	 * not taken, so do not terminate the CFG walk.
-+	 */
-+	if (Desc.isIndirectBranch() && !Desc.isBarrier())
-+		is_ret_or_ind_jump = false;
-+
-+	/*
-+	 * bcr 15, %r0 (0x07 0xf0) decodes as BR with Reg == 0 and is a NOP.
-+	 */
-+	if (OpName == "BR" && MI.getNumOperands() >= 1 &&
-+	    MI.getOperand(0).isReg() && MI.getOperand(0).getReg() == 0) {
-+		is_ret_or_ind_jump = false;
-+		is_barrier = false;
-+		return;
-+	}
-+
-+	/*
-+	 * Handle mask-encoded BCR / BRC / BRCL opcodes directly if decoded.
-+	 */
-+	if ((OpName == "BCR" || OpName == "BCRAsm") &&
-+	    MI.getNumOperands() >= 2 && MI.getOperand(0).isImm() &&
-+	    MI.getOperand(1).isReg()) {
-+		int64_t m1 = MI.getOperand(0).getImm();
-+		bool r2_zero = MI.getOperand(1).getReg() == 0;
-+
-+		is_ret_or_ind_jump = (m1 == 15 && !r2_zero);
-+		is_barrier = is_ret_or_ind_jump;
-+	} else if ((OpName == "BRC" || OpName == "BRCAsm" ||
-+		    OpName == "BRCL" || OpName == "BRCLAsm") &&
-+		   MI.getNumOperands() >= 1 && MI.getOperand(0).isImm()) {
-+		int64_t m1 = MI.getOperand(0).getImm();
-+
-+		is_uncond_branch = (m1 == 15);
-+		is_cond_branch = (m1 > 0 && m1 < 15);
-+		is_barrier = (m1 == 15);
-+	}
-+}
-diff --git a/tools/unwind/verify_unwind.cpp b/tools/unwind/verify_unwind.cpp
-index 247a08121939..a9599ac2882d 100644
---- a/tools/unwind/verify_unwind.cpp
-+++ b/tools/unwind/verify_unwind.cpp
-@@ -47,28 +47,33 @@ using namespace llvm::object;
-  * @Obj: Parsed LLVM ObjectFile under inspection.
-  * @Out: Output &struct ArchSpec populated on success.
-  *
-- * Return: true if @Obj targets a supported architecture (x86_64, aarch64, or
-- * riscv64); false otherwise.
-+ * Return: true if @Obj targets a supported architecture (x86_64, aarch64,
-+ * riscv64, or systemz); false otherwise.
-  */
- static bool getArchSpec(const ObjectFile &Obj, ArchSpec &Out)
- {
- 	auto A = Obj.getArch();
- 	if (A == Triple::x86_64) {
--		Out = {Triple::x86_64, "x86_64-unknown-linux-gnu", "",
-+		Out = {Triple::x86_64, "x86_64-unknown-linux-gnu", "", "",
- 		       {0, 8, 7, 6, 16}, 8, true};
- 		return true;
- 	}
- 	if (A == Triple::aarch64) {
--		Out = {Triple::aarch64, "aarch64-unknown-linux-gnu",
-+		Out = {Triple::aarch64, "aarch64-unknown-linux-gnu", "",
- 		       "+all", {0, 8, 31, 29, 30}, 0, false};
- 		return true;
- 	}
- 	if (A == Triple::riscv64) {
--		Out = {Triple::riscv64, "riscv64-unknown-linux-gnu",
-+		Out = {Triple::riscv64, "riscv64-unknown-linux-gnu", "",
- 		       "+m,+a,+f,+d,+c,+zicsr,+zifencei",
- 		       {0, 8, 2, 8, 1}, 0, false};
- 		return true;
- 	}
-+	if (A == Triple::systemz && Obj.is64Bit()) {
-+		Out = {Triple::systemz, "s390x-unknown-linux-gnu", "z17", "",
-+		       {-160, 8, 15, 11, 14}, 160, false};
-+		return true;
-+	}
- 	return false;
- }
- 
-@@ -740,7 +745,7 @@ static int verifyFile(const char *path, const VerifyOptions &opts)
- 	std::unique_ptr<MCAsmInfo> MAI(
- 		TheTarget->createMCAsmInfo(*MCRI, AS.triple_str, MCOpts));
- 	std::unique_ptr<MCSubtargetInfo> STI(
--		TheTarget->createMCSubtargetInfo(AS.triple_str, "",
-+		TheTarget->createMCSubtargetInfo(AS.triple_str, AS.cpu,
- 						 AS.features));
- 	std::unique_ptr<MCInstrInfo> MCII(TheTarget->createMCInstrInfo());
- 	if (!MAI || !STI || !MCII) {
-diff --git a/tools/unwind/verify_unwind.hpp b/tools/unwind/verify_unwind.hpp
-index e1fc36c96c09..b9a1e9d88e0a 100644
---- a/tools/unwind/verify_unwind.hpp
-+++ b/tools/unwind/verify_unwind.hpp
-@@ -45,17 +45,23 @@ struct VerifyOptions {
-  * struct ArchSpec - Target architecture parameters for LLVM MC and kernel CFI
-  * @llvm_arch: LLVM Triple::ArchType identifier.
-  * @triple_str: Target triple passed to LLVM TargetRegistry / MCDisassembler.
-+ * @cpu: Subtarget CPU name passed to LLVM MC (e.g. "z17" on s390x, which
-+ *       decodes only instructions supported by the selected CPU level); empty
-+ *       for the generic CPU.
-  * @features: Subtarget feature string enabling ISA extensions in disassembly
-  *            (e.g. PAC/BTI on AArch64, compressed RVC on RISC-V).
-  * @karch: Kernel DWARF register mapping passed to kernel/unwind/dwarf_cfi.c.
-- * @entry_cfa_off: Byte offset from entry SP to caller's SP (8 on x86_64 where
-- *                 CALL pushes the 8-byte return address; 0 on arm64/riscv64).
-+ * @entry_cfa_off: Byte offset from entry SP to the CFA (8 on x86_64 where
-+ *                 CALL pushes the 8-byte return address; 160 on s390x, the
-+ *                 size of the caller-provided register save area; 0 on
-+ *                 arm64/riscv64).
-  * @ra_on_entry_stack: True if the return address starts at *(entry_SP + 0)
-  *                     rather than in @karch.ra_reg.
-  */
- struct ArchSpec {
- 	llvm::Triple::ArchType llvm_arch;
- 	const char *triple_str;
-+	const char *cpu;
- 	const char *features;
- 	dwarf_cfi_arch karch;
- 	int32_t entry_cfa_off;
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
-
+Best regards,
+Krzysztof
