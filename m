@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548548;
-	b=jnF4yBE3nYZ72twU1HJi3bzYV/RDVLhRrDKm/zI7l2heUhrxVBoVVql70P/Zw9XllH/h
-	 2ZFfEzCJdfcm47x4EIFmb8xm5jyOSHEscw3FHSbJ7PIcxQfKN+6a6EDV3dooBxfRJRFCy
-	 ppd05KfmExHIQY6Er50NfkEVc0u8Uoidc9+61rDe2xSmjdxCW7FDo6h94LWMgF29xtQIx
-	 DK3EsC5M6F6sZP8vuxLw2DktyfjIEmJkGrpqzNqfdPe4+SvILiK+DUbb3Uv36+6HWcrxr
-	 8QNVW5mMrShzciMyHjglm9UkxyBIxHv/XItAsM3JmkborvIHtVCWKt0hrsaxovWqvQA==
+	t=1797548549;
+	b=14tVbtrOe4VFSxYbskNgIJEAqXzcZ11Tm3mvK7X/QXsySHW6ZOqgl7gcvPBCWxREtySe
+	 GK9Th0ex7A/4zUhFOg/yHWl7sD/fZhsqqR88HJB1clLDYuH5wHa+8S2tNrUDjtA5/1Ke6
+	 DvZ6RYpmgma4wdeSAzjZEgdBvT3FL9+8xq34QfoB8HcVog29X/eP67OmtVhsOBooOu5gT
+	 Q7dL2vX59flTGV/OjtBE1Y0LolkinoBef46i7nMM8MXfLqMtK1HFVAVSqoVlRCs4W5Yg2
+	 /xgnwLbDw2kfBXP2lT7EgyTHnPR8+YR1SW9Q/tBNczPk9NbHg4j6MnfV4UxZTjwcSew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548549;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=7qRFI6fOijQvmBJpOGvYZ9WQra2MRQGaMI1ID3kiswc=;
-	b=EKHVRra2Y2N2i1Lyz/kmWykMALqOswOdHcrejVAf6JIfVrFUTy5y5HKV36uQxw1jX4dG
-	 ur4UGdHYm27PY1uDnvFsSp4tnrVM0guYg1IdPoUHFlNDcvG0LtFhPVm5wNDSqUeJj2BxC
-	 qQXo+TuTnTItXDPVb8q/8o2joV0XBZy+mnrm9pGmD2OAY+YEU32LuzQpFiGE7kJwW836D
-	 rFwWmHQUTJZy6oxn6ZW8sZhypz2rz7LTcjkABeXm5Mu2W1tVAae8yi1iq+ArN1SOi9kve
-	 Xo6Ijf6RI4cfgqYLT+VwHjS6If5T0BmeNXCgjL9QMUBmZWI7i1tH7Wd2gv306PXhUnw==
+	bh=w4hprvHmk8X3pUYcdJqOd+SWMI9Z1bFBfA8S5UHnIO4=;
+	b=4M1utlfiR1df79wDiipKTBgQLHkxRDwWC+QUmujZa5QXiTSDYr86xEutzVyYHlv+y37f
+	 NiZTzj2PHVRgLHWeEhwYlwS3o7TbPnKLgZbXdQ/Rbm3WePVS49upn3yVWfuZAUCONehxw
+	 jTYAlb+KFJj3HYFAVt5GR6Eoik+afsMvMFtN5GvdZchCU+sQGdCP50StJOe70rmmdNgRk
+	 1cIARM2yJKr9J+H/dyQySWSYovT6v6XbuVA4Hpac5GgeSyAcfGwwlAV9UyJiv0QYzcFMK
+	 BXCArI8VpP7kahO+0CEaT+ebR43QtPSvbD68exyyG9PhNj91RA+qKvsNahDRKkWe6qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DidXXv9c;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mTOAbxJL;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B38606A337
-	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 23:02:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B38606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA20606A33C
+	for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 23:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA20606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DidXXv9c
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58032f0f20fso1822656b6e.3
-        for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 15:02:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mTOAbxJL
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce19537cccdso664558a12.2
+        for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 15:02:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797548547; x=1798153347; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797548549; x=1798153349; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7qRFI6fOijQvmBJpOGvYZ9WQra2MRQGaMI1ID3kiswc=;
-        b=DidXXv9cwdbR6QVoy/l1dLd+gkwo2Q49kOFmD0zqQciZU6EJfmHEI4cTgws0XALO/M
-         c85eKyhWJwlFNAbhOrSVmEkLdXwYVb25+QFQwggOG7ejqYQapOH8Qmqq0Zj3GBD4J1jM
-         rIAchq7PWYpg5/fS08p5keYK/oiBRT3zJUBKj/UKGkGQClYR/a6xpa6J6R+fsnhWeUTA
-         P6NxLH6ngwrwebRwPBQ+i54CkkCBouA/URtUyI1LXbyVte0Dn8BNPkcmkMRNBSoE/2mV
-         FQszbXxxSkqSS10vmywN01z7NC+Ix2PLHrfoOYFBlkLEE/I5TrDVd6QUaaDd5vKrqwuB
-         /dCA==
+        bh=w4hprvHmk8X3pUYcdJqOd+SWMI9Z1bFBfA8S5UHnIO4=;
+        b=mTOAbxJLovF6oxJ7TiVyGVR6+sCfvbEKeWOJe6u7Y2G0EQ+OyN+9AdeDiwvvSAN71l
+         1tnTooG1v7/jj9SjHR5zp70zjP50B9LAR/Vb2LgTwryphmhhDgIwSg6q5fE5FdAnJWGO
+         2maTaBZoq538yVH9r6FKQ68xF7tvZRvqy7wSu3yzmwfXuc5HGOrpJvqnBPiz0bOyRfW2
+         qq4zxNRbdSbgav9IvBwCk6V9SrIIW4gv0TpqAvVX52ipgupL1RHkrsjuOnzOtZeas41U
+         ildjm1QwMe+MpCjlmPgtDy2h44tQEP622zMq4aF1G164nkU9rDgZudnTkaQZTumnVwP5
+         coXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548547; x=1798153347;
+        d=1e100.net; s=20260707; t=1797548549; x=1798153349;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7qRFI6fOijQvmBJpOGvYZ9WQra2MRQGaMI1ID3kiswc=;
-        b=T+lh6W58t3ffx5LHnrtPoOVysAlrLgwxn5asic6t4i01VQTSYtUIep+1ti297K/yOu
-         nm74nRu3EsHHlhbSi9rah083+u2DLUnACAF1F0Nf3P9A/c5uAMmFwQQN0Njjij0EcfHo
-         L2TAAoeIcQbZnqf/lD0MWTETdvdbZNH6/HacRf0b9ZGUcoaNVXVSaaKYDa4CxS6//lnO
-         n1wznacmekZoVyrpF7+LvtxVDgDbpUW06acJ1WeQU89v5wCTbU/AEpYja9OUtJx2njz1
-         0Sg1UpjmlV8dJZa3icdgyhBDOj1cWd84FAlXTKDOBikOsZ+y+yot228dzUjE9gvmdqRY
-         +5Nw==
-X-Forwarded-Encrypted: i=1; AL+hErF6BCZkELIKwrc2GpU9Rd1VWffC1w25anNBdWVGsWiaIc5TPkO27jPlzaKUybgqe5j6VoX7@lists.linux.dev
-X-Gm-Message-State: AB4q+uGSVRkQkS1dpUBkL1wjoHtrBkcyznUeuilQjTgWElJTZwHd2YW4
-	co+ED5F+tIkNVCbvVaP6a2Mqj7eRJsh9SA72blMDKH2eZ0gHti/cFNHGET6U+kfVqAs9l0KGTGT
-	sc+IZ7R45Rutjn9CaR/z26U3tTA==
-X-Received: from ioca22.prod.google.com ([2002:a05:6602:a816:b0:9cb:41b6:2064])
+        bh=w4hprvHmk8X3pUYcdJqOd+SWMI9Z1bFBfA8S5UHnIO4=;
+        b=xdgB+PRpfnGjOGRjVjq2c7AslI4Mn/I2qCp+39nTEUZ5fv+XkQrvwhiCb1OazhRc97
+         v8audSB7kKhNGMvmeQuyJN1hFsP1yqRf0g36kIHQG7gPtpbwqN6G/Jzf8vTc7r+qNVkK
+         FWo2XWne6CGlScR0rxcku+SmBn2tp5A4faadKecBtJacRfb5TImKmYpk81ToT51VQe+t
+         b+lFbxAUjktnA0je1WqbzDa43dl/WwPKpTQPb0H79dP5LigHL9BUSH8OdzPoC8HQ0Sud
+         70XzkI4hgTGzUE268g0AN+sb9+w/qrPAdtI4qGh3yvyjF3aCl1fmKWruEyItichOAU5l
+         bndw==
+X-Forwarded-Encrypted: i=1; AL+hErGcAdYcGccpsRiwmje0RH51Gg5VhHtF5OiPq6ST67Ro1y01vLpTGkEiLBZd5OQkgXJYFyCz@lists.linux.dev
+X-Gm-Message-State: AB4q+uF6VC68n1f3CNScJTcR451Vk16En2W3zYRm9pGg3cjuKUzB9Ro6
+	7muzLRKBzw813RjxJko1jCbgmgsAuhX52tlVPkeAt8B93T9qY6fVWuzNAFwaaLFkthwFCKgPWum
+	8EsjUrIbIam8cQd82vLRncp3ZIw==
+X-Received: from pguy7.prod.google.com ([2002:a65:6c07:0:b0:ce1:7176:7623])
  (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:4f06:b0:571:3ee4:9a63 with SMTP id 5614622812f47-583c0cba1e9mr251992b6e.52.1797548547121;
- Thu, 17 Dec 2026 15:02:27 -0800 (PST)
-Date: Thu, 17 Dec 2026 23:02:11 +0000
+ 2002:a05:6a20:c91a:b0:3e0:d038:eb22 with SMTP id adf61e73a8af0-429e8e922f8mr3521829637.17.1797548548570;
+ Thu, 17 Dec 2026 15:02:28 -0800 (PST)
+Date: Thu, 17 Dec 2026 23:02:12 +0000
 In-Reply-To: <20261217230214.3170732-1-dylanbhatch@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217230214.3170732-1-dylanbhatch@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217230214.3170732-4-dylanbhatch@google.com>
-Subject: [PATCH v2 3/6] klp-build: Fix fix-patch-lines on new and EOF hunks
+Message-ID: <20261217230214.3170732-5-dylanbhatch@google.com>
+Subject: [PATCH v2 4/6] klp-build: Guard empty file lists in refresh_patch()
 From: Dylan Hatch <dylanbhatch@google.com>
 To: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
 	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
@@ -95,142 +95,42 @@ Cc: live-patching@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Dylan Hatch <dylanbhatch@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When klp-build refreshes a multi-file patch with "diff -Nupr a b", a
-newly-added .c/.h file gets a "--- a/<file>\t1970-01-01 ..." header and a
-"@@ -0,0 +1,N @@" hunk containing only '+' lines and no context lines.
-fix-patch-lines previously stayed in in_hunk mode until the next file's
-"diff -Nupr ..." header, misinterpreting that header as a context line and
-emitting a bogus "+#line 0" directive at the end of the newly-added file.
-Hunks ending at EOF without trailing context lines, -U0 pure additions or
-deletions where ",0" was treated as falsy, and removed lines starting with
-"-- " inside a hunk could similarly corrupt hunk state or the skip flag.
+In refresh_patch(), a patch that only adds new file(s) produces an empty
+input_files array (and one that only removes file(s) produces an empty
+output_files array).  Piping an empty array to "xargs cp --parents ..."
+invokes cp with no source operand and aborts klp-build.
 
-Track remaining old/new hunk line counts explicitly from each "@@" header
-for all non-empty hunks (including skipped non-.c/.h files and pure
-addition/deletion hunks), guard "--- " and "@@" header matching on
-!in_hunk, suppress "+#line" emission when skip is set, accept empty blank
-context lines inside hunks, and exit in_hunk as soon as both line counts
-reach zero.
+Guard both copy commands on non-empty array length and pass filenames via
+NUL-delimited xargs -0 -r.
 
-Fixes: abaf1f42ddd0 ("livepatch/klp-build: Introduce fix-patch-lines script to avoid __LINE__ diff noise")
+Fixes: 757bd10ff0f0 ("livepatch/klp-build: support patches that add/remove files")
 Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
 ---
- scripts/livepatch/fix-patch-lines | 59 ++++++++++++++++++++-----------
- 1 file changed, 39 insertions(+), 20 deletions(-)
+ scripts/livepatch/klp-build | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/livepatch/fix-patch-lines b/scripts/livepatch/fix-patch-lines
-index fa7d4f6592e6b..bbad3d07e6111 100755
---- a/scripts/livepatch/fix-patch-lines
-+++ b/scripts/livepatch/fix-patch-lines
-@@ -9,36 +9,38 @@ BEGIN {
- 	skip    = 0
- }
+diff --git a/scripts/livepatch/klp-build b/scripts/livepatch/klp-build
+index 1fd405d43ef43..7f0c7f2b7a7c9 100755
+--- a/scripts/livepatch/klp-build
++++ b/scripts/livepatch/klp-build
+@@ -496,11 +496,15 @@ refresh_patch() {
+ 	get_patch_output_files "$patch" | mapfile -t output_files
  
--/^--- / {
-+!in_hunk && /^--- / {
- 	skip = $2 !~ /\.(c|h)$/
- 	print
- 	next
- }
+ 	# Copy orig source files to 'a'
+-	echo "${input_files[@]}" | xargs cp --parents --target-directory="$tmpdir/a"
++	if (( ${#input_files[@]} > 0 )); then
++		printf '%s\0' "${input_files[@]}" | xargs -0 -r cp --parents --target-directory="$tmpdir/a"
++	fi
  
--/^@@/ {
--	if (skip) {
-+!in_hunk && /^@@/ {
-+	# @@ -1,3 +1,4 @@:
-+	#   1: line number in old file
-+	#   3: how many lines the hunk covers in old file
-+	#   4: line number in new file
-+	#   6: how many lines the hunk covers in new file
-+
-+	if (!match($0, /^@@ -([0-9]+)(,([0-9]+))? \+([0-9]+)(,([0-9]+))? @@/, m)) {
- 		print
- 		next
- 	}
+ 	# Copy patched source files to 'b'
+ 	apply_patch "$patch" "--silent"
+-	echo "${output_files[@]}" | xargs cp --parents --target-directory="$tmpdir/b"
++	if (( ${#output_files[@]} > 0 )); then
++		printf '%s\0' "${output_files[@]}" | xargs -0 -r cp --parents --target-directory="$tmpdir/b"
++	fi
+ 	revert_patch "$patch"
  
--	in_hunk = 1
-+	old_rem = (m[2] != "" ? m[3] + 0 : 1)
-+	new_rem = (m[5] != "" ? m[6] + 0 : 1)
- 
--	# @@ -1,3 +1,4 @@:
--	#   1: line number in old file
--	#   3: how many lines the hunk covers in old file
--	#   1: line number in new file
--	#   4: how many lines the hunk covers in new file
-+	if (old_rem == 0 && new_rem == 0) {
-+		print
-+		next
-+	}
- 
--	match($0, /^@@ -([0-9]+)(,([0-9]+))? \+([0-9]+)(,([0-9]+))? @@/, m)
-+	in_hunk = 1
- 
- 	# Set 'cur' to the old file's line number at the start of the hunk.  It
- 	# gets incremented for every context line and every line removal, so
- 	# that it always represents the old file's current line number.
--	cur = m[1]
--
--	# last = last line number of current hunk
--	last = cur + (m[3] ? m[3] : 1) - 1
--
-+	cur = m[1] + 0
- 	need_line_directive = 0
- 
- 	print
-@@ -46,7 +48,7 @@ BEGIN {
- }
- 
- {
--	if (skip || !in_hunk || $0 ~ /^\\ No newline at end of file/) {
-+	if (!in_hunk || $0 ~ /^\\ No newline at end of file/) {
- 		print
- 		next
- 	}
-@@ -56,24 +58,41 @@ BEGIN {
- 		# inject #line after this group of changes
- 		need_line_directive = 1
- 
--		if ($0 ~ /^-/)
-+		if ($0 ~ /^-/) {
- 			cur++
-+			old_rem--
-+		} else {
-+			new_rem--
-+		}
-+
-+		if (old_rem <= 0 && new_rem <= 0)
-+			in_hunk = 0
- 
- 		print
- 		next
- 	}
- 
-+	# Defensive fallback for malformed hunks: non-context line ends hunk.
-+	if ($0 != "" && $0 !~ /^ /) {
-+		in_hunk = 0
-+		print
-+		next
-+	}
-+
- 	# If this is the first context line after a group of changes, inject
- 	# the #line directive to force the compiler to correct the line
- 	# numbering to match the original file.
--	if (need_line_directive) {
-+	if (!skip && need_line_directive) {
- 		print "+#line " cur
- 		need_line_directive = 0
- 	}
- 
--	if (cur == last)
-+	cur++
-+	old_rem--
-+	new_rem--
-+
-+	if (old_rem <= 0 && new_rem <= 0)
- 		in_hunk = 0
- 
--	cur++
- 	print
- }
+ 	# Diff 'a' and 'b' to make a clean patch
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
