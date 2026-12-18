@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559846;
-	b=cUJqQIy33r77P3bLcAHKyo9aTgMl+zVD95uVje0pT1BU4ZnwC0mgwqXDT3jxBZ91Gdn+
-	 XM/znMQvc78nf6Q4vKIZ2/siIOIxpA8JMqg1RJGxTi5T/zrDfYgoDvOK5x5EvgTOgQ+ne
-	 jUpBN/nwgyGgppkkyztOyT/OrC32zwsrr+x/gPNPvemo+ox4r/PKddo64QPCll5vN+ee0
-	 JI8ruT4OD+3u2RIlFUUFpWreq6HsO6mXO0C9t2kqCHFEOFeQgh2L/1bhJ3dd9ZTVGNoMP
-	 fpCE+uELup7j1yc5mmwHuPniSmtZtXG3qSzyTGJb6s27unGnZV1HqKKFAXjAoeWmI1A==
+	t=1797570924;
+	b=ReaxzMup00eYJm/B4sUXLvlJQQJNkLU1TX7pdfzPs7XVTU2V1Yyke08LsiaDzz7T9j99
+	 a5y+9rLLGOCLtRi8udl0Tz3p0qH3KpkjIFw5PSPfdfd9bVwkHr5WGQyXIlrjzprkFdawq
+	 KNbdD4bZhHlNrN1d+V3lUTK9ie2t0zmVNfv4BBVULL53ebZiRyNx4QWrrw3RbXzAb2NtF
+	 0J1SLKxfqW7WYYiNEo+ZzpCpJITPwd0A0kwuf/J19BUQExFyRDus7nneBg8bAX5aG4TL+
+	 HWrbQ2i1lpYF4uMHulAaHxqVUNSCTZ/8mJuhehysV8O9h5s5JgATPeRvfasUgeUi7+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559846;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=A0yPYnsxhatfOJDrMnevw7U7UZ0hlNIzRCiF7S9eh7Q=;
-	b=m9zOUejZY2SDRu2IfRfw/bioZNm9mNyNuDK+6TmccqkD+YV6igwb2i+LYhx8rOdPQJm5
-	 sp6j9O/wMjQ+Uc3IeK2sY1gQaTuAHdV+9E4aIMtEYn5GQTLx6puOFS+d3DKaupE5on11J
-	 7nvOIuAR3WDKk2GIZxJ7pwOFi9QFkbCtqJWdPYv4HUnGEdmRNtC+mmifMO/mKnVjxJiN6
-	 EdNHCyp6OJURs/7NFifouYPo/wj2xf2YyCRPQIgVSEBXihT2r0JFHHBYkS1+uGJfxfpbR
-	 r5/NPtuEiAL9HIVLTIGXBIHOuQGZcMrohUogZtTH5KS8Yxtz09nVLrFSC9Ad5psd4lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wmy1IfmNZBN0sirgvixGJKgcvvkajZwRsPx5Ba0FVIs=;
+	b=GSR0WP7f9OtgI8lVx62gvmTXioEkzR7jAYzOUkl+ERmsqFRX+YnYCYJOgkNKD3uYjKei
+	 IUJFPTbRfqBrAKEPzedr86eeXBvrHSRT4IMcNr5mzB2aDQorR1h0mNDn5wdE49HZggLrN
+	 Z2hUD16NcN5q5CLuhtfJL2WSsHXWVAQ28wWPBezPrn3BDdTTXyRwsGzkqa6VxWjLY56gY
+	 fFL/oT+ZNr3wuNMAEYm7blWf08uwau7q8owxAb8afDjIIxmLDh6gJYEbMP8ee4yPb2/0u
+	 8jBbYp0RK363e4GneROvfVYm1hjXWDUY0mjBDiN/Fzy4EbZpyKZ3QLPbpuOEMgm/lRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmHHteZI;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=h7FjpkeH;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FBF606A31D;
-	Fri, 18 Dec 2026 02:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E7A606A32C
+	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 05:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E7A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmHHteZI
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=h7FjpkeH
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so13023165e9.2
+        for <llvm@lists.linux.dev>; Thu, 17 Dec 2026 21:15:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797559846; x=1829095846;
-  h=date:from:to:cc:subject:message-id;
-  bh=A0yPYnsxhatfOJDrMnevw7U7UZ0hlNIzRCiF7S9eh7Q=;
-  b=XmHHteZISuKCkuR1IUUdQ9mTcVTwqZQCHGBayVo7FjAjJG9WEgXu7hMM
-   gLadD2DSw1DHtBx24hkrdcyHcOlxacHJoPBxnv959XZqzzPKLB1mKb9YJ
-   bF9qSZd7IqqgWj2C70HwuKXwelemJKoBTxMIkkDtdRYkJbILRaFxQT3Vl
-   CMo6ksFZGYsqtuumIwE6+WkBOlkKm3rBAjRMFtyDuUt4bX3nCx4Wgl+H+
-   U06oOphRL6wdhtoCsG02hqRTTsgCBf/iY5IiNbiLZ9oRa/YQHeB2qgiAL
-   /5Y99JlE5jLruo6j1zxAnhmUaRjTWO3KPsr5//A1+QrdFRogRBsDvMgsK
-   A==;
-X-CSE-ConnectionGUID: J35QZE6zQ8y8SE/DvYIbmQ==
-X-CSE-MsgGUID: 6PJqep6aRkub6WWHqO0dFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6602236"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6602236"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 18:10:38 -0800
-X-CSE-ConnectionGUID: Z+oLoxquTtCY0tWtgkMXbw==
-X-CSE-MsgGUID: 6N4/1JynSjCC6RyPp4EUYQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18146190"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 17 Dec 2026 18:10:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeNQU-00000000P9n-1tAQ;
-	Fri, 18 Dec 2026 02:10:30 +0000
-Date: Fri, 18 Dec 2026 10:10:09 +0800
-From: kernel test robot <lkp@intel.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
- David Woodhouse <dwmw2@infradead.org>
-Subject: [dwmw2:xrx200 9/43] drivers/irqchip/irq-lantiq-icu.c:20:10:
- fatal error: 'asm/time.h' file not found
-Message-ID: <20261218100504.Zqf4ux2j-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=clyso.com; s=google; t=1797570922; x=1798175722; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wmy1IfmNZBN0sirgvixGJKgcvvkajZwRsPx5Ba0FVIs=;
+        b=h7FjpkeHjyscvYC6ZxIO2cZW3kv+WhsBx8CbfOw4x9sVKFvm9oSG6Ojyd48U6nQf4+
+         hn0OfRq0iv5f+opxVf/wpsKgekVqxLHt3i/9QxwK+5E3LpKKhgMnj8lvFJeeAaZSi2iH
+         MmsFAGEFr0u/K/3vvwsqKKlQYHtVmGfxMstwO4WWjQZAgOEzu090HBfp27YiLZzz6OrH
+         fI30odYs1YBMY7aJhrmAu0gDPpUIFLgSD7HxU56HH6bcCmvx+z8cA7/rl5+UylEyvkgy
+         7uMdEDKg127Yq4RqThFLM45RQgSqXllWzsaKuinBCiWZB+BDF1XF/5Jm9E2A43JG1rwa
+         vQIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797570922; x=1798175722;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Wmy1IfmNZBN0sirgvixGJKgcvvkajZwRsPx5Ba0FVIs=;
+        b=GMt1CT8a+YEvNWfUBhNU5V8jkTz32prgGwnDIweW6+3JPXQ3IOAnhhNgcXtMCJTta0
+         XviStCJR/UXzaqMBsIH50YvrIpPUMa1Vn830UKJnzdB3klA/T0ERbSz72BHP4WKHH6pG
+         M0rftofaq24s0d0qkMGqWQDwkU+WJijj+mzeXKXaz4zlCjxyg1JKiNIrdIHULZudDX/F
+         4Kqm+QUhy/8Sl4awEtQX+TPeGtcoTysWZAnOKtKq461s62u0yG6ifZFT9jDuB6kZSfDb
+         cGS6F9qdF/d5EE/iUPzE21yZ+EHVWBYZ52VUvW9CKqrZQGmsw7yVHanQNi+nTe5NTjmy
+         ikZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEETTqQvCVjTmgSv1iFvpQUxuxJdj8ZjWJqsJtpV6sNmHUOQ9JDMi2IaD4+k+qBpq1fys7h@lists.linux.dev
+X-Gm-Message-State: AB4q+uFNkHClwnSZzdt5KdYQjmQeCFcVZEjDBmRlxTgUVbO44nFClJE2
+	teJ1ze7/bdog/d3WfAVeBNJ/pscdghOe+FDw2RCgUfYX0rW7NG4rPwRFYKsGRoRzgts=
+X-Gm-Gg: AZFdTZdz4LWLkSC++mPj77fIvn3WxTs65/wLJekqooW0RBPeIUEeJ5DMpA/qf9r7qGv
+	1GHQsIXG/NHflqW9NY/PMxZ9fnPfkew5jy1qXtOdIgcA+7INMeiOYX/J0N3wleDijs/9fv7HRXh
+	PnwoSTxvQLU52sGAo4tMGXbDQaOHHFQsg2h31bAfNo0Y/sk+D8ZvTyqQt8NtwjYsJEvidqVrN/y
+	0b4CCUSwYkzKV6VrlH8yy2W5P7qKGYA0f/44ZzGpqCUVEXHe5ZpYI5+XIN2VbmdrQCoKXubjxXC
+	YytzItmkxZf0pFrWC8e/U5hWrH6aNwIZvfEvKIi2fsY1R6TfKspq4zxLJPzH+3vH980UiZzDS/N
+	p9FfhPOI8ovUpacK+habSeY74J3WUuBuW9ebQmX2Hg/m+Cd9YT4nC4DSv8lCUntBQU4da5ay40P
+	LHBBzKrwB+Gq2jSFPIzN6rOCrYtOw9gBDaBJSlszDQleH1tyGZ+CwQckDKc/lns68JRZlyGbm44
+	XZOJbBI85m9zGxueCKOcjEByjgkBSMOd1OCfl/XMbGSE5Wm2SVa7L1ggnSGxF9JHeJKWMeD8z6M
+	0gYftXz8QQbWa97UA11rqvYwtEfosGKhngsAIa13nXwhdFn79kQwtdI9NKCPGSNrXdfGbbZNMq9
+	ItbXxK7Mwb8bL4yHPgxu7qeJRTlj8zkC26iA7+9/p5p5q8fGCGUZOzeia6T5wDwUWfPu7HUhLMF
+	FcFw5vLfo=
+X-Received: by 2002:a05:600c:3494:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bda5f72c23mr10349685e9.32.1797570921751;
+        Thu, 17 Dec 2026 21:15:21 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db76246sm786714a91.4.2026.12.17.21.15.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 21:15:20 -0800 (PST)
+Message-ID: <35871b3e-a968-4c78-b187-2595b0c23a2a@clyso.com>
+Date: Fri, 18 Dec 2026 06:15:12 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -80,33 +93,60 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] libceph: Avoid unsequenced accesses to jiffies in
+ dump_linger_request()
+To: Nathan Chancellor <nathan@kernel.org>, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+References: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-tree:   git://git.infradead.org/users/dwmw2/linux xrx200
-head:   7251433f4b38cc75ed4492309f4ccfbd7b582afe
-commit: 835ea19349deb8aa470d529262ddbc70e0254f75 [9/43] irqchip: Add a driver for the Lantiq ICU interrupt-controller - WiP
-config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261218/20261218100504.Zqf4ux2j-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 9c4b495ab92255f36fe36b8492c58de401e91207)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218100504.Zqf4ux2j-lkp@intel.com/reproduce)
+Hi Nathan,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218100504.Zqf4ux2j-lkp@intel.com/
+On 12/17/26 6:45 PM, Nathan Chancellor wrote:
+> After a recent improvement in clang to warn on unsequenced accesses to
+> volatile variables [1], an instance appear in dump_linger_request(),
+> which can break the build with CONFIG_WERROR=y / W=e:
+> 
+>    net/ceph/debugfs.c:269:42: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+>      267 |                    req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
+>          |                                           ~~~~~~~
+>      268 |                    lreq->is_watch && lreq->committed && !lreq->last_error ?
+>      269 |                         jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
+>          |                                          ^
+> 
+> Per C11 5.1.2.3.p2, accessing a volatile object is a side effect. Per
+> C11 6.5.p2, unsequenced side effects on the same scalar object are
+> undefined behavior. Per C11 6.5.2.2.p10/p12, the evaluation of arguments
+> in a function call are only indeterminately sequenced with regards to
+> the function call, not each other.
+> 
+> Add a local variable to hold the value of jiffies before the function
+> call so that there are no unsequenced side effects, clearing up the
+> warning.
+> 
+> Fixes: a407f9961902 ("libceph: include current latency in debugfs osdc dump")
+> Closes: https://github.com/ClangBuiltLinux/linux/issues/2200
+> Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+> Reviewed-by: Alex Markuze <amarkuze@redhat.com>
+> Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+> ---
+> Changes in v2:
+> - Update C standard references to be more accurate
+> - Slightly reword commit message based on my improved understanding of
+>    the standard
+> - Pick up Alex's reviewed by, as there are no code changes
+> - Link to v1: https://patch.msgid.link/20261115-ceph-wunsequenced-v1-1-6910c560ba9b@kernel.org
+LGTM.
 
-All errors (new ones prefixed by >>):
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 
->> drivers/irqchip/irq-lantiq-icu.c:20:10: fatal error: 'asm/time.h' file not found
-      20 | #include <asm/time.h>
-         |          ^~~~~~~~~~~~
-   1 error generated.
-
-
-vim +20 drivers/irqchip/irq-lantiq-icu.c
-
-    19	
-  > 20	#include <asm/time.h>
-    21	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks
+- Xiubo
