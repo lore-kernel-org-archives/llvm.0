@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618621;
-	b=YH+LRhiTDP4Yjq3MAoSQjgIxdXOonDjDf0RyB1t0XlXTQPVtZ34Be//ybokXV0Grs3fi
-	 YXhTMuM2SuumFZ/yKoTlHICFNVejtgFjsZ8Lp5VD5z3ZRXsaf5lXGRNpDwSCQuyPGwy7z
-	 BHQaRmwRS+tvd6yJ3QelCmYxu29GzfiQdKpAYXdol2tSKVDmzonYxjt+ypGYb3LC1Af+A
-	 iTcPTnJfWkpzV0ZBliEQrqvWXaU6qN3GwtwAc98HFa/Sw7AAYW8wXgZD75HjKRyPMqA7v
-	 2iVH7UuRxSdVzXYDR9WyPjoHvg4ZimTdiWiPkuottIvJ9HBhX3GSTdaOw5HggvaY09Q==
+	t=1797618626;
+	b=wxrukxkMU6FzCK4BXr8NdZtwF3wJiq09OgHKBH0sQs13Vit0Ss40OWSnUH02d4LjYzry
+	 Q5IGZ6XLFKmk0/sHQHMitanGew2lz31braSd7MmJcn2vrMPPOJF+YvTUzY+r212KSFd5X
+	 LMqQoP8rhUwm4b/DkNNrHZH4a8iVsLppuQPyhFfkRAT40G0FnikGZ0sgehAXHVzCfrTzr
+	 +a2zXc33AfKIiDciqe8PmZLkrgq/pJMzQIoh/aGxID5PYwZxY4RYPiRUpUO3YKhAPq4jq
+	 10TaupZ816Qes7HpEt9h31b8Hv1OK8TEbbt5MLXo//ia0YL+WMIg0Xx7CAsgAmi8Z1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618626;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=RhzZv+fZ5uMdhd5otGsM900rSC3EEEGtsx3VJDMwUOo=;
-	b=Ndrzkdau/J97EUl9wCuN6vgLeGZzbbNlqOOR/IrVn3E+fUMeblrF0ffiHF5fsj7p9kBt
-	 0GCLdcuNO/MkWmhW20e2xHS3QATJuraGOx96iCs30wTu2pB5AFwvRr8VdjiLEPln2tHDL
-	 jwiTw6lGb/sRDWmPGxLBrlolED/i4h2qJEEuTieYyaHPZ69DXEXJv8j0ixrnQwjLEj09P
-	 veR+d4gOSzOmOQuMwOb2aMpwalCT92CUFu1K8hJglcPnVZDT5h+ZyGMa1oJyrGEgfPmRw
-	 raTM6X7AH/6YcjXKkKvtqYG9Oei8MQDrY3w9NVsjbniKkR0nFNyuAKm2NVU9NaTSb/Q==
+	bh=Woo0lkhQKtFdIKmt5Js+eEUIgEEDcMmk6vhD+OcIqxM=;
+	b=rKPaXpO1n5J+sjnwIJDXLN3CK4gmDnX7GCCaSEbfLShEvqOU/ngPFvfIKwwu+FtQ9mEr
+	 BTqMs97iin2BW4s85gmfP4DaEGTDr7DqMntKsR8BQnVqgPlhxPc/+TtDoVJUzVTzXHuoa
+	 DYOwoCu93gMR8i63G5z09S2YeIsdIIAmySKQdYA8KIzOJEUfWwvXp0zjFspelFn6+A/MZ
+	 eP4hBgSNG+y76QVqTQadb3Nvhu2zKcAqGp6hp1wUZ/NKTlSR58BuDElqPbdz4G1IJ2qz0
+	 9OQvLVE88vPtJOj6KgEAmtg10Cg8SZn32d2EGktTYbz/XW9gmfwJIAjZwUI8w5TyFQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ikhvfyMT;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="X/WXg+v3";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC63606A338
-	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC63606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1055A606A331
+	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1055A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ikhvfyMT
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X/WXg+v3
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id B87014E41A28;
-	Fri, 18 Dec 2026 18:30:18 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E63BE1A1B3D;
+	Fri, 18 Dec 2026 18:30:24 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 854646044E;
-	Fri, 18 Dec 2026 18:30:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33A28103C1006;
-	Fri, 18 Dec 2026 19:30:11 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BA03F6044E;
+	Fri, 18 Dec 2026 18:30:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C61CF103C1945;
+	Fri, 18 Dec 2026 19:30:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797618622; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=RhzZv+fZ5uMdhd5otGsM900rSC3EEEGtsx3VJDMwUOo=;
-	b=ikhvfyMT6WgaAJ9lnmgOD8bD5OakJaRpTlKVzQXtbMhhoDUhQWVkTVPQU3gLWzlHBI381x
-	/WJPGtglD3Lct2EVNlnrHNYjS2+GVdkMjQyBHPBcdY5dqr/rJxaXx54V6PBPTAkQlOX7Ox
-	4b8xMzmQhY3QNVrJOFoXu9q2zUoVLO5OZK33p8Yi0Lx2L1wIUVsbgbbiFQWs8ePWGyPWcV
-	0mZKCGabv/IEqM5t6Iu/CD7ZsrMPhOr1wMn8rxw8N4xZw7+xa7tcYvyf6Rh/1fk8lnDJQ3
-	ssLvkipMTw/Tn0itq/FBWdc/ELd8S/EukT0icN8F8xox9e4kUXbT2Zzt9X7W3Q==
+	bh=Woo0lkhQKtFdIKmt5Js+eEUIgEEDcMmk6vhD+OcIqxM=;
+	b=X/WXg+v3Zp5gB2uaRrIt6UX2ktOAh4qEChq9CDL4NYEd5jIra00ua151CcNSFpQa63EqCP
+	p6+xzz6ebFZ8n62E0v6kCuZMQnQ7gVUV0wxgAqurCQpH4rrD09MbCrWOPIqEKoJgT4ILOH
+	u3Eqz6ESo3xpVb8Ul4XRnUVS/Iqdsgo2+RaHKolZ09LMFYUyYrK+AuOXE6hL6xDr06NjGn
+	CiqeMbaLK7QcE2/8cCi7LA5yr2vdzn5KzVGhYD88Aa4jrVqacfhgPBlUB8PU8i0P5DAueW
+	rShyiDBapNdkmF0tWRQjKiqw5Bt8/TUFtirFSCCD6H33lv2A8oZyYw52rEMjBA==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:04 +0100
-Subject: [PATCH v8 15/42] drm/vkms: Introduce config for plane name
+Date: Fri, 18 Dec 2026 19:28:05 +0100
+Subject: [PATCH v8 16/42] drm/vkms: Use plane folder name as plane name
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-16-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -91,193 +91,69 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5726;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1801;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=/WhCTY0XMW9wihtFGtL+hG4N4rYXihr2iU4dSmlCnEg=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3JFwJRNJiJX2JLa1Ess63eJYHzX2rw0mGz
- VlVEl/NgV6JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJhqQ/9H8UkBqFcv1mZcoBk6sVCJAU+O/JwlOS
- JRFFcMy70CiLknC1fj1TnLHCTeXl/p39T1KTcTXBsHoPV6gPf0fOohQ6kRGK3xT3/MqytkSN1/n
- HonRTY/9zUyEhxFyq2EyIzQ108WfYI60mP1B+IC7Gmsi4a79pCtr5VM2U8KNz+EA8vSF5Bf+J2e
- YgVe7LZw78t9ZGipKh92nVL3M5MYGBK1JLIqYthRP726OwvWxETN9agY0l7FTQfaM40F5ItvZxw
- 3GQqCEUyk3oNjuP2Gpuq/TnQAzClaXb8VHYGCzt+E6U1Tg8KGu5mPUjoYZNDJE3MOPyprhlAm15
- BRgEcF9owlcCMBGzogbUDVWlaOD+5g5bGDtx5ACTOmBCe1TKs7mxHPbTjUWkMLwblXKGbsusn+N
- JqMGutSiGp5JeeTvXpBLGQy4U79kRumdmYbFN8L2OWk4kAGPzra/o4zuV6WvfPzuOe9JBCm0/qW
- v+bmqCKjbPoaYrG+PtlrllRRdZ8O3Of9t9Yxw7aq5fc+XyTAvMJDY1K2Akt1fw1J8qsWq08AKjy
- 9XA3QXSryVgRQ2MCnfAoyh3XFykA0LjtJSkwol9chRupewFPY32YHK0ksWHC0o/fWptPzodc18N
- Q68THj2FPiEnk/nMbxmVQepNc6zjb0izM795kbmBB6P3NciZFnuc=
+ bh=FgorVVstLjeAytOwygIw+/ffHu3PlLHhOg0L8Xf+qqk=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs34dOukiddlGzqw6LmuQEKHm5f3UU1Uy6h6
+ qiKTR5UxvSJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOI4Jg//VWUREaUF4669834ruCou1hcaxICCMqe
+ lDI09+HgkbWT88wITH03Ovgtwm+oIX8hsk5ULwSSwpJ5xiJptWTxgtGNnWRYtC/WVepKC+xdfTa
+ D5h1qLNsJBCELsYjoaYai4owsJUqezHVYnxzMRq72jRyYFQLJJ1QgigM9PvS+nys1vNj4L12GZl
+ xCrbO6k0ArZCTiNdozMLklRb/SXNu8h5DaOiiNOjcuRJOEidJBHtKBPJftIsA9GkhCqARF/u/0C
+ sddONKzqQ7h0HJ1kKstX6w4sZqruOmIdFL9zcVulP+YpHtxJoEDs7ceajLfUwwxKYshP5bQVpaV
+ PR0GFKgPMVtyM6Owv9F728+pF7HcMRuwDIz1DXSokjZVQFo3dnmK9uy0pggGYpnlsMrmftrPvkV
+ uJHYjlc5W3lQwuh1QiXNePy0OTLR6Rh0WptUISi01DNBYsfDwY7JlleS3nmcyeHYM4APo3hlLKY
+ HGgZEugz0IfILcu1cwloj7J+Pzn8qByOka+nCfFDtKZ/9MvkWXDwGxlY6XdiaoNVkkY22v7Hl+j
+ 84jl/8CYQBZg1Oj0WcJaf0iQCp9vQsZokq8ZunL3m6nSlS5yYvHFUTL7jM1UynN/MvkGn6jJX5/
+ ndcE1RMRk0q5oQvyXAmIkquD3oym5Pt5I51+anZicS/Z135hpVdo=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
 
-As planes can have a name in DRM, prepare VKMS to configure it using
-ConfigFS.
+The plane name is now directly derived from the configfs folder
+name. When a plane directory is created under
+/config/vkms/<device>/planes/, the folder name is used as the
+plane name via vkms_config_plane_set_name.
 
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/vkms/vkms_config.c | 37 ++++++++++++++++++++++++++++++++++++-
- drivers/gpu/drm/vkms/vkms_config.h | 23 +++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_plane.c  |  9 +++++++--
- 3 files changed, 66 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/configfs-vkms | 3 ++-
+ drivers/gpu/drm/vkms/vkms_configfs.c    | 7 +++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index 84574bfef38d..f7ef79368f77 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -386,6 +386,9 @@ static int vkms_config_show(struct seq_file *m, void *data)
- 			seq_puts(m, "plane:\n");
- 			seq_printf(m, "\ttype=%s\n",
- 				   drm_get_plane_type_name(vkms_config_plane_get_type(plane_cfg)));
-+			seq_printf(m, "\tname=%s\n",
-+				   vkms_config_plane_get_name(plane_cfg) ?
-+				   vkms_config_plane_get_name(plane_cfg) : "(null)");
+diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
+index 26e7f81b5b7d..55e4183046ec 100644
+--- a/Documentation/ABI/testing/configfs-vkms
++++ b/Documentation/ABI/testing/configfs-vkms
+@@ -98,7 +98,8 @@ Date:		Nov 2025
+ Contact:	dri-devel@lists.freedesktop.org
+ Description:
+ 	This group contains attributes corresponding to the
+-	plane <plane> of the VKMS device <device>.
++	plane <plane> of the VKMS device <device>. The name of
++	the directory becomes the name of the DRM plane.
+ 
+ What:		/sys/kernel/config/vkms/<device>/planes/<plane>/type
+ Date:		Nov 2025
+diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
+index 73b43acb3a5b..858038768830 100644
+--- a/drivers/gpu/drm/vkms/vkms_configfs.c
++++ b/drivers/gpu/drm/vkms/vkms_configfs.c
+@@ -375,6 +375,13 @@ static struct config_group *make_plane_group(struct config_group *group,
+ 			return ERR_PTR(ret);
  		}
  
- 		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
-@@ -431,25 +434,57 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
- 	plane_cfg->config = config;
- 	plane_cfg->default_pipeline = false;
- 	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_OVERLAY);
++		ret = vkms_config_plane_set_name(plane->config, name, strlen(name));
++		if (ret) {
++			vkms_config_destroy_plane(plane->config);
++			kfree(plane);
++			return ERR_PTR(ret);
++		}
 +
-+	ret = vkms_config_plane_set_name(plane_cfg, NULL, 0);
-+	if (ret)
-+		goto cleanup_plane_cfg;
-+
- 	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
+ 		config_group_init_type_name(&plane->group, name, &plane_item_type);
  
- 	list_add_tail_rcu(&plane_cfg->link, &config->planes);
- 
- 	return plane_cfg;
- 
-+cleanup_plane_cfg:
-+	kfree(plane_cfg);
- fail:
- 	return ERR_PTR(ret);
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_plane);
- 
-+static void vkms_config_plane_rcu_free(struct rcu_head *head)
-+{
-+	struct vkms_config_plane *plane_cfg =
-+		container_of(head, struct vkms_config_plane, rcu);
-+
-+	kfree(plane_cfg->name);
-+	kfree(plane_cfg);
-+}
-+
- void vkms_config_destroy_plane(struct vkms_config_plane *plane_cfg)
- {
- 	xa_destroy(&plane_cfg->possible_crtcs);
- 	list_del_rcu(&plane_cfg->link);
--	kfree_rcu(plane_cfg, rcu);
-+	call_rcu(&plane_cfg->rcu, vkms_config_plane_rcu_free);
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_plane);
- 
-+int __must_check vkms_config_plane_set_name(struct vkms_config_plane *plane_cfg,
-+					    const char *name, size_t name_len)
-+{
-+	char *new_name;
-+
-+	new_name = kmemdup_nul(name, name_len, GFP_KERNEL);
-+	if (name && !new_name)
-+		return -ENOMEM;
-+
-+	kfree(plane_cfg->name);
-+	plane_cfg->name = new_name;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_plane_set_name);
-+
- int __must_check vkms_config_plane_attach_crtc(struct vkms_config_plane *plane_cfg,
- 					       struct vkms_config_crtc *crtc_cfg)
- {
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index 86e7bd6a268f..ca0deac09ca5 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -52,6 +52,7 @@ struct vkms_config {
-  * @link: Link to the others planes in vkms_config
-  * @rcu: RCU head for deferred freeing of this object
-  * @config: The vkms_config this plane belongs to
-+ * @name: Name of the plane
-  * @type: Type of the plane. The creator of configuration needs to ensures that
-  *        at least one primary plane is present.
-  * @possible_crtcs: Array of CRTCs that can be used with this plane
-@@ -65,6 +66,7 @@ struct vkms_config_plane {
- 	struct rcu_head rcu;
- 	struct vkms_config *config;
- 
-+	const char *name;
- 	enum drm_plane_type type;
- 	struct xarray possible_crtcs;
- 	bool default_pipeline;
-@@ -366,6 +368,27 @@ vkms_config_plane_set_default_pipeline(struct vkms_config_plane *plane_cfg,
- 	plane_cfg->default_pipeline = default_pipeline;
- }
- 
-+/**
-+ * vkms_config_plane_set_name() - Set the plane name
-+ * @plane_cfg: Plane to set the name to
-+ * @name: New plane name. The name is copied.
-+ * @name_len: Lenght of the name
-+ *
-+ * Returns: -ENOMEM if the memory allocation failed, 0 in case of success
-+ */
-+int __must_check vkms_config_plane_set_name(struct vkms_config_plane *plane_cfg,
-+					    const char *name, size_t name_len);
-+
-+/**
-+ * vkms_config_plane_get_name - Get the plane name
-+ * @plane_cfg: Plane to get the name from
-+ */
-+static inline const char *
-+vkms_config_plane_get_name(const struct vkms_config_plane *plane_cfg)
-+{
-+	return plane_cfg->name;
-+}
-+
- /**
-  * vkms_config_plane_attach_crtc - Attach a plane to a CRTC
-  * @plane_cfg: Plane to attach
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index 737aa08413f0..69030c204206 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -1,6 +1,5 @@
- // SPDX-License-Identifier: GPL-2.0+
- 
--#include "vkms_config.h"
- #include <linux/iosys-map.h>
- 
- #include <drm/drm_atomic.h>
-@@ -12,6 +11,7 @@
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_print.h>
- 
-+#include "vkms_config.h"
- #include "vkms_drv.h"
- #include "vkms_formats.h"
- 
-@@ -263,11 +263,16 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 	struct drm_device *dev = &vkmsdev->drm;
- 	struct vkms_plane *plane;
- 
-+	/*
-+	 * Keep the default "plane-%d" name from the DRM core when no name is
-+	 * configured, instead of passing a NULL string to "%s".
-+	 */
- 	plane = drmm_universal_plane_alloc(dev, struct vkms_plane, base, 0,
- 					   &vkms_plane_funcs,
- 					   vkms_formats, ARRAY_SIZE(vkms_formats),
- 					   NULL, vkms_config_plane_get_type(plane_cfg),
--					   NULL);
-+					   vkms_config_plane_get_name(plane_cfg) ? "%s" : NULL,
-+					   vkms_config_plane_get_name(plane_cfg));
- 	if (IS_ERR(plane))
- 		return plane;
- 
+ 		config_group_init_type_name(&plane->possible_crtcs_group,
 
 -- 
 2.56.0
