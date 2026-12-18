@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618614;
-	b=otk6hQoEVC4rlF0YTZhaItwayVIXEapcr0pH1EYUP8LDHXkMi/Fm3gJVKoCqSP0+6Epr
-	 AO3p8YfcxsSDgO94OU8Z2ckF8wdBRO+gsYUe2t2dUZECH+JL4irpL4THe40havKEVqke0
-	 QYJzq3/aBMN9Qtmtk8c8cLeLbeuEb0TqgwwS6CR4A05DXOl/4uT4gpa7NS3l0bIIr3z29
-	 TXrBuNrc4y5yvkWpUyaU8TJVY9BI8vRmr7Et3vlWvbr60zTo4sPkdJ5KOPxKwwoNH33VH
-	 Z2PhyGg4F62eStmHAsMsah8Q8Wlfdx2RvH3ckAAuAN4WjJHF9G6iyot9VgjZJU2fpRQ==
+	t=1797618621;
+	b=YH+LRhiTDP4Yjq3MAoSQjgIxdXOonDjDf0RyB1t0XlXTQPVtZ34Be//ybokXV0Grs3fi
+	 YXhTMuM2SuumFZ/yKoTlHICFNVejtgFjsZ8Lp5VD5z3ZRXsaf5lXGRNpDwSCQuyPGwy7z
+	 BHQaRmwRS+tvd6yJ3QelCmYxu29GzfiQdKpAYXdol2tSKVDmzonYxjt+ypGYb3LC1Af+A
+	 iTcPTnJfWkpzV0ZBliEQrqvWXaU6qN3GwtwAc98HFa/Sw7AAYW8wXgZD75HjKRyPMqA7v
+	 2iVH7UuRxSdVzXYDR9WyPjoHvg4ZimTdiWiPkuottIvJ9HBhX3GSTdaOw5HggvaY09Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618621;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=atk1B5L9J9QsNKvxXZdMvIIeHYggswrH1naBzJuHAR8=;
-	b=nAudyp/B5O9uA+SJQfBQGiSP5hOlP9QghUCeHX/KxnlTH9J6x/pY8s/9skRo+VJBSKZa
-	 azsOSJ2bwN1i0G/cm9XHe5EwNw665gfMY5u50d80A/eSvBwbUFZm5JCjSVuEnldwrNFrW
-	 hAdgdll502fHR1wDTLOUSqfFigDKMClgB28q2VIZvjzJG9dwEPTgoInkLFf4SDDioaxZH
-	 o390UvxvCGb8c/FfeRGNOp8EIvYOw5SwzGcBs402bVXKelQkGwKnC3fTdHR4koBe1yYUM
-	 bhp+HD/t00nTnVQMI8CYppQMluYEVtCrMS9CKrVFa0KdsEGHk5qObiGxRbmqy/qAutw==
+	bh=RhzZv+fZ5uMdhd5otGsM900rSC3EEEGtsx3VJDMwUOo=;
+	b=Ndrzkdau/J97EUl9wCuN6vgLeGZzbbNlqOOR/IrVn3E+fUMeblrF0ffiHF5fsj7p9kBt
+	 0GCLdcuNO/MkWmhW20e2xHS3QATJuraGOx96iCs30wTu2pB5AFwvRr8VdjiLEPln2tHDL
+	 jwiTw6lGb/sRDWmPGxLBrlolED/i4h2qJEEuTieYyaHPZ69DXEXJv8j0ixrnQwjLEj09P
+	 veR+d4gOSzOmOQuMwOb2aMpwalCT92CUFu1K8hJglcPnVZDT5h+ZyGMa1oJyrGEgfPmRw
+	 raTM6X7AH/6YcjXKkKvtqYG9Oei8MQDrY3w9NVsjbniKkR0nFNyuAKm2NVU9NaTSb/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EmHE+fCU;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ikhvfyMT;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CED1606A32D
-	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CED1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC63606A338
+	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC63606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EmHE+fCU
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ikhvfyMT
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 013DA1A1B3D;
-	Fri, 18 Dec 2026 18:30:13 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B87014E41A28;
+	Fri, 18 Dec 2026 18:30:18 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C6C276044E;
-	Fri, 18 Dec 2026 18:30:12 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CB94F103C1A89;
-	Fri, 18 Dec 2026 19:30:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 854646044E;
+	Fri, 18 Dec 2026 18:30:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33A28103C1006;
+	Fri, 18 Dec 2026 19:30:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618610; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797618616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=atk1B5L9J9QsNKvxXZdMvIIeHYggswrH1naBzJuHAR8=;
-	b=EmHE+fCUCK+qSnLrwXBotAprHC4RE0QfrOfIK9rtkl35zsFA1ng9j6qx1GnAsTI9zFI+8A
-	nEicmefpTy70j8RGNM/raX8t29qHZlaBd1G95AN29OSNJYndVSmTFJU0INTUuQvVZl7WjR
-	cRhBrC4HgSviPivDvgmjWRcovmteOWFc8UlEHwfqTGe1EWfderMlxxw51uxCGuNSG0wzuM
-	VCEnGs7t9KmUhqDUL5dI8IAMRfF2r+eXsZB7uIU0kLVdGon+mlgvV/N3diqhYNOpDN6PQU
-	zyRG+L6/CADxoyVwU/0HfW83jvLnNpKj54DXK4L9GYOocW8fDjx2R7UfQXSEKQ==
+	bh=RhzZv+fZ5uMdhd5otGsM900rSC3EEEGtsx3VJDMwUOo=;
+	b=ikhvfyMT6WgaAJ9lnmgOD8bD5OakJaRpTlKVzQXtbMhhoDUhQWVkTVPQU3gLWzlHBI381x
+	/WJPGtglD3Lct2EVNlnrHNYjS2+GVdkMjQyBHPBcdY5dqr/rJxaXx54V6PBPTAkQlOX7Ox
+	4b8xMzmQhY3QNVrJOFoXu9q2zUoVLO5OZK33p8Yi0Lx2L1wIUVsbgbbiFQWs8ePWGyPWcV
+	0mZKCGabv/IEqM5t6Iu/CD7ZsrMPhOr1wMn8rxw8N4xZw7+xa7tcYvyf6Rh/1fk8lnDJQ3
+	ssLvkipMTw/Tn0itq/FBWdc/ELd8S/EukT0icN8F8xox9e4kUXbT2Zzt9X7W3Q==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:03 +0100
-Subject: [PATCH v8 14/42] drm/vkms: Use enabled/disabled instead of 1/0 for
- debug
+Date: Fri, 18 Dec 2026 19:28:04 +0100
+Subject: [PATCH v8 15/42] drm/vkms: Introduce config for plane name
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,8 +64,8 @@ List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-vkms-all-config-v8-14-009c1c59b71a@bootlin.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -90,51 +89,195 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  victoria@system76.com, thomas.petazzoni@bootlin.com, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org, markyacoub@google.com, 
- Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev, 
- =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito@redhat.com>
+ Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=801;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5726;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=Eka4pxx4LbPZCTqRRY0lq1Uu7CqnMvejZ2Ab3FpglQs=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3svnZgr4lsihT91kVZ5zyQYT4Ft//yfuiz
- 3ss6Fv+PLGJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOItCg//WPyVFJp5dPNWigWOFA1nhSQIs2tw2Nv
- KC82iGj+rLKw46qwqFGW5w5izR/cUnsiwojlwY8cSc1cWO9L/Ahf4DNgHfAulXsZp4eGCelWzOZ
- +TyJ4Y7LCKxurwiPNOazch9/huEjXWxidT3NHmYYpoxylQl0LGb4+AJF0R9nyo4viUl/0H1sb8u
- dTlHf5WMYk//8M2nJpbHCQqMnvZme7lPJaTwMWoel6//jGddmApwDhep0JvchCfU4FFAAdbDfhM
- esIF6nONlJMcp/FqKZQbbwR435YGpcHBfqPwngynWu+BLlhMejpQyFQMewLwOtG0Al/lMk1+L/F
- jLaQ72E2juJpM5rVX8lgwnV7mm8w0mJtBQRuxuWkxmKljU0LkuTVaFnVMPBiWmorDUn+axKPVaQ
- 3miNxixV9pQNHuH2ARPYw7h9IkOJUjXOjBcoL4iOmS92xh9YCDgjFg6y3Z9vWHM4ErRplQYKUCB
- 8owvIw0K9yCPN2cNn15/+3R7jvXVhuDQdaKzwnEadhZO4pR6yERMxj4RsUcemq8D3/tgz8FYcUa
- Q9nyf53J1Uta1QmIp1Gb/WjsuCJneqA/ETxE+HOhrqJj2WcZJ7DQWELWk/vO7N2qWJvQMDWVp7g
- 1WsaOC5L+1rJ0fGCKeJXr4Xg2quHUw9h7FMBlKglBP4kQP5U/Z5E=
+ bh=/WhCTY0XMW9wihtFGtL+hG4N4rYXihr2iU4dSmlCnEg=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3JFwJRNJiJX2JLa1Ess63eJYHzX2rw0mGz
+ VlVEl/NgV6JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJhqQ/9H8UkBqFcv1mZcoBk6sVCJAU+O/JwlOS
+ JRFFcMy70CiLknC1fj1TnLHCTeXl/p39T1KTcTXBsHoPV6gPf0fOohQ6kRGK3xT3/MqytkSN1/n
+ HonRTY/9zUyEhxFyq2EyIzQ108WfYI60mP1B+IC7Gmsi4a79pCtr5VM2U8KNz+EA8vSF5Bf+J2e
+ YgVe7LZw78t9ZGipKh92nVL3M5MYGBK1JLIqYthRP726OwvWxETN9agY0l7FTQfaM40F5ItvZxw
+ 3GQqCEUyk3oNjuP2Gpuq/TnQAzClaXb8VHYGCzt+E6U1Tg8KGu5mPUjoYZNDJE3MOPyprhlAm15
+ BRgEcF9owlcCMBGzogbUDVWlaOD+5g5bGDtx5ACTOmBCe1TKs7mxHPbTjUWkMLwblXKGbsusn+N
+ JqMGutSiGp5JeeTvXpBLGQy4U79kRumdmYbFN8L2OWk4kAGPzra/o4zuV6WvfPzuOe9JBCm0/qW
+ v+bmqCKjbPoaYrG+PtlrllRRdZ8O3Of9t9Yxw7aq5fc+XyTAvMJDY1K2Akt1fw1J8qsWq08AKjy
+ 9XA3QXSryVgRQ2MCnfAoyh3XFykA0LjtJSkwol9chRupewFPY32YHK0ksWHC0o/fWptPzodc18N
+ Q68THj2FPiEnk/nMbxmVQepNc6zjb0izM795kbmBB6P3NciZFnuc=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
 
-Debug information are mainly read by human, so display human
-readable values.
+As planes can have a name in DRM, prepare VKMS to configure it using
+ConfigFS.
 
-Reviewed-by: José Expósito <jose.exposito@redhat.com>
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/vkms/vkms_config.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/vkms/vkms_config.c | 37 ++++++++++++++++++++++++++++++++++++-
+ drivers/gpu/drm/vkms/vkms_config.h | 23 +++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_plane.c  |  9 +++++++--
+ 3 files changed, 66 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index cccb5e0dc800..84574bfef38d 100644
+index 84574bfef38d..f7ef79368f77 100644
 --- a/drivers/gpu/drm/vkms/vkms_config.c
 +++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -1,6 +1,7 @@
+@@ -386,6 +386,9 @@ static int vkms_config_show(struct seq_file *m, void *data)
+ 			seq_puts(m, "plane:\n");
+ 			seq_printf(m, "\ttype=%s\n",
+ 				   drm_get_plane_type_name(vkms_config_plane_get_type(plane_cfg)));
++			seq_printf(m, "\tname=%s\n",
++				   vkms_config_plane_get_name(plane_cfg) ?
++				   vkms_config_plane_get_name(plane_cfg) : "(null)");
+ 		}
+ 
+ 		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
+@@ -431,25 +434,57 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
+ 	plane_cfg->config = config;
+ 	plane_cfg->default_pipeline = false;
+ 	vkms_config_plane_set_type(plane_cfg, DRM_PLANE_TYPE_OVERLAY);
++
++	ret = vkms_config_plane_set_name(plane_cfg, NULL, 0);
++	if (ret)
++		goto cleanup_plane_cfg;
++
+ 	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
+ 
+ 	list_add_tail_rcu(&plane_cfg->link, &config->planes);
+ 
+ 	return plane_cfg;
+ 
++cleanup_plane_cfg:
++	kfree(plane_cfg);
+ fail:
+ 	return ERR_PTR(ret);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_plane);
+ 
++static void vkms_config_plane_rcu_free(struct rcu_head *head)
++{
++	struct vkms_config_plane *plane_cfg =
++		container_of(head, struct vkms_config_plane, rcu);
++
++	kfree(plane_cfg->name);
++	kfree(plane_cfg);
++}
++
+ void vkms_config_destroy_plane(struct vkms_config_plane *plane_cfg)
+ {
+ 	xa_destroy(&plane_cfg->possible_crtcs);
+ 	list_del_rcu(&plane_cfg->link);
+-	kfree_rcu(plane_cfg, rcu);
++	call_rcu(&plane_cfg->rcu, vkms_config_plane_rcu_free);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_plane);
+ 
++int __must_check vkms_config_plane_set_name(struct vkms_config_plane *plane_cfg,
++					    const char *name, size_t name_len)
++{
++	char *new_name;
++
++	new_name = kmemdup_nul(name, name_len, GFP_KERNEL);
++	if (name && !new_name)
++		return -ENOMEM;
++
++	kfree(plane_cfg->name);
++	plane_cfg->name = new_name;
++
++	return 0;
++}
++EXPORT_SYMBOL_IF_KUNIT(vkms_config_plane_set_name);
++
+ int __must_check vkms_config_plane_attach_crtc(struct vkms_config_plane *plane_cfg,
+ 					       struct vkms_config_crtc *crtc_cfg)
+ {
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index 86e7bd6a268f..ca0deac09ca5 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -52,6 +52,7 @@ struct vkms_config {
+  * @link: Link to the others planes in vkms_config
+  * @rcu: RCU head for deferred freeing of this object
+  * @config: The vkms_config this plane belongs to
++ * @name: Name of the plane
+  * @type: Type of the plane. The creator of configuration needs to ensures that
+  *        at least one primary plane is present.
+  * @possible_crtcs: Array of CRTCs that can be used with this plane
+@@ -65,6 +66,7 @@ struct vkms_config_plane {
+ 	struct rcu_head rcu;
+ 	struct vkms_config *config;
+ 
++	const char *name;
+ 	enum drm_plane_type type;
+ 	struct xarray possible_crtcs;
+ 	bool default_pipeline;
+@@ -366,6 +368,27 @@ vkms_config_plane_set_default_pipeline(struct vkms_config_plane *plane_cfg,
+ 	plane_cfg->default_pipeline = default_pipeline;
+ }
+ 
++/**
++ * vkms_config_plane_set_name() - Set the plane name
++ * @plane_cfg: Plane to set the name to
++ * @name: New plane name. The name is copied.
++ * @name_len: Lenght of the name
++ *
++ * Returns: -ENOMEM if the memory allocation failed, 0 in case of success
++ */
++int __must_check vkms_config_plane_set_name(struct vkms_config_plane *plane_cfg,
++					    const char *name, size_t name_len);
++
++/**
++ * vkms_config_plane_get_name - Get the plane name
++ * @plane_cfg: Plane to get the name from
++ */
++static inline const char *
++vkms_config_plane_get_name(const struct vkms_config_plane *plane_cfg)
++{
++	return plane_cfg->name;
++}
++
+ /**
+  * vkms_config_plane_attach_crtc - Attach a plane to a CRTC
+  * @plane_cfg: Plane to attach
+diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
+index 737aa08413f0..69030c204206 100644
+--- a/drivers/gpu/drm/vkms/vkms_plane.c
++++ b/drivers/gpu/drm/vkms/vkms_plane.c
+@@ -1,6 +1,5 @@
  // SPDX-License-Identifier: GPL-2.0+
  
- #include <linux/slab.h>
-+#include <linux/string_choices.h>
+-#include "vkms_config.h"
+ #include <linux/iosys-map.h>
  
- #include <drm/drm_connector.h>
+ #include <drm/drm_atomic.h>
+@@ -12,6 +11,7 @@
+ #include <drm/drm_gem_framebuffer_helper.h>
  #include <drm/drm_print.h>
+ 
++#include "vkms_config.h"
+ #include "vkms_drv.h"
+ #include "vkms_formats.h"
+ 
+@@ -263,11 +263,16 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
+ 	struct drm_device *dev = &vkmsdev->drm;
+ 	struct vkms_plane *plane;
+ 
++	/*
++	 * Keep the default "plane-%d" name from the DRM core when no name is
++	 * configured, instead of passing a NULL string to "%s".
++	 */
+ 	plane = drmm_universal_plane_alloc(dev, struct vkms_plane, base, 0,
+ 					   &vkms_plane_funcs,
+ 					   vkms_formats, ARRAY_SIZE(vkms_formats),
+ 					   NULL, vkms_config_plane_get_type(plane_cfg),
+-					   NULL);
++					   vkms_config_plane_get_name(plane_cfg) ? "%s" : NULL,
++					   vkms_config_plane_get_name(plane_cfg));
+ 	if (IS_ERR(plane))
+ 		return plane;
+ 
 
 -- 
 2.56.0
