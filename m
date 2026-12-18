@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618710;
-	b=zedGiX9oNuFIJJqrTCAW7nMOgpcCbf3M/YeV7BcAvLaDGEXRHhVsI0nydBtong04w6JD
-	 B9+c43f45ZNqWXH7hSIowBCtQOnLAm8yPezvMCQphg/Ylr2GsYTnBmnSVTuygvY+WZw7Q
-	 gFX4zDpIRcY+ARweB3KoQGsNpYwEb5ptmRcMndfaRv60c1jCcDJ887n1PDJP5fzFmrMqh
-	 FNi5T+zSF/gY6pVhPWPgAvj5pcnEJFnH3zpJ8/ZRV3IEaIRY9iSUptKCwFMTbZUtXvZYF
-	 gCQbaEzakBoRSot+yShsQFLFDsJ0SuH0dXHKvY5k0GFYHsyBQzvWdx6V1cCpQ6KFzMg==
+	t=1797618715;
+	b=tr+TJhX4VfNuRVEKaJAzZemduNzykuAm1RjLBuPK6Y8tYnEqMnKb1W+4erLqAWx+JynP
+	 545ietdC+5WgGG5HZCJdrq2KHno559fXU7rFFbfq33xDSWimPwbzdbkETYRyvzmINpjJn
+	 8QNDQy4n/Ril6+Ojm9jpgHLgaNZLkcp6pTcU9SJpmsyHKoIEWADzfaa+04+3H9T9ZLhiD
+	 79MH2qVrCHq6kHVEXHuaCJEF57uW+hfadRCYIYjFQFB/Ix8LWYBSCXj4p16/DQUWE9vv1
+	 vPzM/1pWCC6Bve99hlU5Cc+T3xFSRPBaEcRcq75U7emXZVSX9M596Xom6cBBZQUdTaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618715;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=6wm2+ksU+ucmVy9AjGU4NAykgZoEpNYp2skn86VXblA=;
-	b=XzH9aHwwJFde3MVqGl6hUK15mTVlLsP7Y6CbOYCa6GBbz3M629VBpmRAKyzk5jlRShBH
-	 ch/aVIqjVoVyISSNRNf+oRaPps9AFSA8AAccAofpOnUbzAhBSlhUPW+Ck+blOerPha65A
-	 29MNU5zR6lg+Vhgn73tlFN4AVQ42o/L1eIOLxDpMgovAYDePjAwtqXDFkOj/0VmaLwtH7
-	 hgjHIjrSjk6B2qFK2ila9QgWk2q0AITwvspV9wRbiikXW/7PP8VUWTnotiGDlwoCU4cXG
-	 Qjx/5e5SdtVFGCDi2XQwgx6mqoIMEzv//SbnBK+4KZeRaBO6YyEGVHUoEzOfy5kptKQ==
+	bh=0cY7v4KYJFpJ0GuGklrHJHYfRwro4+/reu4jGXMpI+Q=;
+	b=Oe8sKxThu8CV5TGR14384PGVFNOmR3AgfdUi1HMyxcdr0pd7v+ED7cLH4sMo3Fu0wZDO
+	 KiNA5ONEnGVPD6lSqffJV9aF0OwOP7Mim+IAM7B6UVd5Fi1XEVe6qilCrDeidasbjkoVu
+	 EuMiJRMNJx5DKugJyHhVaYK9z55pE5eYL+HB3iT+H+TBTXaL9dbeEytUVbhrz7Ej3fzLG
+	 sLQdgc5AmyQSCBnHtkXhei0IvYmlGj7hbyUjEj2qHo7GnuqmSWru2ki5rg322pUIzcj0k
+	 A6Gzy+7qDomhIScwyswCSW6kVh5iuhHdGQUe3U6o2HKkxtGRjUgVvwARLboCbclrTmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JMkywJYb;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=l+KFv1jg;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45467606A336
-	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:31:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45467606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA11606A693
+	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:31:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA11606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JMkywJYb
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=l+KFv1jg
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 15FCEC01332;
-	Fri, 18 Dec 2026 18:32:06 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4FA2E1A1B3C;
+	Fri, 18 Dec 2026 18:31:54 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F38EB6044E;
-	Fri, 18 Dec 2026 18:31:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0260E103C1455;
-	Fri, 18 Dec 2026 19:31:40 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1BD9E6044E;
+	Fri, 18 Dec 2026 18:31:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8103C103C1ACF;
+	Fri, 18 Dec 2026 19:31:46 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797618711; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=6wm2+ksU+ucmVy9AjGU4NAykgZoEpNYp2skn86VXblA=;
-	b=JMkywJYbTOS3ZurnRtG3PWBvzTeGuDB+WrbJNUia8v33TrEf9PuuTCqJ/rIPxGGAk+yyvQ
-	jzwjn74ICIj0wcHMNRylXZrO/adxqvELll6BiMx3gH1zsdSBqH36wuj8qxTUpbLpARF1Z1
-	5ipe4/9V8DvTXcC7Dtcnf/+dsddnClMPEWxc8Y8d5/L0gnEFWGgmOOCAyzORD0FIo/fx1K
-	B4du2XwCtXl0KZQz4eXR5aLeEzmJQNxiv0QkaoL2wq0ol0U/mpV5eJeTzKDMfNlSQaeQDX
-	B3iMZCYDcsl2FU0aIR+2KidtfGYM1PHO1NiK1aBm/UhFPJgw6RpoIk7O11ofVw==
+	bh=0cY7v4KYJFpJ0GuGklrHJHYfRwro4+/reu4jGXMpI+Q=;
+	b=l+KFv1jgQLbIHzO/ZvxA07jBnpcs/rEBHWHnIAbJ1gqsxGW6R77+0mqyS2iomCOh7xNDaJ
+	daHEjZZZ1ISgLFZ6CaAOgK7EdCjHScJey1fqYO+ZFOHs8i3gxwQHKuMpXm35eujCUBqJ54
+	EwBwjSogfBL2mKeENZ+xasT0TWeQlZviJHa2GXsYI8SvZSJu3VKy8voHP7Au9fhae3uSzb
+	D7qiDJMwJZM5eVa25nEzP4EJxXaQbPZGXfuUJRV9KB3kymNuNkVpCM5U0msL01gNVk1gxx
+	oYMD2oUO8QFKwX1rLxC4QgYPwhxintkWoVc4h/Wnfw/6928/sTn+wMphi7dh4A==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:17 +0100
-Subject: [PATCH v8 28/42] drm/vkms: Introduce back pointer to connector
+Date: Fri, 18 Dec 2026 19:28:18 +0100
+Subject: [PATCH v8 29/42] drm/vkms: Introduce connector type
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-28-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-29-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -91,156 +91,145 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4902;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4906;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=5hIukRURwVOJz9w5pTtD+CPbqRDElYdLvt7lfVwA0vI=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs5DSM1KCqLuRue5PeFFx8LdUpVhCBXAK6VN
- 1y/1CwpU5SJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7ORsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOJ1ww/9FbQF++EgA48K+67PI264dcAUI6fktzI
- 7fSbqujZW8lnXPftS039DhjAzVMSCSm6RBYVZwzyS5xdbPyJ8WfxtY61K6mH5ZD2+W2hDB8stfO
- HcV3C5NqyoUz+d1mWIP8Zhq8zbRUtmzXfhZ3HeRIvrw4tl92zb7L1fAlzlMkNCbXVFmurwgzeV5
- B4JnxyeIVHgjA5pwCnI6vsM0sutIXSfsmiID1nuLo849fppilBDhmxZP5pQxhuTwr4aJghkdoK5
- HuYIbrnIWutT1kaYoQno4ENtR8h7MLyAKCP9a/SlFS/sN4OLV5T7YVxz3vZqxul/URMjBP/373G
- nXKR/YyZggvZEHjdza63C8A4+482V23zb6PJ+a5T9ycIoXWWprcv0oVD97gkUaknmJXQTvJIxZO
- Op67Bllm3T+qCPrrt7nDLGcpv5EIeRTIlojolKMtvRET7NMtgaHCzeEWKqmT4INQEc65+VgVGo0
- 0NdV5Gdk4bgdAGjGqjdvZ4Zg5TVfWh+eEoqX1fdVTmrFgRyGYinlYoR3RJhtgXLD8+l0Y7tVLKi
- qrsQ9h/FUK80lMkCZ6gsUeQ3rgX2+C9nOA+zql7SlQVTkkTFShmVGHPEzSOl3A9nLtBnsD75tCw
- OQGQLDiUlgoQEKwZQyrU1y2xr+SrR8op9gC2lssph4apeFVvim3s=
+ bh=61srsubCFEzMAcFqpHPc5eG9dmBPiUwL0VCNEi32f4Y=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs5VIRbRyQF9P7i6JdwPkYy1p4+I8vV3ZrzC
+ slrJ3vG6nOJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7ORsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKC6RAAqVWjCz8+MjYBMm/4CxQKVhGh/BM0ZSm
+ Ox+5014lJ0qrzIAoD3N24eXYokiBdnONjxxlFqtSVolj49hBy31fxjpgknaOn2Y4fUcSyU2Y3nW
+ nIcFwMxuYpU42sSJyO4skeraZVMXnceg6V5R9MuI0g/5vX6cD1XZY7xJrej+SOO2oMGykJdTkWK
+ Y2xY1byk5h/JRckuQ7IvIM7NWyNbm+hauXgpvvvHd8I7blkhUxyJ9j2HMqdreNvSKTyoODBiLS6
+ 4Y62MzPPQgwN+OBM9XPf9cI9TN6B8V77uYxmLRh8QFkDbqWRBNLOdX4nMph5OLNeOnQyfdpCJ2o
+ QzTd30/7++SvGe/BNJR9cJnJYS2cQgyZ8kFUX0lDYtecrz21UBx8b9F2WAnnEd/WO3fXKJ+QMho
+ pQiBuWiN0OteBk5VEnEzFzVhV8IQmdbfLZee9m6jdX0EGOPqKTSkpEvM7OIW2EifCfWPjDQjk+7
+ QDduL12u71eY39XGzGXYb04xdaWtZj1SQrein6EU8OolBuE00yEokCDt0+FXaBWYVmthXaOEhY0
+ ZmN2s5yKWSvIapZrlvBftEyD0IsA0Agh+ItSuLu3IBUUTP1ZCwkSMD8ReYXE52Owk2XG2Kz39Xi
+ zO/V6tQOIAuelksMe+hLioYWjXGO9Zd1RWvFNxLFTw2TRGGpVgnM=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
 
-Each connector now stores a pointer to its vkms_config_connector and
-takes a reference on it when created, released through a drmm action on
-device cleanup; detect() uses the back-pointer instead of walking the
-configuration list.
+In order to emulate connector-specific behavior, add the connector type
+to the connector configuration.
 
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/vkms/vkms_connector.c | 33 ++++++++++++++++++++++++---------
- drivers/gpu/drm/vkms/vkms_connector.h |  9 ++++++++-
- drivers/gpu/drm/vkms/vkms_output.c    |  2 +-
- 3 files changed, 33 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_config_test.c |  7 +++++++
+ drivers/gpu/drm/vkms/vkms_config.c            |  3 +++
+ drivers/gpu/drm/vkms/vkms_config.h            | 24 ++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_connector.c         |  2 +-
+ 4 files changed, 35 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_connector.c b/drivers/gpu/drm/vkms/vkms_connector.c
-index 080a0240d5e9..bb023b5af4e4 100644
---- a/drivers/gpu/drm/vkms/vkms_connector.c
-+++ b/drivers/gpu/drm/vkms/vkms_connector.c
-@@ -11,11 +11,9 @@
- static enum drm_connector_status vkms_connector_detect(struct drm_connector *connector,
- 						       bool force)
- {
--	struct drm_device *dev = connector->dev;
--	struct vkms_device *vkmsdev = drm_device_to_vkms_device(dev);
- 	struct vkms_connector *vkms_connector;
-+	struct vkms_config_connector *cfg;
- 	enum drm_connector_status status;
--	struct vkms_config_connector *connector_cfg;
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+index 837a6dc266ff..656135973fac 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+@@ -155,6 +155,7 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 	struct vkms_config *config;
+ 	struct vkms_config_plane *plane_cfg;
+ 	struct vkms_config_crtc *crtc_cfg;
++	struct vkms_config_connector *connector_cfg;
+ 	int n_primaries = 0;
+ 	int n_cursors = 0;
+ 	int n_overlays = 0;
+@@ -233,6 +234,12 @@ static void vkms_config_test_default_config(struct kunit *test)
  
- 	vkms_connector = drm_connector_to_vkms_connector(connector);
+ 	/* Connectors */
+ 	KUNIT_EXPECT_EQ(test, vkms_config_get_num_connectors(config), 1);
++	scoped_guard(rcu) {
++		vkms_config_for_each_connector(config, connector_cfg) {
++			KUNIT_EXPECT_EQ(test, vkms_config_connector_get_type(connector_cfg),
++					DRM_MODE_CONNECTOR_VIRTUAL);
++		}
++	}
  
-@@ -26,11 +24,12 @@ static enum drm_connector_status vkms_connector_detect(struct drm_connector *con
- 	 */
- 	status = connector->status;
- 
--	vkms_config_for_each_connector(vkmsdev->config, connector_cfg) {
--		if (connector_cfg->connector == vkms_connector) {
--			scoped_guard(mutex, &vkmsdev->config->lock)
--				status = vkms_config_connector_get_status(connector_cfg);
--		}
-+	cfg = vkms_connector->cfg;
-+	if (cfg) {
-+		cfg = vkms_config_connector_get(cfg);
-+		scoped_guard(mutex, &cfg->config->lock)
-+			status = vkms_config_connector_get_status(cfg);
-+		vkms_config_connector_put(cfg);
+ 	scoped_guard(rcu) {
+ 		KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index 6f32fab309da..41e69d6502b1 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -645,6 +645,8 @@ static int vkms_config_show(struct seq_file *m, void *data)
+ 			seq_puts(m, "connector:\n");
+ 			seq_printf(m, "\tstatus=%s\n",
+ 				   drm_get_connector_status_name(vkms_config_connector_get_status(connector_cfg)));
++			seq_printf(m, "\ttype=%s\n",
++				   drm_get_connector_type_name(vkms_config_connector_get_type(connector_cfg)));
+ 		}
  	}
  
- 	return status;
-@@ -70,7 +69,16 @@ static const struct drm_connector_helper_funcs vkms_conn_helper_funcs = {
- 	.best_encoder = vkms_conn_best_encoder,
- };
+@@ -1003,6 +1005,7 @@ struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *c
  
--struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev)
-+static void vkms_connector_static_cfg_release(struct drm_device *dev, void *res)
-+{
-+	struct vkms_connector *connector = res;
-+
-+	vkms_config_connector_put(connector->cfg);
-+}
-+
-+
-+struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev,
-+					   struct vkms_config_connector *connector_cfg)
- {
- 	struct drm_device *dev = &vkmsdev->drm;
- 	struct vkms_connector *connector;
-@@ -87,6 +95,13 @@ struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev)
+ 	connector_cfg->config = config;
+ 	connector_cfg->status = connector_status_connected;
++	vkms_config_connector_set_type(connector_cfg, DRM_MODE_CONNECTOR_VIRTUAL);
+ 	xa_init_flags(&connector_cfg->possible_encoders, XA_FLAGS_ALLOC);
+ 	/* refcnt starts at 1: this reference is owned by config->connectors */
+ 	kref_init(&connector_cfg->refcnt);
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index 8231d61c3574..9cf643875820 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -152,6 +152,7 @@ struct vkms_config_encoder {
+  *
+  * @link: Link to the others connector in vkms_config
+  * @rcu: RCU head for deferred freeing of this object
++ * @type: Store the type of connector using DRM_MODE_CONNECTOR_* values
+  * @config: The vkms_config this connector belongs to
+  * @status: Status (connected, disconnected...) of the connector
+  * @possible_encoders: Array of encoders that can be used with this connector
+@@ -169,6 +170,7 @@ struct vkms_config_connector {
+ 	struct rcu_head rcu;
+ 	struct vkms_config *config;
  
- 	drm_connector_helper_add(&connector->base, &vkms_conn_helper_funcs);
- 
-+	connector->cfg = connector_cfg;
-+	vkms_config_connector_get(connector_cfg);
-+	ret = drmm_add_action_or_reset(dev, vkms_connector_static_cfg_release,
-+				       connector);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
- 	return connector;
++	int type;
+ 	enum drm_connector_status status;
+ 	struct xarray possible_encoders;
+ 	bool unlinked;
+@@ -395,6 +397,28 @@ vkms_config_plane_set_default_pipeline(struct vkms_config_plane *plane_cfg,
  }
  
-diff --git a/drivers/gpu/drm/vkms/vkms_connector.h b/drivers/gpu/drm/vkms/vkms_connector.h
-index 52ae97af2bc1..89d7f3a15d6e 100644
---- a/drivers/gpu/drm/vkms/vkms_connector.h
-+++ b/drivers/gpu/drm/vkms/vkms_connector.h
-@@ -4,6 +4,7 @@
- #define _VKMS_CONNECTOR_H_
- 
- #include "vkms_drv.h"
-+#include "vkms_config.h"
- 
- #define drm_connector_to_vkms_connector(target) \
- 	container_of(target, struct vkms_connector, base)
-@@ -12,19 +13,25 @@
-  * struct vkms_connector - VKMS custom type wrapping around the DRM connector
-  *
-  * @base: Base DRM connector
-+ * @cfg: Configuration of the connector. A reference on it is taken at
-+ *	 creation and released by a drmm action on device cleanup
-  */
- struct vkms_connector {
- 	struct drm_connector base;
+ /**
++ * vkms_config_connector_get_type() - Return the connector type
++ * @connector_cfg: Connector to get the type from
++ */
++static inline int
++vkms_config_connector_get_type(const struct vkms_config_connector *connector_cfg)
++{
++	return connector_cfg->type;
++}
 +
-+	struct vkms_config_connector *cfg;
- };
- 
- /**
-  * vkms_connector_init() - Initialize a connector
-  * @vkmsdev: VKMS device containing the connector
-+ * @connector_cfg: Connector's configuration
++/**
++ * vkms_config_connector_set_type() - Set the connector type
++ * @connector_cfg: Connector to set the type to
++ * @type: New connector type
++ */
++static inline void
++vkms_config_connector_set_type(struct vkms_config_connector *connector_cfg,
++			       int type)
++{
++	connector_cfg->type = type;
++}
++
++/*
+  * vkms_config_plane_get_default_rotation() - Get the default rotation for a plane
+  * @plane_cfg: Plane to get the default rotation from
   *
-  * Returns:
-  * The connector or an error on failure.
-  */
--struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev);
-+struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev,
-+					   struct vkms_config_connector *connector_cfg);
+diff --git a/drivers/gpu/drm/vkms/vkms_connector.c b/drivers/gpu/drm/vkms/vkms_connector.c
+index bb023b5af4e4..84c49915ed44 100644
+--- a/drivers/gpu/drm/vkms/vkms_connector.c
++++ b/drivers/gpu/drm/vkms/vkms_connector.c
+@@ -89,7 +89,7 @@ struct vkms_connector *vkms_connector_init(struct vkms_device *vkmsdev,
+ 		return ERR_PTR(-ENOMEM);
  
- /**
-  * vkms_trigger_connector_hotplug() - Update the device's connectors status
-diff --git a/drivers/gpu/drm/vkms/vkms_output.c b/drivers/gpu/drm/vkms/vkms_output.c
-index 13e13f563e42..a2117a5f8fa8 100644
---- a/drivers/gpu/drm/vkms/vkms_output.c
-+++ b/drivers/gpu/drm/vkms/vkms_output.c
-@@ -100,7 +100,7 @@ int vkms_output_init(struct vkms_device *vkmsdev)
- 			struct vkms_config_encoder *possible_encoder;
- 			unsigned long idx = 0;
+ 	ret = drmm_connector_init(dev, &connector->base, &vkms_connector_funcs,
+-				  DRM_MODE_CONNECTOR_VIRTUAL, NULL);
++				  vkms_config_connector_get_type(connector_cfg), NULL);
+ 	if (ret)
+ 		return ERR_PTR(ret);
  
--			connector_cfg->connector = vkms_connector_init(vkmsdev);
-+			connector_cfg->connector = vkms_connector_init(vkmsdev, connector_cfg);
- 			if (IS_ERR(connector_cfg->connector)) {
- 				DRM_ERROR("Failed to init connector\n");
- 				return PTR_ERR(connector_cfg->connector);
 
 -- 
 2.56.0
