@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618737;
-	b=ZPYuyQE8rIc0OZOF5JStVHbGJ5JpoXLUwQTOERnuyZH1+0B2786tOD8hQg0p1I5cPOyL
-	 ieuy3nwV3TWefpltZ8oRXsuTPmgDICXQ1Ajv5adL+9X6hd/Y5VcHcY+UPZ4T3vNw2hJvr
-	 /bF+STN9NF8f9hmOdme5/ueB+R3Fjq6hOGMXTO/oWnSgZr2NGnMydf21FQoa/c2osSKse
-	 54c2m8DyC1l63wvmknBs0Q8lE/dVbTsgR710aQsx0lL412R2P0rS9mmB5bVbbLHy58Ycz
-	 lNWCdd2BmnFTpl6VK2g+J7abpNf/g2Hb65Dej3yfI/UxpZlsYYXcp5nInW+MEjVscBQ==
+	t=1797618746;
+	b=ZvYLL5USau9Z2WTOYQZwpL1IuKhEuoBGfeuOx8Gzp0StixzHQC39F9frFM0ennsb18QH
+	 2KgLNIPYTv4d9241NCN+EO27vK0wdPytzqWDzyKNw5XVTGatxf6W74uvNzh9/UqusWe5d
+	 Voimmyk7P8AYL6CdvfCttWd34WF2IhPxs602xq2DJ7+e53vED9a9iJ4EVtEyrewXVJaqe
+	 nJwl01H6+BSjDwf5prxXF55OVmi4YVAPXLmo4Y2Pmf5fQ58eSu023/92YfUPYCgU24rhq
+	 qfM6TcxeP/d67etyB95WHm94bfyWUxsOLcYG+LOeBOldm9cvGXIvBSAj2ki/ZJvfaVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618746;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=qlqTEyU7jFXfnzstd8lr2OnfhlrTuOqg7IpkmFE3dQs=;
-	b=TbJPLAo8b7cGYonbz7xdEyCSEKItmLQIXO3g1ZpEEuxKg9fcKXyX/Mwy/Kj4aTWMvbUD
-	 oIjehLywEJL+Jg1Pxpkfo5tl9kggxmwuOiE3VtJw7029AKMTxc2VU+pwcWIl5SCKmClZS
-	 L78rN40b8UgrN0wAUwfoUu+SmrVDazBZFhYdud2DodbbGXBKv2UlO7IsQ8vciNiLKijQW
-	 0G8Gd8n4MPJ9eaE0TS7mMkzi4u0EIMqAbCmaXC0XyOdLobMq/BeNr84YcxwjZyzdFvgsm
-	 FkW9hNPJl8921z8OVnBc+bI1cAtkVexphNy/b9cDWnXmbanzvqb4EwUD+eSRkhijRsw==
+	bh=aH+ZRwFlsYeCMMyNP9ffzTH+iN3dntLlHfi1QWbXf20=;
+	b=Dr1rLbqw2LTTFBEsB717asSY1kFFGXYMP5MnAcT3Aa1b/LSLcwukzJmKJ8D1H1+dBcZ8
+	 FWTXQ57HlynvZaOA4qM+uYOZVxq35tu742xbrdRnbx6T3pLnFCOKLP11GN3xNs4DfXhbO
+	 ODYo82Fpd7SiTRqS9vBiwv7P10EbjQ93Sq59Vw/jrfoJEiiMW0+Ph6/H6GrcWQwXZhJ5V
+	 uzWtg1rNvlUKmOZG+uhCsxXJd2hYJA4qoR2zCgjO4UtKBdwK2nCE6C3dWI6eIGXjZu7Fj
+	 zHI0ZybRjunlE7Ce70TdjH/Xy32xboyMSwtWqVFla4xkebmrU3WysiRGXBI9CYOSE/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=W5540ieo;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QIeJAxsg;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB3A606A32F
-	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB3A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C626606A32D
+	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 18:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C626606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=W5540ieo
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QIeJAxsg
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id BB6904E41A28;
-	Fri, 18 Dec 2026 18:32:15 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 09F171A1B3C;
+	Fri, 18 Dec 2026 18:32:24 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 883266044E;
-	Fri, 18 Dec 2026 18:32:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B1C97103C1006;
-	Fri, 18 Dec 2026 19:32:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D25C86044E;
+	Fri, 18 Dec 2026 18:32:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 21F15103C1ACF;
+	Fri, 18 Dec 2026 19:32:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618728; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797618737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=qlqTEyU7jFXfnzstd8lr2OnfhlrTuOqg7IpkmFE3dQs=;
-	b=W5540ieoldmAL0xeivl4ym6+ZNhRGjDWKn9c3SAKV7VLJXo/uISa1BIl5/ZBqjq+z6gBBo
-	7UBJu3lkxsgTqs1pZXbDkrVn06fSG7Q8tmg+085CNTbvtkVUyMdz4tLHjVG10r0Mka+rxV
-	/JthdmENXzzyGDMthgDA1XlGblxZByTgnztB8xRgel9jpFSogNbS6lkB7SJwjMCgIYIYu0
-	j3pGCqteTYvEpOeLtn6kQWo92J59uS0PPxIAziCxlTrxOQkJKTiHv1saSCtGEblfLFZ8EA
-	gSCSmqJ+9sw380Jp4RAuD1WoCsUdIRwmHOe54cNoX++J9Q4vLUA9GGR1fdKQGA==
+	bh=aH+ZRwFlsYeCMMyNP9ffzTH+iN3dntLlHfi1QWbXf20=;
+	b=QIeJAxsgRW2CQ8MyHtlgGythCyxfPhmRzzdYgd0i9yIA92mT2QOTKEoByo5kVQfjrf5c1o
+	sBEB8R42VS+ycKmLvfkqPLVGfE9E1L/RhKCCACnMttAF6lE4reL5PSDzPJI8+HkgOJZ1dw
+	1x8WrLd9eq1OBLH4JmUU847XOWyiyPkIGAPTMp4tFdczjVdi3BeCYv/FFzivbw1XAyRJ/K
+	2m4pbJArPKQ9+UxIytufpkoXAY43xzf+dMCE276P1PZfN0/tu/9Qkeq7XpY3wiy2Hn6Ucx
+	7sjIEkwav7bh9h3olniSqCcHacZAN2TupdgVQ+lfmPHJWalTKQMhoJJf2zeOzw==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:21 +0100
-Subject: [PATCH v8 32/42] drm/connector: Expose DRM_MODE_*_COLORSPACES
+Date: Fri, 18 Dec 2026 19:28:22 +0100
+Subject: [PATCH v8 33/42] drm/vkms: Introduce config for connector
+ supported colorspace
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-32-009c1c59b71a@bootlin.com>
+Message-Id: <20261218-vkms-all-config-v8-33-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -91,129 +92,348 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4259;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12103;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=LMo6rLF+ZAwooKFaDFof79neDIOalWeaDIu76cjyrrg=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs6zZNFjBzxWK7/8BPM+TUj5eSL2pJRqnazq
- x9DOKthE82JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKaeQ/8DzScwU7+82NUsGZyShA984sFRJDBG7/
- VinVgYtNwD+C0yizezY3TJKSOlB+LIa0Fw+m6EsvJL+ZXcTgzV1JNXc05XpNdyWBB4LpJZu4LQF
- UUWZa7SBEaTlM3RKptT9MuA+Egi8uUGv0QW3R6JxS96ndhftiHL7XqXxZrziZRnhEwejK91Wxbm
- 3fqSXB110BquobI2m0Xa4oeOckpD0I0FK22ZuJZxoZDl13RaTaRWH0MgEcmMrO1CyXqvDarooy5
- pYUnQnQ9eCbHNPLtbgGqIHqJtgrEP+K5vgkILFHAqNGsudot9uGUvLAxyPjDb/fV2CF3rojXeEa
- dqxlnbh8bB1O8BE3YBA8SafR4id6/mHypH2OixbgTy1CusrTSJoDs25E4Ac8FQFknfcZlogXIvJ
- GBUC2kLIfXmskNJeih8eMDPtpMhBVLFz0D+C+9kFUVbc6vuhA6vjRPrOio3jpDV9kphVnJv63is
- vx7uuwfFLJ2Qsbl5FTm/wU1r1E2P9N7DfK4DjS7UtwZoNyssnzbkE+ILvc3IIszh2/fQJTi09Ou
- SLUgVZ44w95G7jKqzywLKD85e2ndqKHGnlV6CNfpC/7uOvTmbsnccvEJgUYFo+qV0bqoQuT9plv
- 4q0C7p0xL+FMJABnm6y2MZF7vyC7VdOi1wf93J3xvnEUr9BOnGpI=
+ bh=IbxyhgZr7Qeiiu//k8SmGEJrnfA9OCwVexGinefQHqo=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs6XlCaFDpHxoNh8FhPg2sZ2dxmpAfl32CKk
+ atlmvaP6ByJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKq8w//U3iZdeZKLrg5BzGJUA9yijCK2I1y+Eq
+ A+9XI3y1jCswEjVpgW1Qbnyjhjd5auW2ZuX9PKbVi3Ikg/vpSz4QksMFH7ACzy8d0jtuMpuIC2Y
+ 0STwGS7IKHQT9alHc2fBR7zMSIqp2j5NTMIaiHtG984R6wM/wM9VTtxk4dHdpngHjIX0tCoKwE7
+ PFOIU3o7n838RkhHjX3qBy5GPsMIFXupLs5g5twQG/F+6gfm8YlatD43qost5hRxbinZapOuZjg
+ aUS7EoKZW9VMSGZ+6VelV5uHD+rUCNpuzS12Zf9AoF1PgrHRe/wsfjRfrg59KuIWHHhywBM8JcI
+ tDsdwMwHk8Actf6peTW8djVi1TaVdo0HWy6wLlkguxslGIcpv5vkY3t0a2GdPw1/35Mnl+kU+zD
+ N/fq0/EGf1sIMiu5DTPmWsSrlSiIEfzfXy25xvEU1WbGlBtW7/mwmUsqEN+IRCHJ0EhXsO0Q9A7
+ eJ6ekqlo5J+uzTI9shD1byP1mNUp2U6qwUK3u36an4D3VZMGjgoXG8sRSAInKX6+3gMisdm5zxy
+ 89QXam2Q6astALm2GYWfZ3zKk0LYrf9wUwoiDsiOJKR7CDNqTEdsjJdS8VlEGzJNLu8LQn22g4E
+ HZQyWyHINU3HZ4EH65x9U2kFxgkthrZN0wqH/Dr1l4iHIaTOH5FA=
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
 
-To validate vkms configuration without duplication, expose list of supported colorspace for HDMI and DP.
+To emulate some HDR features of displays, it is required to expose some
+properties on HDMI, eDP and DP connectors.
 
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/drm_connector.c | 29 ++---------------------------
- include/drm/drm_connector.h     | 38 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 40 insertions(+), 27 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_config_test.c |  3 ++
+ drivers/gpu/drm/vkms/vkms_config.c            | 64 +++++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_config.h            | 41 ++++++++++++++---
+ drivers/gpu/drm/vkms/vkms_connector.c         | 41 +++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_drv.c               | 29 ++++++++++++
+ drivers/gpu/drm/vkms/vkms_drv.h               |  4 ++
+ 6 files changed, 176 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index e604d9ea3058..8a0967f3daf6 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -1533,19 +1533,7 @@ const char *drm_get_colorspace_name(enum drm_colorspace colorspace)
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+index 656135973fac..d28f3a2d9d2d 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+@@ -238,6 +238,9 @@ static void vkms_config_test_default_config(struct kunit *test)
+ 		vkms_config_for_each_connector(config, connector_cfg) {
+ 			KUNIT_EXPECT_EQ(test, vkms_config_connector_get_type(connector_cfg),
+ 					DRM_MODE_CONNECTOR_VIRTUAL);
++			KUNIT_EXPECT_EQ(test,
++					vkms_config_connector_get_supported_colorspaces(connector_cfg),
++					0);
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+index 41e69d6502b1..67e0792c2178 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.c
++++ b/drivers/gpu/drm/vkms/vkms_config.c
+@@ -472,6 +472,42 @@ static bool valid_connector_possible_encoders(const struct vkms_config *config)
+ 	return true;
  }
- EXPORT_SYMBOL(drm_get_colorspace_name);
  
--static const u32 hdmi_colorspaces =
--	BIT(DRM_MODE_COLORIMETRY_SMPTE_170M_YCC) |
--	BIT(DRM_MODE_COLORIMETRY_BT709_YCC) |
--	BIT(DRM_MODE_COLORIMETRY_XVYCC_601) |
--	BIT(DRM_MODE_COLORIMETRY_XVYCC_709) |
--	BIT(DRM_MODE_COLORIMETRY_SYCC_601) |
--	BIT(DRM_MODE_COLORIMETRY_OPYCC_601) |
--	BIT(DRM_MODE_COLORIMETRY_OPRGB) |
--	BIT(DRM_MODE_COLORIMETRY_BT2020_CYCC) |
--	BIT(DRM_MODE_COLORIMETRY_BT2020_RGB) |
--	BIT(DRM_MODE_COLORIMETRY_BT2020_YCC) |
--	BIT(DRM_MODE_COLORIMETRY_DCI_P3_RGB_D65) |
--	BIT(DRM_MODE_COLORIMETRY_DCI_P3_RGB_THEATER);
-+static const u32 hdmi_colorspaces = DRM_MODE_HDMI_COLORSPACES;
- 
- static const u32 hdmi_colorformats =
- 	BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
-@@ -1563,20 +1551,7 @@ static const u32 dp_colorformats =
-  * As per DP 1.4a spec, 2.2.5.7.5 VSC SDP Payload for Pixel Encoding/Colorimetry
-  * Format Table 2-120
-  */
--static const u32 dp_colorspaces =
--	BIT(DRM_MODE_COLORIMETRY_RGB_WIDE_FIXED) |
--	BIT(DRM_MODE_COLORIMETRY_RGB_WIDE_FLOAT) |
--	BIT(DRM_MODE_COLORIMETRY_OPRGB) |
--	BIT(DRM_MODE_COLORIMETRY_DCI_P3_RGB_D65) |
--	BIT(DRM_MODE_COLORIMETRY_BT2020_RGB) |
--	BIT(DRM_MODE_COLORIMETRY_BT601_YCC) |
--	BIT(DRM_MODE_COLORIMETRY_BT709_YCC) |
--	BIT(DRM_MODE_COLORIMETRY_XVYCC_601) |
--	BIT(DRM_MODE_COLORIMETRY_XVYCC_709) |
--	BIT(DRM_MODE_COLORIMETRY_SYCC_601) |
--	BIT(DRM_MODE_COLORIMETRY_OPYCC_601) |
--	BIT(DRM_MODE_COLORIMETRY_BT2020_CYCC) |
--	BIT(DRM_MODE_COLORIMETRY_BT2020_YCC);
-+static const u32 dp_colorspaces = DRM_MODE_DP_COLORSPACES;
- 
- static const struct drm_prop_enum_list broadcast_rgb_names[] = {
- 	{ DRM_HDMI_BROADCAST_RGB_AUTO, "Automatic" },
-diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
-index d9aa372939bd..753e082ce6a5 100644
---- a/include/drm/drm_connector.h
-+++ b/include/drm/drm_connector.h
-@@ -602,6 +602,44 @@ enum drm_colorspace {
- 	DRM_MODE_COLORIMETRY_COUNT
- };
- 
-+/*
-+ * Colorspaces a HDMI connector can carry, per CTA-861-H. This is the set
-+ * drm_mode_create_hdmi_colorspace_property() reduces its argument to.
-+ */
-+#define DRM_MODE_HDMI_COLORSPACES (				\
-+	BIT(DRM_MODE_COLORIMETRY_SMPTE_170M_YCC) |		\
-+	BIT(DRM_MODE_COLORIMETRY_BT709_YCC) |			\
-+	BIT(DRM_MODE_COLORIMETRY_XVYCC_601) |			\
-+	BIT(DRM_MODE_COLORIMETRY_XVYCC_709) |			\
-+	BIT(DRM_MODE_COLORIMETRY_SYCC_601) |			\
-+	BIT(DRM_MODE_COLORIMETRY_OPYCC_601) |			\
-+	BIT(DRM_MODE_COLORIMETRY_OPRGB) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT2020_CYCC) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT2020_RGB) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT2020_YCC) |			\
-+	BIT(DRM_MODE_COLORIMETRY_DCI_P3_RGB_D65) |		\
-+	BIT(DRM_MODE_COLORIMETRY_DCI_P3_RGB_THEATER))
++static bool valid_connector_colorspaces(const struct vkms_config *config)
++{
++	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
++	struct vkms_config_connector *connector_cfg;
 +
-+/*
-+ * Colorspaces a DisplayPort connector can carry, per DP v2.0 (VSC SDP).
-+ * This is the set drm_mode_create_dp_colorspace_property() reduces its
-+ * argument to.
++	vkms_config_for_each_connector(config, connector_cfg) {
++		u32 colorspaces = vkms_config_connector_get_supported_colorspaces(connector_cfg);
++		u32 supported_colorspaces;
++
++		if (!colorspaces)
++			continue;
++
++		switch (connector_cfg->type) {
++		case DRM_MODE_CONNECTOR_HDMIA:
++		case DRM_MODE_CONNECTOR_HDMIB:
++			supported_colorspaces = DRM_MODE_HDMI_COLORSPACES;
++			break;
++		case DRM_MODE_CONNECTOR_DisplayPort:
++		case DRM_MODE_CONNECTOR_eDP:
++			supported_colorspaces = DRM_MODE_DP_COLORSPACES;
++			break;
++		default:
++			drm_info(dev,
++				 "Colorspaces are only supported on HDMI, DisplayPort and eDP connectors\n");
++			return false;
++		}
++
++		if (colorspaces & ~supported_colorspaces) {
++			drm_info(dev, "Colorspace value contains invalid bits\n");
++			return false;
++		}
++	}
++
++	return true;
++}
++
+ bool vkms_config_is_valid(const struct vkms_config *config)
+ {
+ 	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
+@@ -549,6 +585,9 @@ bool vkms_config_is_valid(const struct vkms_config *config)
+ 	if (!valid_connector_possible_encoders(config))
+ 		return false;
+ 
++	if (!valid_connector_colorspaces(config))
++		return false;
++
+ 	return true;
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_is_valid);
+@@ -647,6 +686,10 @@ static int vkms_config_show(struct seq_file *m, void *data)
+ 				   drm_get_connector_status_name(vkms_config_connector_get_status(connector_cfg)));
+ 			seq_printf(m, "\ttype=%s\n",
+ 				   drm_get_connector_type_name(vkms_config_connector_get_type(connector_cfg)));
++			seq_puts(m, "\tsupported colorspaces=");
++			show_bitfield(m, vkms_config_connector_get_supported_colorspaces(connector_cfg),
++				      drm_get_colorspace_name);
++			seq_puts(m, "\n");
+ 		}
+ 	}
+ 
+@@ -1041,6 +1084,27 @@ void vkms_config_connector_put(struct vkms_config_connector *connector_cfg)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_put);
+ 
++void vkms_config_connector_set_type(struct vkms_config_connector *connector_cfg,
++				   int type)
++{
++	connector_cfg->type = type;
++
++	switch (type) {
++	case DRM_MODE_CONNECTOR_HDMIA:
++	case DRM_MODE_CONNECTOR_HDMIB:
++		connector_cfg->supported_colorspaces = DRM_MODE_HDMI_COLORSPACES;
++		break;
++	case DRM_MODE_CONNECTOR_DisplayPort:
++	case DRM_MODE_CONNECTOR_eDP:
++		connector_cfg->supported_colorspaces = DRM_MODE_DP_COLORSPACES;
++		break;
++	default:
++		connector_cfg->supported_colorspaces = 0;
++		break;
++	}
++}
++EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_set_type);
++
+ void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
+ {
+ 	/*
+diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+index 9cf643875820..057c13386a8e 100644
+--- a/drivers/gpu/drm/vkms/vkms_config.h
++++ b/drivers/gpu/drm/vkms/vkms_config.h
+@@ -155,6 +155,10 @@ struct vkms_config_encoder {
+  * @type: Store the type of connector using DRM_MODE_CONNECTOR_* values
+  * @config: The vkms_config this connector belongs to
+  * @status: Status (connected, disconnected...) of the connector
++ * @supported_colorspaces: Bitmask of all the supported colorspaces. Values
++ *                         are the sames as ones accepted by
++ *                         drm_mode_create_hdmi_colorspace_property() and
++ *                         drm_mode_create_dp_colorspace_property()
+  * @possible_encoders: Array of encoders that can be used with this connector
+  * @unlinked: Set when the connector was unlinked from config->connectors
+  *            by vkms_config_destroy_connector()
+@@ -172,6 +176,7 @@ struct vkms_config_connector {
+ 
+ 	int type;
+ 	enum drm_connector_status status;
++	u32 supported_colorspaces;
+ 	struct xarray possible_encoders;
+ 	bool unlinked;
+ 
+@@ -295,6 +300,31 @@ DEFINE_FREE(vkms_config_put, struct vkms_config *, if (_T) vkms_config_put(_T));
+  */
+ void vkms_config_destroy(struct vkms_config *config);
+ 
++/**
++ * vkms_config_connector_set_supported_colorspaces() - Set the supported colorspaces for a connector
++ * @connector_cfg: Connector configuration to modify
++ * @supported_colorspaces: Bitmask of supported colorspaces (DRM_MODE_COLORIMETRY_*)
 + */
-+#define DRM_MODE_DP_COLORSPACES (				\
-+	BIT(DRM_MODE_COLORIMETRY_RGB_WIDE_FIXED) |		\
-+	BIT(DRM_MODE_COLORIMETRY_RGB_WIDE_FLOAT) |		\
-+	BIT(DRM_MODE_COLORIMETRY_OPRGB) |			\
-+	BIT(DRM_MODE_COLORIMETRY_DCI_P3_RGB_D65) |		\
-+	BIT(DRM_MODE_COLORIMETRY_BT2020_RGB) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT601_YCC) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT709_YCC) |			\
-+	BIT(DRM_MODE_COLORIMETRY_XVYCC_601) |			\
-+	BIT(DRM_MODE_COLORIMETRY_XVYCC_709) |			\
-+	BIT(DRM_MODE_COLORIMETRY_SYCC_601) |			\
-+	BIT(DRM_MODE_COLORIMETRY_OPYCC_601) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT2020_CYCC) |			\
-+	BIT(DRM_MODE_COLORIMETRY_BT2020_YCC))
++static inline void
++vkms_config_connector_set_supported_colorspaces(struct vkms_config_connector *connector_cfg,
++						u32 supported_colorspaces)
++{
++	connector_cfg->supported_colorspaces = supported_colorspaces;
++}
++
++/**
++ * vkms_config_connector_get_supported_colorspaces() - Get the supported colorspaces for a connector
++ * @connector_cfg: Connector configuration to query
++ *
++ * Returns:
++ * Bitmask of supported colorspaces (DRM_MODE_COLORIMETRY_*)
++ */
++static inline u32
++vkms_config_connector_get_supported_colorspaces(const struct vkms_config_connector *connector_cfg)
++{
++	return connector_cfg->supported_colorspaces;
++}
 +
  /**
-  * enum drm_output_color_format - Output Color Format
-  *
+  * vkms_config_get_device_name() - Return the name of the device
+  * @config: Configuration to get the device name from
+@@ -410,13 +440,12 @@ vkms_config_connector_get_type(const struct vkms_config_connector *connector_cfg
+  * vkms_config_connector_set_type() - Set the connector type
+  * @connector_cfg: Connector to set the type to
+  * @type: New connector type
++ *
++ * Setting the type also derives supported_colorspaces: the full HDMI range
++ * for HDMI connectors, the full DP range for DisplayPort/eDP, none otherwise.
+  */
+-static inline void
+-vkms_config_connector_set_type(struct vkms_config_connector *connector_cfg,
+-			       int type)
+-{
+-	connector_cfg->type = type;
+-}
++void vkms_config_connector_set_type(struct vkms_config_connector *connector_cfg,
++				    int type);
+ 
+ /*
+  * vkms_config_plane_get_default_rotation() - Get the default rotation for a plane
+diff --git a/drivers/gpu/drm/vkms/vkms_connector.c b/drivers/gpu/drm/vkms/vkms_connector.c
+index 7264ca84f910..4ee982f62471 100644
+--- a/drivers/gpu/drm/vkms/vkms_connector.c
++++ b/drivers/gpu/drm/vkms/vkms_connector.c
+@@ -76,6 +76,43 @@ static void vkms_connector_static_cfg_release(struct drm_device *dev, void *res)
+ 	vkms_config_connector_put(connector->cfg);
+ }
+ 
++/**
++ * vkms_connector_init - Common initialization for all vkms connectors
++ * @connector: Already allocated connector
++ * @connector_cfg: Configuration to apply
++ *
++ * Returns: 0 on success, errno on error
++ */
++static int __must_check vkms_connector_init(struct vkms_connector *connector,
++					    struct vkms_config_connector *connector_cfg)
++{
++	int ret = 0;
++
++	if (vkms_config_connector_get_supported_colorspaces(connector_cfg) &&
++	    (connector_cfg->type == DRM_MODE_CONNECTOR_HDMIA ||
++	     connector_cfg->type == DRM_MODE_CONNECTOR_HDMIB ||
++	     connector_cfg->type == DRM_MODE_CONNECTOR_DisplayPort ||
++	     connector_cfg->type == DRM_MODE_CONNECTOR_eDP)) {
++		struct vkms_device *vkmsdev = drm_device_to_vkms_device(connector->base.dev);
++
++		bool hdmi = connector_cfg->type == DRM_MODE_CONNECTOR_HDMIA ||
++			    connector_cfg->type == DRM_MODE_CONNECTOR_HDMIB;
++		connector->base.colorspace_property = hdmi ?
++			vkmsdev->hdmi_colorspace_property :
++			vkmsdev->dp_colorspace_property;
++
++		ret = drm_connector_attach_colorspace_property(&connector->base);
++		if (ret) {
++			connector->base.colorspace_property = NULL;
++
++			return ret;
++		}
++	}
++	drm_connector_attach_hdr_output_metadata_property(&connector->base);
++
++	return 0;
++}
++
+ struct vkms_connector *vkms_connector_init_static(struct vkms_device *vkmsdev,
+ 						  struct vkms_config_connector *connector_cfg)
+ {
+@@ -92,6 +129,10 @@ struct vkms_connector *vkms_connector_init_static(struct vkms_device *vkmsdev,
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
++	ret = vkms_connector_init(connector, connector_cfg);
++	if (ret)
++		return ERR_PTR(ret);
++
+ 	drm_connector_helper_add(&connector->base, &vkms_conn_helper_funcs);
+ 
+ 	connector->cfg = connector_cfg;
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+index 816fcf7af24b..b2daa27daa8d 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.c
++++ b/drivers/gpu/drm/vkms/vkms_drv.c
+@@ -156,6 +156,25 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
+ 	return vkms_output_init(vkmsdev);
+ }
+ 
++static struct drm_property *vkms_create_colorspace_property(struct drm_device *dev,
++							   u32 supported_colorspaces)
++{
++	struct drm_prop_enum_list enum_list[DRM_MODE_COLORIMETRY_COUNT];
++	u32 colorspaces = supported_colorspaces | BIT(DRM_MODE_COLORIMETRY_DEFAULT);
++	int i, len = 0;
++
++	for (i = 0; i < DRM_MODE_COLORIMETRY_COUNT; i++) {
++		if (!(colorspaces & BIT(i)))
++			continue;
++		enum_list[len].type = i;
++		enum_list[len].name = drm_get_colorspace_name(i);
++		len++;
++	}
++
++	return drm_property_create_enum(dev, DRM_MODE_PROP_ENUM, "Colorspace",
++					enum_list, len);
++}
++
+ static int __vkms_create(struct vkms_config *config)
+ {
+ 	int ret;
+@@ -212,6 +231,16 @@ static int __vkms_create(struct vkms_config *config)
+ 
+ 	vkms_config_register_debugfs(vkms_device);
+ 
++	vkms_device->hdmi_colorspace_property = vkms_create_colorspace_property(&vkms_device->drm,
++						DRM_MODE_HDMI_COLORSPACES);
++	vkms_device->dp_colorspace_property = vkms_create_colorspace_property(&vkms_device->drm,
++					      DRM_MODE_DP_COLORSPACES);
++	if (!vkms_device->hdmi_colorspace_property ||
++	    !vkms_device->dp_colorspace_property) {
++		ret = -ENOMEM;
++		goto out_devres;
++	}
++
+ 	ret = drm_dev_register(&vkms_device->drm, 0);
+ 	if (ret)
+ 		goto out_devres;
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
+index a14266529526..230a85ba8778 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.h
++++ b/drivers/gpu/drm/vkms/vkms_drv.h
+@@ -251,11 +251,15 @@ struct vkms_config_plane;
+  * @drm: Base device in DRM
+  * @faux_dev: Associated faux device
+  * @config: Configuration used in this VKMS device
++ * @hdmi_colorspace_property: Shared colorspace property for HDMI connectors
++ * @dp_colorspace_property: Shared colorspace property for DP connectors
+  */
+ struct vkms_device {
+ 	struct drm_device drm;
+ 	struct faux_device *faux_dev;
+ 	const struct vkms_config *config;
++	struct drm_property *hdmi_colorspace_property;
++	struct drm_property *dp_colorspace_property;
+ };
+ 
+ /*
 
 -- 
 2.56.0
