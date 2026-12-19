@@ -1,65 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.27.2.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626302;
-	b=xZ8/kizhixcM3XDyAPv5AggikR3AeS1YP86uKHGsbF7EEJB2NBSpwt2Fq2Vsx62a5BzH
-	 X3kga0ylQSEQYEu0N/TA1enniN1VCtJvxtr7Vs0XHnOrFbWeYVqNQg9LuWFJEpi3+I6+J
-	 S1MjdpEAtHljDxOEPmMn7FGKZjZpdaeA1OgX+Pm4oVs8S0I1A3ikHB4+P4qM6WzBXisJC
-	 EyVF5ImTi/Qt4M2hWGzQ2RgWko3kOkYEQgmprs/cX5h8mc1PJZPahHrCSE8uLlkpOF+oA
-	 sjDutplY79hoFiwpP8BsJFUaW5RG53fdLvr2CWhxTupBS380eTvJjseM4ABcrIFLQBg==
+	t=1797638771;
+	b=bSVbWkxJLBvjEr51yDIV4kDxdccNcyqgR2tGAQyTKZ6NP2ENkhB9WGBwaoZUzkZKVzIj
+	 FMZuOb5OWOX4go8dAhzgUahAMFKeEFQV+U1nQDE2/zKrYCklhXAmFMfrl1xMQKNjEs6lx
+	 KkUdzCKrJhkkgyJcdeYhvl8p5sro6dQkDNEgqCk2a3lBrtuLUhHRuI+qGJ1jWf2EF78b2
+	 Uw3jISMhsP2IDCq3Tusdk074u4gMr2gz/5MZsw5tzYTPpRlIFxqVSxZkkYkjyeetbKIOc
+	 1OSbDwmxWWfbO0N3VOeAft8OsC/AyvlZLvY9dI8zipbE8KscH1rLdC3epQp08zJ3ZAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626302;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-TUG-Backscatter-control:X-Spam-Scanner:
-	 X-Spam-Score-relay:X-Scanned-By;
-	bh=fA/GC+pZHv6Kf3FFy1mXpuyaMKKcNX1IWiYeg4TnIPY=;
-	b=1aY5ahz1fTJvwQoLy2de3//un07qw8dZRqMphu1Vi5Nh+AfSknRU0U/PMksvTfeXgnyO
-	 PCTNPizg03osiWXRqakhk8reT6eo2qGiDElxU44jQp+yJZlplJf8nsyY3oGov+2q+ez6R
-	 Qp2vHrvgfil66qmJKYCODiuKoLWCakRM8oMRl2GBjXE74OcQB8ZvsuWXLi7iXOMDtHXhz
-	 JVAxfms5d3Iai1kGg8ObrUcrQ8E1UfXyge2xtXg4bhIAS7eHZZa+qo/hVWQ2/pVA/BN9l
-	 zCIuUiI9JBkzNKuZJmRQNS92cow8Xudn38uYgyC6A5qAUpBl22zZ9yIb8XZ+7biFUGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
+	b=1hmdz9QwXNqU+Ny9j0CBOhiWzMV11cGJN6DBQ5PIuP8CJZZwr7oUMwjdW+QzH3G+0OzB
+	 2rfwkErMjltx/1PW7/NyKGqV/hSc+cPvUHOJV2Jf1LiM678q0PoWLivwu536WJYCsRL/D
+	 BMxCNFCosV25gAOoqJOkA2SAol5w97l27DVDSdLOKJzRrRxZ22C4M2f+HD8C+KuxT7+da
+	 M5IpypwHDEMiZkxrHPFFMwFAfBJhedBYR8cH4OtqF4fl4BrQmm5zuHRgIZpfTT1TeerNg
+	 mQi22NdzRsvrmkgSBV9CuDbZoZkgjtxWggz3a2OqfsZKlhNSmnNpPWr1dReQ1MmH1xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tugraz.at;
-	spf=pass smtp.mailfrom=tugraz.at;
-	dkim=pass header.d=tugraz.at header.i=@tugraz.at header.a=rsa-sha256 header.s=mailrelay header.b=rAjoaaEF;
-	arc=none smtp.remote-ip=129.27.2.202
-Received: from mailrelay.tugraz.at (mailrelay.tugraz.at [129.27.2.202])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3230E606A32D
-	for <llvm@lists.linux.dev>; Fri, 18 Dec 2026 20:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3230E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tugraz.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tugraz.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE118606A32D;
+	Sat, 19 Dec 2026 00:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tugraz.at header.i=@tugraz.at header.a=rsa-sha256 header.s=mailrelay header.b=rAjoaaEF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tugraz.at;
-	s=mailrelay; t=1797626284;
-	bh=fA/GC+pZHv6Kf3FFy1mXpuyaMKKcNX1IWiYeg4TnIPY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To;
-	b=rAjoaaEFmUCn4f4LbeYBlWLDh1VjiQGh1kXLJ7oSgkhkbN1B59SaLEbo6FIFOI1MB
-	 DTs730nm/9Zy8cpthEA6oztpXSSVUudeNxOZHRKNeJkDLOBRfHTz0kMBkRE24ZIILP
-	 K2YV6u6N4Gm1752FCEaCH1kKYDZ86sZOrYTv013E=
-Received: from vra-169-79.tugraz.at (vra-169-79.tugraz.at [129.27.169.79])
-	by mailrelay.tugraz.at (Postfix) with ESMTPSA id 4jrfc96qxTz9s0w;
-	Fri, 18 Dec 2026 21:38:01 +0100 (CET)
-Message-ID: <a7b0cb335148166be02ca2624f758817d8ed08b2.camel@tugraz.at>
-Subject: Re: [PATCH v3] sched/topology: Avoid unsequenced accesses to
- jiffies in sd_init()
-From: Martin Uecker <uecker@tugraz.at>
-To: peterz@infradead.org
-Cc: bsegall@google.com, dietmar.eggemann@arm.com, juri.lelli@redhat.com, 
-	justinstitt@google.com, kprateek.nayak@amd.com,
- linux-kernel@vger.kernel.org, 	llvm@lists.linux.dev, mgorman@suse.de,
- mingo@redhat.com, morbo@google.com, 	nathan@kernel.org,
- ndesaulniers@google.com, rostedt@goodmis.org, 	stable@vger.kernel.org,
- vincent.guittot@linaro.org, vschneid@redhat.com
-Date: Fri, 18 Dec 2026 21:38:01 +0100
-In-Reply-To: <20261126115032.GE49833@noisy.programming.kicks-ass.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC41F000D9;
+	Sat, 19 Dec 2026 00:06:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797638770;
+	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LiANH9JInQpMmxEVQ+FkOsTphZWBSzxf+QKtMpGVfyCkcouGayEKrX3VVZl/08Aop
+	 MGTifJkODORG5GgjeO5hggwn59an1QKc/+FQvSgIVaSgsywADa7VEdYZ5wEpnXWtpD
+	 JVMd15rkxMuVXv/X2F52PnFf07WU5e6zOjgvHrhxYZ6TYIzP8h7Jon+dGqOHSgadIy
+	 1CSfkQCk5TmzTbLsRefZ4cEcYVYXiYRVebBfNaA5T/321vBV6s4Ulq0aH535asGdMl
+	 PMATWBA83Bk5lI4NdGLCeRFJH7GHG/yYNejwQ4/UKnPwndF/k71hkjQTs3fhkVBBgU
+	 qtS3+d73CL2Qg==
+Date: Fri, 18 Dec 2026 17:06:02 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Marco Elver <elver@google.com>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Mostafa Saleh <smostafa@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
+	linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
+ enabled
+Message-ID: <20261219000602.GB1622007@ax162>
+References: <20261217110524.2799846-1-kees@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -69,133 +78,81 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-TUG-Backscatter-control: G/VXY7/6zeyuAY/PU2/0qw
-X-Spam-Scanner: SpamAssassin 3.003001 
-X-Spam-Score-relay: 0.0
-X-Scanned-By: MIMEDefang 2.74 on 129.27.10.116
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217110524.2799846-1-kees@kernel.org>
 
+Hi Kees,
 
-Hi Peter,
+On Fri, Dec 18, 2026 at 10:13:01AM -0800, Kees Cook wrote:
+> UBSAN_TRAP applies to every enabled sanitizer. A kernel that wants
+> out-of-bounds array accesses to trap therefore has to either trap on
+> every other sanitizer too, or give up their warnings by disabling them.
+> Bit-shift overflows, for example, are often harmless, but are still
+> worth knowing about.
 
-because I happened to see this mentioned somewhere else, some clarification=
-s
-about the C standard.
+I am just curious, is this something that people have actually
+requested? I find the position a little odd but I guess I can see the
+value in being able to treat some sanitizers as errors and others as
+warnings.
 
->=20
-> On Wed, Nov 25, 2026 at 01:03:11PM -0700, Nathan Chancellor wrote:
-> > On Wed, Nov 25, 2026 at 11:32:31AM -0800, Nick Desaulniers wrote:
-> > > On Wed, Nov 25, 2026 at 1:46=E2=80=AFAM Peter Zijlstra <peterz@infrad=
-ead.org> wrote:
-> > > >
-> > > > On Wed, Nov 25, 2026 at 12:23:35AM -0700, Nathan Chancellor wrote:
-> > > > > Clang's warning is ultimately pointing out that jiffies may have =
-two
-> > > > > separate values in this initializer because it is volatile and ac=
-cessed
-> > > > > twice and the order of these accesses is not specified. This coul=
-d
-> > > > > result in unexpected or inconsistent behavior depending on the co=
-de
-> > > > > author's intent and whether they realized the variable was volati=
-le or
-> > > > > not.
-> > > > >
-> > > > > As two separate accesses is not necessary here, add a local varia=
-ble to
-> > > > > hold the value of jiffies before the designated initializer so th=
-at a
-> > > > > consistent value is used for initializing both members, clearing =
-up the
-> > > > > warning.
-> > > >
-> > > > None of this tells me why we should not just disable that warning a=
-nd
-> > > > get on with life.
-> >=20
-> > See below, I believe this warning has general value (but maybe not
-> > here).
->=20
-> Yeah, not here.
+I wonder if it would be better/more intuitive to add separate trapping
+symbols than ones that downgrade to warning. As it stands, this is sort
+of the equivalent of
 
-The Clang warning has a misleading name: It implies the behavior
-is UB because the access is unsequenced while this is not the case
-for initializers.  For initializers, they are indeterminately sequenced
-which means one is sequenced after the other but the order is not specified
-(also bad not as bad as UB).=20
+  -Wall -Werror -Wno-error=... -Wno-error=...
 
->=20
-> > > I think the warning has value generally across the tree, even if this
-> > > particular single instance "isn't a bug, per se."
-> >=20
-> > Hard agree. Just because this particular instance is not a bug does not
-> > mean future instances won't be. We pay a small cost to silence the
-> > initial instances then we get to see what it flags in the future. If it
-> > turns out there are never bugs, we can just turn the warning off
-> > globally (we've done it before) but I'd rather have hard evidence of
-> > that first; to me, these initial instances don't count. No maintainer
-> > has objected to the other patches I have sent for the other instances o=
-f
-> > this warning and there were not all that many for how much code the
-> > kernel has.
->=20
-> I just don't understand any of this. Perhaps I'm being super dense, but
-> calling this UB is utterly stupid IMO. It is trivial to define what
-> should happen here and make the compiler do it, although perhaps it is
-> not what people expect -- but at that point you can have a warning about
-> performance, rather than it being UB.
+to default to errors but turn certain diagnostics back into warnings,
+which seems like a riskier/less maintainable scheme vs.
 
-I agree. Also I would say most in the C committee nowadays agree
-with this. There is quite some effort to remove UB from the standard
-and in particular some effort to remove the UB related to sequencing.
+  -Wall -Werror=... -Werror=...
 
-Compilers could help by just ordering these accesses left-to-right
-and documenting that they do this.  (Function arguments are evaluated
-right-to-left on some compilers though, so this will probably remain
-implementation-defined)
+Because then you could just recommend people turn on
+CONFIG_UBSAN_BOUNDS_TRAP than having to turn on CONFIG_UBSAN_TRAP then
+enable all the other WARN options for whatever other sanitizers they
+have enabled. I see it more like the global CONFIG_WERROR vs.
+CONFIG_DRM_WERROR. CONFIG_DRM_I915_WERROR, CONFIG_DRM_AMDGPU_WERROR,
+etc.
 
-> Most all of this is me being distrustful towards the C committee about
-> volatile; they hate it while we live by it.
+If that does not work for some reason, it should probably be called out
+somewhere.
 
-The importance of volatile is well understood in the C committee.
-(It is the C++ committee that seemed to hate volatile.)
+> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
+> index 1ecaae7064d2a..c36bd64d11687 100644
+> --- a/lib/Kconfig.ubsan
+> +++ b/lib/Kconfig.ubsan
+> @@ -35,6 +35,14 @@ config UBSAN_TRAP
+>  	  out the details of a UBSAN violation. It makes the kernel log
+>  	  output less useful for bug reports.
+>  
+> +	  Sanitizers that should only warn can be chosen one by one with
+> +	  their UBSAN_*_WARN options.
+> +
+> +config UBSAN_WARN
+> +	def_bool !UBSAN_TRAP
+> +	help
+> +	  At least one sanitizer warns instead of trapping.
+> +
+>  config CC_HAS_UBSAN_BOUNDS_STRICT
+>  	def_bool $(cc-option,-fsanitize=bounds-strict)
+>  	help
+> @@ -65,6 +73,16 @@ config UBSAN_BOUNDS
+>  	  to the {str,mem}*cpy() family of functions (that is addressed
+>  	  by CONFIG_FORTIFY_SOURCE).
+>  
+> +config UBSAN_BOUNDS_WARN
+> +	bool "Warn about array index overflows instead of trapping"
+> +	depends on UBSAN_BOUNDS && UBSAN_TRAP
 
-> But I really don't see the difference between two jiffie reads in an
-> initializer vs two jiffie reads in random code. Its just two reads that
-> cannot be fused, big deal.
->=20
-> So they're making a big deal out of the unsequenced thing; but at the
-> same time they're eroding actual sequence points; I mean WTF ?!
->=20
-> So function calls used to be a sequence point; but then they allowed
-> auto inlining (without the use of the inline keyword), and guess what?
-> An inlined function is explicitly not a sequence point.
+All of the WARN symbols depend on UBSAN_TRAP. Placing them under an
 
-From the C standard's point of view, inlining=C2=A0has no impact on
-sequence points. There is still a sequence point before the call.
+  if UBSAN_TRAP
+  ...
+  endif
 
->=20
-> So they cannot be both concerned about sequence *and* erode sequence.
->=20
-> All of this just sounds like a whole pile of wankery without actual
-> merit.
+section would help clean that up, although I do realize that would
+change the order of the items (but maybe that's still okay?)
 
-> Also; the purported justification of UB has always been room for
-> optimization, but volatile is the anti-thesis of that, it explicitly
-> does not allow optimization. Marking something with volatile as UB is
-> just batshit.
-
-I agree, there is nothing specific about volatile that would make
-this UB=C2=A0though.  And all this sequence-point related UB will hopefully
-be removed in C29. =C2=A0
-
-(BTW: Removing UB from the C standard is rather painful work done by
-volunteers,=C2=A0 and any help would be much appreciated.)
-
->=20
-> I mean, I suppose I can apply the patch, but I'm not buying any of it.
-> This is not an improvement, it actively makes clang worse!
-
-
-Martin
-
-
+-- 
+Cheers,
+Nathan
