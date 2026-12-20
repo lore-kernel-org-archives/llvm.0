@@ -1,73 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761306;
-	b=S0msgzNKMB0lYK+XC/sWMgnS8FPDOD1slk7yac6zFQ24zDo3nVFwOhtWHXzNSQpElQLF
-	 mkKEsxtOVL7F1R//VBj92WSAjWMs/ZfYMV8J+8jnhbZE1WyOxUN+HyvcLU4lzZSXje9eQ
-	 mVzfKC3HFm7dpDvwvGG2kUAjrpC0NtSwVubQUjRhVIwmWCy2eKAIpzUdIEorP0HB7pCHh
-	 3edvOWpc32JlMTsqke24hgIbAAgE7e4MEN3RMfKBl0xMnTFwa7gWjxzSfiUFWgLLV2sSQ
-	 xYXzQ3WySpY+uJdF3gdrPvEEkIGFmI4NlMI+AfZPhgey8aBoYJMf67b4UJmPz5tWeUw==
+	t=1797786997;
+	b=nZa/atMd/D4z7uhw9PCg4bY3QwGlfg1H+J2FeR8/jLlBp7XeeNDBY21kUHBZwE+11l8y
+	 ooAXOL0LI+cz1cOay95I1v+7xR5ltyWkKBLx4gYbeQAlRgS07mPUXM773EKChcOXCOtiz
+	 vxKBEpQ9tZZWVq7975sDiQc8Duwgvmfs0MuFZAqGUQ6ZBf+S3NpVZpbCyp1VHt2HNL3IE
+	 2pwyVNJTTXXaPdpKCTVmmvyeOMIqGdsqhZDO12WABJQzQObOwI0fLKMM6dItBI1dlnYUd
+	 kzdT35jYdAtDbAgy6ZGuVokr4aFUm06duVwOFzbAk7J4uX19oQKHbqcZX+mKIvgAvoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761306;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=TMOx4BkP47SZWwFKFRyMz2TgPWzLbn3tT4ylW6LxSuQ=;
-	b=4jqvG9UmQOW7LOOYnYGC/l60pJ5uiYkzpE/HyXWrGDyzDzzmQS6xgxgYt3plctmCqSgt
-	 N99wCB613YUsj5OrygVNEQPSKvSMoqV38WR+DWbltAGBF/rkxR7iDWERWrYtSWTHK7FIx
-	 yUKVBICZ1nbmQiE4067ChCQuEwamU4ysX3H2nzw8S+oJ+EqM+cy3+d4GyuikJIDCm+mUG
-	 jpFEW3268ipCuxG55VvmOLW14lyv2YGM9+8xw/2m3JhN60ZaDn/1Sz/ctNJm7VANZtg+j
-	 mHY8gQSBHdNCvclxwrZ8ziPyxcSiQYeO8O3ja05FihfVRP9ipZxI/imyQZCUQfthLvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786997;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=E2v7M1NhIOqLW6QDYl3C3AqHe+kQ8I7p4D0HNP/Q0R8=;
+	b=QnU0KKWHL90mTpowhTM+PzQMvNoyfNZauYK+AgvttNuwf87WRyeG3UghaGrL4PUR7hVu
+	 8dmW+9lnhvIyvawgxVOp9aXID/USOJbmVjc1GVL0k547oNeXI1YyuVE94zXCeXl3MRrT1
+	 szTalvbW00ag3bVq++GL0VwWTEn7zKWNuGXjw9Y6/8nZiyijAJPvujXalaxLmSUTlJLke
+	 vkzzKoM3P51H7f2UujruY4twpgv2dYf8KUSu7+utpU3NT7sZkcOjXffuCy9K1zptlHYWU
+	 FKbd6RpJjaTmrxMcvk0UnDwgx16l9pQyo11QUE6prUXwHVlw3vFQAhJdJbEv4GytuAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfiFBIRU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=eFaJ8Bq2;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F65606A325
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DF2606A31A
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 17:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7DF2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfiFBIRU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F26A1F000D9;
-	Sun, 20 Dec 2026 10:08:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761306;
-	bh=TMOx4BkP47SZWwFKFRyMz2TgPWzLbn3tT4ylW6LxSuQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=KfiFBIRUuPunsQHqap/tDXV6VYw4Uloh0KOTUZsKAPKGzdLz5r89h9juGNcdc8r2I
-	 AcUKj8ialQjDQWvrwDT+fhyZp+wnUVe2DNop9O+68ccD+xfkLqeeCs61yBp8SlaQCT
-	 CYG9ybiKWTvOSzDwmfnGH8ZapouvlE5ItG+Wn4oQwT6vRpUjqdJH0l8UUZLcd7St1L
-	 lHR8/WFM3hlieJ//gHAZhIgmZtHPbNs/MV7qNhpDybzCftgIjAgxth73drm/l/HiIA
-	 +UwSr5O1KkaLmarqPhKWolFd0jYzVLOEYS/fpmiFMzn9LozJK3yDETYWouY8ECeAdO
-	 Rq+fo4MaiIxhg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id D74F01980047;
-	Sun, 20 Dec 2026 05:08:23 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 05:08:23 -0500
-X-ME-Sender: <xms:Fakna5Ntv0Y80eCbBaVGn1-HLNCb4ZsqvZUGL89r-WcrfyJ8NWSPuA>
-    <xme:Fakna2yNBnVQtnGIQItBWqHVJI49r7MdKAIezlg75ExUoNM9KwV92rsiotZfyoZKS
-    5dc1QB3MTd-xJChO95V9Y-0pq_IIqyH_TV-ATgKtEP9Y3r1bvderoNq>
-X-ME-Proxy-Cause: dmFkZTFs2QFj4D7Wlzu0VRSaS9uYnIhUaJK3ru+Qt0lBTDtaK6iSSFKGfCyKSFWPtggPx+
-    aSJAUpM2WU6e2MZDuUp/ij7zbJuLGRKS9AVXG1ceTSnbpO7CEWY0r8Rl4OhLdl5skFjSuQ
-    GWlEMNcDozRfjD2PhWgmW0f9854MQl+dgZtEXwQmoQcIx6Nwaa/EjkjTXJ1ztG1eRXUfOc
-    1ePSKJRn22tIxA0CHl51RsmH3Cx1RIsyH8JLuSS0v/bunoYcZgP5YQ6imcCM+3Z2W6k9wH
-    Imv53TS7+01uD3JPRre/y5+7xZw7+lshhRinGP+QWTePJHCPAIWkVpjnF9qjetxVTLVfm6
-    TzvSY0Qwdr81JNLshIoeR+zHGj3MrNfAyacl8JzasTITkLw044AFbxPEcYFXM8QkV/sfn1
-    ZSm3UqapEsRKsfI+b1UBph3IZqhxzKvhBny0nLb2ZAPLdQ/s3t7WPnyy2G7tdPO2+VT7oK
-    FQgrNhWKTXKRf/RE0Ls6O2ot6We0sJRzpsqxFb4hDrqDWPOoLl47aTy77uUKsYvMPrCa95
-    BObmFV8tOgolweBfh21VDVAd6qR2DlMS27NsfTvCZ/YXqqlyU3D2BONYh34O1O6d7oAvSv
-    zPE3ykiIHdUxwpzrl9BY9okPu9z/6M9yGNz13Re7Vct0zupUrtMvp26EZRvA
-X-ME-Proxy: <xmx:F6kna_yO3XsKk6gdcnoc-D_rJLxLPIi-T_J7VtWiSlXj9JKni7exng>
-    <xmx:F6kna_dZjuZcdzARcon5dJISS80qyevqAEPOUb0NiCzrf0h2XX7PNA>
-    <xmx:F6kna076nrofABKK-nrUxnO2tW2bCFdUHojNpMor8Ih6cjK8yIR8Vg>
-    <xmx:F6kna0It8xC1D1EfNnKVLSBZC8F-6_TTFtYrgxrnZdVO20nFHXyOOQ>
-    <xmx:F6kna8zUWZ6iB5BKJXar7wBl6jq-l74cKMYfS92ytxVm8d1AX1rnpNyM>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8A536F80093; Sun, 20 Dec 2026 05:08:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=eFaJ8Bq2
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso4458016a12.1
+        for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 09:16:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797786994; x=1798391794; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E2v7M1NhIOqLW6QDYl3C3AqHe+kQ8I7p4D0HNP/Q0R8=;
+        b=eFaJ8Bq2B22/gz+d/A46P1qtzAJRkMMrRS1mbhhkWB6WRIQb4DzttF1ti5XIquyD+M
+         YhN8fcU/oIOOud+W1CVMRXRy1gEBZ72CXduQ9kiQ5xD/pQ2yLqvuMBhMicT8DI8PRovi
+         J9LOiqGwlnRS4FWDqRhSf4IGfbU4ziCaysNxQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797786994; x=1798391794;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E2v7M1NhIOqLW6QDYl3C3AqHe+kQ8I7p4D0HNP/Q0R8=;
+        b=ftZ6L/xfz97HyMWBBToM7FdSQgnyboRt1CPb+Mo5PQBMu0bP/vlccLyikK7p9+yYbE
+         79/U6RPvqQgnJBq5q/SOCDbL9o4jpoWrpz/q6Jq9eqcuy0TLYjpcRAbq6YyB0t27Yk+i
+         w44p1StRPbXuAOW1oFz0nmR7NMsqunOAUC6Zjzjal6LRjFBskd02LXTf/fDojuyUN6+N
+         LwBtoaBPXGrG5A6sZImq47NNPuMALu+plA3i72F6ScsBz1VpYhrGQxFctPkJV5BYxEc0
+         UtugyLoLCyz4cRrsrAZCsD+GtGz9fDY9VvA6i2l5Hd/CD9KdTZuIEFLNFI3dL/gU9tQg
+         ePXQ==
+X-Forwarded-Encrypted: i=1; AL+hErE25rMs/eaY/LtuVpn4/pXiPVvlN+0NsExMORD0FjGyJHP6XyeCT72pu427E9BsOvob00N6@lists.linux.dev
+X-Gm-Message-State: AB4q+uF3VwSRue6tjQNMxS84X6JnJq8vqCLHnvWPkq1S2le3OBhjHLiA
+	aM9Gjs8m9cmxLV1DtQq10s/p4y8PISHNV30+P/CPH0c7oebgvHYmB3FmMmqSWEbTqlUDHSFKSRo
+	xWp8bogM=
+X-Gm-Gg: AZFdTZcEN3LvBZ4DwfLfNaRpgcK/L15LZNpb8htbdNcAl0nkTU2fgvC5mil7ZJRmzv9
+	tJG9QR+BVZiJbJ2Jp8HXImp92Dd4uh5eedBaQR/KATURy29+aDMTIFPPj/ohs7RgrEEZWwgqMQS
+	T4m5SGCKsEQgqaBL+mFnZ7cmShk7dJP/5kd2a97ssP9r2CiWAB+WZdi7ZdYXR72MNsywJBO1hNj
+	KJVtgij+Ikqfb3F3z9+th8SKy1AGOMIiFjvJnUxnnjjzPtOMDXDqsGGIi8VRVh/OTTensthxYSo
+	omd5u9gufqgE5MfC1LgXk4kj5MLot6FsScL+9dDgFEIHGCkpQ88/HvfiYz/piAvXHCEZoqifG/0
+	m78ndXLheXpquj0M/mPUTHBlCXCz4w3YJeaH+23LSCpeIbmZQNWYxpNBTHRJQhVa8/fnP49QjGf
+	OHVx7h8eCjiaD1RgrqOPF1tUXAl0NTTdcS+TR6B8XsBFjOQUbfWpVuBKzp/8xrJ3EB0a+wuQ+qH
+	CqQ6ukWnGw6OADJiu64UXOGFFfoO0w+1abos7WaMgF8RjscppKjKhhtI248Qjo4w/xhuRmCO4oY
+	ygGKS0ldozC+jYQFdNnbAyZRkURBtPc1N/TT26ziCi02Bvb/Lg9H1g+Bi5SJOJFr/zzbPO50/5T
+	MhTG96Aw3979HqmLr/qIlDIkPBISERCC/0XviyCZBBXv6cA==
+X-Received: by 2002:a05:6402:1954:b0:6d0:a9ad:5d09 with SMTP id 4fb4d7f45d1cf-6d0a9ad5e72mr464565a12.39.1797786994218;
+        Sun, 20 Dec 2026 09:16:34 -0800 (PST)
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com. [209.85.218.46])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce44443570sm1296327a12.17.2026.12.20.09.16.32
+        for <llvm@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 09:16:33 -0800 (PST)
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55ca0025c1so617148066b.0
+        for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 09:16:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFwhyhw+lVKsr6aLnkVLTSvN/elQ1anIVsmeVV5eCn0V9lWWOIX4WDKsIx48TELXHsx7XuZ@lists.linux.dev
+X-Received: by 2002:a17:907:3e10:b0:c46:2987:2169 with SMTP id
+ a640c23a62f3a-c599c67ade5mr264970866b.24.1797786992696; Sun, 20 Dec 2026
+ 09:16:32 -0800 (PST)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -77,53 +94,90 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ASbeg1xjMyEN
-Date: Sun, 20 Dec 2026 11:08:00 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Haruki Maekawa" <mahaerukakiwa@gmail.com>
-Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- linux-efi@vger.kernel.org, "Nathan Chancellor" <nathan@kernel.org>,
- "Kees Cook" <kees@kernel.org>, linux-hardening@vger.kernel.org,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
- llvm@lists.linux.dev
-Message-Id: <d9f537ba-a11f-40c5-bd39-a1ce9294a684@app.fastmail.com>
-In-Reply-To: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
-References: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
-Subject: Re: [PATCH] efi/libstub: Mark the hex digit table as nonstring
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <CAHk-=wib9y7zx3KQj40KY3WGzLq9hZM1++P0ck6rrwJ06EQwYg@mail.gmail.com>
+ <20261220034318.GA593@ax162>
+In-Reply-To: <20261220034318.GA593@ax162>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Sun, 20 Dec 2026 09:16:16 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whNTxEMHj_XkAE+ec+U5ZkHnfKb8ZqQAfwBcUEVKBjcyQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rHD3BSMO955Y8Mfear-LtTZXpy8JmFHqAR8dW9I_5TW8XBgxBUzFshiaU
+Message-ID: <CAHk-=whNTxEMHj_XkAE+ec+U5ZkHnfKb8ZqQAfwBcUEVKBjcyQ@mail.gmail.com>
+Subject: Re: Clang inline asm problems
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, clang-built-linux <llvm@lists.linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
+On Sat, 19 Dec 2026 at 19:43, Nathan Chancellor <nathan@kernel.org> wrote:
+>
+> Someone did put up a pull request quickly after that report but forgot
+> to follow up on review feedback:
+>
+>   https://github.com/llvm/llvm-project/pull/166022
 
+Ahh, looks good to me (well, conceptually - I obviously don't know the
+llvm internals so can't really judge).
 
-On Sun, 20 Dec 2026, at 10:32, Haruki Maekawa wrote:
-> digits[] is a lookup table of exactly 16 characters that is only ever
-> indexed, never used as a C string, so it is deliberately not
-> NUL-terminated. With -Wunterminated-string-initialization enabled
-> (GCC 15+, Clang 21+), GCC reports:
->
->   drivers/firmware/efi/libstub/vsprintf.c:117:32: warning: 
-> initializer-string for array of 'char' truncates NUL terminator but 
-> destination lacks 'nonstring' attribute (17 chars into 16 available) 
-> [-Wunterminated-string-initialization]
->
-> Annotate the array with __nonstring to document this and silence the
-> warning. No functional change.
->
-> This addresses one of the remaining warnings tracked by KSPP #385 ahead
-> of enabling -Wunterminated-string-initialization kernel-wide.
->
-> The change and this changelog were drafted with an AI coding assistant
-> (Claude Opus 5.5) and reviewed by the submitter. Compiled the affected
-> object with GCC 16.2 using allmodconfig for arm64, x86_64 and arm; no
-> Clang kernel build was performed.
->
-> Link: https://github.com/KSPP/linux/issues/376
-> Link: https://github.com/KSPP/linux/issues/385
-> Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
-> ---
->  drivers/firmware/efi/libstub/vsprintf.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
+It would be really nice if somebody looked at the "rm" case too.
 
-Queued up in efi/next, thanks.
+It's mostly ok to just always use 'r', so that ASM_INPUT_RM we use
+generally isn't horrid. But when I was grepping for it I noticed that
+we still have a number of "rm" inputs: they just never came up in some
+of the code sequences *I* looked at.
+
+For example, we still have it in networking code, with our
+asm-optimized "add32_with_carry()" that is used in csum_ipv6_magic()
+using it. I suspect that case is entirely about "old compilers
+couldn't figure this pattern out, and it's used for every single
+network packet so it used to matter" and we could probably remove it
+all these days, but ...
+
+So clang takes that code that (at one time was critical, probably not
+so much any more), and turns what *should* be two trivial register
+instructions into
+
+        movl    %ecx, 4(%rsp)
+        addl    4(%rsp), %r14d
+        adcl    $0, %r14d
+
+which is a bit silly.
+
+Making that use ASM_INPUT_RM obviously fixes it, and generates the expected
+
+        addl    %ecx, %r14d
+        adcl    $0, %r14d
+
+but while I was looking at that I noticed that the checksum code also
+used "g", which clang _also_ messes up (it's basically the same as
+"irm")
+
+And our timekeeping that wants to use 64x64->128 multiplies and
+divides (again, compilers have traditionally *completely* screwed that
+up, and turned them into very expensive 128x128/128 operations) has
+the same thing:
+
+        movq    %r8, 8(%rsp)
+        movq    %rcx, %rax
+        mulq    8(%rsp)
+        movq    %r10, (%rsp)
+        divq    (%rsp)
+
+and in that case we have one case that uses "erm" becasue it wants to
+also allow 32-bit signed constants...
+
+And we don't even have a ASM_INPUT_ERM for that case.
+
+Without the 'm', clang generates the expected sane code:
+
+        movq    %rcx, %rax
+        mulq    %r8
+        divq    %r10
+
+and no, those excursions through the stack arent' really noticeable
+compared to a costly divide, but still....
+
+Even just turning "rm" into "r" inside clang would be better than
+turning it into "m". It's what we now have to do - badly - in the
+kernel by hand.
+
+                     Linus
