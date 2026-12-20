@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760868;
-	b=3DhQw9aQhhE+jCC3ElK2JicCBgLKcVpQFeGg8x+njlH4jnuAwaMWAxpBr1dm9aRG9EME
-	 RCJhah1wIpAcAae1EgC1/ggjc2venDjAfqOLVpQcHBrPTQfjFp9ZtusB0SC49644SS3Z2
-	 a+fZOOYlAYcpAAUmdsyTW+9xLhmpvbRkQcjvtRxboxlMiQ14pE0uPrFb4kucRkTqcNoQW
-	 +53a6BKLuArNJ2mcbw761GHQ2HdEhsYbYtGdGlLkJERSJ/fOYh33VT22eNeXpewIfjcD/
-	 gu0NNdBH1NiL1EjQeOutbH/YD0A+QE19iM+4zUdpcMekOAJCdhKDG4EQEZUfwIlvTCg==
+	t=1797760873;
+	b=RekU9ZOHrxbpaHh13iqStPS/aumpXKup0HP3BX1ExPqHYft9WRdAulZDu55dwvhF+vw/
+	 VPh2uPCbFhUlEmAJfA7eCp+ldoyWThs1UfRqQWoWP8CNvP1zHUALhrfRfoFGotNLvg+8S
+	 xunfahiR3IySt3l3k3L5gJ8gmBhYqDgiMRBWb7SpowitntSFdLOfSqDimd6hgADWhZI2/
+	 qgpXFlGBehPJblOKsR2gWww+6RoZI2t8vX7i4H8fjTH33KzuqbUCsel7tbkLMFoY54ilb
+	 rUAK1IAsS422ROvjgTIH0MmALc5//XXSZnqV6XGf2zYlDr0qewPJZOaEN+gpiO4pNfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760873;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=qLaiMcocdB8AtGnswfQMODilMcNGUuTFXvbZvVqb/NU=;
-	b=eN2fcLclXbFlX9TRWvnU7kysUoIE/2vnOkmfsxlA3+xG6kkWnDlIGNaRjaGyhuDusT2E
-	 uyOnzEzwK0Un0ZVCYdu3SWb4YsX+bYi9+NON0F/HFwJiNz+Ugffg9AXTziPrOZEo0nC37
-	 ND7i4I8veYCJKCEDCWRKlbYmML7pVyCORwf3X5A4mc9Wzu0xxraiPKk3aRep6fgdWBJ6g
-	 1/W+LP9Dpkj/imf/jYGDCBPDlAOWTGuFMiXXjHm+9NhuBLLUzbi994pl+gRf6LW5Z4OSX
-	 hPEaMdX4FjztyhtcmDPNe5EKL/dWzlWdvh4MdNxxpBumqOPs93mf+1HZ1SbWFxtcpeA==
+	bh=CZeq7fGK/lV5YtpzfJHbbVgFFohnZ3CzlW3itpAnpnA=;
+	b=MoRIN23P1a2mzD/6JnMrNZ1ccJxbuZ5dOybNHv0mCgiI/8JYZH6JLW59L5ZhBet6uNOL
+	 rDCbrUCeaZ78Xz7sm5+cHXQ+z876vMpv56yTJ2NoEpXi9d3slWzIei4RzlClAWzYX7T7B
+	 4pExYFRqShprQDPId4L9auKvFJvwj1E+21ZKxtU9vBJiI00NqZgErxl3bUIWFcNfQ89sq
+	 Jj5zxnq/jsY51PqmyIaBrlaSspkcA+bmk2VJ/Cq6IHH/KkgLVaQv8LtgndXSCmkZ7Cuxl
+	 H0uHN5tv89H/W/7u/3TYu0NGWXO9qVzJ6/i8EHSINa6HbP4/9OnOMhF7oNSNJodXT8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=WQx4DL7B;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=aMQNEhxm;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE1560A261A
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE1560A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4293B606A6A0
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4293B606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=WQx4DL7B
-X-UUID: 4414d0b2fc5c11f1a7aecdb2598be72c-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=aMQNEhxm
+X-UUID: 46d7813cfc5c11f1b9cf3d4034dccee2-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=qLaiMcocdB8AtGnswfQMODilMcNGUuTFXvbZvVqb/NU=;
-	b=WQx4DL7B9QqS19nImZhwQ1Zyje7ZHZGDi39lBrQmKDJik9HIv6QmsMg8LRS5OKYLCSnb8yX20zNFIi9kAsaB+mLsmShQptsKS5IEzg0iT82Fvhoye7QZzt3yOV09nO9cSd1csgFAA23In76ZZ6ZMyCSK42UHSEgzQGsogkmMFJg=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=CZeq7fGK/lV5YtpzfJHbbVgFFohnZ3CzlW3itpAnpnA=;
+	b=aMQNEhxmPTdNFBiJUH9FI442WJi34qKhJVDfgFKkWL0H+oVBILe/R60b3NGBIoplrkU2mZlsDH6TeqzqaJBK42YqmoyDeXMgghpCzfa5vsUKAvF8i7nP0pnFBaroTd5vlUU5hAwpXAHrtTI4tvZTf66urpXvTYSleegVvmolZkE=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:7f64d02f-9e7e-4952-b6ff-f0fd1650c2c5,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:6caf558f-a9c9-45ad-8e96-58d8378b417c,IP:0,U
 	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:13172b22-bdbe-4947-90a2-b6d10ffcbddc,B
+X-CID-META: VersionHash:d36851b,CLOUDID:aef0aa54-9102-4070-9a67-1b2d072c6e82,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
 	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,18 +51,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4414d0b2fc5c11f1a7aecdb2598be72c-20261220
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+X-UUID: 46d7813cfc5c11f1b9cf3d4034dccee2-20261220
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1142256533; Sun, 20 Dec 2026 18:01:03 +0800
+	with ESMTP id 1803372612; Sun, 20 Dec 2026 18:01:08 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:01 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:01:06 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:00 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:05 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -85,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 17/34] media: mediatek: vcodec: retain H264 completion ownership in CORE
-Date: Sun, 20 Dec 2026 18:00:11 +0800
-Message-ID: <20261220100028.2627682-18-kyrie.wu@mediatek.com>
+Subject: [PATCH 20/34] media: mediatek: vcodec: synchronize decoder IPI instance lifetime
+Date: Sun, 20 Dec 2026 18:00:14 +0800
+Message-ID: <20261220100028.2627682-21-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -104,42 +104,143 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Retain request completion ownership in CORE after an inner-racing H.264 LAT
-frame has been handed to it. A late LAT header or transfer-buffer error
-currently returns a second frontend completion error for a CORE-owned
-request.
+Keep dev_ctx_lock held from decoder IPI instance validation through the
+last callback access. Releasing the lock immediately after the lookup
+permits context teardown to free an instance while its ACK handler is still
+using it.
 
-Return success for these post-handoff statuses in both firmware layouts.
-Preserve the existing LAT error and buffer-return behavior when CORE has
-not received ownership.
+Publish and clear vpu_inst under the same lock. Clear it on both IPI
+registration failures, message-send or VSI validation failure, and after
+deinit, so late callbacks cannot find a freed instance. Keep firmware
+operations outside the lock.
 
-Fixes: c8c3bb1e5445 ("media: mediatek: vcodec: support extended h264 decode")
+Fixes: 590577a4e525 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Decoder Driver")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c   | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../mediatek/vcodec/decoder/vdec_vpu_if.c     | 36 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
-index f890b81cf9e9..3073aea3e3b3 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
-@@ -862,7 +862,8 @@ static int vdec_h264_slice_lat_decode_ext(void *h_vdec, struct mtk_vcodec_mem *b
- 			vdec_msg_queue_qbuf(&inst->ctx->msg_queue.lat_ctx, lat_buf);
- 		inst->slice_dec_num++;
- 		mtk_vdec_err(inst->ctx, "lat dec fail: pic_%d err:%d", inst->slice_dec_num, err);
--		return -EINVAL;
-+		/* CORE owns completion after the buffer has been queued to it. */
-+		return IS_VDEC_INNER_RACING(inst->ctx->dev->dec_capability) ? 0 : -EINVAL;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
+index e11aa0f8018b..ccc39c248242 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
+@@ -100,17 +100,15 @@ static void handle_get_param_msg_ack(const struct vdec_vpu_ipi_get_param_ack *ms
+ static bool vpu_dec_check_ap_inst(struct mtk_vcodec_dec_dev *dec_dev, struct vdec_vpu_inst *vpu)
+ {
+ 	struct mtk_vcodec_dec_ctx *ctx;
+-	unsigned long flags;
+ 	int ret = false;
+ 
+-	spin_lock_irqsave(&dec_dev->dev_ctx_lock, flags);
++	lockdep_assert_held(&dec_dev->dev_ctx_lock);
+ 	list_for_each_entry(ctx, &dec_dev->ctx_list, list) {
+ 		if (!IS_ERR_OR_NULL(ctx) && ctx->vpu_inst == vpu) {
+ 			ret = true;
+ 			break;
+ 		}
+ 	}
+-	spin_unlock_irqrestore(&dec_dev->dev_ctx_lock, flags);
+ 
+ 	return ret;
+ }
+@@ -130,6 +128,7 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
+ 	struct mtk_vcodec_dec_dev *dec_dev;
+ 	const struct vdec_vpu_ipi_ack *msg = data;
+ 	struct vdec_vpu_inst *vpu;
++	unsigned long flags;
+ 
+ 	if (!data || !priv || len < sizeof(*msg))
+ 		return;
+@@ -141,10 +140,11 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
+ 		return;
  	}
  
- 	share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
-@@ -1010,7 +1011,8 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
- 			vdec_msg_queue_qbuf(&inst->ctx->msg_queue.lat_ctx, lat_buf);
- 		inst->slice_dec_num++;
- 		mtk_vdec_err(inst->ctx, "lat dec fail: pic_%d err:%d", inst->slice_dec_num, err);
--		return -EINVAL;
-+		/* CORE owns completion after the buffer has been queued to it. */
-+		return IS_VDEC_INNER_RACING(inst->ctx->dev->dec_capability) ? 0 : -EINVAL;
++	spin_lock_irqsave(&dec_dev->dev_ctx_lock, flags);
+ 	if (!vpu_dec_check_ap_inst(dec_dev, vpu)) {
+ 		pr_err(MTK_DBG_V4L2_STR "invalid decoder instance for message id 0x%x\n",
+ 		       msg->msg_id);
+-		return;
++		goto out_unlock;
  	}
  
- 	share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
+ 	if (msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
+@@ -190,6 +190,8 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
+ 
+ error:
+ 	vpu->signaled = 1;
++out_unlock:
++	spin_unlock_irqrestore(&dec_dev->dev_ctx_lock, flags);
+ }
+ 
+ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
+@@ -251,18 +253,21 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
+ {
+ 	struct vdec_ap_ipi_init msg = { };
+ 	size_t msg_size = offsetof(struct vdec_ap_ipi_init, shared_iova);
++	unsigned long flags;
+ 	int err;
+ 
+ 	mutex_init(&vpu->ipi_mutex);
+ 	init_waitqueue_head(&vpu->wq);
+ 	vpu->handler = vpu_dec_ipi_handler;
++	spin_lock_irqsave(&vpu->ctx->dev->dev_ctx_lock, flags);
+ 	vpu->ctx->vpu_inst = vpu;
++	spin_unlock_irqrestore(&vpu->ctx->dev->dev_ctx_lock, flags);
+ 
+ 	err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler, vpu->id,
+ 					 vpu->handler, "vdec", vpu->ctx->dev);
+ 	if (err) {
+ 		mtk_vdec_err(vpu->ctx, "vpu_ipi_register fail status=%d", err);
+-		return err;
++		goto err_clear_inst;
+ 	}
+ 
+ 	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
+@@ -271,7 +276,7 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
+ 						 "vdec", vpu->ctx->dev);
+ 		if (err) {
+ 			mtk_vdec_err(vpu->ctx, "vpu_ipi_register core fail status=%d", err);
+-			return err;
++			goto err_clear_inst;
+ 		}
+ 	}
+ 
+@@ -286,13 +291,22 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
+ 	mtk_vdec_debug(vpu->ctx, "vdec_inst=%p", vpu);
+ 
+ 	err = vcodec_vpu_send_msg(vpu, (void *)&msg, msg_size);
++	if (err)
++		goto err_clear_inst;
+ 
+ 	if (IS_ERR_OR_NULL(vpu->vsi)) {
+ 		mtk_vdec_err(vpu->ctx, "invalid vdec vsi, status=%d", err);
+-		return -EINVAL;
++		err = -EINVAL;
++		goto err_clear_inst;
+ 	}
+ 
+ 	mtk_vdec_debug(vpu->ctx, "- ret=%d", err);
++	return 0;
++
++err_clear_inst:
++	spin_lock_irqsave(&vpu->ctx->dev->dev_ctx_lock, flags);
++	vpu->ctx->vpu_inst = NULL;
++	spin_unlock_irqrestore(&vpu->ctx->dev->dev_ctx_lock, flags);
+ 	return err;
+ }
+ 
+@@ -361,7 +375,13 @@ int vpu_dec_core_end(struct vdec_vpu_inst *vpu)
+ 
+ int vpu_dec_deinit(struct vdec_vpu_inst *vpu)
+ {
+-	return vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_DEINIT);
++	unsigned long flags;
++	int err = vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_DEINIT);
++
++	spin_lock_irqsave(&vpu->ctx->dev->dev_ctx_lock, flags);
++	vpu->ctx->vpu_inst = NULL;
++	spin_unlock_irqrestore(&vpu->ctx->dev->dev_ctx_lock, flags);
++	return err;
+ }
+ 
+ int vpu_dec_reset(struct vdec_vpu_inst *vpu)
