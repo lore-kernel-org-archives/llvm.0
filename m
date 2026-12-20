@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760856;
-	b=aefw7OtSk8+/Oq5tdtn9hbf5CYeOZhWSbCXpQXzBIXmRHfS9pr5UHE2hw3nN7rLZgGrU
-	 U8gd8xtEzOyoPCz2P+9CaVGvO3v6Th72tdPWUvJpCBh362aFVJN+dB3pb7Vu0SiZ01dsa
-	 bDPQxUiZ/kPc7bbkSUdWKvxjvzXhaMfkJDOXo0Hnaut0BVZeAH3BDXGPj9T6URwnc7DJW
-	 hYcT9+WmkxuWFikLgOYvIKTzlUVtoQPKjOnEdxGdO0hrKRJmXeyZYnP3mVIpJHX6T1UEC
-	 kWD+7yUMCte2h8aGsaVgD0aa5DEScG56H94x+MhZhg78UNSHMVFoHXzdAb2Ag5v4oEA==
+	t=1797760858;
+	b=uSSZVJvXbZEAeSnn4Ic/SJJpQyAiqovtLmCEsYgQrLBYxiYXSonpMXOWWFJ/AhtBNFM/
+	 gkAHScilYDG7Hiu0zP293IinNf6CkXU2P+RcN1czh4ZtjActxsWcHujukibOCPkflg+Ay
+	 JxyA9x6QkSkJio1XiIkunw1eyfR+2gz65KXQ61F8fy5Mc/gueAycvOds82nqn/+TJny/7
+	 z1PZyIAQL2vHqKtHFotMleBQaHe/elfYbqTVxNGPxHq/vlflp3zRfemcGkfKJZaUTQGn0
+	 MjKE4EuoNvDQHfR0l+TXDMN70MiIaHK69IW3oUXm6LyPbW8tdQJ0zWXC44uRINneCiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760858;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=HlrNi6ryxisKPPtzth2ZCCsXUcbMx7d3af9nE2DUP1U=;
-	b=Keg+4o/tNPOJFs8V7fTcALj6Sn2RvcG8hsYUBE14HrUGVIyPUsq76QGa5LBI3di4ZgMl
-	 zeVNvJPwYcYAZLTfF199xIyigXTsiHBVYElSso8Hd3flsHSJ2sBhtAL1DocXhNZjUZ2HP
-	 PFFSIyX3E163HppHvheftsntgRqlT7UcTIToaPvzIP5ZVu70KC5pfWXIGFBIr/tZRQdDI
-	 ZvkLjjvkKYzOYCFBsIxWZ4DLF1nddTjx/ujUbmJfJJsLBlWhX1HgliHgW0vDa27+rdcdS
-	 Rn++zmKy5Ut61g0FFQXyVfTUIHTkBG8Y4WYcmHkHm4VzWu7G+f73zd8hi5tOSQO8Q8A==
+	bh=/EhM+bzatyBm9lrWHWouunW6LBB17Tj55WxnORWNYkQ=;
+	b=zT6hlxLr61ytpoK7q+Vzm7XTEXCUUBCDwMDV9SHxfd1EtMtH+dhhTL12ix4lvZ9UGm74
+	 3q4R25BC+42U1K4L6q62G64qyEU9yNEka5Xgzzu+MNVq0DcUzY0qQv9PlWYA/chAhxXnR
+	 EiEPKQ5n0jiwzTsdxLYCFCQ57xx3oV2Vp/sdYOYaLaa7a778UMp9TPcTRwT3/NKZvQnAw
+	 e/2SgALNkGVSjhXJ36xVUGUjC+dj0RyZI9+8JsB2OEyJvtog7W0VCgkScACiGOe+KH18y
+	 iqQ/3YJvJOYMrboYLCO10Yn4vXh5XQmKKiRJEaPZL9LqXAvMeCI81fx1Ufexqeh15qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=fail reason="signature verification failed" header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SM+4TYpC;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NX77fozv;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB23B606A684
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB23B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFC960A2620
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFC960A2620
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SM+4TYpC
-X-UUID: 3b7ae176fc5c11f1a7aecdb2598be72c-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NX77fozv
+X-UUID: 3c8cd6b4fc5c11f1b9cf3d4034dccee2-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=LTrUdnmGgs/fZnupjHemofMW2sGt/9GgNQ/89dc9PF4=;
-	b=SM+4TYpClwnlzx6/vavckYdQbAoOQKv7CuutRx1fza59dbEw76rD1DO82VBK6HOd4/77bBl+MiB4GQ5T8uv/WlamTtDdIHnJl1xh9RRBqUc7+uwGZQtkASyIW7aM+HexwR9XtKs2XXmIHUJD0xqFH1KIjbNC7Yas7f8Y0pEmv8Q=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=/EhM+bzatyBm9lrWHWouunW6LBB17Tj55WxnORWNYkQ=;
+	b=NX77fozv/O2leAWr2OCZ6jGXSm4TibXqyfkoSPjoX4651byT9/vA1QSClGACkwWtlPzJJq00DlcQlBLjzmIyz/XTt7fSuP4I6ieqJvthU4AvMBJCilp9noLLh+ALBHUDw7R7wDfZf6tpneiDWb5Mi1+V9xq1rF7uaj3A7hEW+fo=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:227f9c84-093b-45ee-9f32-5cbcf1643a4a,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:f0efaa54-9102-4070-9a67-1b2d072c6e82,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:2569e866-b8ac-4821-8eb5-8d96462c4d93,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:-50
+X-CID-META: VersionHash:d36851b,CLOUDID:96de9e5d-015b-4567-a751-877975c3a545,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
+	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3b7ae176fc5c11f1a7aecdb2598be72c-20261220
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+X-UUID: 3c8cd6b4fc5c11f1b9cf3d4034dccee2-20261220
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1911160387; Sun, 20 Dec 2026 18:00:49 +0800
+	with ESMTP id 2128452376; Sun, 20 Dec 2026 18:00:50 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:47 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:49 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:46 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:47 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -85,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 09/34] media: mediatek: vcodec: reject stale VP9 reference extents
-Date: Sun, 20 Dec 2026 18:00:03 +0800
-Message-ID: <20261220100028.2627682-10-kyrie.wu@mediatek.com>
+Subject: [PATCH 10/34] media: mediatek: vcodec: validate H264 SPS dimensions
+Date: Sun, 20 Dec 2026 18:00:04 +0800
+Message-ID: <20261220100028.2627682-11-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -104,105 +104,81 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-VP9 references retain cached dimensions and plane allocations that can
-be incompatible with the current CAPTURE layout. Buffer setup uses these
-values without rechecking the geometry or available plane capacity before
-forming firmware reference descriptors.
+H.264 SPS controls describe the coded width in macroblocks and height in
+map units. The decoder copies these values into firmware parameters and
+builds reference lists without checking that the coded dimensions fit the
+configured CAPTURE geometry.
 
-Reject zero or oversized cached dimensions and references whose plane
-count differs from the current format. Check each data offset against its
-plane length, then compare sizeimage with the remaining capacity using
-subtraction before obtaining reference DMA addresses.
+Add a shared SPS geometry check and use it in the legacy single-core,
+multi-core single and LAT parameter paths before copying parameters or
+updating the DPB and reference lists. Compare the minus-one control fields
+against the CAPTURE dimensions divided by the macroblock size. Account
+for the doubled map-unit height when FRAME_MBS_ONLY is clear.
 
-Return CORE buffer setup errors from the single-buffer helper and propagate
-them through single-core setup. This makes the decoder return an error
-before publishing its VSI or submitting firmware work, as the split CORE
-path already does.
+Preserve valid SPS parameters, the existing field-picture policy and
+CAPTURE buffer address and offset calculations.
 
-Preserve missing-reference fallback and valid descriptor address and
-offset calculations.
-
-Fixes: 5d418351ca8f ("media: mediatek: vcodec: support stateless VP9 decoding")
+Fixes: 06fa5f757dc5 ("media: mtk-vcodec: vdec: support stateless H.264 decoding")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../vcodec/decoder/vdec/vdec_vp9_req_lat_if.c | 32 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ .../vcodec/decoder/vdec/vdec_h264_req_common.h         | 10 ++++++++++
+ .../mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c    |  2 ++
+ .../vcodec/decoder/vdec/vdec_h264_req_multi_if.c       |  4 ++++
+ 3 files changed, 16 insertions(+)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
-index 04987dcdcd69..818366f6d282 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
-@@ -1674,6 +1674,7 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
- 					    struct vdec_fb *fb,
- 					    struct vdec_lat_buf *lat_buf)
- {
-+	struct mtk_q_data *q_data = &instance->ctx->q_data[MTK_Q_DATA_DST];
- 	struct vb2_buffer *vb;
- 	struct vb2_queue *vq;
- 	struct vdec_vp9_slice_reference *ref;
-@@ -1683,7 +1684,7 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
- 	int h;
- 	int i;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_common.h b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_common.h
+index 31ffa13160a3..a6d3adc3f958 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_common.h
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_common.h
+@@ -27,6 +27,16 @@
  
--	plane = instance->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
-+	plane = q_data->fmt->num_planes;
- 	w = vsi->frame.uh.frame_width;
- 	h = vsi->frame.uh.frame_height;
- 	if (!w || !h || w > instance->ctx->picinfo.buf_w ||
-@@ -1725,6 +1726,19 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
- 			memset(&vsi->ref[i], 0, sizeof(vsi->ref[i]));
- 		} else {
- 			int idx = vb->index;
-+			unsigned int p;
+ #define H264_MAX_MV_NUM				32
+ 
++static inline bool mtk_vdec_h264_is_valid_sps(const struct mtk_vcodec_dec_ctx *ctx,
++					      const struct v4l2_ctrl_h264_sps *sps)
++{
++	unsigned int mb_height = sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY ?
++				 MB_UNIT_LEN : 2 * MB_UNIT_LEN;
 +
-+			if (!instance->dpb[idx].width || !instance->dpb[idx].height ||
-+			    instance->dpb[idx].width > instance->ctx->picinfo.buf_w ||
-+			    instance->dpb[idx].height > instance->ctx->picinfo.buf_h ||
-+			    vb->num_planes != plane)
-+				return -EINVAL;
-+			for (p = 0; p < vb->num_planes; p++) {
-+				if (vb->planes[p].data_offset > vb2_plane_size(vb, p) ||
-+				    q_data->sizeimage[p] > vb2_plane_size(vb, p) -
-+							  vb->planes[p].data_offset)
-+					return -EINVAL;
-+			}
++	return sps->pic_width_in_mbs_minus1 < ctx->picinfo.buf_w / MB_UNIT_LEN &&
++	       sps->pic_height_in_map_units_minus1 < ctx->picinfo.buf_h / mb_height;
++}
++
+ /**
+  * struct mtk_h264_dpb_info  - h264 dpb information
+  *
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c
+index 1f691cd2f4c3..2cefe8d0916b 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_if.c
+@@ -116,6 +116,8 @@ static int get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst)
+ 	sps = mtk_vdec_h264_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_H264_SPS);
+ 	if (IS_ERR(sps))
+ 		return PTR_ERR(sps);
++	if (!mtk_vdec_h264_is_valid_sps(inst->ctx, sps))
++		return -EINVAL;
  
- 			ref->frame_width = instance->dpb[idx].width;
- 			ref->frame_height = instance->dpb[idx].height;
-@@ -1742,11 +1756,11 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
- 	return 0;
- }
+ 	pps = mtk_vdec_h264_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_H264_PPS);
+ 	if (IS_ERR(pps))
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
+index e50bb0f4c3bc..ea3678e8b19a 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
+@@ -287,6 +287,8 @@ static int vdec_h264_slice_fill_decode_parameters(struct vdec_h264_slice_inst *i
+ 	sps = mtk_vdec_h264_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_H264_SPS);
+ 	if (IS_ERR(sps))
+ 		return PTR_ERR(sps);
++	if (!mtk_vdec_h264_is_valid_sps(inst->ctx, sps))
++		return -EINVAL;
  
--static void vdec_vp9_slice_setup_single_buffer(struct vdec_vp9_slice_instance *instance,
--					       struct vdec_vp9_slice_pfc *pfc,
--					       struct vdec_vp9_slice_vsi *vsi,
--					       struct mtk_vcodec_mem *bs,
--					       struct vdec_fb *fb)
-+static int vdec_vp9_slice_setup_single_buffer(struct vdec_vp9_slice_instance *instance,
-+					      struct vdec_vp9_slice_pfc *pfc,
-+					      struct vdec_vp9_slice_vsi *vsi,
-+					      struct mtk_vcodec_mem *bs,
-+					      struct vdec_fb *fb)
- {
- 	int i;
+ 	pps = mtk_vdec_h264_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_H264_PPS);
+ 	if (IS_ERR(pps))
+@@ -331,6 +333,8 @@ static int get_vdec_sig_decode_parameters(struct vdec_h264_slice_inst *inst)
+ 	sps = mtk_vdec_h264_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_H264_SPS);
+ 	if (IS_ERR(sps))
+ 		return PTR_ERR(sps);
++	if (!mtk_vdec_h264_is_valid_sps(inst->ctx, sps))
++		return -EINVAL;
  
-@@ -1773,7 +1787,7 @@ static void vdec_vp9_slice_setup_single_buffer(struct vdec_vp9_slice_instance *i
- 	vsi->row_info.buf = 0;
- 	vsi->row_info.size = 0;
- 
--	vdec_vp9_slice_setup_core_buffer(instance, pfc, vsi, fb, NULL);
-+	return vdec_vp9_slice_setup_core_buffer(instance, pfc, vsi, fb, NULL);
- }
- 
- static int vdec_vp9_slice_setup_core(struct vdec_vp9_slice_instance *instance,
-@@ -1822,7 +1836,9 @@ static int vdec_vp9_slice_setup_single(struct vdec_vp9_slice_instance *instance,
- 	if (ret)
- 		goto err;
- 
--	vdec_vp9_slice_setup_single_buffer(instance, pfc, vsi, bs, fb);
-+	ret = vdec_vp9_slice_setup_single_buffer(instance, pfc, vsi, bs, fb);
-+	if (ret)
-+		goto err;
- 	vdec_vp9_slice_setup_seg_buffer(instance, vsi, &instance->seg[0]);
- 	vdec_vp9_slice_setup_prob_buffer(instance, vsi);
- 
+ 	pps = mtk_vdec_h264_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_H264_PPS);
+ 	if (IS_ERR(pps))
