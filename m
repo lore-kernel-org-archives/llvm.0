@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760886;
-	b=mcOTyZ9C3Hl1yYvo5UDj3Azs69bBaURn16KUqF4tjGrlb5AXP3xyqXhmoI/Ow4l5jCo5
-	 bkLjpSUZ6LnzsajVz79y/xLvtXlrWn04Drog/Mmj9c8BtyBeSj6NlaaRaFVayU7DiOk98
-	 SWm0C5eB94jnQYbsCi+BgcoJbLw/ZQyq60ZVc/Pmq5065/ZOBTDojQCsI19B9hFFWcTt1
-	 AP3VbzKUimznDxsXhzqA/Sg7IUk+yo/LNjP5AG37tWw4QECLFZLbnU7K8nPAgcwO3aZld
-	 dsHpbxQrg6REN098VT8li4SZ/fNZMVHK2Og2aykujrJYWZ1U1ixLKNEvce+daSR0Uzg==
+	t=1797760889;
+	b=BpQuhTYdL28rsai2W3s1g0T12tNkw5a34jCctO0I+gFoqkfaqy2YANjPAtSbuwNdT6g2
+	 14Yyg1PXDH8n4D3sLHQgfwZTNDIB8TZmfgFCtdxG3GkeQHf6MDuOtd97cps1aIWL2KuPv
+	 Q6X0JGJ3O095p3wYZPMPZBM6Qe/CRkgowfskYoR74FJysvpLzhZhGgmQyOivb9vap0G5u
+	 zFA92DhHaxHmCc1oAVoCtnKn+VsPHFcQMC6DdROBt9JXKnOWEFXHZfMA0XyEI4IlmXdoD
+	 9ngaByixOjhDVLT/H4JgxlAi+ebvYQ9EQw4TtlxiiKHlssOiXYLx9Knz7plWicOO3Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760889;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=CyQnUliCngHaquq4a6HTi4Jz4RllQbNZRxz+LXRWizI=;
-	b=PSsjh8BzpP2s/VV+wsToMKozZfjnerDLOKAMU+osOR7tw4GiiV/HTul97emSlVufEQj/
-	 1GbW6CQggQEGsd7wUDegjpkKKrEmekZS+ycZ1WVgOwEjFaX63pwO6Cnh2No2cCPiWXnUA
-	 3PsncE3N8uhg7svG5OU59yzqdqvfZ7jddJunbS5RcKO85YjwybupjVt6lx9lBHvn39mFG
-	 sJuUK6o+PS5QcFUMZTg45P1HAVMR4AMCD8DcS6iqMTWIfC2EgcjlYqo+LQUwccIj8upUu
-	 5K9eOtvRv+UWjvzfZids5WBgtfWqH5tavhih6SuB5pO5s8r+siluF9YJMZf806g4l6Q==
+	bh=aNRs1abPKEHy4duqiJtP1S7GO6WaiQXqhKSsULBHBJg=;
+	b=W/JxlanxytVvo3/GsZx29ArpU/1m5D1kmd45CIzs6i+sUWsm63YgsA30NjRYjeGt7Clh
+	 93o8la/g8wPF6IR1IFoNLpxJ2r8zM82PxLvcVZdp+PefYRaRlWujJ7oBGD+Z9+hkh8dq0
+	 F27OwoX3iEKo/GdrguuQ24vHql6YyYeNh603VE/QSGmnjPVxAsw+tHVMBMID5Ofq2RMaE
+	 QC6CE0Hktkb4plh48GTOPFaSKEyee3jMm069ClQyZ9EXYmSyBoEcXWu4aWgP0gKWQQvX3
+	 fsVkmF5Q3y496Z4kGp25bv+SHrSn+6Aj3eoIPYCs3CcbKME9F3117jxSpP7FG5HV2SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=fail reason="signature verification failed" header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XgI6Nwme;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SGbuJQXQ;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5997360A380A
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5997360A380A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B0760A260A
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B0760A260A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XgI6Nwme
-X-UUID: 4f4f89aefc5c11f1b9cf3d4034dccee2-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SGbuJQXQ
+X-UUID: 505a16acfc5c11f1a7aecdb2598be72c-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=0rbAuWU8lVmyByHf+e8JsBATQthXCxdfAe07hk5cQzw=;
-	b=XgI6NwmeaMg6WwM79DZmStZbAbc0w1Phb8qZoiL8gLvvWiILYmWde5I+CTW9+wjX1YHv+APz1T18iivJVPaN1wMEhsraFWPtL7lB7tijXv8cAGXBGFEcj10AtQKKjon/jScYR6pWZ49MIioDLRiBgbIIGuM9jqj/PY1iAvxhj5A=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=aNRs1abPKEHy4duqiJtP1S7GO6WaiQXqhKSsULBHBJg=;
+	b=SGbuJQXQwlulVL8b86/VRFDy37H4lbZmr3MsCRWzQWIFyMlKBcqAX/lRwE9H67ldOAwpp5lWLn+TlnJY/2uHvq0xWvois3RfuLXuB580nkRs9QND72/NH/1+IW4PdFJyNKztW+fnScwEpAT6+y+gSQw6rGmt86LoWtm7TusnEWQ=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:2d385ba5-a1a9-4e7e-9c3b-191a46afe959,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:ab172b22-bdbe-4947-90a2-b6d10ffcbddc,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:04ed27ec-daf1-4c19-82fe-bfdfac80c51d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:38f1aa54-9102-4070-9a67-1b2d072c6e82,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
-	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4f4f89aefc5c11f1b9cf3d4034dccee2-20261220
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
+X-UUID: 505a16acfc5c11f1a7aecdb2598be72c-20261220
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1218597802; Sun, 20 Dec 2026 18:01:22 +0800
+	with ESMTP id 1277920341; Sun, 20 Dec 2026 18:01:24 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:20 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:01:22 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:19 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:21 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -85,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 28/34] media: mediatek: vcodec: bound debugfs output lengths
-Date: Sun, 20 Dec 2026 18:00:22 +0800
-Message-ID: <20261220100028.2627682-29-kyrie.wu@mediatek.com>
+Subject: [PATCH 29/34] media: mediatek: vcodec: size debugfs output while holding its lock
+Date: Sun, 20 Dec 2026 18:00:23 +0800
+Message-ID: <20261220100028.2627682-30-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -104,152 +104,60 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Use scnprintf for debugfs output so the accumulated offset counts bytes
-actually stored. snprintf returns the untruncated length, which can advance
-the offset past the allocation and make subsequent writes and the userspace
-copy exceed the buffer.
+Snapshot the instance count and allocate debugfs output while holding the
+mutex used by instance writers and command updates. Otherwise a newly
+opened instance can grow the traversal after the buffer was sized.
 
-Keep the offset and copied length inside the allocation even when format
-strings or instance information exhaust the output space.
+Hold the mutex through command parsing and traversal, and unlock on both
+allocation failure and the shared output path, including help output.
 
 Fixes: 07b7e505ff13 ("media: mediatek: vcodec: Get each context resolution information")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c | 76 +++++++++----------
- 1 file changed, 38 insertions(+), 38 deletions(-)
+ .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c      | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-index 30ee9815d06f..77f1f5eecf86 100644
+index 77f1f5eecf86..18697a8eeb6c 100644
 --- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
 +++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-@@ -18,53 +18,53 @@ static void mtk_vdec_dbgfs_get_format_type(struct mtk_vcodec_dec_ctx *ctx, char
- 
- 	switch (ctx->current_codec) {
- 	case V4L2_PIX_FMT_H264_SLICE:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: h264 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: h264 slice\n");
- 		break;
- 	case V4L2_PIX_FMT_VP8_FRAME:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: vp8 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: vp8 slice\n");
- 		break;
- 	case V4L2_PIX_FMT_VP9_FRAME:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: vp9 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: vp9 slice\n");
- 		break;
- 	case V4L2_PIX_FMT_HEVC_SLICE:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: hevc slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: hevc slice\n");
- 		break;
- 	case V4L2_PIX_FMT_AV1_FRAME:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\toutput format: av1 slice\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\toutput format: av1 slice\n");
- 		break;
- 	default:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tunsupported output format: 0x%x\n",
--				    ctx->current_codec);
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tunsupported output format: 0x%x\n",
-+				     ctx->current_codec);
- 	}
- 	*used += curr_len;
- 
- 	switch (ctx->capture_fourcc) {
- 	case V4L2_PIX_FMT_MM21:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MM21\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MM21\n");
- 		break;
- 	case V4L2_PIX_FMT_MT21C:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MT21C\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MT21C\n");
- 		break;
- 	case V4L2_PIX_FMT_MT2110T:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MT2110T (10bit tile mode)\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MT2110T (10bit tile mode)\n");
- 		break;
- 	case V4L2_PIX_FMT_MT2110R:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tcapture format: MT2110R (10bit raster mode)\n");
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tcapture format: MT2110R (10bit raster mode)\n");
- 		break;
- 	default:
--		curr_len = snprintf(buf + *used, total - *used,
--				    "\tunsupported capture format: 0x%x\n",
--				    ctx->capture_fourcc);
-+		curr_len = scnprintf(buf + *used, total - *used,
-+				     "\tunsupported capture format: 0x%x\n",
-+				     ctx->capture_fourcc);
- 	}
- 	*used += curr_len;
- }
-@@ -73,21 +73,21 @@ static void mtk_vdec_dbgfs_get_help(char *buf, int *used, int total)
- {
- 	int curr_len;
- 
--	curr_len = snprintf(buf + *used, total - *used,
--			    "help: (1: echo -'info' > vdec 2: cat vdec)\n");
-+	curr_len = scnprintf(buf + *used, total - *used,
-+			     "help: (1: echo -'info' > vdec 2: cat vdec)\n");
- 	*used += curr_len;
- 
--	curr_len = snprintf(buf + *used, total - *used,
--			    "\t-picinfo: get resolution\n");
-+	curr_len = scnprintf(buf + *used, total - *used,
-+			     "\t-picinfo: get resolution\n");
- 	*used += curr_len;
- 
--	curr_len = snprintf(buf + *used, total - *used,
--			    "\t-format: get output & capture queue format\n");
-+	curr_len = scnprintf(buf + *used, total - *used,
-+			     "\t-format: get output & capture queue format\n");
- 	*used += curr_len;
- }
- 
- static ssize_t mtk_vdec_dbgfs_write(struct file *filp, const char __user *ubuf,
--				    size_t count, loff_t *ppos)
-+				     size_t count, loff_t *ppos)
- {
- 	struct mtk_vcodec_dec_dev *vcodec_dev = filp->private_data;
+@@ -109,13 +109,18 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
  	struct mtk_vcodec_dbgfs *dbgfs = &vcodec_dev->dbgfs;
-@@ -132,16 +132,16 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
+ 	struct mtk_vcodec_dbgfs_inst *dbgfs_inst;
+ 	struct mtk_vcodec_dec_ctx *ctx;
+-	int total_len = 200 * (dbgfs->inst_count == 0 ? 1 : dbgfs->inst_count);
++	int total_len;
+ 	int used_len = 0, curr_len, ret;
+ 	bool dbgfs_index[MTK_VDEC_DBGFS_MAX] = {0};
+-	char *buf = kmalloc(total_len, GFP_KERNEL);
++	char *buf;
+ 
+-	if (!buf)
++	mutex_lock(&dbgfs->dbgfs_lock);
++	total_len = 200 * (dbgfs->inst_count == 0 ? 1 : dbgfs->inst_count);
++	buf = kmalloc(total_len, GFP_KERNEL);
++	if (!buf) {
++		mutex_unlock(&dbgfs->dbgfs_lock);
+ 		return -ENOMEM;
++	}
+ 
+ 	if (strstr(dbgfs->dbgfs_buf, "-help") || dbgfs->buf_size == 1) {
+ 		mtk_vdec_dbgfs_get_help(buf, &used_len, total_len);
+@@ -128,7 +133,6 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
+ 	if (strstr(dbgfs->dbgfs_buf, "-format"))
+ 		dbgfs_index[MTK_VDEC_DBGFS_FORMAT] = true;
+ 
+-	mutex_lock(&dbgfs->dbgfs_lock);
  	list_for_each_entry(dbgfs_inst, &dbgfs->dbgfs_head, node) {
  		ctx = dbgfs_inst->vcodec_ctx;
  
--		curr_len = snprintf(buf + used_len, total_len - used_len,
--				    "inst[%d]:\n ", ctx->id);
-+		curr_len = scnprintf(buf + used_len, total_len - used_len,
-+				     "inst[%d]:\n ", ctx->id);
- 		used_len += curr_len;
- 
- 		if (dbgfs_index[MTK_VDEC_DBGFS_PICINFO]) {
--			curr_len = snprintf(buf + used_len, total_len - used_len,
--					    "\treal(%dx%d)=>align(%dx%d) 10bit(%d)\n",
--					    ctx->picinfo.pic_w, ctx->picinfo.pic_h,
--					    ctx->picinfo.buf_w, ctx->picinfo.buf_h,
--					    ctx->is_10bit_bitstream);
-+			curr_len = scnprintf(buf + used_len, total_len - used_len,
-+					     "\treal(%dx%d)=>align(%dx%d) 10bit(%d)\n",
-+					     ctx->picinfo.pic_w, ctx->picinfo.pic_h,
-+					     ctx->picinfo.buf_w, ctx->picinfo.buf_h,
-+					     ctx->is_10bit_bitstream);
- 			used_len += curr_len;
- 		}
- 
+@@ -148,8 +152,8 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
+ 		if (dbgfs_index[MTK_VDEC_DBGFS_FORMAT])
+ 			mtk_vdec_dbgfs_get_format_type(ctx, buf, &used_len, total_len);
+ 	}
+-	mutex_unlock(&dbgfs->dbgfs_lock);
+ read_buffer:
++	mutex_unlock(&dbgfs->dbgfs_lock);
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, buf, used_len);
+ 	kfree(buf);
+ 	return ret;
