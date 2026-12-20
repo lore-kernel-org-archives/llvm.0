@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760880;
-	b=ZMCVcKpQkYV9R5No+usHIWRw1IDi65nJtLdOr7uaM+PoXfwFHYVOC0iqV4DJIlUCEOBd
-	 d3LYTEHrIrToQv5NHhCovO7unpS30XDZn1dAfX1b+Ye8guJlPVEmyWwjmAhOEugigZpLL
-	 C6/ri4R7bfMjJoC8tGNMwsEQHR8uBkxYLUjWBzj3Z/xnmI8BWNoQCXW7dY7QcwupPCxIr
-	 jB6b/esEAgB5TQUykRt4L+sz8BCJpPlHRai4unAjr8JHzs1mG9tu4h5i8J7WmR73STyYd
-	 khZQjE9HGCqPw4lxjO6O/aPi19S3nLd8ofWL0iC1xabkhmujpBS/Lvhi3zH3qXrq4MA==
+	t=1797760883;
+	b=oNcchNyrTCbehoBgoKp9jA9gRrqPR75xopa3Dyw5RDk41Jz30+4nh8QkzZES5EaEs1Un
+	 jA4RXG+YoUsnf1FJGxZIir7zXi914RDKfy0576FO9JCrv+ARV+utHgSjS4/AiLPZEfyio
+	 UA+R1Qt2oHu3K6ey3HG5z72ZDyuLtx+SA5fIO7QpvtSPSntbrNpEOdOf3Ri2x2qgm9APV
+	 +cHu7QqU4MfXEyHI2mv+ilf27q62FkziIVYnks/l4wGS+RSn9imw+oUFgiXNsK0PqB0hb
+	 CQAWWWqKHU/A/zJO3RJhKPadFjVLE9X6D8wsesbCIXlFT5HiOJLrq3OM+9xq//yBUNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760883;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=hWxHDVVA6S2zehKLau+cu5mChE7N8isryFVB/1bCjt8=;
-	b=KJy9cIohzB0Tv6jAvJpiKgL8Xo+xbq6ofT2uwf1jefmR2frMTIzkuN/eSxQwHQoVHmrH
-	 IXDVMke4V77mkv3odRv12z0qFbxLGFckOee86VFkgHCg4MExsJTapRtePMTXLKQZmv/ye
-	 oViVf6bNiFz+9UpQ2L7KMibnlcwNLaf4R84nbXfjcQIG/Q9J3L4yJRSCZq4iQX9b+Z+j+
-	 MsXMbEoRSB2mOaQMcdbKr3yh/XskIVM9uLHGE2/wS5fCk9ffPNGWCWmYQX0Z8+oLodTHq
-	 MShdM3jpAv2yk8S775PY0kF3GCaNQqDH2cVVj3wsr94CIiRwd/ZEZjO5wZTZA6dzz4Q==
+	bh=nW6k3L9F3dbnQJnvqWZf5M0+kSruS9nLpMex3O+Umco=;
+	b=VtlG5UBhmyumnF328fuKoSJgW9TvkD9oHGQqS6x8x3yZB2zLV3vDzN1g+OABrjiu96KG
+	 xJxxmME2wYgRXfMGP7DOT9gzU+8SgNFCEu2CceW0XmVzJpHRU1W+tfeJ0dFotFtr8DgwK
+	 X0itpYRerZasOYed8r7vpMeCfZuoJ3FIe3kJgnB7dNd6zpUdjmZx9yweBFUkOX7hQEKGF
+	 yTSRxVAumCICu149Gk2ilLDWxlnrUt6J5WMENmcjPfZXwqcVizNXjHAHNLRXh09Jq1Gls
+	 KZyOhcRk2kENBZ6H2UQAwHFSfnAe+K95NIY2dcHlLcfHg/pwH6YwAhTY9mq5ZRy+Bqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=B0wBJ8eH;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=oiYktYbg;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82A7606A693
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B82A7606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F75606A32F
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F75606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=B0wBJ8eH
-X-UUID: 4ae88d52fc5c11f1a7aecdb2598be72c-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=oiYktYbg
+X-UUID: 4d184996fc5c11f1b9cf3d4034dccee2-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=hWxHDVVA6S2zehKLau+cu5mChE7N8isryFVB/1bCjt8=;
-	b=B0wBJ8eHsunojceRrsJN/rlJvRYwr2+rq20sbHknNuTXRSRpOdMRKz7aLt19Ra9JM5cai0e9GucQZcJM08p2njK2wgDYULEliYvn1Zo83rvC1xpR+bCYwGbSCWVVPuQJag7cQ4M2Umras8z1aRWk2Uot578uVBAhkLVPtfWWW94=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=nW6k3L9F3dbnQJnvqWZf5M0+kSruS9nLpMex3O+Umco=;
+	b=oiYktYbgz4l8e+gZUTQSAz7a4qnqo/XNjzipFgCoeZcadc+nKW34tafB7IG3OZauVmiPE+wX7HRA3qZLL1Kw9Enq/SODNQqwuoSOfHJ0KezeExA+Ok4Uqax/rTAYyR3q60oXLteCiq3TIppAyZyKVGAGzN0uWyb00TgKeMAqic0=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:344041ee-42f9-4f82-844e-83f422629356,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:f2f0aa54-9102-4070-9a67-1b2d072c6e82,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:a9828135-f594-41ff-97c6-e7f495a2d67e,IP:0,U
+	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:9ddf9e5d-015b-4567-a751-877975c3a545,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
+	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4ae88d52fc5c11f1a7aecdb2598be72c-20261220
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+X-UUID: 4d184996fc5c11f1b9cf3d4034dccee2-20261220
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 567052615; Sun, 20 Dec 2026 18:01:14 +0800
+	with ESMTP id 422324665; Sun, 20 Dec 2026 18:01:18 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
  MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:13 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:01:17 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:12 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:15 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -85,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 24/34] media: mediatek: vcodec: balance SCP firmware and IPI teardown
-Date: Sun, 20 Dec 2026 18:00:18 +0800
-Message-ID: <20261220100028.2627682-25-kyrie.wu@mediatek.com>
+Subject: [PATCH 26/34] media: mediatek: vcodec: finalize VCP receive state safely
+Date: Sun, 20 Dec 2026 18:00:20 +0800
+Message-ID: <20261220100028.2627682-27-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -104,79 +104,236 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Unregister installed SCP IPIs before shutting down decoder firmware on
-last-context close. Retain the SCP provider reference for reopen and
-release it exactly once during final teardown.
+Keep the VCP provider, receive task, mailbox callback and notifier alive
+across decoder runtime close. Unregister codec handlers and release the
+runtime feature, then register the feature again on reopen without
+recreating synchronization objects or the task.
 
-Use the recorded IPI bitmap for both runtime and final cleanup, allow
-explicit IPI unregister, and preserve the selected firmware-use value.
-Initialization failures continue to balance the SCP provider get/put.
+At final teardown, unregister mailbox and notifier callbacks, join the
+receive task, recycle queued message nodes, clear descriptors and release
+the provider. Preserve the existing initialization-failure unwind.
+Initialize descriptor locks and wait queues before mailbox registration.
+
+Validate the received header and payload length and copy only the declared
+payload into a cleared message node, preserving shorter valid mailbox
+messages without retaining stale bytes.
 
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../vcodec/common/mtk_vcodec_fw_scp.c         | 30 +++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+ .../vcodec/common/mtk_vcodec_fw_vcp.c         | 123 +++++++++++-------
+ 1 file changed, 79 insertions(+), 44 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_scp.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_scp.c
-index 73039adda4a8..79bec1106d37 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_scp.c
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_scp.c
-@@ -29,6 +29,11 @@ static int mtk_vcodec_scp_set_ipi_register(struct mtk_vcodec_fw *fw, int id,
- 					   mtk_vcodec_ipi_handler handler,
- 					   const char *name, void *priv)
- {
-+	if (!handler) {
-+		scp_ipi_unregister(fw->scp, id);
-+		return 0;
-+	}
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c
+index 2e1de4cc56d4..0e46277a3681 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c
+@@ -82,7 +82,7 @@ static int mtk_vcodec_vcp_ipi_register(struct mtk_vcp *vcp, u32 ipi_id, vcp_ipi_
+ 	if (!vcp)
+ 		return -EPROBE_DEFER;
+ 
+-	if (WARN_ON(!mtk_vcodec_vcp_ipi_id_valid(ipi_id)) || WARN_ON(!handler))
++	if (WARN_ON(!mtk_vcodec_vcp_ipi_id_valid(ipi_id)))
+ 		return -EINVAL;
+ 
+ 	mtk_vcodec_vcp_ipi_lock(vcp, ipi_id);
+@@ -170,6 +170,11 @@ static int mtk_vcodec_vcp_msg_ack_isr(unsigned int id, void *prdata, void *data,
+ 	struct mtk_vcp_share_obj *obj = data;
+ 	unsigned long flags;
+ 
++	if (!data || len < VCP_IPI_HEADER_SIZE ||
++	    obj->len < sizeof(*msg) || obj->len > VCP_SHARE_BUF_SIZE ||
++	    obj->len > len - VCP_IPI_HEADER_SIZE)
++		return -EINVAL;
 +
- 	return scp_ipi_register(fw->scp, id, handler, priv);
+ 	msg = (struct vdec_vpu_ipi_ack *)obj->share_buf;
+ 
+ 	if (!mtk_vcodec_vcp_ipi_id_valid(obj->id)) {
+@@ -181,7 +186,10 @@ static int mtk_vcodec_vcp_msg_ack_isr(unsigned int id, void *prdata, void *data,
+ 	if (!list_empty(&msg_queue->node_list)) {
+ 		msg_node = list_entry(msg_queue->node_list.next, struct mtk_vcp_msg_node, list);
+ 
+-		memcpy(&msg_node->ipi_data, obj, sizeof(*obj));
++		memset(&msg_node->ipi_data, 0, sizeof(msg_node->ipi_data));
++		msg_node->ipi_data.id = obj->id;
++		msg_node->ipi_data.len = obj->len;
++		memcpy(msg_node->ipi_data.share_buf, obj->share_buf, obj->len);
+ 		list_move_tail(&msg_node->list, &msg_queue->msg_list);
+ 		atomic_inc(&msg_queue->cnt);
+ 		mtk_vcodec_vcp_msq_queue_unlock(fw, &flags);
+@@ -356,10 +364,18 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
+ {
+ 	struct mtk_vcp_device *vcp_device;
+ 	int ret, feature_id, mem_id, mailbox_id;
+-	int i;
+ 
+ 	if (fw->vcp->is_init_done) {
+-		dev_dbg(&fw->pdev->dev, "vcp has already been initialized done.\n");
++		vcp_device = fw->vcp->vcp_device;
++		if (!vcp_device)
++			return -ENODEV;
++		if (!fw->vcp->is_register_done) {
++			ret = vcp_device->ops->register_feature(vcp_device,
++							       fw->vcp->feature_id);
++			if (ret < 0)
++				return ret;
++			fw->vcp->is_register_done = true;
++		}
+ 		return 0;
+ 	}
+ 
+@@ -408,14 +424,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
+ 		fw->vcp->is_register_done = true;
+ 	}
+ 
+-	fw->vcp->is_init_done = true;
+-
+-	for (i = 0; i < VCP_IPI_MAX; i++)
+-		mutex_init(&fw->vcp->ipi_desc[i].lock);
+-	mutex_init(&fw->vcp->ipi_mutex);
+-
+ 	if (fw->fw_use == ENCODER) {
+-		init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_ENCODER]);
+ 		fw->vcp->msg_thread =
+ 			kthread_run(mtk_vcodec_vcp_msg_process_thread, fw, "vcp_enc_msq_thread");
+ 		if (IS_ERR(fw->vcp->msg_thread)) {
+@@ -431,11 +440,10 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
+ 		dev_dbg(&fw->pdev->dev, "enc vcp init done => va: %p size:0x%x iova:%pad.\n",
+ 			fw->vcp->vsi_addr, fw->vcp->vsi_size, &fw->vcp->iova_addr);
+ 
++		fw->vcp->is_init_done = true;
+ 		return 0;
+ 	}
+ 
+-	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_LAT_DECODER]);
+-	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_CORE_DECODER]);
+ 	fw->vcp->msg_thread =
+ 		kthread_run(mtk_vcodec_vcp_msg_process_thread, fw, "vcp_vdec_msq_thread");
+ 	if (IS_ERR(fw->vcp->msg_thread)) {
+@@ -452,6 +460,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
+ 	dev_dbg(&fw->pdev->dev, "vdec vcp init done => va: %p size:0x%x iova:%pad.\n",
+ 		fw->vcp->vsi_addr, fw->vcp->vsi_size, &fw->vcp->iova_addr);
+ 
++	fw->vcp->is_init_done = true;
+ 	return 0;
+ 
+ err_deregister_feature:
+@@ -524,47 +533,66 @@ static int mtk_vcodec_vcp_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
+ 	return mtk_vcodec_vcp_msg_ipi_send(fw, id, buf, len, wait);
  }
  
-@@ -38,8 +43,26 @@ static int mtk_vcodec_scp_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
- 	return scp_ipi_send(fw->scp, id, buf, len, wait);
- }
- 
--static void mtk_vcodec_scp_release(struct mtk_vcodec_fw *fw)
-+static void mtk_vcodec_scp_unregister_ipis(struct mtk_vcodec_fw *fw)
-+{
+-static void mtk_vcodec_vcp_release(struct mtk_vcodec_fw *fw)
++static void mtk_vcodec_vcp_unregister_ipis(struct mtk_vcodec_fw *fw)
+ {
+-	struct mtk_vcp_device *vcp_device = fw->vcp->vcp_device;
+-	struct device *dev = &fw->pdev->dev;
+-	int ret;
 +	unsigned long id;
-+
+ 
+-	if (!fw->vcp->vcp_device) {
+-		dev_err(dev, "vcp device is null\n");
+-		return;
+-	}
+-
+-	if (fw->vcp->is_ipi_registered) {
+-		mtk_vcp_mbox_ipc_unregister(vcp_get_ipidev(vcp_device), fw->vcp->mailbox_id);
+-		fw->vcp->is_ipi_registered = false;
+-	}
+-
+-	if (fw->vcp->msg_thread) {
+-		kthread_stop(fw->vcp->msg_thread);
+-		fw->vcp->msg_thread = NULL;
 +	for_each_set_bit(id, fw->registered_ipis, MTK_VCODEC_MAX_IPIS) {
-+		scp_ipi_unregister(fw->scp, id);
++		mtk_vcodec_vcp_ipi_register(fw->vcp, id, NULL, NULL);
 +		clear_bit(id, fw->registered_ipis);
-+	}
+ 	}
 +}
-+
-+static void mtk_vcodec_scp_runtime_release(struct mtk_vcodec_fw *fw)
+ 
+-	if (fw->vcp->is_notify_registered) {
+-		vcp_device->ops->unregister_notify(vcp_device, fw->vcp->feature_id,
+-						       &fw->vcp->vcp_notify);
+-		fw->vcp->is_notify_registered = false;
+-	}
++static void mtk_vcodec_vcp_runtime_release(struct mtk_vcodec_fw *fw)
 +{
-+	mtk_vcodec_scp_unregister_ipis(fw);
-+	rproc_shutdown(scp_get_rproc(fw->scp));
++	struct mtk_vcp_device *device = fw->vcp->vcp_device;
++	int ret;
+ 
+-	if (!fw->vcp->is_register_done) {
+-		fw->vcp->is_init_done = false;
+-		goto put_device;
+-	}
++	mtk_vcodec_vcp_unregister_ipis(fw);
++	if (!device || !fw->vcp->is_register_done)
++		return;
+ 
+-	ret = vcp_device->ops->deregister_feature(vcp_device, fw->vcp->feature_id);
++	ret = device->ops->deregister_feature(device, fw->vcp->feature_id);
+ 	if (ret < 0)
+-		dev_err(dev, "deregister feature_id(%d) fail(%d)\n", fw->vcp->feature_id, ret);
++		dev_err(&fw->pdev->dev, "deregister feature %d failed: %d\n",
++			fw->vcp->feature_id, ret);
+ 	else
+ 		fw->vcp->is_register_done = false;
 +}
+ 
+-	fw->vcp->is_init_done = false;
++static void mtk_vcodec_vcp_deinit(struct mtk_vcodec_fw *fw)
++{
++	struct mtk_vcp *vcp = fw->vcp;
++	struct mtk_vcp_device *device = vcp->vcp_device;
++	unsigned long flags;
 +
-+static void mtk_vcodec_scp_deinit(struct mtk_vcodec_fw *fw)
- {
-+	mtk_vcodec_fw_runtime_release(fw);
-+	mtk_vcodec_scp_unregister_ipis(fw);
- 	scp_put(fw->scp);
++	if (!device)
++		return;
+ 
+-put_device:
++	if (vcp->is_ipi_registered) {
++		mtk_vcp_mbox_ipc_unregister(vcp_get_ipidev(device), vcp->mailbox_id);
++		vcp->is_ipi_registered = false;
++	}
++	if (vcp->is_notify_registered) {
++		device->ops->unregister_notify(device, vcp->feature_id, &vcp->vcp_notify);
++		vcp->is_notify_registered = false;
++	}
++	if (vcp->msg_thread) {
++		kthread_stop(vcp->msg_thread);
++		vcp->msg_thread = NULL;
++	}
++
++	spin_lock_irqsave(&vcp->msg_queue.lock, flags);
++	list_splice_tail_init(&vcp->msg_queue.msg_list, &vcp->msg_queue.node_list);
++	atomic_set(&vcp->msg_queue.cnt, 0);
++	spin_unlock_irqrestore(&vcp->msg_queue.lock, flags);
++
++	mtk_vcodec_vcp_runtime_release(fw);
++	vcp->is_init_done = false;
++	vcp->vsi_addr = NULL;
++	vcp->vsi_core_addr = NULL;
++	vcp->iova_addr = 0;
++	vcp->vsi_size = 0;
+ 	mtk_vcodec_vcp_put_device(fw);
  }
  
-@@ -50,7 +73,9 @@ static const struct mtk_vcodec_fw_ops mtk_vcodec_rproc_msg = {
- 	.map_dm_addr = mtk_vcodec_vpu_scp_dm_addr,
- 	.ipi_register = mtk_vcodec_scp_set_ipi_register,
- 	.ipi_send = mtk_vcodec_scp_ipi_send,
--	.release = mtk_vcodec_scp_release,
-+	.release = mtk_vcodec_scp_deinit,
-+	.runtime_release = mtk_vcodec_scp_runtime_release,
-+	.deinit = mtk_vcodec_scp_deinit,
+@@ -580,7 +608,9 @@ static const struct mtk_vcodec_fw_ops mtk_vcodec_vcp_msg = {
+ 	.map_dm_addr = mtk_vcodec_vcp_dm_addr,
+ 	.ipi_register = mtk_vcodec_vcp_set_ipi_register,
+ 	.ipi_send = mtk_vcodec_vcp_ipi_send,
+-	.release = mtk_vcodec_vcp_release,
++	.release = mtk_vcodec_vcp_deinit,
++	.runtime_release = mtk_vcodec_vcp_runtime_release,
++	.deinit = mtk_vcodec_vcp_deinit,
+ 	.get_fw_dev = mtk_vcodec_vcp_get_fw_dev,
  };
  
- struct mtk_vcodec_fw *mtk_vcodec_fw_scp_init(void *priv, enum mtk_vcodec_fw_use fw_use)
-@@ -87,6 +112,7 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_scp_init(void *priv, enum mtk_vcodec_fw_use
- 	fw->type = SCP;
- 	fw->ops = &mtk_vcodec_rproc_msg;
- 	fw->scp = scp;
-+	fw->fw_use = fw_use;
+@@ -621,6 +651,11 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use
+ 	spin_lock_init(&fw->vcp->msg_queue.lock);
+ 	init_waitqueue_head(&fw->vcp->msg_queue.wq);
+ 	atomic_set(&fw->vcp->msg_queue.cnt, 0);
++	mutex_init(&fw->vcp->ipi_mutex);
++	for (i = 0; i < VCP_IPI_MAX; i++) {
++		mutex_init(&fw->vcp->ipi_desc[i].lock);
++		init_waitqueue_head(&fw->vcp->msg_wq[i]);
++	}
+ 	fw->vcp->pdev = plat_dev;
  
- 	return fw;
- }
+ 	for (i = 0; i < VCP_MAX_MQ_NODE_CNT; i++) {
