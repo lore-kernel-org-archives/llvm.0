@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797760876;
-	b=UYrCKt+DnODfgk0h4OgpyX/GPp07mqVg3YgQq3eF/HxYz9aWJkYLNxlO1mXLzMBcw6w2
-	 x9L6e1ePaMD7brKvL01nFdTu4N1sQuFFetnag/LV9hCEv/bsG5qcCwylBBe1njjMnGY6q
-	 uhbEhjzjOPtw/TAiU7WZGyVja3cCzbctbQaNDXIQWRvxgvWyshwoNUi7VN5YENnRDV1VE
-	 T1X3rrxr0BXbV7QCcsY4SySk4WxFZoS+6NJ2YYHZRfP+//bw+CPMAwyt91EjYDIYobzFV
-	 SivsYPyimeT4FysOWny9iIxpHC+tWKyrmymk1t85WzF8ac65XDHaxxdSLPkSQ1VVN1A==
+	b=PWwz7vJF9wAhF6wdWymrXuhmC82oGIQifjTeDtKuJvQj8iTM7DBSLBe4WEPymfd8Dwi2
+	 WJYhKNntySH5qXGmFC5Ya8pJkNeix0LGb5UuD/HLyLFU9kjnCKSASPJa2UA2Baqmzm1XD
+	 R0HPZzsiwpZFM39hK/OZW3jeVUFt19iHc7um4kEZ1dB2beGLCDQ1dZ/mfn536Y8uBV1DZ
+	 LDaJnTX85Xi6gCeOTtMDAtdhWxSqHtyW3DwVXU47UNpae0mhqjtSLfXgn4hO6bXP/yfzS
+	 QIxrhcQyUT2w2xFcj4IeF4/JSKXxmA6z0vtt61hy9oIYHr5xYsDAgx0XW06CfW/Skmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797760876;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
@@ -13,57 +13,56 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=/3VY8f0BdpYyzOSi7UDhailWs3RJhgYvplN9yDBtBJw=;
-	b=ZC0aCNsDUAuXTftYeJ3+WVe2s+tTdt90+663eMiv/gBQ9YgNpqe8F4ExPiw9ZUtPDWxx
-	 rz11zwyEs9b48tAak0ccHFC2/lyB7jt/DaizcHo1iRHbjqDGr0GfPo5tcB0Df4cTQ5Ud/
-	 6HIgHWT48Coy2C9S0Tv9JcAiUUUefk0Uj+E/C2PDxHAS0BNLkk+Np/ne/zt31dXo+WhFT
-	 Lt7GMQPQUFZw+0kBh6jucigfrpmBAvRbE/rH4XKdsNyhYDIbsnqGq5tyMQNAbRSOxDgtm
-	 fBGB5WN85raGn8zQW7JzKqVz2W22sR1qdCO2Nj2uCiUxPUlTJJ6G2n4wFvzCokaXayQ==
+	bh=L+mX2Xl8KIUgRAXYE8a+93Grhu/SF3w3ya8Cg+VLsQ8=;
+	b=25NwbkyWzMjEwVfiaqHf6HftCx5B8NDzirohKzdUAyimdwAnouf246Gx3LvL/pJjCGUM
+	 nI38tpZPHmGe+mtzAz7p5UCfUzfUnv0jhAXJQypYn89eem6SIWBEKU3Qt34SDvUNpc+mT
+	 qMMh2Vwc+aeawmBlQ+qNx1ZSDrdm6wmO608HoPALZmu07NzA/h6VPJ3C/VP9gWdNfkVi1
+	 2pM6uKElE1vu90EgU93cty7l/9kbDajs6E5Le9WbBzpiWtc+RfaPX7jaedOp1CRJW25zG
+	 OffqezlikeGpRCsGEykGic2/IcfknfmpB9Gu3uyGPiefcaV8AsiKOrY1fRefHOvjc3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gkdoN5AT;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=u+jAQy9O;
 	arc=none smtp.remote-ip=60.244.123.138
 Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D29160A383C
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D29160A383C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB49606A690
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB49606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gkdoN5AT
-X-UUID: 478aaec4fc5c11f1b9cf3d4034dccee2-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=u+jAQy9O
+X-UUID: 49f46650fc5c11f1b9cf3d4034dccee2-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=/3VY8f0BdpYyzOSi7UDhailWs3RJhgYvplN9yDBtBJw=;
-	b=gkdoN5ATL64LWcY15peDR7LXGLlUcrueGERlRA3EUbq3q1OMzxB/bzmqcwBPEKIftBpmLfjIJvZywOvPPDLDFOGKqx3sjw9OxnTeZv6bUEu/IqYgtGGsll0d+f/THW2kMRvu4fikacoOiAxP9Pn8RlDiK7aVsECXNKLbAjPJ1eI=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=L+mX2Xl8KIUgRAXYE8a+93Grhu/SF3w3ya8Cg+VLsQ8=;
+	b=u+jAQy9OV1dt70XY7CiF90WqVNOHkfoaL8q5vZti0QUGEy6NtgXdSgemzJp9sookFY8DmvZH9PG6O0lmtIkuCsox0oTHqqdtnL+I76gwbPGnsvvhhHmxQHy+deIniSjTcM5LqgKeulL4gmu3WVdBYTB6KtCT8wPHHs+17sMf4OA=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:1ae073cb-c473-4a47-91ea-9d9206efe490,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:117253da-fe0a-41df-96c6-c6f7865bfbf4,IP:0,U
 	RL:0,TC:0,Content:-25,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
 	ION:release,TS:-50
-X-CID-META: VersionHash:d36851b,CLOUDID:42df9e5d-015b-4567-a751-877975c3a545,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:2|44|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:
-	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
-	C:0
+X-CID-META: VersionHash:d36851b,CLOUDID:c7f0aa54-9102-4070-9a67-1b2d072c6e82,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
+	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_EDM_RNO
+X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 478aaec4fc5c11f1b9cf3d4034dccee2-20261220
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
+X-UUID: 49f46650fc5c11f1b9cf3d4034dccee2-20261220
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1900312418; Sun, 20 Dec 2026 18:01:09 +0800
+	with ESMTP id 360114551; Sun, 20 Dec 2026 18:01:13 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
  MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:05 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:01:11 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:03 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:10 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -86,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 19/34] media: mediatek: vcodec: validate decoder IPI acknowledgements
-Date: Sun, 20 Dec 2026 18:00:13 +0800
-Message-ID: <20261220100028.2627682-20-kyrie.wu@mediatek.com>
+Subject: [PATCH 23/34] media: mediatek: vcodec: separate runtime firmware release from final teardown
+Date: Sun, 20 Dec 2026 18:00:17 +0800
+Message-ID: <20261220100028.2627682-24-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -105,208 +104,205 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Reject decoder IPI messages for unknown instances before dereferencing or
-modifying their context. Report invalid ACK IDs as failures and validate
-the VSI mapping before using it.
+Separate decoder last-context runtime release from final firmware provider
+teardown. Preserve the existing final-release API and firmware-selection
+callback while adding an optional runtime operation for adapters.
 
-Check each ACK's consumed fields against its received length. Keep
-accepting the legacy VPU INIT ACK without firmware-version fields, while
-requiring version and instance-ID fields for the newer ABI. These checks
-prevent malformed acknowledgements from being accepted as successful
-initialization.
+Track successful decoder loads, skip duplicate loads while legacy adapters
+retain firmware, and reject operations after final teardown. Record
+successfully registered IPI IDs for adapter cleanup. Use runtime release
+after the last decoder context closes and final teardown on probe unwind
+and device removal.
 
-Initialize the command result to -EINVAL before sending. The transport
-can acknowledge a channel even when the codec callback discards its reply;
-only an accepted codec ACK can report a successful command result.
-
-Serialize result initialization, transport send and result readback with
-a per-instance IPI mutex. LAT and CORE share the failure and signaled
-fields; transport serialization alone leaves a window in which another
-sender can overwrite an accepted ACK result with -EINVAL. Initialize
-the mutex before INIT and release it on every transport-error path.
-The receive callback completes ACKs without taking this mutex.
-
-The corresponding sapphire backport was validated with decoder playback
-and AV1 concurrent-instance CTS. The synchronization correction and this
-explanation were prepared with AI assistance using a host reproducer and
-device regression logs.
-
-Fixes: 590577a4e525 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Decoder Driver")
+Adapters without the new operations retain their previous final-release
+behavior until their follow-up patches add balanced runtime cleanup.
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../mediatek/vcodec/decoder/vdec_vpu_if.c     | 55 ++++++++++++++++---
- .../mediatek/vcodec/decoder/vdec_vpu_if.h     |  5 ++
- 2 files changed, 52 insertions(+), 8 deletions(-)
+ .../mediatek/vcodec/common/mtk_vcodec_fw.c    | 68 +++++++++++++++++--
+ .../mediatek/vcodec/common/mtk_vcodec_fw.h    |  2 +
+ .../vcodec/common/mtk_vcodec_fw_priv.h        |  9 +++
+ .../vcodec/decoder/mtk_vcodec_dec_drv.c       |  6 +-
+ 4 files changed, 79 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
-index 50f1e1613b6b..e11aa0f8018b 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.c
-@@ -19,7 +19,8 @@ static u32 vpu_dec_get_vsi_addr(struct vdec_vpu_inst *vpu, const struct vdec_vpu
- 		return msg->vpu_inst_addr;
- }
- 
--static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
-+static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg,
-+				unsigned int len)
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c
+index 962fb2a776f9..7eda25ee04fa 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c
+@@ -21,6 +21,8 @@ EXPORT_SYMBOL_GPL(mtk_vcodec_fw_get_ipi);
+ struct mtk_vcodec_fw *mtk_vcodec_fw_select(void *priv, enum mtk_vcodec_fw_use fw_use,
+ 					   mtk_vcodec_fw_init_func fw_init)
  {
- 	struct vdec_vpu_inst *vpu = (struct vdec_vpu_inst *)
- 					(unsigned long)msg->ap_inst_addr;
-@@ -30,6 +31,10 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
- 	/* the content in vsi is initialized to 0 in VPU */
- 	vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
- 					     vpu_dec_get_vsi_addr(vpu, msg));
-+	if (IS_ERR_OR_NULL(vpu->vsi)) {
-+		vpu->failure = -EINVAL;
-+		return;
-+	}
- 	vpu->inst_addr = msg->vpu_inst_addr;
- 
- 	mtk_vdec_debug(vpu->ctx, "- vpu_inst_addr = 0x%x", vpu->inst_addr);
-@@ -46,6 +51,11 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
- 	if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VPU)
- 		return;
- 
-+	if (len < offsetof(struct vdec_vpu_ipi_init_ack, inst_id)) {
-+		vpu->failure = -EINVAL;
-+		return;
-+	}
++	struct mtk_vcodec_fw *fw;
 +
- 	/* Check firmware version. */
- 	vpu->fw_abi_version = msg->vdec_abi_version;
- 	mtk_vdec_debug(vpu->ctx, "firmware version 0x%x\n", vpu->fw_abi_version);
-@@ -53,6 +63,11 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
- 	case 1:
- 		break;
- 	case 2:
-+		if (len < offsetof(struct vdec_vpu_ipi_init_ack, inst_id) +
-+		    sizeof(msg->inst_id)) {
-+			vpu->failure = -EINVAL;
-+			return;
-+		}
- 		vpu->inst_id = msg->inst_id;
- 		break;
- 	default:
-@@ -116,16 +131,25 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
- 	const struct vdec_vpu_ipi_ack *msg = data;
- 	struct vdec_vpu_inst *vpu;
+ 	if (!fw_init)
+ 		return ERR_PTR(-EINVAL);
  
-+	if (!data || !priv || len < sizeof(*msg))
+@@ -29,19 +31,63 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_select(void *priv, enum mtk_vcodec_fw_use fw
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	return fw_init(priv, fw_use);
++	fw = fw_init(priv, fw_use);
++	if (!IS_ERR(fw))
++		fw->fw_use = fw_use;
++	return fw;
+ }
+ EXPORT_SYMBOL_GPL(mtk_vcodec_fw_select);
+ 
++void mtk_vcodec_fw_runtime_release(struct mtk_vcodec_fw *fw)
++{
++	if (IS_ERR_OR_NULL(fw) || fw->deinitialized ||
++	    fw->fw_use != DECODER || !fw->loaded)
 +		return;
 +
- 	dec_dev = (struct mtk_vcodec_dec_dev *)priv;
- 	vpu = (struct vdec_vpu_inst *)(unsigned long)msg->ap_inst_addr;
- 	if (!priv || !vpu) {
--		pr_err(MTK_DBG_V4L2_STR "ap_inst_addr is NULL, did the SCP hang or crash?");
-+		pr_err(MTK_DBG_V4L2_STR "ap_inst_addr is NULL, did the SCP hang or crash?\n");
- 		return;
- 	}
- 
--	if (!vpu_dec_check_ap_inst(dec_dev, vpu) || msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
-+	if (!vpu_dec_check_ap_inst(dec_dev, vpu)) {
-+		pr_err(MTK_DBG_V4L2_STR "invalid decoder instance for message id 0x%x\n",
-+		       msg->msg_id);
++	/* Legacy adapters retain firmware until their final release. */
++	if (!fw->ops->runtime_release)
 +		return;
-+	}
 +
-+	if (msg->msg_id < VPU_IPIMSG_DEC_INIT_ACK ||
- 	    msg->msg_id > VPU_IPIMSG_DEC_GET_PARAM_ACK) {
--		mtk_v4l2_vdec_err(vpu->ctx, "vdec msg id not correctly => 0x%x", msg->msg_id);
-+		mtk_vdec_err(vpu->ctx, "invalid msg=%X", msg->msg_id);
- 		vpu->failure = -EINVAL;
- 		goto error;
- 	}
-@@ -136,7 +160,11 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
++	fw->ops->runtime_release(fw);
++	fw->loaded = false;
++}
++EXPORT_SYMBOL_GPL(mtk_vcodec_fw_runtime_release);
++
++void mtk_vcodec_fw_deinit(struct mtk_vcodec_fw *fw)
++{
++	if (IS_ERR_OR_NULL(fw) || fw->deinitialized)
++		return;
++
++	if (fw->ops->deinit) {
++		fw->ops->deinit(fw);
++	} else {
++		mtk_vcodec_fw_runtime_release(fw);
++		fw->ops->release(fw);
++	}
++	fw->loaded = false;
++	fw->deinitialized = true;
++}
++EXPORT_SYMBOL_GPL(mtk_vcodec_fw_deinit);
++
+ void mtk_vcodec_fw_release(struct mtk_vcodec_fw *fw)
+ {
+-	fw->ops->release(fw);
++	mtk_vcodec_fw_deinit(fw);
+ }
+ EXPORT_SYMBOL_GPL(mtk_vcodec_fw_release);
  
- 	switch (msg->msg_id) {
- 	case VPU_IPIMSG_DEC_INIT_ACK:
--		handle_init_ack_msg(data);
-+		if (len < offsetof(struct vdec_vpu_ipi_init_ack, vdec_abi_version)) {
-+			vpu->failure = -EINVAL;
-+			break;
-+		}
-+		handle_init_ack_msg(data, len);
- 		break;
+ int mtk_vcodec_fw_load_firmware(struct mtk_vcodec_fw *fw)
+ {
+-	return fw->ops->load_firmware(fw);
++	int ret;
++
++	if (IS_ERR_OR_NULL(fw) || fw->deinitialized)
++		return -ENODEV;
++	if (fw->fw_use == DECODER && fw->loaded)
++		return 0;
++
++	ret = fw->ops->load_firmware(fw);
++	if (!ret)
++		fw->loaded = true;
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(mtk_vcodec_fw_load_firmware);
  
- 	case VPU_IPIMSG_DEC_START_ACK:
-@@ -148,10 +176,15 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
- 		break;
+@@ -67,7 +113,21 @@ int mtk_vcodec_fw_ipi_register(struct mtk_vcodec_fw *fw, int id,
+ 			       mtk_vcodec_ipi_handler handler,
+ 			       const char *name, void *priv)
+ {
+-	return fw->ops->ipi_register(fw, id, handler, name, priv);
++	int ret;
++
++	if (IS_ERR_OR_NULL(fw) || fw->deinitialized)
++		return -ENODEV;
++	if (id < 0 || id >= MTK_VCODEC_MAX_IPIS)
++		return -EINVAL;
++
++	ret = fw->ops->ipi_register(fw, id, handler, name, priv);
++	if (!ret) {
++		if (handler)
++			set_bit(id, fw->registered_ipis);
++		else
++			clear_bit(id, fw->registered_ipis);
++	}
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(mtk_vcodec_fw_ipi_register);
  
- 	case VPU_IPIMSG_DEC_GET_PARAM_ACK:
-+		if (len < offsetof(struct vdec_vpu_ipi_get_param_ack, reserved)) {
-+			vpu->failure = -EINVAL;
-+			break;
-+		}
- 		handle_get_param_msg_ack(data);
- 		break;
- 	default:
- 		mtk_vdec_err(vpu->ctx, "invalid msg=%X", msg->msg_id);
-+		vpu->failure = -EINVAL;
- 		break;
- 	}
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
+index 7428b5d6fe3c..4e4abdc9e3a0 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
+@@ -32,6 +32,8 @@ typedef void (*mtk_vcodec_ipi_handler) (void *data,
+ struct mtk_vcodec_fw *mtk_vcodec_fw_select(void *priv, enum mtk_vcodec_fw_use fw_use,
+ 					   mtk_vcodec_fw_init_func fw_init);
+ void mtk_vcodec_fw_release(struct mtk_vcodec_fw *fw);
++void mtk_vcodec_fw_runtime_release(struct mtk_vcodec_fw *fw);
++void mtk_vcodec_fw_deinit(struct mtk_vcodec_fw *fw);
  
-@@ -166,7 +199,9 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
- 	msgid = *(uint32_t *)msg;
- 	mtk_vdec_debug(vpu->ctx, "id=%X", msgid);
+ int mtk_vcodec_fw_load_firmware(struct mtk_vcodec_fw *fw);
+ unsigned int mtk_vcodec_fw_get_vdec_capa(struct mtk_vcodec_fw *fw);
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h
+index 710c83c871f4..8a0a778f88b6 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_priv.h
+@@ -3,7 +3,11 @@
+ #ifndef _MTK_VCODEC_FW_PRIV_H_
+ #define _MTK_VCODEC_FW_PRIV_H_
  
--	vpu->failure = 0;
-+	mutex_lock(&vpu->ipi_mutex);
-+	/* A discarded reply must not make a successful send look acknowledged. */
-+	vpu->failure = -EINVAL;
- 	vpu->signaled = 0;
++#include <linux/bitmap.h>
++
+ #include "mtk_vcodec_fw.h"
++
++#define MTK_VCODEC_MAX_IPIS 64
+ #include "mtk_vcodec_fw_vcp.h"
  
- 	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
-@@ -184,10 +219,13 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
- 	if (err) {
- 		mtk_vdec_err(vpu->ctx, "send fail vpu_id=%d msg_id=%X status=%d",
- 			     id, msgid, err);
--		return err;
-+		goto unlock;
- 	}
+ struct mtk_vcodec_dec_dev;
+@@ -16,6 +20,9 @@ struct mtk_vcodec_fw {
+ 	struct mtk_scp *scp;
+ 	struct mtk_vcp *vcp;
+ 	enum mtk_vcodec_fw_use fw_use;
++	bool loaded;
++	bool deinitialized;
++	DECLARE_BITMAP(registered_ipis, MTK_VCODEC_MAX_IPIS);
+ };
  
--	return vpu->failure;
-+	err = vpu->failure;
-+unlock:
-+	mutex_unlock(&vpu->ipi_mutex);
-+	return err;
+ struct mtk_vcodec_fw_ops {
+@@ -29,6 +36,8 @@ struct mtk_vcodec_fw_ops {
+ 	int (*ipi_send)(struct mtk_vcodec_fw *fw, int id, void *buf,
+ 			unsigned int len, unsigned int wait);
+ 	void (*release)(struct mtk_vcodec_fw *fw);
++	void (*runtime_release)(struct mtk_vcodec_fw *fw);
++	void (*deinit)(struct mtk_vcodec_fw *fw);
+ 	struct device *(*get_fw_dev)(struct mtk_vcodec_fw *fw);
+ };
+ 
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+index 83f7cd19cead..c18ea95595b5 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+@@ -317,6 +317,8 @@ static int fops_vcodec_release(struct file *file)
+ 	spin_lock_irqsave(&dev->dev_ctx_lock, flags);
+ 	list_del_init(&ctx->list);
+ 	spin_unlock_irqrestore(&dev->dev_ctx_lock, flags);
++	if (list_empty(&dev->ctx_list))
++		mtk_vcodec_fw_runtime_release(dev->fw_handler);
+ 	kfree(ctx);
+ 	mutex_unlock(&dev->dev_mutex);
+ 	return 0;
+@@ -508,7 +510,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 	if (!dev->vdec_pdata->is_subdev_supported)
+ 		pm_runtime_disable(dev->pm.dev);
+ err_dec_pm:
+-	mtk_vcodec_fw_release(dev->fw_handler);
++	mtk_vcodec_fw_deinit(dev->fw_handler);
+ 	return ret;
  }
  
- static int vcodec_send_ap_ipi(struct vdec_vpu_inst *vpu, unsigned int msg_id)
-@@ -215,6 +253,7 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
- 	size_t msg_size = offsetof(struct vdec_ap_ipi_init, shared_iova);
- 	int err;
+@@ -574,7 +576,7 @@ static void mtk_vcodec_dec_remove(struct platform_device *pdev)
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ 	if (!dev->vdec_pdata->is_subdev_supported)
+ 		pm_runtime_disable(dev->pm.dev);
+-	mtk_vcodec_fw_release(dev->fw_handler);
++	mtk_vcodec_fw_deinit(dev->fw_handler);
+ }
  
-+	mutex_init(&vpu->ipi_mutex);
- 	init_waitqueue_head(&vpu->wq);
- 	vpu->handler = vpu_dec_ipi_handler;
- 	vpu->ctx->vpu_inst = vpu;
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.h b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.h
-index 57ed9b1f5eaa..ef64bb5f677a 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.h
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec_vpu_if.h
-@@ -7,6 +7,8 @@
- #ifndef _VDEC_VPU_IF_H_
- #define _VDEC_VPU_IF_H_
- 
-+#include <linux/mutex.h>
-+
- struct mtk_vcodec_dec_ctx;
- 
- /**
-@@ -21,6 +23,7 @@ struct mtk_vcodec_dec_ctx;
-  * @inst_id	: if fw_abi_version >= 2, contains the instance ID to be given
-  *                in place of inst_addr in messages.
-  * @signaled    : 1 - Host has received ack message from VPU, 0 - not received
-+ * @ipi_mutex   : serializes command status initialization, send and readback
-  * @ctx         : context for v4l2 layer integration
-  * @wq          : wait queue to wait VPU message ack
-  * @handler     : ipi handler for each decoder
-@@ -37,6 +40,8 @@ struct vdec_vpu_inst {
- 	uint32_t fw_abi_version;
- 	uint32_t inst_id;
- 	unsigned int signaled;
-+	/* Serializes senders sharing failure and signaled. */
-+	struct mutex ipi_mutex;
- 	struct mtk_vcodec_dec_ctx *ctx;
- 	wait_queue_head_t wq;
- 	mtk_vcodec_ipi_handler handler;
+ static struct platform_driver mtk_vcodec_dec_driver = {
