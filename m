@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797760849;
-	b=BfhQ/iOILTzuSYMRFQ9OYP+WMop4RZIM5FarLroj/n7O9s9bBSZo4vBXDa2d1E47j8af
-	 WZZuyClLO4pddZaPFljrzvWUvmnL5YPpLlX5hO4Mgw+3HJigrYZKiK3mkkkohdFe3qcY1
-	 3J9Nq6q0ycmgPL7CZ5iqTq7AFbwUxj7YSHT5F6ROel5fxnEXULuBUSYBlTFX4UszCMmae
-	 ziZonVpZWW9EVP4MXn57OPvsGm+9xB8PsIpCJbMq1L1r26ct7lRBhPP/M4xZjK1G7jXyf
-	 oetVyKMpXlHzJAKo2GwVzGkdw2MhEYf8XkQ2exwJ3quO/sF6OC4bwJAFmoN3S/S+70A==
+	t=1797760852;
+	b=Ci6vpFbpfG6GJvFoGmfnPMfLzMB4+8mUAd9NmaXKf0Pq5LGrcWzl+NQnT+sUFwGGzOmi
+	 FGWsGoS9JaKLFYoD4W446JwXK3S/nI5zyHUud1XNiAwZqoslqt5g+IAhVFQDDM7ks1W0v
+	 QJhS6A+G4TvKYdkoUQq3xN8c9SLX0XUsNO3kITatANjKhBbaLJjza4/PRHt3HwyCcLFAf
+	 6t3yQrqfbl3nSueG1ncPcdMELgZ9LlpjQtTNrLl3U5xt2LlPvcfRoDwDyCNhZ1P5lmPKP
+	 RCQRANQ+5i+mJ0dXbM7/PEjUx7w04U3dcl0ayWu+5v5HMGc8Va677fwjMAw8919nDOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797760849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760852;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=qbfvr8Pg+/JN7T8AcyDFa0F46sYqJ+I0/RvZ/1M3aW4=;
-	b=Kps8Mv0/5EcCbLNerGmPO341oROIbrHQcIObhi6PfCwGQRL6nv09D5NKOntYjP8Y3uPI
-	 9Yz4IBTIYkykdyyWRrADPy3ql+QOpBaRqYFvonvUICorSYDQKDxdSOk94xjbW16o8r2+z
-	 kz7UEgnBhdL2jOWKGYvhW8l3tuuD/JvAERm439xAU+3SmgUOyJSfgb5eyxgmxv62plSRX
-	 +2LfsS1P34DxE82zMBG4SaeMSpCHAcSYJXJ63pxWK4DOs0XhAQqszbPWpGpazGbR4Yn1k
-	 ufzF25sIkCwvvt7Fn3usBaQl8NsGpq4k4Hzh/uOyUIzjeAHw2SnCWmzeUASVkFKB3nA==
+	bh=d0SXx5KVgcCbGV0MR1fWuDNxdkGIQ3iCob1M8i7C4mI=;
+	b=ukKTbJOXOz39h8cNXnCOjNim1DpeRbqCJE4oakYDtEGsmGxqrOTAUYVsv+FjfwW4Zntc
+	 O4YKSbHjbdDa8jNyLqDD9yGrfvveh0rBPgef6JSgK/Q1zjOeM7Kgk0IWraDzagXx8z0Nh
+	 2KW7jiheB5r7zs93BbcWfN++qyQZW5eCeMrbQ8TkpE+XWIBE/zJ3p5LDbyK6k973mJzD7
+	 Tqa7kUNu1C6zmGcdwHXP4p7perLJHfnzjLBQgaurd828XMKseYSJp3eTurulp0nnJgZk+
+	 8Fgh+IIh2VSFK0KmMVw+GKBhJ6ih8e7+pSD43nyOPFBtI5ty6kpzGsuat0fOTMh8Sdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=fail reason="signature verification failed" header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="gUkC/Kgi";
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=TaFERiys;
 	arc=none smtp.remote-ip=210.61.82.184
 Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF2C606A33B
-	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF2C606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97439606A33F
+	for <llvm@lists.linux.dev>; Sun, 20 Dec 2026 10:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97439606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gUkC/Kgi
-X-UUID: 3797c98efc5c11f1a7aecdb2598be72c-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=TaFERiys
+X-UUID: 39771174fc5c11f1a7aecdb2598be72c-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=HE1m0cjrU4h3dLkvmoaw4IXo2JmLsdRiDaP+7PCR6s0=;
-	b=gUkC/KgiyviMygDnmsyh1uiR+BGmDgTEKrqRTR5IRbRBjEw9csuxyfMS86OTKRSNChil8KGqBA5In7aljsbTSH4Qn607tohkyiqwry3W1fK1ETQNV2546jFmAFhlzRZTBn/VYBLVnqLRipveO2pL1v0YFDoOSU+Y2aqKRYO/Krk=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=d0SXx5KVgcCbGV0MR1fWuDNxdkGIQ3iCob1M8i7C4mI=;
+	b=TaFERiysVqHf9UfyK29tAd7ynm3Q2aFfer9RM2v7lVIoEIcep2JrCEJGO7HBaTwuYVz/kWpLJx+eZYZfeVBqYNN4I+9op0fA6hM9p6RISZpC8NF5F4fYd0u8RJGoFxl836rAyx57izoNe/brixkVvVr5WZIZqJT1yw97c7YFCAk=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:4ba2d9cf-0cae-48fb-9ae3-f1776a88cb49,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:52de9e5d-015b-4567-a751-877975c3a545,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:3aacbd3f-ab7c-4218-8bfd-56cc69e28e48,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:-50
+X-CID-META: VersionHash:d36851b,CLOUDID:63de9e5d-015b-4567-a751-877975c3a545,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
+	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3797c98efc5c11f1a7aecdb2598be72c-20261220
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+X-UUID: 39771174fc5c11f1a7aecdb2598be72c-20261220
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1757754533; Sun, 20 Dec 2026 18:00:42 +0800
+	with ESMTP id 577966660; Sun, 20 Dec 2026 18:00:45 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:40 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:44 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:39 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:42 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -85,9 +85,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 05/34] media: mediatek: vcodec: validate AV1 tile DMA ranges
-Date: Sun, 20 Dec 2026 17:59:59 +0800
-Message-ID: <20261220100028.2627682-6-kyrie.wu@mediatek.com>
+Subject: [PATCH 07/34] media: mediatek: vcodec: bound VP9 frame geometry
+Date: Sun, 20 Dec 2026 18:00:01 +0800
+Message-ID: <20261220100028.2627682-8-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -104,80 +104,49 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-AV1 tile-group controls provide the byte offset and size of each tile.
-The decoder copies these values into the firmware tile group and uses
-them to build DMA descriptors without validating the submitted bitstream
-range or the descriptor's 32-bit bit count. Checking only the flattened
-tile index also permits out-of-range row or column values to alias a
-valid index.
+The VP9 decoder copies frame dimensions from request controls without
+checking them against the configured CAPTURE geometry. An oversized frame
+can reach buffer setup with a smaller CAPTURE layout, and a maximum
+minus-one dimension can wrap when copied into the 16-bit firmware field.
 
-Pass the submitted bitstream to tile-group setup. Validate row and column
-independently, reject empty tiles and offsets outside the bitstream, and
-compare the tile size against the remaining bytes by subtraction. Bound
-the size before converting it to the descriptor's bit count.
+Reject oversized dimensions immediately after obtaining the frame control,
+before frame-state construction and working-buffer allocation. Compare
+the minus-one fields directly to avoid converting an unchecked dimension
+into the firmware representation.
 
-Perform these checks for both the original and extended firmware layouts,
-before working-buffer allocation and tile-descriptor publication.
+Revalidate nonzero frame dimensions against the current CAPTURE geometry
+at CORE buffer setup, before calculating the aligned area, assigning DMA
+addresses or updating the cached DPB. Preserve valid frame parameters and
+existing buffer addresses and offsets.
 
-Fixes: 2f5d0aef37c6 ("media: mediatek: vcodec: support stateless AV1 decoder")
+Fixes: 5d418351ca8f ("media: mediatek: vcodec: support stateless VP9 decoding")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../vcodec/decoder/vdec/vdec_av1_req_lat_if.c  | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c     | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-index ccd72deb3303..289fa3cf0531 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c
-@@ -4,6 +4,7 @@
-  * Author: Xiaoyong Lu <xiaoyong.lu@mediatek.com>
-  */
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+index 0c7a4fba0a5e..04987dcdcd69 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+@@ -960,6 +960,9 @@ static int vdec_vp9_slice_setup_pfc(struct vdec_vp9_slice_instance *instance,
+ 		return -EINVAL;
  
-+#include <linux/limits.h>
- #include <linux/module.h>
- #include <linux/slab.h>
- #include <media/videobuf2-dma-contig.h>
-@@ -1424,7 +1425,8 @@ struct vdec_av1_slice_tile_group *vdec_av1_get_tile_group(struct vdec_av1_slice_
- }
+ 	hdr = hdr_ctrl->p_cur.p;
++	if (hdr->frame_width_minus_1 >= instance->ctx->picinfo.buf_w ||
++	    hdr->frame_height_minus_1 >= instance->ctx->picinfo.buf_h)
++		return -EINVAL;
+ 	vsi = &pfc->vsi;
+ 	uh = &vsi->frame.uh;
  
- static int vdec_av1_slice_setup_tile_group(struct vdec_av1_slice_instance *instance,
--					   struct vdec_av1_slice_vsi *vsi)
-+					   struct vdec_av1_slice_vsi *vsi,
-+					   const struct mtk_vcodec_mem *bs)
- {
- 	struct v4l2_ctrl_av1_tile_group_entry *ctrl_tge;
- 	struct vdec_av1_slice_tile_group *tile_group;
-@@ -1453,13 +1455,23 @@ static int vdec_av1_slice_setup_tile_group(struct vdec_av1_slice_instance *insta
- 	}
+@@ -1683,6 +1686,10 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
+ 	plane = instance->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
+ 	w = vsi->frame.uh.frame_width;
+ 	h = vsi->frame.uh.frame_height;
++	if (!w || !h || w > instance->ctx->picinfo.buf_w ||
++	    h > instance->ctx->picinfo.buf_h)
++		return -EINVAL;
++
+ 	size = ALIGN(w, 64) * ALIGN(h, 64);
  
- 	for (i = 0; i < tge_size; i++) {
--		if (i != ctrl_tge[i].tile_row * vsi->frame.uh.tile.tile_cols +
-+		if (ctrl_tge[i].tile_row >= tile->tile_rows ||
-+		    ctrl_tge[i].tile_col >= tile->tile_cols ||
-+		    i != ctrl_tge[i].tile_row * vsi->frame.uh.tile.tile_cols +
- 		    ctrl_tge[i].tile_col) {
- 			mtk_vdec_err(instance->ctx, "invalid tge info %d, %d %d %d\n",
- 				     i, ctrl_tge[i].tile_row, ctrl_tge[i].tile_col,
- 				     vsi->frame.uh.tile.tile_rows);
- 			return -EINVAL;
- 		}
-+		if (!ctrl_tge[i].tile_size || ctrl_tge[i].tile_offset >= bs->size ||
-+		    ctrl_tge[i].tile_size > bs->size - ctrl_tge[i].tile_offset ||
-+		    ctrl_tge[i].tile_size > (U32_MAX >> 3)) {
-+			mtk_vdec_err(instance->ctx, "invalid tile %d offset %u size %u bs size %zu\n",
-+				     i, ctrl_tge[i].tile_offset, ctrl_tge[i].tile_size,
-+				     bs->size);
-+			return -EINVAL;
-+		}
- 		tile_group->tile_size[i] = ctrl_tge[i].tile_size;
- 		tile_group->tile_start_offset[i] = ctrl_tge[i].tile_offset;
- 	}
-@@ -1789,7 +1801,7 @@ static int vdec_av1_slice_setup_lat(struct vdec_av1_slice_instance *instance,
- 	if (ret)
- 		return ret;
- 
--	ret = vdec_av1_slice_setup_tile_group(instance, vsi);
-+	ret = vdec_av1_slice_setup_tile_group(instance, vsi, bs);
- 	if (ret)
- 		return ret;
- 
+ 	/* frame buffer */
