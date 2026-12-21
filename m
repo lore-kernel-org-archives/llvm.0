@@ -1,102 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863659;
-	b=oxnqsnqp3c7sHIglUZ/6bZG7Z7UqMLbiJ9qfQ7zy2/JN8CKhe8vr4FhDFHt8m6uhHP1f
-	 hWcLtLg5UvCk20rc0WXCYdhn+4rOEQPgtyhvjRVRpVfQ88JvbPAjd9ECbyT8rhiIjoQeo
-	 Z+V7z29TLibj4S2Tgul9ruV6VBXtfhgBNt+1ZlA/gxHIbklkvog2e0gHTzlkULpIwkpEw
-	 aD9Dn9E1UhhdrZ2JTK+BHi4H80PpNcJbqq9yHzlJlEjr0lkfkj0qadZLOUzUUpiYL3GZc
-	 iqHWRvjTYKIfNk8+AvM1Kv18j2x00jyekSjqHBauvWJ+kx51Zsp8BQFwt144vWa84KA==
+	t=1797865604;
+	b=pMpuJGpsIyDz7x4iZOXzaSsPk/TgMdstuv4Hb34p3EqPvzHVQKetTnbIq0ikjCX3DYcZ
+	 THPSFXnFq6wIGkgiR2iuMedjo5mTdKRzUoxYglRLIwcSOc3Nqp4SIIxhXJpe8WO/Z/cYh
+	 LDlNKXLX9U2AEtIKzWmvZSMT5xSQasR52Vuiyt/6I5hpaSs56vsGo52HsZM0ECGHivVuc
+	 lozoQ/hdByrFW3q1bwr5F8wKxLIN/0I6dkHZjU9AjBSVYJeviYZKkaOBqkGhYP42fv9N+
+	 d7D1DLhCF4vztIqNxMbbGSSOwtWAvlRYElLfRXfrPQDJXNTdpGQtbueas+rUrrkBtWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863659;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YXvNu/hCaRoGAY6re9DpBdrgU0CPCUcH1qf+2axAe7E=;
-	b=ZdyCziinKHogxtTWnEH8cVpvLf9OJY9VBPWQNdvcZab2mPkbVQmpfuKBaZyYeEgza4hi
-	 GcvWgEHuhtKc1meJZbozKbf4qiajA+GdkQ+lGscx7TbB1Weq0b/IopS73LieI+hAWI9IL
-	 gIguJgNMD/qV0FmWkZ3uMDeB3elq8AI7hVnwMzTSnmgGYx0pN+WIetgQAPFvpge/KCqUG
-	 KnWHpEp/kSarKTdhj+eHa9MYwEb6fY4KYTURaopv8EiHfuu0eW6J+Sc0UkNyXgVDzqOLF
-	 3dPDnhQE45idGIvbgbamB3/mz8/WQGGnqEXpaBIDY7Vcgnqdwu1hUpHTVlnG+olVYvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865604;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=;
+	b=gCJ+p/D+4IBwKyCZFaLq6TtWupxB3dYv28MV78B5U8zkrgRWpfHLxKSpn94OWYFsj8Vn
+	 LwvzPIGlfLkL4ckKy5a1a3NePeFsIVb8bSps5OijtszaWhAJOmuiP29Lf5Yh7BjZrzEjE
+	 eD2KNE5Y1Ipv1aM12iMbnUQKYJo5lfpFqetBZuyGS2+XyTu3UEzxPlY0hs2mRokpaGjYX
+	 zUQOHphlM6J6QYuOrGFZVB36m9weEl3sCToMTahe62rOuUyKKrinA2FrdXfIj1RHu159L
+	 hpO/EramxCYx1KnE7SMrJfmoCmfm7yU3DohAbRWWwEq9WD9gMFgbS0bdM7KgBT+1Z8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ipFtKbxG;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1E0606A6A0
-	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 14:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD1E0606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FD1606A336
+	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 15:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FD1606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ipFtKbxG
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUGSC174184;
-	Mon, 21 Dec 2026 14:34:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=YXvNu/hCaRoGAY6re
-	9DpBdrgU0CPCUcH1qf+2axAe7E=; b=ipFtKbxGtHoOGAPITiueQXAbp+KfNZWx+
-	SqnvzQf6TJ9GfT+SzEIkt3OcmycCnhoUahj1z0vAV3H/eMPECO2WJJ00h0yHjKBo
-	PgPzbSnaColno0z3ng46AejsV0VW7eWyCT+X/ZWtl2nXxuogX0XtryfMcBnjzsCP
-	jRSrJvWd+kotaKphr1N/vfNk4Z9i2sL0hUW1R79NdKLroMssrZ8QCByz25kRymkH
-	WAnpNtQF37q2R+WijCjDt1VGIamx4ueeuAz0d6nWKtDtxnTCurPYSRnrrTwCnN3g
-	sXXdyTW45yEN59RKX7p3POjnOiaZDUn4LK74Pm8x57AMQjJOc/pjA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpar8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:34:07 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYEon3326929;
-	Mon, 21 Dec 2026 14:34:06 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xycwb6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:34:06 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEY5WX31719948
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:34:05 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5021958064;
-	Mon, 21 Dec 2026 14:34:05 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D224258052;
-	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:33:56 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Vipin Sharma <vipinsh@google.com>,
-        Raghavendra Rao Ananta <rananta@google.com>,
-        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
-        Josh Hilke <jrhilke@google.com>,
-        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
-        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
-        linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 15/15] vfio: selftests: Test sPAPR DMA window failures
-Date: Mon, 21 Dec 2026 20:01:09 +0530
-Message-ID: <20261221143109.90438-16-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 492097A010F
+	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 10:06:43 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 10:06:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797865599;
+	 x=1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=
+	ZcAKupAGSWa3hy8R4kwAPnsO82FwQyfZuOWfKnjZN9g8OE6Mv2rGaMOLPyUOUCWY
+	2qzQ04WWIg4hDEaJ7TKCQCwziy+MhJXvqcBlU4ZlkyVoVr6yPxo/BUZv83x9/N+Z
+	gxJ22YKqK4z84SrO2/ftyh0Gu49vGLGDvleZ8i196vyys9K8EjPjAvsBGu4CPPMY
+	pzpJiBUgpG8Br/oEHyj9SM4qfHQA+/IZVFvt1yeQmD629v4r7B+pC14XybmxfBLl
+	1Gd1vly1p0I8dJO7EM1u5/wk16Zda8Abzn26q86Q8igaEjsqEUUkKce2/TNSw+zO
+	6NVu4QWok4UwUIjmVLKQ+A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797865599; x=
+	1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=k
+	v2mcnJ466MRA9ag/+wRTDfENfpFrz2Ci7WSkWfVF/uGazf7TeSw0A80Ia7syyTMD
+	hsRu1QdvTFtZvqH54Ih7zSe/HAfRvEo0JijNebCHZk9oyNtbDf3VFM8P/yadVhUh
+	TPEfmTipb97AR8vlpjzOtvXTCemr40kWFZJ/YoEj43ektlMvKVMPKE8EgtO44MLP
+	G8ZPVmC7DR5ueFPiOznXQUT1IcJX1gXhi99WQET4CFtNSNxY3GP9bE50J0Ux7B7w
+	J8jOObza4I0W6xSj5FMFrPSvxL0xOe3sih/VUXlgt999WQbKPBBijq0saSXgXfuM
+	hI64u1ch7SPFBgzhrextg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797865599; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxsdm1AbGlzdHMubGludXguZGV2Pg==;
+	s=fm3:rsa-sha256:dbgrxQHxI2jSuzuU6rJ7NSouMJcCZNQZ704g4Vw87oMwesm
+	Zty+hS0Y7cq3DY7fK9cFKWW3BSAg974kXm90GkpG33KiCWCOcp0blOUmriCVlt87
+	jtoWAJvigcYFyEoUhSEUKJxn3tedtbYsk6fbK88bJ6aYraj24qkTjs1sC72T46sk
+	XAYNX1CTYJ+tsKuPGRVt2eWOR11zhPW85FX6KAS68f7iOcjlXVYroJcutAPfD+e4
+	O33kVobVBA5YnhP7JnL6Zw+xikuePThiA2qotM4FLTz5Vffo5hNdIxDZ3HUV5PL/
+	vnLg/kdv02bgebfimub+2DeRzYjEd1U766IBPkg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:eQ7/GGKHgkQq91TDqsIHCP7OHEbtnD1v2x2Pl3FHWtA=:hMYIWMJ8my2/zxP+Ii4XbQ/kMWWkZr4aq4Ds6ni9uBg=;
+X-ME-Sender: <xms:f0ApayNhK-9R8p8DlMYvta6TtIMMZf53Ab98cSW7WHOsWQauUoyCAg>
+    <xme:f0Apa-YT3Ad_rzWd5-7l8dixlKG0JduiuK8W4OHj4cF5lIDWDinL42e8TgGI1F6a3
+    9jMKEYMld0G0WiAGxjr8ljKZECvI0-AycH17Q2pyTpnqQvqf3K4YGY>
+X-ME-Received: <xmr:f0Apa5PY7fwHZq_yxFmu0b7M7aITxT2AvDLmOryH9aTVUMh3OACNldpRwVfEaQ>
+X-ME-Proxy-Cause: dmFkZTEqobTcF90xhcuEE6INedGZHXl8aeyYTVOtVY4HWExLUdRvuk6K8M2rfLcJzEicdn
+    q0wjjTIjUr7WvUpbvGFt1ORdgvRTYgDz7Ae9McUKxAlCpkopoQ6nTIFo0i50HvCtXwc3Qr
+    6XibA47XzBhesI3tAlyKMQ4/J30dQrwsxvtQxutoIgvEUEmCxk+YXnPJbnFrZm926n31we
+    twxZIRNWfBkG4VkKmzt6StsUdYHsVGO6KquJb88X2KYNjRhEfPUN8HSohLzBgWmvbxyn3z
+    Sdp+powZ+/qFdYDPyM6Fr5jYvKg8vfYVJF6JF6tvUghYdIcxu77sVbvg9riApJWGl/aUK0
+    FxV9lBCKarDkPvjsQW5apPTPuVd8KPbavHjRviestQt5VIwbo3KrqLeaC8cqDRn9aDxUPL
+    bdsKHn1oypdXE1HbTX0aFe93S20bKi+PGRZfkrFDxV04LafDkSPPQkSnV6G+vq/NJ9ZS39
+    EQ7oOQgj9JX0HDQvPKnHlfVSF3dsTJGENisWr3aM6D1quxyVa77NkIpmc9V8y6nEV9KVy2
+    uO+dQJTfVMreR4YVyiHe8nFxRsNN+HCQ2eInEcIoVZDY7vPvJ8Lk9c8QsPyX7iTC4735kb
+    4x3qkdK5R8KP/1cgc1TqzSX0sSZm040/CcobE9akHGDbR+3UEpmvW/yICPtg
+X-ME-Proxy: <xmx:f0Apa0Xhoe3uiHt7S2sNZfILgrlgbUZqYL6JDfbWfJkBXb-2cwmykQ>
+    <xmx:f0Apa6dAsUrOPDW68ZWL1UV5y18qjI3BWv-rrjinulUetYOR_z2log>
+    <xmx:f0Apa9jC4GoJOOb0DzsZHhtluunNHMgM6u143qiaRgQPCbcHnGf7IQ>
+    <xmx:f0ApazhvsqmXWm80GMnSgu15UyXq2Ym18mLVv0ogDe1K8q0xRm_yeg>
+    <xmx:f0Apa1XTLsG3gquz6ujzsxwdvrkbO7JwbaqpDmMxmxAQraEvrEqqujTa>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 10:06:37 -0500 (EST)
+Date: Mon, 21 Dec 2026 08:06:35 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>
+Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick
+ Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>,
+ Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad
+ G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org
+Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE
+ v2 IOMMU support
+Message-ID: <20261221080635.07eba344@shazbot.org>
 In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -106,203 +136,32 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: Nvw0nD8oRBGvjnqAr7au_ypyO6g2HhpP
-X-Proofpoint-GUID: 1SwBG7NwhzJ4P7A6sdvtD-KIMjUQ4VZT
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2938df cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=KStT5h2BCY5t2cmy8UYA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1Lnr9nBIRsXV
- VUIA46X2ap7q+U/7w3/iN5kw2RdlSGUToYh9g2NB+COB83Qdg1NX2P/WYbyhSzHiD55OrbwGz3N
- egaxhctS0pbSyt6iny1gl0FDbVAMqsU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX54y+pGPkSiOW
- hkMpiuK/6bbVwrlFPza9ma+3P5zU+V5O6ejKXrslb6S8YiJVUPwj5+sKxq7QZZffPzimWRihDmc
- yaON43Ems7fzkasptVfuQ6XzFi8wbX8HXpboDCisvhUgDZCYCucGpGU1l+v3vb7c1yosssXYbiL
- kRn5n2L5jru69T42OcpJnzPQOxCqqjc8BKhhh3K28X+b2lnozC8fm6jhJnZN/DY03Vg+Ej3E+ri
- Ed9oqTdpnrkayxi4hblItND0BTI9ryCdH/uO++Kjixxd/kX1Z/7AFqOTFPru3yuiK7JH6xN6ECE
- fe5IJFUFLJN2gu+bzIEZZqpxSy+LFIsCutOT8J4TY+xbTcyD7MWrkOIcsjievNYEdNMx2cz+UdK
- nz6okPDThzj37AsdVfeoc43BmbQoYgC5C/QdZWeBI6cxTP6tDFBB1GzAxBYCEhotsn+QlGVi/pj
- XG2qeudr2NU8cQIM8PQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210035
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Exercise failed dynamic DMA window creation and removal.
+On Mon, 21 Dec 2026 20:00:54 +0530
+Narayana Murty N <nnmlinux@linux.ibm.com> wrote:
 
-  remove_failure_keeps_ownership
-                   the kernel refuses to remove a window at an
-                   address outside of all windows
-  failed_create_keeps_active_window
-                   a window size that is not a power of two is
-                   refused
+> The VFIO selftests currently build only for arm64 and x86, and use
+> iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
+> IOMMU require the legacy VFIO group interface and memory registration
+> before DMA mapping, and the VFIO device cdev interface is not available
+> with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
+> plus optional dynamic DMA windows (DDW) that userspace creates and
+> removes.
+> 
+> This series makes the selftests build and run on 64-bit PowerPC, adds
+> the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
+> tests its window and mapping handling. The existing Type1 and iommufd
+> modes remain supported, and variants that a host cannot use are skipped.
 
-Verify that the unsuccessful operations preserve window ownership and
-the active window, and that the platform default window is untouched.
+TBH, I don't see why we should bother with this.  SPAPR needs to move to
+IOMMUFD, legacy support will eventually be phased out, we can't even
+get SPAPR support for patches proposed on list[1][2].  I can't see any
+reason to add 2500 more lines of code for something we're already
+failing to maintain or advance.  Thanks,
 
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- .../selftests/vfio/vfio_spapr_ddw_test.c      | 139 ++++++++++++++++++
- 1 file changed, 139 insertions(+)
+Alex
 
-diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-index 316f37e4c4e0..afdb051ae2b7 100644
---- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-+++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-@@ -1164,6 +1164,145 @@ TEST_F(vfio_spapr_ddw_test, map_tracked_region_rejected)
- 	ASSERT_EQ(0, munmap(vaddr, SZ_64K));
- }
- 
-+/*
-+ * Pick an address that no window of the container contains, for a removal
-+ * that the kernel must refuse. The kernel removes the window that contains the
-+ * address, whichever it is, so the address must not lie in the default window
-+ * either, which the platform may allow to be removed. Address 0 is left out as
-+ * well: with a pending default window the kernel takes it for a request for
-+ * that window and returns success. Returns false if there is no such address.
-+ */
-+static bool ddw_outside_address(const struct iommu_spapr *spapr, u64 *addr)
-+{
-+	const struct iommu_spapr_window *ddw = &spapr->ddw;
-+	u64 cand[2];
-+	int i;
-+
-+	/*
-+	 * Just above the window, and one window size below its start, unless
-+	 * that wraps around.
-+	 */
-+	if (check_add_overflow(ddw->start, ddw->size, &cand[0]))
-+		cand[0] = 0;
-+	cand[1] = ddw->start >= ddw->size ? ddw->start - ddw->size : 0;
-+
-+	for (i = 0; i < ARRAY_SIZE(cand); i++) {
-+		if (!cand[i] ||
-+		    iommu_spapr_iova_inside_window(&spapr->default_window, cand[i], 1) ||
-+		    iommu_spapr_iova_inside_window(ddw, cand[i], 1))
-+			continue;
-+
-+		*addr = cand[i];
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, remove_failure_keeps_ownership)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	struct iommu_spapr_window saved, current;
-+	u32 page_shift;
-+	u64 bogus;
-+	int ret;
-+
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift,
-+					    ddw_size(page_shift),
-+					    spapr->levels ?: 1));
-+	saved = spapr->ddw;
-+
-+	if (!ddw_outside_address(spapr, &bogus)) {
-+		ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+		SKIP(return, "No address outside of both windows\n");
-+	}
-+
-+	/*
-+	 * Make the library ask the kernel to remove a window that does not
-+	 * exist, which fails, by pointing it at the wrong address. Put the
-+	 * address back before anything is asserted, so that a failing
-+	 * assertion leaves the teardown with the real window. If the kernel
-+	 * did remove something, the library has dropped its own bookkeeping
-+	 * and there is nothing to put back.
-+	 */
-+	spapr->ddw.start = bogus;
-+	ret = iommu_spapr_ddw_remove(self->iommu);
-+	if (ret)
-+		spapr->ddw.start = saved.start;
-+
-+	ASSERT_EQ(-EINVAL, ret);
-+
-+	/* The window is still live, so it stays owned and active. */
-+	ASSERT_TRUE(spapr->ddw.valid);
-+	ASSERT_TRUE(spapr->ddw.owned);
-+	ASSERT_EQ(saved.start, spapr->ddw.start);
-+	ASSERT_EQ(saved.size, spapr->ddw.size);
-+	ASSERT_EQ(saved.page_shift, spapr->ddw.page_shift);
-+	ASSERT_EQ(spapr->active, &spapr->ddw);
-+	ASSERT_TRUE(spapr->default_window.valid);
-+	ASSERT_FALSE(spapr->default_window.owned);
-+
-+	/* The kernel still reports the platform default window unchanged. */
-+	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &current));
-+	ASSERT_EQ(spapr->default_window.start, current.start);
-+	ASSERT_EQ(spapr->default_window.size, current.size);
-+
-+	/* The removal works with the right address, and only once. */
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+	ASSERT_FALSE(spapr->ddw.valid);
-+	ASSERT_EQ(spapr->active, &spapr->default_window);
-+	ASSERT_EQ(-EINVAL, vfio_iommu_spapr_tce_remove_window(self->iommu, saved.start));
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, failed_create_keeps_active_window)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	struct iommu_spapr_window current;
-+	struct iommu_iova_range *ranges;
-+	u32 page_shift, nranges;
-+	u64 size;
-+
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	size = ddw_size(page_shift);
-+
-+	/*
-+	 * A window size that is not a power of two. The library passes it on,
-+	 * and the PowerNV and pseries window code of the kernel both reject it
-+	 * with -EINVAL. The request stays small, unlike an unsupported size.
-+	 */
-+	ASSERT_EQ(-EINVAL, iommu_spapr_ddw_create(self->iommu, page_shift,
-+						  size + (1ULL << page_shift),
-+						  spapr->levels ?: 1));
-+
-+	ASSERT_FALSE(spapr->ddw.valid);
-+	ASSERT_FALSE(spapr->ddw.owned);
-+	ASSERT_EQ(spapr->active, &spapr->default_window);
-+
-+	/* The kernel still reports the platform default window unchanged. */
-+	ASSERT_EQ(0, vfio_iommu_spapr_tce_get_default(self->iommu, &current));
-+	ASSERT_EQ(spapr->default_window.start, current.start);
-+	ASSERT_EQ(spapr->default_window.size, current.size);
-+
-+	/* IOVA allocation still comes from the default window. */
-+	ranges = iommu_iova_ranges(self->iommu, &nranges);
-+	ASSERT_NE(NULL, ranges);
-+	ASSERT_EQ(1, nranges);
-+	ASSERT_EQ(ranges[0].start, spapr->default_window.start);
-+	ASSERT_EQ(ranges[0].last,
-+		  spapr->default_window.start + spapr->default_window.size - 1);
-+	free(ranges);
-+
-+	/* The platform is unharmed: a valid request still works. */
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
-+					    spapr->levels ?: 1));
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+}
-+
- static bool is_bdf_str(const char *str)
- {
- 	unsigned int s, b, d, f;
--- 
-2.54.0
-
+[1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
+[2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
