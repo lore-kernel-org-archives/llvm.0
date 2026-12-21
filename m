@@ -1,66 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845107;
-	b=QUTfFM03YwuE3i5RQ/cGKV6GSy/0QpZhATH6FIexo2sUR1TEhoOwUQ6NLbDoyQk1TntL
-	 O7bwKZlbZoQh7hOMLugXa8tiGArD/H0JM+DN8ignkCkX6MNp9lljXdX9fKZDHs6uNw5jI
-	 FC7WRQismXDb8haXSmjiHFqlVhRnF9vhnv+exCon7rlMarH/LaIATDPMeykf+mA0JhbPH
-	 vX6bfMt9sT95jynFRwIVQDpI9aGmh+f52Wv8e2qoVpRJ3m5MiI3j9dxjKvWfdaTRSBGYK
-	 7SRhfoYHtGxR77sCPI9XumzxzKcoryyIrtANLs6pLO/oApRVF0b3epjg7EjwdwW7j7Q==
+	t=1797845597;
+	b=rpNeKbm9hjIzVOJTiGD3bpZxeDCMd0HgFcnEzay1z0kpjTbxHEVzloocZY1Z/VooUAeX
+	 ySL/DjDocCnq7U9zS0VF3P2XHnh4eRLbHsWCWEGc7/9WgYiUS27SRDraFsEnvF6k+ECAj
+	 XV0DbN13Ek8d9XVV+W1E96dBrKCaazZlz1DUSziZS6TvQDYFkW0ewxKcOwVl8YX97/jeq
+	 aJcSlejNW9Nhy2ZcCI2e0Lrlkmb49qXKUT375vRB0PV4SJ5xvTDDmRq2thB1TDUSnNQRc
+	 S5Xcnbe0nUZ8hXBwGLT/jFrfYAD6XFQ837J+kqqAnaT5DXrGIDcZ8UGhVc/NGbG9dSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845107;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
-	b=oykhxT4jmOjWayLu+i16KVIkTnOs1CPuJb1Tb3DH7KSo2/4tOk94mEHmS+QvO3skD4Jz
-	 ev9BSWZOGSYoGEAreYtq3Q7KBCtGM1qYiWpdn20b/NRhjZz+Sh3oOLugnqypDnnx0nUES
-	 vx4KrLLfKZfh3Y9NxNBo8yfOecV/IE2/YZxr49xoyRhhD3dAtC4H4gdri8uzwFr+ursFi
-	 z3GovcjmQBtGxhU6CHFzAMGHmYi4Y6iWuT6QlLvk8MsO/rfLcVhqlyWh40JWrOzO6eupa
-	 JT+ZzrVhu6oYV3Hl7Ih94vHgJm9BaL8Ndcx1M20jIl18rb8hYdziD8KBQkWp/JE6gWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845597;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
+	b=MpTiA4N6/2HW9EaU15y0IspF/tobprf0QvJD/x6H9cP9I5FQAZkNIRgnxsqXjrz+xckW
+	 DZZh5jicA9jTxLC196JroKbYwDfcoydvAtScZYqFu0bcQjO0HvOBDOnYz3GJNh7VLBTaV
+	 +KtKWJpebWM4ziP5vTvYc3h0oyhyuK8b2vzYnOmtaPhOrGufESFkSsVi3Fdvh8JMySCp3
+	 LPyQX0x2CdB6t5/zDyRSyP8h0yYW1zEf/97r5OoDjPy1N+FuZEz/k7GDOAJJq4ReulSVp
+	 eXt6RuDkdERON5qIlD5pfkjpP0yRAVMuKGSwysA/KPgXzxo8ZAFuqRhCEsbrPD7gTDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DB606A31A;
-	Mon, 21 Dec 2026 09:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BFD606A31A
+	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 09:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BFD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9YZYTOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AFF1F000D9;
-	Mon, 21 Dec 2026 09:25:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845106;
-	bh=3qNmhxhrCICJaGMl/ldtlXzsRPtEYla8OvpPcjTS4fM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=G9YZYTOCcCxgFtN8GzKKI1RuzKz/CCBflGbDl/Q/GSLBuPkT77QKSDfs9jTbcLDv5
-	 H4y5tL4Ag8DXAARx5d4VHV0E8vtwywixkSrMA8micU+yUsLW1FNq+udRZND4Ltp85L
-	 veKF1/ddEYFvaXaK/srcqQtaRejYaIc9U8kmaRVlPf6cFvdRvWHnm+wSGg6GA0rcpX
-	 /vYzZ8uANKDR7DFd9niYx2Bp3mi6sYxJxIEv5JTTqnOnvZrUNK8h/zrI70xGKYgZX9
-	 czjP/12hSW2jQWXeSt7VcQ7FDfhIeAuSZU7D/bSaA0E1iJUaCqEjAp00rnAqtLzpwX
-	 cM/6tL3S5tn7g==
-Subject:
- Re: [PATCH] net: phy: qt2025: request firmware before starting the MCU
-From: netdev-bot+sashiko@kernel.org
-To: poilandgginchi@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ojeda@kernel.org,
- boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
- acourbot@nvidia.com, work@onurozkan.dev, nathan@kernel.org,
- ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, llvm@lists.linux.dev,
- stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 09:25:04 +0000
-Message-ID: <179784510467.3147.4588076351053127118@kernel.org>
-In-Reply-To: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-References: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797845597; x=1829381597;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
+  b=FM7pWFSbtYxTPLiM3NhEq/O2vHe4/fwgUv0kX4d9uR0VS/KbKOJXigkl
+   K7O6w8RymWZD8YBXyW2PUmNqXbJRniCW+e0rVJf3vSogKcjmJ6wbIIp9I
+   NKtXOX/a9CoPUtVRmJuD4032SyGUPvkuGgjC7suyndc/2h0IimK6HU5SD
+   8kuakPLFQb8+XJpJgwieejd5E8arGfVGSzIZIl0H3uletSbYAikPDEPd4
+   zcCQaqLa3/04e3zpZmNnyuguECh8/74II2YMCeTtd/yoK5844EjFbKk5X
+   hBmz8Kbb2LYHjMiaswpyAmoyMfG/2c+IsYa6H5soIpRQBiMPD9Ro29bfn
+   g==;
+X-CSE-ConnectionGUID: ZA8lGTKpQImVEi1m/Y2BiQ==
+X-CSE-MsgGUID: wq9wCzjKTk+sVJKzKwNQ0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6788354"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6788354"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:16 -0800
+X-CSE-ConnectionGUID: IZcK0qauTdSkTUphcFaS8w==
+X-CSE-MsgGUID: zncLMDGFSYajoPBBCdBSow==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18936429"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.123])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:09 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id E0EDF1205E3;
+	Mon, 21 Dec 2026 11:33:10 +0200 (EET)
+Date: Mon, 21 Dec 2026 11:33:10 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Kyrie Wu <kyrie.wu@mediatek.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+	Qianfeng Rong <rongqianfeng@vivo.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Alexandre Courbot <acourbot@chromium.org>,
+	Xiaoyong Lu <xiaoyong.lu@mediatek.com>,
+	George Sun <george.sun@mediatek.com>,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, llvm@lists.linux.dev,
+	Mehdi Djait <mehdi.djait@linux.intel.com>
+Subject: Re: [PATCH 30/34] media: mc: pin the request callback owner until
+ release returns
+Message-ID: <ayjyVov7NffAv6wG@kekkonen.localdomain>
+References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+ <20261220100028.2627682-31-kyrie.wu@mediatek.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -70,118 +111,170 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220100028.2627682-31-kyrie.wu@mediatek.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Kyrie,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Thanks for the patch.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Sun, Dec 20, 2026 at 06:00:24PM +0800, Kyrie Wu wrote:
+> Media requests can outlive their media file and devnode registration. Pin
+> the module owning the media devnode before entering a custom request
+> allocator and retain that reference until the final request free callback
+> returns.
+> 
+> Snapshot the owner under graph_mutex, reject an unregistered device or
+> unloading module, and balance the reference on allocation and file
+> descriptor failures. Save the owner locally before req_free can release the
+> request memory.
+> 
+> Detach the media devnode under graph_mutex before unregistering it.
+> Request allocation snapshots and pins the callback owner under the same
+> lock, so it cannot look up the node while teardown releases it.
 
-- [Medium] The patch is incomplete: other probe() failures still leave
-  the micro-controller running.
-- [Low] The patch has Fixes: and Cc: stable tags, but the commit message
-  never says what goes wrong for a user when the 8051 keeps running…
+Pinning the driver module isn't enough here: you also need to make sure the
+device's context struct stays around. Instead, I'd do this change as part
+of the media device refcounting patches (or after them). Mehdi has been
+working on this most recently (cc'd but don't expect a quick reply).
 
---
-
-net: phy: qt2025: request firmware before starting the MCU
-
-This moves the firmware request and the size check in the QT2025 probe()
-ahead of the MDIO register sequence. With this change, a missing image or
-an image larger than 24 KiB makes probe fail before the 8051 is released
-from reset.
-
-> probe() starts the 8051 boot ROM before requesting and checking the
-> firmware image. A missing image or an image larger than the 24 KiB program
-> memory therefore leaves the micro-controller running after probe fails.
-
-[Severity: Low]
-This isn't a bug, but the commit carries Fixes: and Cc: stable tags. The
-message doesn't say what a user sees when the 8051 keeps running after a
-failed probe.
-
-Doesn't the next bind clear that state anyway? probe() always holds the
-micro-controller in reset before it configures anything else:
-
-        dev.write(C45::new(Mmd::PMAPMD, 0xc300), 0x0000)?;
-
-Also, phy_probe() re-asserts the optional PHY reset GPIO when drv->probe
-fails.
-
-Could the commit message describe the concrete impact, such as link
-behaviour, bus traffic, power use, or a failure on re-probe? If there is no
-such impact, should the stable tag be dropped?
-
-> diff --git a/drivers/net/phy/qt2025.rs b/drivers/net/phy/qt2025.rs
-> index 470d89a0ac006..8bee36c31f873 100644
-> --- a/drivers/net/phy/qt2025.rs
-> +++ b/drivers/net/phy/qt2025.rs
-
-[ ... ]
-
-> @@ -70,11 +78,6 @@ fn probe(dev: &mut phy::Device) -> Result<()> {
->          // The micro-controller will start running from the boot ROM.
->          dev.write(C45::new(Mmd::PCS, 0xe854), 0x00c0)?;
+> 
+> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+> ---
+>  drivers/media/mc/mc-device.c  |  9 ++++++---
+>  drivers/media/mc/mc-request.c | 20 +++++++++++++++++++-
+>  include/media/media-request.h |  2 ++
+>  3 files changed, 27 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
+> index f8ea7cfe10b2..b3234e4226d3 100644
+> --- a/drivers/media/mc/mc-device.c
+> +++ b/drivers/media/mc/mc-device.c
+> @@ -810,6 +810,7 @@ EXPORT_SYMBOL_GPL(media_device_unregister_entity_notify);
 >  
-> -        let fw = Firmware::request(c"qt2025-2.0.3.3.fw", dev.as_ref())?;
-> -        if fw.data().len() > SZ_16K + SZ_8K {
-> -            return Err(code::EFBIG);
-> -        }
-> -
->          // The 24kB of program memory space is accessible by MDIO.
->          // The first 16kB of memory is located in the address range 3.8000h - 3.BFFFh.
->          // The next 8kB of memory is located at 4.8000h - 4.9FFFh.
-
-[Severity: Medium]
-This covers the missing-image and too-large-image cases. Can probe() still
-fail and leave the micro-controller running?
-
-MICRO_RESETN is released (PMAPMD 0xc300 = 0x0002) and the boot ROM is
-started just above. Every failure after that point returns through ? and
-never writes PMAPMD 0xc300 = 0x0000 again. The rest of probe() looks like
-this:
-
-        for (src_idx, val) in fw.data().iter().enumerate() {
-            ...
-            dev.write(C45::new(dst_mmd, 0x8000 + dst_offset), (*val).into())?;
-            ...
-        }
-        // The micro-controller will start running from SRAM.
-        dev.write(C45::new(Mmd::PCS, 0xe854), 0x0040)?;
-
-        read_poll_timeout(
-            || dev.read(C45::new(Mmd::PCS, 0xd7fd)),
-            |val| *val != 0x00 && *val != 0x10,
-            Delta::from_millis(50),
-            Delta::from_secs(3),
-        )?;
-
-If an MDIO write fails in the download loop or in the SRAM-start write, the
-8051 keeps running from its boot ROM with program SRAM only partly written.
-
-If read_poll_timeout() times out on PCS 0xd7fd, probe returns -ETIMEDOUT
-while the 8051 runs a freshly loaded but unverified SRAM image. The size
-check only enforces an upper bound, so a truncated or corrupt image gets
-through it and can reach this path.
-
-When drv->probe fails, phy_probe() in drivers/net/phy/phy_device.c only
-does this:
-
-out_reset:
-	/* Re-assert the reset signal on error */
-	phy_device_reset(phydev, 1);
-
-QT2025 has no remove callback either. On boards without a PHY reset GPIO,
-nothing stops the MCU.
-
-The commit message names "leaves the micro-controller running after probe
-fails" as the defect. Would it make sense to also add a common error path
-that asserts MICRO_RESETN on any failure after it is released?
+>  void media_device_unregister(struct media_device *mdev)
+>  {
+> +	struct media_devnode *devnode;
+>  	struct media_entity *entity;
+>  	struct media_entity *next;
+>  	struct media_interface *intf, *tmp_intf;
+> @@ -849,15 +850,17 @@ void media_device_unregister(struct media_device *mdev)
+>  		media_gobj_destroy(&intf->graph_obj);
+>  	}
+>  
+> +	/* Stop request allocators from finding the node before releasing it. */
+> +	devnode = mdev->devnode;
+> +	mdev->devnode = NULL;
+>  	mutex_unlock(&mdev->graph_mutex);
+>  
+>  	dev_dbg(mdev->dev, "Media device unregistered\n");
+>  
+>  	debugfs_remove_recursive(mdev->media_dir);
+> -	device_remove_file(&mdev->devnode->dev, &dev_attr_model);
+> -	media_devnode_unregister(mdev->devnode);
+> +	device_remove_file(&devnode->dev, &dev_attr_model);
+> +	media_devnode_unregister(devnode);
+>  	/* devnode free is handled in media_devnode_*() */
+> -	mdev->devnode = NULL;
+>  }
+>  EXPORT_SYMBOL_GPL(media_device_unregister);
+>  
+> diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
+> index e1387f039780..6de613b8cfdd 100644
+> --- a/drivers/media/mc/mc-request.c
+> +++ b/drivers/media/mc/mc-request.c
+> @@ -13,8 +13,10 @@
+>  #include <linux/anon_inodes.h>
+>  #include <linux/file.h>
+>  #include <linux/refcount.h>
+> +#include <linux/module.h>
+>  
+>  #include <media/media-device.h>
+> +#include <media/media-devnode.h>
+>  #include <media/media-request.h>
+>  
+>  static const char * const request_state[] = {
+> @@ -63,6 +65,7 @@ static void media_request_release(struct kref *kref)
+>  	struct media_request *req =
+>  		container_of(kref, struct media_request, kref);
+>  	struct media_device *mdev = req->mdev;
+> +	struct module *owner = req->owner;
+>  
+>  	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
+>  
+> @@ -76,6 +79,7 @@ static void media_request_release(struct kref *kref)
+>  	else
+>  		kfree(req);
+>  	atomic_dec(&mdev->num_requests);
+> +	module_put(owner);
+>  }
+>  
+>  void media_request_put(struct media_request *req)
+> @@ -289,19 +293,32 @@ EXPORT_SYMBOL_GPL(media_request_get_by_fd);
+>  int media_request_alloc(struct media_device *mdev, int *alloc_fd)
+>  {
+>  	struct media_request *req;
+> +	struct module *owner;
+>  	int ret;
+>  
+>  	/* Either both are NULL or both are non-NULL */
+>  	if (WARN_ON(!mdev->ops->req_alloc ^ !mdev->ops->req_free))
+>  		return -ENOMEM;
+>  
+> +	/* Snapshot the callback owner before unregister clears the devnode. */
+> +	mutex_lock(&mdev->graph_mutex);
+> +	owner = mdev->devnode ? mdev->devnode->cdev.owner : NULL;
+> +	if (!mdev->devnode || !try_module_get(owner)) {
+> +		mutex_unlock(&mdev->graph_mutex);
+> +		return -ENODEV;
+> +	}
+> +	mutex_unlock(&mdev->graph_mutex);
+> +
+>  	if (mdev->ops->req_alloc)
+>  		req = mdev->ops->req_alloc(mdev);
+>  	else
+>  		req = kzalloc_obj(*req);
+> -	if (!req)
+> +	if (!req) {
+> +		module_put(owner);
+>  		return -ENOMEM;
+> +	}
+>  
+> +	req->owner = owner;
+>  	req->mdev = mdev;
+>  	req->state = MEDIA_REQUEST_STATE_IDLE;
+>  	req->num_incomplete_objects = 0;
+> @@ -337,6 +354,7 @@ int media_request_alloc(struct media_device *mdev, int *alloc_fd)
+>  		mdev->ops->req_free(req);
+>  	else
+>  		kfree(req);
+> +	module_put(owner);
+>  
+>  	return ret;
+>  }
+> diff --git a/include/media/media-request.h b/include/media/media-request.h
+> index 43ed18c11b51..12fba39f2d06 100644
+> --- a/include/media/media-request.h
+> +++ b/include/media/media-request.h
+> @@ -49,6 +49,7 @@ struct media_request_object;
+>  /**
+>   * struct media_request - Media device request
+>   * @mdev: Media device this request belongs to
+> + * @owner: Module owning the request callbacks, pinned until release returns
+>   * @kref: Reference count
+>   * @debug_str: Prefix for debug messages (process name:fd)
+>   * @state: The state of the request
+> @@ -64,6 +65,7 @@ struct media_request_object;
+>   */
+>  struct media_request {
+>  	struct media_device *mdev;
+> +	struct module *owner;
+>  	struct kref kref;
+>  	char debug_str[TASK_COMM_LEN + 11];
+>  	enum media_request_state state;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-batch4-work-v1-1-c79d6dcf4262%40gmail.com
+Kind regards,
+
+Sakari Ailus
