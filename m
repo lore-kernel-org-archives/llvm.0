@@ -1,132 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865604;
-	b=pMpuJGpsIyDz7x4iZOXzaSsPk/TgMdstuv4Hb34p3EqPvzHVQKetTnbIq0ikjCX3DYcZ
-	 THPSFXnFq6wIGkgiR2iuMedjo5mTdKRzUoxYglRLIwcSOc3Nqp4SIIxhXJpe8WO/Z/cYh
-	 LDlNKXLX9U2AEtIKzWmvZSMT5xSQasR52Vuiyt/6I5hpaSs56vsGo52HsZM0ECGHivVuc
-	 lozoQ/hdByrFW3q1bwr5F8wKxLIN/0I6dkHZjU9AjBSVYJeviYZKkaOBqkGhYP42fv9N+
-	 d7D1DLhCF4vztIqNxMbbGSSOwtWAvlRYElLfRXfrPQDJXNTdpGQtbueas+rUrrkBtWw==
+	t=1797876741;
+	b=ginSI4NhC4kd5gwITbx49DIRpAZNf7GdYCdbLegEjO83wDfs9h8WthN8o2oB6rzgwu+c
+	 S2Q5gRMGnZYWv3qH3tFlv83R756x1KRa4w7eCrvKAQDKLYO3WWsVkiAqzXdJTqrMkutZf
+	 rowM/Hj1H5fiU5IGwHZnBQ0jxxkcmxKvlPjjcA5kw6CLVyO0PF//B3hA1MYAl7onGBCmA
+	 Qu/MdOvVXZ3MdvB4W5g2gjl5cWvrij3Q7Aip/xIDiD3pdIGQwdj6dXnXGTpgOs9jecNev
+	 W25MT1/2nHvdjKakd80co8ScfbebuUIbcnu5RWef/zlzApPfwEg1gtM8fEMRJap44Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865604;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=;
-	b=gCJ+p/D+4IBwKyCZFaLq6TtWupxB3dYv28MV78B5U8zkrgRWpfHLxKSpn94OWYFsj8Vn
-	 LwvzPIGlfLkL4ckKy5a1a3NePeFsIVb8bSps5OijtszaWhAJOmuiP29Lf5Yh7BjZrzEjE
-	 eD2KNE5Y1Ipv1aM12iMbnUQKYJo5lfpFqetBZuyGS2+XyTu3UEzxPlY0hs2mRokpaGjYX
-	 zUQOHphlM6J6QYuOrGFZVB36m9weEl3sCToMTahe62rOuUyKKrinA2FrdXfIj1RHu159L
-	 hpO/EramxCYx1KnE7SMrJfmoCmfm7yU3DohAbRWWwEq9WD9gMFgbS0bdM7KgBT+1Z8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876741;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Lhk9GNsHih0H2pKcY06WqrpbUx7VLQYk05oEsnI9XKM=;
+	b=Tkt0kMIGYpw519ry87ceBKY3fFInk3gghF69Ml0btGKu1RUqUtIUuVKxDO8lTEHakK9d
+	 Oo//PCncITjwPN9vT2t9rD2nQlAYQL3gdNA8CQxvrWgTOAbN5e5dLvknQRtB5ZuWl9Rtk
+	 M4KikSrOdtbJWr0ppDYBj3zH8rnDxOQGChaDM+8wotwByyMIdx/QX4cXpn78aTq9Tn54u
+	 z8V6tK/f7z2b2tb9+lN0LvErTatXRxshYITu3dQfTgqVqhLVp+/zYg1SxJosI5NQ0tYTq
+	 1qt+NMFxdg/J1BegaTaLW/KCgFQr51MitHOKgQHcIg4moPbd3V7CuBWYaEJw0VsG3kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiuZbNU1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FD1606A336
-	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 15:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FD1606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51537606A330;
+	Mon, 21 Dec 2026 18:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 492097A010F
-	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 10:06:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 10:06:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797865599;
-	 x=1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=
-	ZcAKupAGSWa3hy8R4kwAPnsO82FwQyfZuOWfKnjZN9g8OE6Mv2rGaMOLPyUOUCWY
-	2qzQ04WWIg4hDEaJ7TKCQCwziy+MhJXvqcBlU4ZlkyVoVr6yPxo/BUZv83x9/N+Z
-	gxJ22YKqK4z84SrO2/ftyh0Gu49vGLGDvleZ8i196vyys9K8EjPjAvsBGu4CPPMY
-	pzpJiBUgpG8Br/oEHyj9SM4qfHQA+/IZVFvt1yeQmD629v4r7B+pC14XybmxfBLl
-	1Gd1vly1p0I8dJO7EM1u5/wk16Zda8Abzn26q86Q8igaEjsqEUUkKce2/TNSw+zO
-	6NVu4QWok4UwUIjmVLKQ+A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797865599; x=
-	1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=k
-	v2mcnJ466MRA9ag/+wRTDfENfpFrz2Ci7WSkWfVF/uGazf7TeSw0A80Ia7syyTMD
-	hsRu1QdvTFtZvqH54Ih7zSe/HAfRvEo0JijNebCHZk9oyNtbDf3VFM8P/yadVhUh
-	TPEfmTipb97AR8vlpjzOtvXTCemr40kWFZJ/YoEj43ektlMvKVMPKE8EgtO44MLP
-	G8ZPVmC7DR5ueFPiOznXQUT1IcJX1gXhi99WQET4CFtNSNxY3GP9bE50J0Ux7B7w
-	J8jOObza4I0W6xSj5FMFrPSvxL0xOe3sih/VUXlgt999WQbKPBBijq0saSXgXfuM
-	hI64u1ch7SPFBgzhrextg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797865599; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxsdm1AbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:dbgrxQHxI2jSuzuU6rJ7NSouMJcCZNQZ704g4Vw87oMwesm
-	Zty+hS0Y7cq3DY7fK9cFKWW3BSAg974kXm90GkpG33KiCWCOcp0blOUmriCVlt87
-	jtoWAJvigcYFyEoUhSEUKJxn3tedtbYsk6fbK88bJ6aYraj24qkTjs1sC72T46sk
-	XAYNX1CTYJ+tsKuPGRVt2eWOR11zhPW85FX6KAS68f7iOcjlXVYroJcutAPfD+e4
-	O33kVobVBA5YnhP7JnL6Zw+xikuePThiA2qotM4FLTz5Vffo5hNdIxDZ3HUV5PL/
-	vnLg/kdv02bgebfimub+2DeRzYjEd1U766IBPkg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eQ7/GGKHgkQq91TDqsIHCP7OHEbtnD1v2x2Pl3FHWtA=:hMYIWMJ8my2/zxP+Ii4XbQ/kMWWkZr4aq4Ds6ni9uBg=;
-X-ME-Sender: <xms:f0ApayNhK-9R8p8DlMYvta6TtIMMZf53Ab98cSW7WHOsWQauUoyCAg>
-    <xme:f0Apa-YT3Ad_rzWd5-7l8dixlKG0JduiuK8W4OHj4cF5lIDWDinL42e8TgGI1F6a3
-    9jMKEYMld0G0WiAGxjr8ljKZECvI0-AycH17Q2pyTpnqQvqf3K4YGY>
-X-ME-Received: <xmr:f0Apa5PY7fwHZq_yxFmu0b7M7aITxT2AvDLmOryH9aTVUMh3OACNldpRwVfEaQ>
-X-ME-Proxy-Cause: dmFkZTEqobTcF90xhcuEE6INedGZHXl8aeyYTVOtVY4HWExLUdRvuk6K8M2rfLcJzEicdn
-    q0wjjTIjUr7WvUpbvGFt1ORdgvRTYgDz7Ae9McUKxAlCpkopoQ6nTIFo0i50HvCtXwc3Qr
-    6XibA47XzBhesI3tAlyKMQ4/J30dQrwsxvtQxutoIgvEUEmCxk+YXnPJbnFrZm926n31we
-    twxZIRNWfBkG4VkKmzt6StsUdYHsVGO6KquJb88X2KYNjRhEfPUN8HSohLzBgWmvbxyn3z
-    Sdp+powZ+/qFdYDPyM6Fr5jYvKg8vfYVJF6JF6tvUghYdIcxu77sVbvg9riApJWGl/aUK0
-    FxV9lBCKarDkPvjsQW5apPTPuVd8KPbavHjRviestQt5VIwbo3KrqLeaC8cqDRn9aDxUPL
-    bdsKHn1oypdXE1HbTX0aFe93S20bKi+PGRZfkrFDxV04LafDkSPPQkSnV6G+vq/NJ9ZS39
-    EQ7oOQgj9JX0HDQvPKnHlfVSF3dsTJGENisWr3aM6D1quxyVa77NkIpmc9V8y6nEV9KVy2
-    uO+dQJTfVMreR4YVyiHe8nFxRsNN+HCQ2eInEcIoVZDY7vPvJ8Lk9c8QsPyX7iTC4735kb
-    4x3qkdK5R8KP/1cgc1TqzSX0sSZm040/CcobE9akHGDbR+3UEpmvW/yICPtg
-X-ME-Proxy: <xmx:f0Apa0Xhoe3uiHt7S2sNZfILgrlgbUZqYL6JDfbWfJkBXb-2cwmykQ>
-    <xmx:f0Apa6dAsUrOPDW68ZWL1UV5y18qjI3BWv-rrjinulUetYOR_z2log>
-    <xmx:f0Apa9jC4GoJOOb0DzsZHhtluunNHMgM6u143qiaRgQPCbcHnGf7IQ>
-    <xmx:f0ApazhvsqmXWm80GMnSgu15UyXq2Ym18mLVv0ogDe1K8q0xRm_yeg>
-    <xmx:f0Apa1XTLsG3gquz6ujzsxwdvrkbO7JwbaqpDmMxmxAQraEvrEqqujTa>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 10:06:37 -0500 (EST)
-Date: Mon, 21 Dec 2026 08:06:35 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>
-Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick
- Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>,
- Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>,
- Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad
- G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
- kvm@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org
-Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE
- v2 IOMMU support
-Message-ID: <20261221080635.07eba344@shazbot.org>
-In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiuZbNU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3C121F000DB;
+	Mon, 21 Dec 2026 18:12:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797876741;
+	bh=Lhk9GNsHih0H2pKcY06WqrpbUx7VLQYk05oEsnI9XKM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CiuZbNU1E0fkXysp/hkeXpb5UgRXuzNHFJCm+HmT3Q55uZpNSAnl32UVhb7KTYY7S
+	 5WltGF0SR+2fwwf8jjUrsCk5tHIkIa/3GlT6xhlsLqUxNEMW40GoiS/ME16vz0jj6V
+	 z5UFkHum+PFa3SA2BvF1SXHaC0zTU5JYKZw4xL8F9HmhDC9NUentdK9/lyz584q0uY
+	 MwUXfzRYy8LXlOYE8GTW5njhhzMI+DiJCeeDxa1NhilVuJMacOx2l4ATQLEpeMgWR3
+	 JR3kLwHggeJHLGZ8gAXvZarwD3ns6l89+KyEf2CCLf5rwSK272zEDDO/bCOzvFeVdY
+	 +oJ8RleQoWtFw==
+Date: Mon, 21 Dec 2026 11:12:16 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Haruki Maekawa <mahaerukakiwa@gmail.com>
+Cc: linux-wireless@vger.kernel.org, Jeff Chen <jeff.chen_1@nxp.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+Subject: Re: [PATCH wireless-next] wifi: nxpwifi: Mark region code mapping as
+ nonstring
+Message-ID: <20261221181216.GA2835076@ax162>
+References: <20261220093657.31143-1-mahaerukakiwa@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -136,32 +62,69 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220093657.31143-1-mahaerukakiwa@gmail.com>
 
-On Mon, 21 Dec 2026 20:00:54 +0530
-Narayana Murty N <nnmlinux@linux.ibm.com> wrote:
-
-> The VFIO selftests currently build only for arm64 and x86, and use
-> iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
-> IOMMU require the legacy VFIO group interface and memory registration
-> before DMA mapping, and the VFIO device cdev interface is not available
-> with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
-> plus optional dynamic DMA windows (DDW) that userspace creates and
-> removes.
+On Sun, Dec 20, 2026 at 06:36:57PM +0900, Haruki Maekawa wrote:
+> The region field of struct region_code_mapping holds a three-byte
+> country string (IEEE80211_COUNTRY_STRING_LEN) such as "US ", which is
+> not NUL-terminated and is only passed to regulatory_hint(), which reads
+> the first two characters as an alpha2 code. With
+> -Wunterminated-string-initialization enabled (GCC 15+, Clang 21+), GCC
+> reports for every entry of region_code_mapping_t[]:
 > 
-> This series makes the selftests build and run on 64-bit PowerPC, adds
-> the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
-> tests its window and mapping handling. The existing Type1 and iommufd
-> modes remain supported, and variants that a host cannot use are skipped.
+>   drivers/net/wireless/nxp/nxpwifi/cfp.c:138:17: warning: initializer-string for array of 'unsigned char' truncates NUL terminator but destination lacks 'nonstring' attribute (4 chars into 3 available) [-Wunterminated-string-initialization]
+> 
+> Annotate the field with __nonstring, as is already done for the same
+> structure in mwifiex. No functional change.
 
-TBH, I don't see why we should bother with this.  SPAPR needs to move to
-IOMMUFD, legacy support will eventually be phased out, we can't even
-get SPAPR support for patches proposed on list[1][2].  I can't see any
-reason to add 2500 more lines of code for something we're already
-failing to maintain or advance.  Thanks,
+Right, it looks like this was probably copied to nxpwifi before it was
+fixed by commit c04d96913c88 ("wifi: mwifiex: Add __nonstring
+annotations for unterminated strings"). Maybe a future change unifies
+this?
 
-Alex
+> This addresses one of the remaining warnings tracked by KSPP #385 ahead
+> of enabling -Wunterminated-string-initialization kernel-wide.
+> 
+> The change and this changelog were drafted with an AI coding assistant
+> (Claude Opus 5.5) and reviewed by the submitter. Compiled the affected
+> object with GCC 16.2 using allmodconfig for arm64, x86_64 and arm; no
+> Clang kernel build was performed.
 
-[1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
-[2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
+I don't know how the wireless maintainers feel about this but I think
+this paragraph can be below the '---' below. It is useful context and
+information for reviewers but I don't think it belongs in the permanent
+changelog, especially since it will have a link to the mailing list
+submission.
+
+> Link: https://github.com/KSPP/linux/issues/378
+> Link: https://github.com/KSPP/linux/issues/385
+> Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
+
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+
+> ---
+>  drivers/net/wireless/nxp/nxpwifi/cfp.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/wireless/nxp/nxpwifi/cfp.c b/drivers/net/wireless/nxp/nxpwifi/cfp.c
+> index 9d18bde01..cdacdc0c7 100644
+> --- a/drivers/net/wireless/nxp/nxpwifi/cfp.c
+> +++ b/drivers/net/wireless/nxp/nxpwifi/cfp.c
+> @@ -131,7 +131,7 @@ static const u16 ac_mcs_rate_nss2[8][10] = {
+>  
+>  struct region_code_mapping {
+>  	u8 code;
+> -	u8 region[IEEE80211_COUNTRY_STRING_LEN];
+> +	u8 region[IEEE80211_COUNTRY_STRING_LEN] __nonstring;
+>  };
+>  
+>  static struct region_code_mapping region_code_mapping_t[] = {
+> -- 
+> 2.55.0
+> 
+
+-- 
+Cheers,
+Nathan
