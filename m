@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819537;
-	b=X/3N1/GT94ji7wV9OCIDLcPUt4BAaDeXU5eiIU12k6BcbQ8NO83qJEJuqOxbiXGfDlqj
-	 CtjxTz6uISeiM5quFQNWVB2Qll+5fHmffj6rs3uVCcXi+2YcGEQepXT4hTVfE7FL3pIs0
-	 uGkmPkI0JO+TM/KkPsaoxM1hItompHo1OpomxtXn0qPGoBkT62L52nfmv0SiWIHd4SqFR
-	 oJ49lRofhXXsIrSxmcHbB5QbDnoMIqO63s3Vg0jpMpnge9MPKY8YzQrSU2RP+TgShRa+h
-	 V7wtGOy2QGCqj/cqWQWCp7gIe+m40TJp7kECrpsGp2e3z2FqrPCLY/kakLr5T/yIA9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819537;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
-	b=w3lzYfUJFj4bH0ivdhZ1wcJqs2ByFEgWjIZdDhEyj/vCQtGK8bgt4MWTBcchl9mwFTRY
-	 Hq6hLNVCAYwzEQWJ9KJbMHUOxUX/mSGNOZr8a9E7ENsqzZqynKbTDbx0fc8n0slAqem/I
-	 1Eh5h0A/XV7BTHIJjt5VelTcybd8JKIVJQhMib7sMlSZ+0xUaonwztRu4xwmCqKJ4CarO
-	 9YKqpSMDCwL/xcnhSNo4nNKQY+ZhDVC5Z/bZz1zLTY9kAWpMNdqWmHy0YgeIlOur7e1su
-	 ZVavL2Kvsu5v1AFRt4HVwt4DKmZdoJRA2vmFoLjXpjBaBlAnKHeVS35WPw95AYlEKVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R1nLt5cW;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.80
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797821248;
+	b=wPINnOpjt9vskFb+IrvmxKvxjzATDIyxstLkmm4NbgoIldLL8ndBhgAZZ8qOU+BzsUKt
+	 R4ymHvM1jh+U7gt1S/h5xJ/hteFOJVacspDhZaNt96GjA7hmjMDTR1AD3DjzkELekO7wk
+	 59pVlSQlchsafla38UYdnSqjvF7ignZ5kNRB7+GD/AySIXwOdYf+X/xycnWSOISrf2PZP
+	 O9wM3CmwJrnIL5l4yCLNNfDHDDw4vOvVPw9nE8INs1kzDGimrOs3acMQVHWwKycbhmqCR
+	 Di9Ug0xH0AMNDDBQrW49WYu8OpdNkx/drLHsL4cNBQwqle3Gr41cSrOPAA4jxptaCIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821248;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=n45lxoku+DowGRgs55FvG3AJuiDrLZmn3zduocEogCI=;
+	b=w79bx/EJR39nLrjVjItvfQUgcUA5ko/GADDSrhDvfT1Yj+ASBKvvr4fqc3JMmBgpBl4R
+	 eQZbq0ruF4SZy+R+FITcFMIuwVKSGmId0ooJmMLIpqF1J0jaEtelWBdtXlIye1rxZHj7G
+	 LPp5691ArHtUD+ldV5IUskZcgqy7Sv7l2wM1gHqPzJDHgTG4HfsBZrqC/ofRdnsM8pnOO
+	 cl2z9El/DMn7kiWl0ESCzJ19PHrsyGvEbP+XErHD1aMbR2Ox0gKYlrpoVhRAZbUVhhLfQ
+	 UI5LNiX2YxyjnVxx5T7lY3xAZz7tjIwI2nK7pfdEn8uDQFMJWv4cG7h/CNvFkT3nHBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b="fq/e+GXn";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.80
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023080.outbound.protection.outlook.com [40.107.44.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7114606A334;
-	Mon, 21 Dec 2026 02:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7114606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09426606A33A
+	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 02:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09426606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R1nLt5cW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797819536; x=1829355536;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=jcJYW6ysS2GyzfEOjQr/PV9J5/i6R09Odcpb5ro5xNE=;
-  b=R1nLt5cWLdpA53GmhrPfzOze3vLZ0RWCeu5w1ccVWI5ulG2xkBsVeLa+
-   6TY99pfYAvMSWpGdVL0NXtwGml5OujiX2Jwvb+U2HzqjvjsnxQVKiokxc
-   tgTTFB5L5c92nT1Uo/M1H5SZ4BTgOtE+rLb2GyNITRa+ahiIOHxid7CVg
-   zPno7ZnwodJrYUX9UDRlimvyffW6hgcy6z7VkcN15/ocdAfJIRD8wX/z8
-   9RE8v9L2u2EVuhu2k5zI6UKkwqfCblKFVby2VZ+gkK7ydeoQrwLirwqlr
-   P0AmlLvKfXz7rF9xPrBGzKHWnWPNBLyb999nEe8aZKjsQ9PYT1HQc0WBI
-   g==;
-X-CSE-ConnectionGUID: riBExKOCR7WgKJ5Qvy2wbg==
-X-CSE-MsgGUID: zmxUM5/9S1q9pZu4GKoP0A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6859801"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6859801"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 18:18:56 -0800
-X-CSE-ConnectionGUID: 4M9m3OIUSBKwSBTKb8ub7A==
-X-CSE-MsgGUID: UEIAPZ+4RNGMO9vIXguREQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18649221"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 20 Dec 2026 18:18:53 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfSzD-000000000IR-0BbL;
-	Mon, 21 Dec 2026 02:18:51 +0000
-Date: Mon, 21 Dec 2026 03:18:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
-Message-ID: <20261221030859.YsiqIVo5-lkp@intel.com>
-References: <20261220140727.1258131-8-clement.leger@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=fq/e+GXn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yaepJBzXfZ/giMiU8MLIsvgEwdoab3z5vI+z9Kiq3tlPl7GR6OSVTQz/A48zLapC4x1IFhwARFNNdCOKmu3Tjc/tK725rnl/sOEz+v4EdJm9o5z91RjHKUjvttWGwOtU8ePpqP8l86O0VCMcQWGzbcHnn8pTWqWxKhPiCvWlx4w+EUlzfq/FT8wRtEjY9r8twmYh5kzJASn1s4w0UZqx4h5+2dOFWj3qJMWYtcB9HGMXffVRdNmjzQFWeRr6HIZ+r4kR4EGizOS0++ef8+ROCQHCVwuL3Ze0z1OZtMlJXtwHLWlTefsnHv4Vk5Ubwzwn+/djVC6jkq6Xx7dk1YKfEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=n45lxoku+DowGRgs55FvG3AJuiDrLZmn3zduocEogCI=;
+ b=Whdacwb4wLmRdldsuiZxO+4gTLU27Iop17PxBawBBpfFvs3sw6stVQLbkybsKXRYOUhhzbYbj7LZUQQ5a06bWqi8gnnDVIVd4n/3OL2zk0gQBNVLRxXXnzhS4PkwV7a6BcHz2ibi0lsTYeR3OnsxjfOcPA0lOuLOp/2OLSfPSe0bdt0i2bpU+nZ4x+6ScOqj8trEb4Zax3cH7EEwFVOFZZeAa/G/nE+THs/+aNhFEmtVGhkkTucT4plz55vWfV1pyMFAjfkJ/FWdgtF71w/dWmw+81zAkGfdF9/goqyAeHcW1B8/xeNqRbnvi8TfPEE2GkrL9P4KLmT52kwyH83vFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=n45lxoku+DowGRgs55FvG3AJuiDrLZmn3zduocEogCI=;
+ b=fq/e+GXnWtxiZrnsovU30Q7dXG+gL50CspEYusXehBf68VHz/drqlGC8t3sqaX6IdtR3IOqbzLay7DgEB+Uc22W1Wl2KZlw6UXS+8WpKnEXGEIFuKMVuP3/W9JQ2UTnr4MJvNlDhmGBr98+rmFJsw/HXlPMQfi5i5a++i+nZEPd6ggxjCUEqkBUkUp6PQ/VE6maFT3KvUUlfr7r1llLKSf/zu+5XR0vFS/9pY5fUegJk9Pnt2AuxkaG3L/CkokM9r3G598ct+c4qN4Ka/Gem7YFlrAoJ68aDh9gbf6hiDfD9ETExwPlICY1Hbl4MCVpyrFmvzAui7nhqxMc7ARexbA==
+Received: from TYSPR03MB8627.apcprd03.prod.outlook.com (2603:1096:405:8a::9)
+ by SEYPR03MB7507.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 02:47:21 +0000
+Received: from TYSPR03MB8627.apcprd03.prod.outlook.com
+ ([fe80::bc0e:21e7:ef9e:e77b]) by TYSPR03MB8627.apcprd03.prod.outlook.com
+ ([fe80::bc0e:21e7:ef9e:e77b%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 02:47:20 +0000
+Message-ID: <7f005aba-52cd-4a91-ac2b-284e3a745fa8@amlogic.com>
+Date: Mon, 21 Dec 2026 10:47:17 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] media: amlogic: c3-mipi-adap: clear src_pad on
+ error in enable_streams()
+To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, irogers@google.com
+References: <20261216173820.59433-1-elkin@google.com>
+ <20261216173820.59433-3-elkin@google.com>
+Content-Language: en-US
+From: Keke Li <keke.li@amlogic.com>
+In-Reply-To: <20261216173820.59433-3-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: JH0PR03CA0003.apcprd03.prod.outlook.com
+ (2603:1096:990:6::10) To TYSPR03MB8627.apcprd03.prod.outlook.com
+ (2603:1096:405:8a::9)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -89,92 +95,108 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
+X-MS-TrafficTypeDiagnostic: TYSPR03MB8627:EE_|SEYPR03MB7507:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 688d60c7-3845-46d2-95ca-fff32b3ab0fb
+request-id: 1df4c398-4dc1-4f0b-2ad6-08df5f0cbb85
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|10067099003|261028144727099003|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261026121527099003|261102123227099003|4143699003|11063799006|56012099006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	EoQ91NNooztOxMwdEwIAlKr9l68kyfRAk5XokeLqR4aO3lMSU7jC0Jtv+h0sRgm4Zy9wEkcbaktk121QN2OthkRfFjiX8UfZKYI872EBBa5MGhZXbkGlFpuznQgdpUJK1lmf31/qG5JVnLSGbBh3n4c+6p16OTgaaHpr3spMsgsolBaa7ZDhxeRDpQMjXsMvJAgwOpB4IohPuGV80S9lm1n79en+HU6nkqH8VRBhBuZUG0iQsaIB00WYioekBv0gx8XNj8m8tcKRQSREpcXgxFmmY+fg1k9SVyVHrpY52pHMVQ9coKgLwvUT9ln78NODbRjFIWMfzh+1QF+JFtuec1M0uV4MvesbGqJZWcchpkgdWM7zvW0tPWyqXj5fg8i0RSGnvo90AlW/4d2mxapJwz3HS1TF9ZC6E0Du6IH38tK95KW5LFMSjFJFJRoQ6FoF22XK6UsOWsQnPCLwNYcZ6HrN8QnsNb9onLdd3Hbjy+fIIu4yop6H+KPPCo4WZo4+wojrpILjWbJVlP2egfRINWmkRkuF6jEwgwYFN6AvkKngV3PXVaBcW/TvYFPFLWAbCNeHOxkFA87C9+qBiUtbzdZa4G4IeOM2DMAc0nqXypBc77OxCRzPnobzU3qfdeUDVKti12a8NKpN9GXEHIEBRjSKlnr6cqaYS4PUkIZv928=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(10067099003)(261028144727099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261026121527099003)(261102123227099003)(4143699003)(11063799006)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VlFrbmlGNUE1elJDcWhlVXRKMTFFY3NVWDlwU3ZXTndBVlZkaW8rT1NkcHBK?=
+ =?utf-8?B?WUEvUlVQd1FYY3hEblJLKy94YS9qbzRVTHhKd0MzWVZ5K1lxNkNFOGtLL2ln?=
+ =?utf-8?B?cVN5TTBDRjMyVjVTbTRvMDYrd296MVJPbSt3SzRJL2hrdXQrWGpKV2xNVTRM?=
+ =?utf-8?B?d3Vpcmd2eUhSWFFWLzVHYTZqSnFvUTlMeGtYV0NSRXpHd0NGblhLdjdqeWxW?=
+ =?utf-8?B?SUVKc3o5ZllaZGNLZFVTY1lEUGZBNlJNVy92eUpOZElMZ1R1ZElSRjlYNFJM?=
+ =?utf-8?B?V3ErV1lsTW5xcTQrYlR5UThnZDVSeWZ1Z1lHWjd6a1J4U2hrUDJpVzJVMEc4?=
+ =?utf-8?B?aURseG1JTlJPU2UvUGFNelVJeEdwOFNlTEl0TFRUd0wyZkMvZmpkWDc1STd5?=
+ =?utf-8?B?TlRBcFJqYU9TTEdraUM5N0l2LzBzMmpzaHRKdU9OTkEyRVFoc2hGMWV2eXRh?=
+ =?utf-8?B?Ny96RmlvZHdFQ1ZobEdxTEx3OEhTUFZyQk56dEFGVTBjUWhOR2lFbHkySEhw?=
+ =?utf-8?B?cHZkN2N1VDdZYXZpK1Z4MDhrbWd0RkFtcW4xaFI5OFBOenV6VVhram1FUnFk?=
+ =?utf-8?B?YzNLcnMwWXF1QnZuQTVITlRUYkkwVWtySFZlcFBKYXBTWkRqTTFpVEFkYkZu?=
+ =?utf-8?B?R1RKeWx0ajk4SjhPdWh6eUgrTEJaYWhsb2RWdnB4M2hsRnowRWc5MEl0Umwv?=
+ =?utf-8?B?c3JCUUlNcFczZlBIanR4U3VLcFdBL0hsTTliS2ZmTjZGVmVxRmMrbEpKTUVZ?=
+ =?utf-8?B?WlB4NUZiM0pkc3lzY1RMR21SR2dXU1RXVlV3WVV1STZSaVoyMFFoT29PQkI2?=
+ =?utf-8?B?SGM2ak5obXJ0dWw2RlpSQ3BYNzM1QlI5WG5aSGREanNKYm4yZjl5OE1HUks4?=
+ =?utf-8?B?d1Q2OVVTUjdodExXT3RhQ1hxQ3VmNXBqS2x1ejNvVkJieURDZnJvbGxvSXV5?=
+ =?utf-8?B?T01VWWNrWTRsaWkzY2c0T3I2aVdMY1VQZHdTMW5udzVRYXY3b1MwYzZFVmdI?=
+ =?utf-8?B?azBrYmxvQXpqaUcrdHgxUWNIK0RwTFc0bjVaTlk5QlpnK3lIOFFaSFV3QVk2?=
+ =?utf-8?B?Y0VpMEx3OUY0RGQxOW9STE1DUmVXUFRsUUowMjlteWJ6TzlmSU1TUjVONHVt?=
+ =?utf-8?B?dFJzVkd1UnVGR0Y4OTBpbm9ram1qbmJFU3EzZlFLWXBtSDVFS29WamtkRGZV?=
+ =?utf-8?B?cHNFSUV4ZXJlbTVFVEFQTWQ4R05YeVRMUExOUXF0S2RjeXh1WHd0WFA2YXNM?=
+ =?utf-8?B?OTd3UXI0NXo0SWhmOXdYYjZlbjVwVTV6SysvZE10TEhpTTNXeGVJVHZ1MzI2?=
+ =?utf-8?B?MitrRjh5anJQUXkwUk0zL1VCZ25McytqSjVnY0g1d3NMTGtreTM5NG9lNVVC?=
+ =?utf-8?B?bW04MkZJb1A0eUZ2VER5d2tHcklnbnNHbmwvNVJVV2ovYmVSUHJiYVpGZGFY?=
+ =?utf-8?B?UmwrVDZJSytzYTVpazdhVG1FUzhZc0tLdFV3VVdFaVZrYksrK2QxMm92dWcz?=
+ =?utf-8?B?Q1ZXSE5LNVZ6a3c1YmxGVk50ekZNQVArSGZKTUI4bzZ1SGxvQmZUSDZ5UHA3?=
+ =?utf-8?B?N1RBZ05UejNMWDBkVUZ0dEtVbDVGK2lxSGpVVkhTckpmeVpSVy9qb0hLTDJk?=
+ =?utf-8?B?TjZHUEQ5dkJaUjVGUkhiaER6d2JqbnJEU08wUU5CT0x1UHpOb0ZJQ01PMFE0?=
+ =?utf-8?B?MDBvQ3BLNVRoc2Z4cXFmRXR4VjlaRGhSWG9KeERHcmxrK3Z1QkhVVENrWW96?=
+ =?utf-8?B?M2tSVUNMaklwR0VaZVRLQ092TXY3TmowVzJvc2ZxdnBaS2VwNTl4MURXTnlC?=
+ =?utf-8?B?R3RjRDZ1dEQ0elhZOTZzSHpkWWRCUFNFQjRBV0ZLTUZ5clB3VnAvRG0vWTI2?=
+ =?utf-8?B?SDBtTklHRmJOS3JYaDM2TGpkcGgyYTlRaDZmMTRrNU0zT1FheXdWSVQrWDF1?=
+ =?utf-8?B?Tmt1UFRhYTFKa1NOMForVVJiQytubDdYMk8wSXpONW1vbFdJaFhNQXFWNzBz?=
+ =?utf-8?B?QW5BV05TMjA1Ym9ObUlMSUhOdnJlcEd3MStEVUdtSXNyV0ZFOWN5ek41Qm9x?=
+ =?utf-8?B?WWN6ckRxVUFzS2JwSXR6Z2kyU2lWNUJIZGorYlQ4V3NudERiNWE1Y3JHQkpV?=
+ =?utf-8?B?emRWS05BbUEzN3VxLy9nYTlMSjEwVHB6Tlg0djhKZGxLcVhCd0trNlBYUlhZ?=
+ =?utf-8?B?WG9XWWIwNjFBbi9KYytpVFJlK3JjU0pwTUx1emhHN2RVbUQzUysyeFp3Nk45?=
+ =?utf-8?B?cm1lZ0RMWnB2aHk2TE1SdDJ0RE91MXgvLzZPR1lQUHloM29VNFNSNURJZnVk?=
+ =?utf-8?B?TDVNTHJ0K3hGZzFxcS9QSFBPRmROY0V1R2JnQVFJVXRsL2ZscVBIUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1df4c398-4dc1-4f0b-2ad6-08df5f0cbb85
+X-MS-Exchange-CrossTenant-AuthSource: TYSPR03MB8627.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 02:47:20.5121
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JXjBpI0O1sST8NBTFIbZUw25K95XWUm66kOPukOC4bivIUqZ5KX+cLp+/nzncsLQHpBxBoaNzKXdzyCa9iIuAA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB7507
 
-Hi Clément,
+Hi Elkin,
 
-kernel test robot noticed the following build errors:
+Thanks.
 
-[auto build test ERROR on kvm/next]
-[also build test ERROR on linus/master v7.4 next-20261218]
-[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kvm/linux-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On 12/17/26 01:38, Elkin Cruz wrote:
+> [You don't often get email from elkin@google.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> When media_pad_remote_pad_unique() fails in
+> c3_mipi_adap_enable_streams(), adap->src_pad is left holding an
+> ERR_PTR() value. Although the V4L2 subdev core currently prevents
+> c3_mipi_adap_disable_streams() from running when enable_streams() fails
+> on a single-pad subdev, storing an ERR_PTR() in adap->src_pad leaves a
+> poisoned pointer in device state where disable_streams() checks
+> `if (adap->src_pad)`.
+>
+> Reset adap->src_pad to NULL before returning -EPIPE as defensive cleanup.
+>
+> Signed-off-by: Elkin Cruz <elkin@google.com>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
-base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
-patch link:    https://lore.kernel.org/r/20261220140727.1258131-8-clement.leger%40linux.dev
-patch subject: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
-config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261221/20261221030859.YsiqIVo5-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221030859.YsiqIVo5-lkp@intel.com/reproduce)
+Reviewed-by: Keke Li<keke.li@amlogic.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221030859.YsiqIVo5-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> arch/riscv/kvm/vcpu_pmu.c:333:46: error: use of undeclared identifier 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
-     333 |         if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
-         |                                                     ^
-   arch/riscv/kvm/vcpu_pmu.c:954:31: error: use of undeclared identifier 'SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW'
-     954 |         return kvm_sbi_sse_add_event(SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW,
-         |                                      ^
-   2 errors generated.
-
-
-vim +/SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW +333 arch/riscv/kvm/vcpu_pmu.c
-
-   296	
-   297	static void kvm_riscv_pmu_overflow(struct perf_event *perf_event,
-   298					   struct perf_sample_data *data,
-   299					   struct pt_regs *regs)
-   300	{
-   301		struct kvm_pmc *pmc = perf_event->overflow_handler_context;
-   302		struct kvm_vcpu *vcpu = pmc->vcpu;
-   303		struct kvm_pmu *kvpmu = vcpu_to_pmu(vcpu);
-   304		struct riscv_pmu *rpmu = to_riscv_pmu(perf_event->pmu);
-   305		u64 period;
-   306	
-   307		/*
-   308		 * Stop the event counting by directly accessing the perf_event.
-   309		 * Otherwise, this needs to deferred via a workqueue.
-   310		 * That will introduce skew in the counter value because the actual
-   311		 * physical counter would start after returning from this function.
-   312		 * It will be stopped again once the workqueue is scheduled
-   313		 */
-   314		rpmu->pmu.stop(perf_event, PERF_EF_UPDATE);
-   315	
-   316		/*
-   317		 * The hw counter would start automatically when this function returns.
-   318		 * Thus, the host may continue to interrupt and inject it to the guest
-   319		 * even without the guest configuring the next event. Depending on the hardware
-   320		 * the host may have some sluggishness only if privilege mode filtering is not
-   321		 * available. In an ideal world, where qemu is not the only capable hardware,
-   322		 * this can be removed.
-   323		 * FYI: ARM64 does this way while x86 doesn't do anything as such.
-   324		 * TODO: Should we keep it for RISC-V ?
-   325		 */
-   326		period = -(local64_read(&perf_event->count));
-   327	
-   328		local64_set(&perf_event->hw.period_left, 0);
-   329		perf_event->attr.sample_period = period;
-   330		perf_event->hw.sample_period = period;
-   331	
-   332		set_bit(pmc->idx, kvpmu->pmc_overflown);
- > 333		if (!kvm_sbi_sse_inject_event_hardirq(vcpu, SBI_SSE_EVENT_LOCAL_PMU_OVERFLOW))
-   334			kvm_riscv_vcpu_set_interrupt(vcpu, IRQ_PMU_OVF);
-   335	
-   336		rpmu->pmu.start(perf_event, PERF_EF_RELOAD);
-   337	}
-   338	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> ---
+>   drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c | 1 +
+>   1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c b/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c
+> index 1ffb54221b5a..ec8d3e7ef967 100644
+> --- a/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c
+> +++ b/drivers/media/platform/amlogic/c3/mipi-adapter/c3-mipi-adap.c
+> @@ -450,6 +450,7 @@ static int c3_mipi_adap_enable_streams(struct v4l2_subdev *sd,
+>          adap->src_pad = media_pad_remote_pad_unique(sink_pad);
+>          if (IS_ERR(adap->src_pad)) {
+>                  dev_dbg(adap->dev, "Failed to get source pad for MIPI adap\n");
+> +               adap->src_pad = NULL;
+>                  return -EPIPE;
+>          }
+>
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
