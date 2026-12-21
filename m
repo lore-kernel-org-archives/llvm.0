@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863206;
-	b=NpMhXt3we7r4Q/KzApQa0rQxQFmYVsnVvmHNWXXzMorXMknrfKRlzGS5j5WNGBJ3GCAt
-	 ofeQ7a3fcUVoMdZSRZCtUkE+tN83FEAsL/ZfExR/TnRLZtdcM3LQBI5y+5fRdJ7kJ0Sjw
-	 CKYLgpDDUdQtphl8W2Ko4zhoXmBqD83Tog5AJXravSOAJDbU3w9M8uV74bY0wjRIG/SZT
-	 q4LdUUPbJv1JQRQMVz+rS+JR/QN6dzD+yXfXSorcq50YtHHVjrnakzoDYHL64HaAR/1Fn
-	 cE8FUf5aYmAXWSfAP6tenec+h8jfQVGBU4VQtWE3avAUBzs6YIN0m1FtX8YDA1hlt4A==
+	t=1797863526;
+	b=WvGVhtEeRXBh8emz15iTfomwO13jyTvW8b4IBoLdIcuqIUnu2m0EtSS5GBYmx7ycg1Tz
+	 NtLhaiwzVnscLd68AQB4RQjwXDgA8BXC5VI+t4hyjqAtuJlBWKdRqEIIm8q8vh2LnQqSR
+	 5ontBuNnF8Ft9tntlpiqD/3t9HfPQpkQH8cHN+riye2COWJDMDMud0dKxOa7IB1dojRIR
+	 G+PMuJa8f1Fp4WZYqietltwnh7eU7lWpxbg1jfKOs0CQJeP/8iTljlQDUpfxl0w2C+WaB
+	 ddsKnIYgAGij4YUooHhXFHG0AebdiELTYrmiK+wCMm+k4lDvb2qlAn+uwbRzT2UNxnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863206;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ADMD4XnJWPz3gkz/qm0sfW9yexkiaBKw5Wy6btMFDww=;
-	b=07++NqfENjgfNwAeozeraNq9TaUP7ha/jTLwS7UVcXodcrWvUXlx41IzU3KIe+PfD6Ov
-	 XjZ3Rc+/yqOEzlMOjhSoOToO4auVKDEQJoe+0gQKJlHlrUhv1p9pjBntwLkUlCRrjSbgG
-	 HbVpH+Hfm3aniGHVDqejwIqZCeYPxvBQOYFXhhPNzyrWr3ngA2IqsYUFZabZApBiKZP3f
-	 SducXyTgk33bzpaCqPllNFOeg/TavezoCGbNM6tBBguh7mTewZGuJeINjNPyHJwnsHljM
-	 g0v2MbFs7ZRsn+Hn9CmuT2x7VeXu832yuez7f5A3JtobpIJ0SRc7fBDDe9Ujx4M1yQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863526;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=TKVL2e9MU/QHO5nHcEIL0QvRlX0z2EHcyy/OGE9uRAo=;
+	b=X2XLMKl29N4G0giUxXj5DkbZ/n/kmPO3PgKNmq5dzhmvii+veCbAL74BShQIMjJnH8QL
+	 RKmUGU5OoDn1zGChhjHHtx8XHWH5Uy6pQH4eupElt49n4mjMoYe42jfoScZtdhtWGNcV6
+	 wr7eAlf1QfzNsHKmLB1YML7kL41T7yKTUS0QIyYAs1d6SGW4XuBPXHjTtJ+++sDWFUgJx
+	 pZY6qwZibQM8kFzq7G+uLYfT57SvOHs8rEyHGzmpooT8Tag8lt7J94pfZacw+vI8TA5vr
+	 luUAM8+lyr6wBS47cF+BITOy/SX2eLxGnW2oiaPdsVia1dAGgcKB9bTmcceeQQUP0oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="d2vZkhj/";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Uz6ylbZS;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03204606A31A;
-	Mon, 21 Dec 2026 14:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03204606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB56606A339
+	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 14:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB56606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d2vZkhj/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797863206; x=1829399206;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ADMD4XnJWPz3gkz/qm0sfW9yexkiaBKw5Wy6btMFDww=;
-  b=d2vZkhj/IeWdnrM8nI14lhFPBBNPy50Z5odhKyDjaiKAuFhBsfNIEy2d
-   uIscRa0AMX7Lk1dc3IsHZ/jXl3AZIWAPelIYgToO0SIoxRmllUpTtQ78Q
-   UEDUwUjonhi2bhcG4nVHcwt0ZCUTbiCxcb4RhIgu6/EwK0GNhdUXSG6b+
-   rn5W87VD01WIKFeHUkOoFQqVC6ouszFyO64+JZPMIiY9qTxF2ZH7zmH/A
-   AjeBhmTT78HDL3OoqijEuXkCMFuLL1e93O/LDZytvsmh7GXrhKJyegkqe
-   6ig+ENhXXTpBvx7iS4NNy1zGPKWhIsk6z1ID01x7CvbM/98y6zC5/Wajl
-   A==;
-X-CSE-ConnectionGUID: pm/z7Xn/RRCcKbqNiy5UlQ==
-X-CSE-MsgGUID: Iw2lhCj6Tn2Sp1NB3gkGRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6961247"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6961247"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:26:45 -0800
-X-CSE-ConnectionGUID: p1rc5kI7QkGvdFZZPnf6CA==
-X-CSE-MsgGUID: u90ivaZbTzapK66n1K4RJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18795444"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 21 Dec 2026 06:26:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfeLZ-000000000Q3-2oOc;
-	Mon, 21 Dec 2026 14:26:41 +0000
-Date: Mon, 21 Dec 2026 15:26:31 +0100
-From: kernel test robot <lkp@intel.com>
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
-	ville.syrjala@linux.intel.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	cengjianeng@huaqin.corp-partner.google.com
-Subject: Re: [PATCH v7 1/2] drm/edid: prefer the highest vrefresh native mode
- for adaptive sync panels
-Message-ID: <20261221152435.66YV0tLR-lkp@intel.com>
-References: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Uz6ylbZS
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUK3k1561450;
+	Mon, 21 Dec 2026 14:31:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=TKVL2e9MU/QHO5nHcEIL0QvRlX0z2EHcyy/OGE9uR
+	Ao=; b=Uz6ylbZSUFhA9hOeV5WypfpAd1uDzc1C91ku/WsnLimepBOt+ydhMd11f
+	CdQqeqejgfEWCf3eEWnSf86+sr8wxaF5SfOLCzeijAO1/DiF7OZKc9W0n4u8nqbE
+	f4zqrmfxBbaKgfCFOmGEz1UEh3yGQv3gWMu54rnE8NRgjfa27Fge5mTV48Nk7d+o
+	rSXwwl/KercY+pQm6TE2ltDDA86cmrYYm+pZjIixkFfMlzkt3b/gHgZ93mPTyn9L
+	wKfCaBAPvEelUMBgE96Vzs8VFKONBu0dK7iTgmG4kPI5D2mNaZg38itLkOrZX5+7
+	MHbuN5ExSnIqw1p7u/zZowhgfbsfQ==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp514y1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:31:43 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYWe6639453;
+	Mon, 21 Dec 2026 14:31:42 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jw63n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:31:42 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEVfhg13894214
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:31:41 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C54B58056;
+	Mon, 21 Dec 2026 14:31:41 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 79E595805A;
+	Mon, 21 Dec 2026 14:31:32 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:31:32 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Vipin Sharma <vipinsh@google.com>,
+        Raghavendra Rao Ananta <rananta@google.com>,
+        Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>,
+        Josh Hilke <jrhilke@google.com>,
+        Shivaprasad G Bhat <sbhat@linux.ibm.com>,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
+        linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE v2 IOMMU support
+Date: Mon, 21 Dec 2026 20:00:54 +0530
+Message-ID: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -86,137 +104,277 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXzCBRnI5gJOSy
+ xZ5cNGPtvrRFYBIWFXBwBAt2AJ3DXvhlAxa2Jovr57DI97idu+68Sa4RFIomwkB8axV6Tllmhj7
+ EAXce2l/k+Fix90Qa24gClTKPy77d4c=
+X-Proofpoint-GUID: c5lnPVGwRzeWwTniiosggc3Xg38xJYBd
+X-Proofpoint-ORIG-GUID: gtmshepur8zC_TP0g99LioElvGBBJeUQ
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b293850 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=1XWaLZrsAAAA:8
+ a=pGLkceISAAAA:8 a=jhAXIl50SgPsT5Ra_2kA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXxazGsMaOg9NZ
+ Pd2ELAKx6NV8Hcoqw0i/t+MSt1iFuwQbJaGD9lTyo2lhq2EFthffBvnt0duNJGG2oHmII0dvi9V
+ I4QRK28AGJ6sUcHS8niqDWiwNmWubfdSMyBw5yq4c7+hJFEgBQFgRYRjq4fdl68k5e8SSE8QWcQ
+ pKPBRzJW+Gv2qyMp0QbVW8WQlqm6+RBuYVaKZxLVNBmhKJbt30ZWmo5p2cX/0NOfRNN/gY6HYSt
+ Uml2NStOCP29Vbzx7AnHth+iJOp5WUa9zcqjUtbgoJ1BIDrKclKNtRV/pTzR1Ldyw2WdWWDI5EP
+ aN0JP6pgbe6xmvJQdPh0UVoajW49wtWABdKdJ3D9iETczWbETtKHdlbDYJTF/2WgeHWATOIhkWt
+ 4Ulp2IiLV3NKTq1rw9t6xeMk4Au2JQL5svRkY9tt1ArfCVOAWyHXNQhJAn16X1o+C+6B6UtVARt
+ vZgpuR42nxNpngz8alg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1011 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
 
-Hi cengjianeng,
+The VFIO selftests currently build only for arm64 and x86, and use
+iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
+IOMMU require the legacy VFIO group interface and memory registration
+before DMA mapping, and the VFIO device cdev interface is not available
+with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
+plus optional dynamic DMA windows (DDW) that userspace creates and
+removes.
 
-kernel test robot noticed the following build warnings:
+This series makes the selftests build and run on 64-bit PowerPC, adds
+the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
+tests its window and mapping handling. The existing Type1 and iommufd
+modes remain supported, and variants that a host cannot use are skipped.
 
-[auto build test WARNING on drm-misc/drm-misc-next]
-[also build test WARNING on drm-i915/for-linux-next drm-i915/for-linux-next-fixes drm-tip/drm-tip linus/master v7.4 next-20261218]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Patches 1-4 prepare the build and the common code:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/cengjianeng/drm-i915-panel-anchor-VRR-on-the-highest-vrefresh-mode-of-the-panel/20261221-143836
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng%40huaqin.corp-partner.google.com
-patch subject: [PATCH v7 1/2] drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
-config: riscv-defconfig (https://download.01.org/0day-ci/archive/20261221/20261221152435.66YV0tLR-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221152435.66YV0tLR-lkp@intel.com/reproduce)
+  1  Fix the VFIO_ASSERT_*() format specifiers, which warn where u64 is
+     unsigned long long.
+  2  Build for 64-bit PowerPC only. ARCH=powerpc also covers 32-bit, so
+     the Makefile asks the compiler that lib.mk will use whether it
+     targets __powerpc64__.
+  3  Replace the fixed iommufd default with iommu_default_mode(), which
+     picks the first supported backend, or the one named by
+     $VFIO_SELFTESTS_IOMMU_MODE. A requested mode is never substituted.
+  4  Skip fixture variants whose IOMMU mode the kernel or the device
+     cannot use, instead of failing them.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221152435.66YV0tLR-lkp@intel.com/
+Patches 5-6 add the sPAPR TCE v2 backend (iommu_spapr.c, built for
+PowerPC only, with inline stubs elsewhere): discovery of the default
+window and the DDW capabilities, window create/remove helpers, and
+memory registration wrappers. The selftest only ever removes a window
+it created, and never the platform default window.
 
-All warnings (new ones prefixed by >>):
+Patches 7-9 test the window boundary arithmetic (no device needed),
+the window lifecycle, and raw VFIO mappings in dynamic windows.
 
->> drivers/gpu/drm/drm_edid.c:3171:6: warning: variable 'cur_mode' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
-    3171 |         if (!first)
-         |             ^~~~~~
-   drivers/gpu/drm/drm_edid.c:3174:27: note: uninitialized use occurs here
-    3174 |         list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-         |                                  ^~~~~~~~
-   include/linux/list.h:898:29: note: expanded from macro 'list_for_each_entry_from'
-     898 |         for (; !list_entry_is_head(pos, head, member);                  \
-         |                                    ^~~
-   include/linux/list.h:826:16: note: expanded from macro 'list_entry_is_head'
-     826 |         list_is_head(&pos->member, (head))
-         |                       ^~~
-   drivers/gpu/drm/drm_edid.c:3171:2: note: remove the 'if' if its condition is always true
-    3171 |         if (!first)
-         |         ^~~~~~~~~~~
-    3172 |                 return;
-   drivers/gpu/drm/drm_edid.c:3169:35: note: initialize the variable 'cur_mode' to silence this warning
-    3169 |         struct drm_display_mode *cur_mode, *preferred_mode = NULL, *candidate = NULL;
-         |                                          ^
-         |                                           = NULL
-   1 warning generated.
+Patches 10-11 make the library mapping helpers work with the mode:
+memory is registered before MAP_DMA and unregistered after UNMAP_DMA,
+mapping and registration are tracked separately so a failed
+unregistration can be retried, and ranges are checked against the
+active window before anything is registered. The mode then becomes the
+preferred default on hosts that support it.
 
+Patch 12 lets tests skip when the IOVA space is too small, as with the
+sPAPR default window, rather than terminating in the IOVA allocator.
 
-vim +3171 drivers/gpu/drm/drm_edid.c
+Patches 13-15 test library mapping in the default and dynamic windows,
+and the failure paths of DMA mapping and of window creation/removal.
 
-  3148	
-  3149	/*
-  3150	 * Prefer the highest refresh rate mode among the descriptor modes starting
-  3151	 * at @first matching the preferred mode's resolution.
-  3152	 *
-  3153	 * Some eDP panels provide several detailed timings with the same resolution
-  3154	 * but a different refresh rate, and the first (preferred) one is not the
-  3155	 * highest refresh rate. Drivers that need a stable anchor for VRR based
-  3156	 * refresh rate switching cannot rely on the EDID preferred timing in that
-  3157	 * case. Promote the highest refresh rate mode with the same resolution to be
-  3158	 * the preferred mode.
-  3159	 *
-  3160	 * Should be called right after the timing descriptors have been added, to
-  3161	 * make sure the candidates only come from the panel's own timing
-  3162	 * descriptors: the base block detailed timings for the first call, and the
-  3163	 * modes added by add_displayid_detailed_modes() for the second one.
-  3164	 */
-  3165	static void
-  3166	edid_fixup_preferred_max_vrefresh(struct drm_connector *connector,
-  3167					  struct drm_display_mode *first)
-  3168	{
-  3169		struct drm_display_mode *cur_mode, *preferred_mode = NULL, *candidate = NULL;
-  3170	
-> 3171		if (!first)
-  3172			return;
-  3173	
-  3174		list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-  3175			if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-  3176				preferred_mode = cur_mode;
-  3177				break;
-  3178			}
-  3179		}
-  3180	
-  3181		/* No preferred mode was marked by the EDID parsing, do not fabricate
-  3182		 * one here.
-  3183		 */
-  3184		if (!preferred_mode)
-  3185			return;
-  3186	
-  3187		if (!mode_is_valid_timing(preferred_mode)) {
-  3188			drm_dbg_kms(connector->dev,
-  3189				    "[CONNECTOR:%d:%s] invalid preferred timing, not fixing up\n",
-  3190				    connector->base.id, connector->name);
-  3191			return;
-  3192		}
-  3193	
-  3194		list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-  3195			if (cur_mode->hdisplay != preferred_mode->hdisplay ||
-  3196			    cur_mode->vdisplay != preferred_mode->vdisplay)
-  3197				continue;
-  3198	
-  3199			if (!mode_flags_match(cur_mode, preferred_mode))
-  3200				continue;
-  3201	
-  3202			if (!mode_is_valid_timing(cur_mode))
-  3203				continue;
-  3204	
-  3205			if (!candidate || mode_vrefresh_gt(cur_mode, candidate))
-  3206				candidate = cur_mode;
-  3207		}
-  3208	
-  3209		if (!candidate || candidate == preferred_mode)
-  3210			return;
-  3211	
-  3212		drm_dbg_kms(connector->dev,
-  3213			    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
-  3214			    " replaced by " DRM_MODE_FMT "\n",
-  3215			    connector->base.id, connector->name,
-  3216			    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(candidate));
-  3217	
-  3218		list_for_each_entry(cur_mode, &connector->probed_modes, head)
-  3219			cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
-  3220	
-  3221		candidate->type |= DRM_MODE_TYPE_PREFERRED;
-  3222	}
-  3223	
+Change log:
+RFC v1 -> v1:
+ - Rework the series from 6 to 15 patches and use the
+   "vfio: selftests:" prefix for the commit subjects.
+   (David Matlack, [1])
+ - Patch 2: probe the compiler that lib.mk will use for
+   __powerpc64__, taking GCC and LLVM target selection and
+   CROSS_COMPILE into account. A compiler that cannot be run is an
+   error instead of an empty build.
+ - Patch 3: select an available IOMMU backend at runtime instead
+   of requiring VFIO_SELFTESTS_IOMMU_MODE. Retain explicit backend
+   selection and independent Type1 support.
+   (David Matlack, [2])
+ - Patch 3: detect the VFIO device cdev interface through the
+   "vfio-dev" entry in /proc/devices, as /dev/vfio/devices only exists
+   while a VFIO device is registered. Only ENOENT and ENODEV from
+   open() mean that an interface is unavailable, other errors fail
+   the test. The documentation is updated to match.
+ - Patch 4: retain the generic IOMMU-mode test matrix and skip
+   unsupported backend and device combinations.
+   (David Matlack, [1])
+ - Patch 4: skip on the backend-specific VFIO_SET_IOMMU errors, and
+   accept EINVAL from a concurrent initialization only once the
+   container has an IOMMU driver. Any other error fails the test.
+ - Patches 5-6: separate sPAPR-specific code from the common IOMMU
+   implementation and use static inline stubs on other architectures.
+   (David Matlack, [3], [4])
+ - Patches 5-6: use the vfio_iommu_*() prefix for VFIO IOMMU ioctl
+   wrappers.
+   (David Matlack, [5])
+ - Patch 5: skip the test if the platform reports an empty default
+   DMA window, and reject a window of one byte, as the common IOVA
+   range code requires start < last.
+ - Patch 6: only a window created by the selftest is owned and
+   removed. A failed create or remove leaves the active window
+   unchanged, and DDW is reported as unavailable if no window is
+   left besides the default.
+ - Patch 7: the boundary test needs no VFIO device and runs on every
+   architecture the VFIO selftests support.
+ - Patches 8-9: add dedicated DDW lifecycle and raw DMA mapping
+   tests instead of implicitly creating DDWs through generic
+   hugepage mapping tests.
+   (David Matlack, [1], [6])
+ - Patch 9: IOVA boundary probes outside of a window check the start
+   IOVA against the default window, as the kernel selects the table
+   from it, and mapping unregistered memory is expected to fail with
+   -EPERM, as the container is only enabled by the first registration.
+ - Patch 10: track mapping and registration of a region separately so
+   that a failed unregistration can be retried, count the bytes
+   unmapped before an error in unmap-all, reject mapping a region that
+   is already tracked, and refuse to unmap an untracked range that
+   overlaps a tracked mapping.
+ - Patch 11: replace architecture-specific overflow expectations
+   with backend-specific DMA range validation.
+   (David Matlack, [7])
+ - Patch 12: skip tests whose IOVA allocation requirements cannot
+   be satisfied by the available DMA window.
+   (David Matlack, [8])
+ - Patch 12: map_bar_misaligned checks that its mapping fits like
+   map_full_bar, and iova_allocator_alloc() reports an invalid size
+   separately from running out of space.
+ - Patch 13: test library mappings through explicit default and
+   dynamic window variants while keeping generic DMA mapping
+   tests independent of DDW creation.
+   (David Matlack, [1], [6])
+ - Patches 14-15: add tests of failed DMA mapping and unregistration,
+   and of failed window creation and removal, which check that the
+   window ownership, the active window and the default window are
+   preserved.
+
+Notes:
+ - iommu_spapr.c is only built for 64-bit PowerPC. libvfio.mk is only
+   included once the Makefile has decided that the target is
+   supported, so the 32-bit case does not reach it.
+ - vfio_iommu_spapr_register_memory() and its unregister counterpart
+   return 0 or -errno.
+ - The PowerPC word-size probe in the Makefile mirrors how lib.mk picks
+   the compiler on purpose, as it has to run before lib.mk is
+   included.
+
+Testing:
+
+Run on a 64-bit PowerPC host with a Broadcom device (14e4:1657, BDF
+0016:01:00.0) bound to vfio-pci, in the default IOMMU mode, which is
+sPAPR TCE v2. The host supports dynamic DMA windows, so the window tests
+ran instead of skipping:
+
+  vfio_pci_device_test         5 tests: pass 5, fail 0, skip 0
+  vfio_dma_mapping_mmio_test  18 tests: pass 2, fail 0, skip 16
+  vfio_dma_mapping_test       36 tests: pass 6, fail 0, skip 30
+  vfio_spapr_ddw_test         26 tests: pass 26, fail 0, skip 0
+
+  Total: 85 tests: pass 39, fail 0, skip 46
+
+All executed sPAPR TCE v2 variants of the generic tests pass:
+map_full_bar and map_bar_misaligned, dma_map_unmap with anonymous, 2M
+and 1G hugetlb memory, and unmap_range, unmap_all and overflow.
+map_partial_bar skips with "BAR too small", as the 64 KB BAR is a single
+host page. All 26 test cases of vfio_spapr_ddw_test pass. They cover the
+window boundaries, lifecycle, mapping and failure tests, and the library
+mapping tests in the default and in a dynamic window.
+
+The other modes skip, as the host does not provide them:
+
+  vfio_type1_iommu, vfio_type1v2_iommu
+      "IOMMU mode ... is not supported by this host"
+  iommufd
+      "IOMMU mode 'iommufd' is not supported by this host", as the
+      kernel does not provide the VFIO device cdev with the sPAPR TCE
+      IOMMU
+  iommufd_compat_type1, iommufd_compat_type1v2
+      VFIO_GROUP_GET_DEVICE_FD failed with "Operation not supported"
+
+vfio_pci_driver_test, vfio_pci_sriov_uapi_test, vfio_iommufd_setup_test
+and vfio_iova_allocator_test were not run. The series has not been
+built or run on arm64 or x86, which patches 1-4 and 12 also affect.
+QEMU-based DDW reproduction has not been validated.
+
+The series is based on mainline at 015013480955.
+
+Previous RFC:
+https://lore.kernel.org/all/20260703032806.40946-1-nnmlinux@linux.ibm.com/
+
+RFC review references:
+
+[1] Cover letter review:
+https://lore.kernel.org/all/akwyZvbv7Fg8mfB2@google.com/
+
+[2] Automatic IOMMU backend selection:
+https://lore.kernel.org/all/akwiz5fpVRSWQEBC@google.com/
+
+[3] Separate sPAPR implementation:
+https://lore.kernel.org/all/akwmVUE6w_4mesUO@google.com/
+
+[4] Static inline architecture stubs:
+https://lore.kernel.org/all/CALzav=eB5NwrHNq4bm2ooSFmTtGk3sfUk7_k+iE+Kwm+Jc9LFA@mail.gmail.com/
+
+[5] VFIO IOMMU ioctl wrapper naming:
+https://lore.kernel.org/all/akwpd6TXTH_pIgKJ@google.com/
+
+[6] Explicit default and dynamic window test variants:
+https://lore.kernel.org/all/akwtI2ixuRBHYCyy@google.com/
+
+[7] Backend-specific DMA overflow handling:
+https://lore.kernel.org/all/akwwcxwTojeAQHeW@google.com/
+
+[8] DMA window capacity prerequisites:
+https://lore.kernel.org/all/akwvGT04JHkjcKVQ@google.com/
+
+Thanks to David Matlack for the thorough RFC review and valuable
+feedback that helped shape this series.
+
+Narayana Murty N (15):
+  vfio: selftests: Fix 64-bit assertion format specifiers
+  vfio: selftests: Enable builds on 64-bit PowerPC
+  vfio: selftests: Select IOMMU backends at runtime
+  vfio: selftests: Skip unsupported IOMMU configurations
+  vfio: selftests: Add sPAPR TCE v2 IOMMU support
+  vfio: selftests: Add sPAPR DMA window helpers
+  vfio: selftests: Test sPAPR DMA window boundaries
+  vfio: selftests: Test sPAPR DMA window lifecycle
+  vfio: selftests: Test DMA mappings in sPAPR windows
+  vfio: selftests: Support sPAPR DMA memory registration
+  vfio: selftests: Validate sPAPR DMA mapping ranges
+  vfio: selftests: Handle limited IOVA space
+  vfio: selftests: Test sPAPR DMA mappings
+  vfio: selftests: Test sPAPR DMA mapping failures
+  vfio: selftests: Test sPAPR DMA window failures
+
+ Documentation/driver-api/vfio-selftests.rst   |   28 +
+ tools/testing/selftests/vfio/Makefile         |   43 +-
+ .../vfio/lib/include/libvfio/assert.h         |    5 +-
+ .../vfio/lib/include/libvfio/iommu.h          |   72 +-
+ .../vfio/lib/include/libvfio/iommu_spapr.h    |  257 ++++
+ .../vfio/lib/include/libvfio/iova_allocator.h |    1 +
+ tools/testing/selftests/vfio/lib/iommu.c      |  254 +++-
+ .../testing/selftests/vfio/lib/iommu_spapr.c  |  417 ++++++
+ .../selftests/vfio/lib/iova_allocator.c       |   28 +-
+ tools/testing/selftests/vfio/lib/libvfio.mk   |    4 +
+ .../selftests/vfio/lib/vfio_pci_device.c      |   78 +-
+ .../vfio/vfio_dma_mapping_mmio_test.c         |    7 +
+ .../selftests/vfio/vfio_dma_mapping_test.c    |    9 +
+ .../selftests/vfio/vfio_iova_allocator_test.c |   79 +
+ .../selftests/vfio/vfio_pci_device_test.c     |    4 +-
+ .../selftests/vfio/vfio_pci_driver_test.c     |   17 +-
+ .../selftests/vfio/vfio_pci_sriov_uapi_test.c |    3 +
+ .../selftests/vfio/vfio_spapr_ddw_test.c      | 1321 +++++++++++++++++
+ 18 files changed, 2596 insertions(+), 31 deletions(-)
+ create mode 100644 tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
+ create mode 100644 tools/testing/selftests/vfio/lib/iommu_spapr.c
+ create mode 100644 tools/testing/selftests/vfio/vfio_iova_allocator_test.c
+ create mode 100644 tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.54.0
+
