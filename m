@@ -1,91 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797821287;
-	b=R6e3eMiHcKLWfP4v+JXQxOwk1hr5Vq4E+o22PVBMZXD6RVysrbV0Qz18CsEBZaoA1kIp
-	 xDXYkwEolR/J6Y40G4PjwJz+mGsnizOOvwUoTY62XeKUzGslOi9su1aNyrLxifOJ/6Rts
-	 DUofwMQelL3/Kq27KEhdVu6SRaeyGCPX2xMNcMAiyAA1AAWR+doWQpejkmE9qHykCTLis
-	 UN6aJCk70D5rrOfgllayE9qyfDVQpYBvo0kqDluCdU3e65Cuj3cBC+Ms4ntrLV+kXxi2n
-	 axt8wwO3Flam77EHJvyb+7LvKd/lPrBJQtfZBUozoZIYwwgIN1r9pmRslD+cW2s6X8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821287;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lQyUCxN0eM2z0zgQ7yzVg+rSAsydF8EQpactgSdA+4k=;
-	b=J2bcYE3ENf0mMJiNWsoIKeSpVxupXZF7/7+dneRFnSK50hu18yj1aiK8d3Gxvaz6AVWI
-	 RfNJRYKliMQdOhwBjV3BzkSgZJmVk/tknLv8tjj+AjqY6eePOXhqnnMZaMvlZgDmZ56Rl
-	 Uy7siT0akuEzsOPhh/UKnlJBBH1QIuFg/t9j0tMI3ZBDG/vKRlGZpl30XpuYQw1ZaTrC9
-	 QA7NfrMH+wIJ/2DCdJZEP3ZVxvCDsc2GceJOvzO/NGdDjLSJ0ZDtXssx8dv64TMbQesHR
-	 lCOky6agUEQ/pmxeIyho3zitYV/HAUyFqtqT1iWCADIU2cLQWh/ohfJfUcBqTQcFqgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=mzXxYv0W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.112
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022112.outbound.protection.outlook.com [40.107.75.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797822598;
+	b=bwFAj8YLlHfo3g7R1polwXHY9cI2L2BTxKojBwp11GXxEX/m1wDDDoOW/qVEARESlFEk
+	 LVeEH8AzVPyl5uCyi4lXnxPmTaohKNbsIhJuTXhD4g5uU7HpBs69cqBMF0P9p1gi4lb0o
+	 cwwIQq0djI43iBnsnwA49a0bXjkK2MVzz0uGFe5YtqiuZLEl/CY11YmKbVTcp135M0m7/
+	 HYG+cFDGJbPMHnMuc9S/F3Z7bgujkBlx1uLEIrQNyuBKAEOgkkvfkSwN1rp4z6uMWn2WB
+	 6F05zQ061ZJW6rkwPHQAyGCuMsKq6BbYvk7D7WDFd04canKi1VkqWMnrBRGToqGTa0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822598;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=jWQVjU1CF6jPmVtFX3NIXDeKT/EP8jymROS7uNYjfpI=;
+	b=oblXcX9uQix5K+Th2GVYf+IPacBVwaypwaczY4GQABRouN6yPU9OLHHiawX2O6P5pfs0
+	 7YL9zQ1Y3I9QkFFyFD0VX1EsrmbHxBP+DKHWtNTq9SQruEnCNmHj1VqQttn7Mli/MsVjn
+	 sHbv/OFz1bCkBZowKtDwcNEJTrelWFH92Ee646Vl/J9SJja1DhT93ZD3VAKWTjvxhF90q
+	 m1w4yAflAeAomM2TgDAS2J4dKTCOT1ddUBK69SOqs2Vhb8puFqeIf1KXV4dYAEdVEioIb
+	 9YR5DLJF9WoAUS2aXbny65LTr/DF7+T06H3lJ2q6KicT7EA3WECuWXl4fPRFqQYYWww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CqUVnnoH;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8546606A333
-	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 02:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8546606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBB5606A31A;
+	Mon, 21 Dec 2026 03:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFBB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=mzXxYv0W
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KSLRjKOO9VzNYRnVgHnfhyvXvUIVMgAFaW6SmLIPAVHRY/nmjXVLLtpj5oFPDlO1edX8jQNMLiofT9ZE/rdNcleMNyi77S+m36R95ZHWfRnj7StK5hOmjn6dGgRTsdVEyEIoV1at0QKbncsNeU57f9q7HjdXIgVjoX+CBnt3ZAHqIPydvfwa1861JzbST6ONSg1FPxsT8OuX2OkcxwTqienryGfFke5O2VL+5oRJdOw7aGrcU/JQUOlquI0TEjpcO0UUbwIMSJ2HG3acfuVS1Ye1EAPi3mrbcJxqZ+Vo/gbrYET/gGhAiPv1ro0J41NgCaknaBhpF+bEQrTMFKWV1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lQyUCxN0eM2z0zgQ7yzVg+rSAsydF8EQpactgSdA+4k=;
- b=UGqn7uus6vKuHi7zSfjBWIjVUHrJ4ND5JmGqWKUuCiUZWi5L0Kv9FVjniPWswFECXVMxyPGbhOBOYsbAszdbOt7ZNRd7/JsFxGUOSk3k8ja0b/N1Q8lMDP2nY/CkMliqhaPQhHutqfAE4sYqtKuqJiMKlAcM514rdolCs3cE4KxZ8I44e/SP1d4fHW/Oa/ztKmI5DstgOyjqTSydBOghM6th6tuLZlaTh0Va/4qdq/2ve/eaRy1Rv7NyLtfAlj7jQp5rsniWIW828FKZjwK0ZR9rvMLn2OXmxGZhE9/5u3A0Tk1g6F6j6BM/nXysZ2QCIgVEnTJq+BGsqXMRcfqWnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lQyUCxN0eM2z0zgQ7yzVg+rSAsydF8EQpactgSdA+4k=;
- b=mzXxYv0W0QW8PETYyIhXMDaVgu6HY02M9vaMptPrv/e3dUZJK1a+pandEq30XP6Cp+FzVzi9eGB9OquLdt+PHjl+d5siD9dZDqhbn32hu9+g+D3ruWtt2iswfsvq1P3F0CYMmGvOIlG3e1vTED5k10nellmWv7UHBopcWYvdXOjcnXkCO1tNozCI0Nn7HFD2hglq5fODKPxlxDfYsMpqy3/XCIh5/wR7YF5+46DyqYfWiWuUHWivFFignX20YJVnIJscnuoZCGFex8YCx6HFqhfkNFAP6xEjj4aCF4pWtP0OSdvuSg02S1A/KzNyJevMM/CZqJ6nKGzUeBsP8SqaQg==
-Received: from TYSPR03MB8627.apcprd03.prod.outlook.com (2603:1096:405:8a::9)
- by KU2PPFC7FF6638E.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 02:48:02 +0000
-Received: from TYSPR03MB8627.apcprd03.prod.outlook.com
- ([fe80::bc0e:21e7:ef9e:e77b]) by TYSPR03MB8627.apcprd03.prod.outlook.com
- ([fe80::bc0e:21e7:ef9e:e77b%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 02:48:02 +0000
-Message-ID: <6dc920ee-c2cb-4fca-a418-ced044213c34@amlogic.com>
-Date: Mon, 21 Dec 2026 10:47:58 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] media: amlogic: c3-isp-core: clear src_pad and
- disable on error
-To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev, irogers@google.com
-References: <20261216173820.59433-1-elkin@google.com>
- <20261216173820.59433-4-elkin@google.com>
-Content-Language: en-US
-From: Keke Li <keke.li@amlogic.com>
-In-Reply-To: <20261216173820.59433-4-elkin@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: JH0PR03CA0006.apcprd03.prod.outlook.com
- (2603:1096:990:6::20) To TYSPR03MB8627.apcprd03.prod.outlook.com
- (2603:1096:405:8a::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CqUVnnoH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797822597; x=1829358597;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sWIHUMYhlmm/UCmbTf2gm4ITxS9Gbpvu/HvI5zkkSVs=;
+  b=CqUVnnoH9nqOutDdSNvhNe6vaedxRtUNLUCOXQTw61Y3vvsoGRU2cX8f
+   xXZEC7BEvP+rctKjxfv2KKcCNQGXtZOhmK01c18158C7M1BpjcieqJ9BM
+   AoRpJan7HYm8VS1w9lfk0OjU3qb1LjGMQFr/No6pa6LRvOP+bFgbI2SzT
+   Q1FYw/rj2bHeFh4X3eD6Qx8mbsvp/OL4qK5hwR0GJXi4H7U9aZI/c33Ye
+   Ok+WX7olCnPvImbe8ML0cLMlxtNRWYm4wwo2FdCuBV+AeiIbuG1s3GNuk
+   Adn4sT0gp2xjsE8u5B9xeUkGZW2P+3td0s0tBvQ5+2Pd9e+queto1sAZB
+   Q==;
+X-CSE-ConnectionGUID: eAiXrMIIQWWKn95XB4IqBA==
+X-CSE-MsgGUID: 5dwnS2HMSWmqqCyzkC0L0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="208937"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="208937"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:09:57 -0800
+X-CSE-ConnectionGUID: AXxLlKOtQKeafStgh/YHhQ==
+X-CSE-MsgGUID: OwA2raZmRaCmcnzDgq06Bw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18483818"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 19:09:54 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfTma-000000000JH-24LO;
+	Mon, 21 Dec 2026 03:09:52 +0000
+Date: Mon, 21 Dec 2026 04:09:04 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, alex@ghiti.fr,
+	guoren@kernel.org, qingfang.deng@linux.dev,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] riscv: errata: use the T-Head cache operations on the
+ C908
+Message-ID: <20261221040630.gXt5gY02-lkp@intel.com>
+References: <20261219133601.1600094-1-matjss3346@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -95,116 +85,71 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYSPR03MB8627:EE_|KU2PPFC7FF6638E:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6eae70be-d005-4a2d-9f3d-4b7ce49403a2
-request-id: 3945d184-d992-46a7-3abf-08df5f0cd462
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|22082099003|18002099003|10067099003|261009223027099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261026121527099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	TNqHWfWEDhL7TbkHUs/DD58KQf0HQKaKSt19hXZA/UTg5XqU2w7/2Ddl1FZooVJGiCUoTAM4DhvSJEPl5tndl4TFjVQpJu6i+Knu/QMSu2nZteinwRw5Q9AuHmMCxYLAU2LBZEtXcAhtEtE/lwEAINu0i0rK3qsmqDdJ8NPpkPai16ZtqZSXD0S4BGfsQADpf3VlYwtH2xMLkaJMWZ/YuZsC1xnAzKojzkvj1Xe2QA/AROD6gyydxF1oiLWQfX2+HtlmUY5H4v2F2tveGvpbl3YP887C7F6CmjcvXiwQzZASSs7QwFO01epc7gcD3D4i4rWxnBObbtP789CkPbjqhBFGkg1IZmExrhHfU5RM3QeKuMB6QDxlS3556k45FGIGQw6cab/pTuQGDJfnjhT6ublfOeb3WL/Bnn5pLrzDFfrLlW5mNxf0IIPiLhYY8Uioak/I4EZzq0AhNuuhkD9DzC1Vi13UDrREphgJBIr+G2VHvSSTCTOChgE8zuqXTiR7W24gIHaLlRBDFuX6Dj4+XdGelXKzjZXAH2udZyBBQD22QdP4t3Ok49BJ7wtvmaOVPx2rwsxQw6VocHytuCpJtpiQm0CZeN8/eAYzQ7aq+ts0Lk+Gb5txy63caLEc4TotRKm0LNgfi7RBC46lsh0aUB93yy9fTwCeeOOIXoPf+jA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261009223027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026121527099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RGoxQWZsem16S1A4NEFTNFV5TS9JL28vTUxwbjNEUDBuWHNnS2J0blFxbUIw?=
- =?utf-8?B?aGlwbHBRRVQ0Sm00QzVwRlgybVhMVnZTaldPTE9USVpaUDN0R21kRnlIWG5K?=
- =?utf-8?B?ejAzWHZYN05raUxrS1ZvYm9MbXdzMENuZHRFWFUrWHBPM21oL0VVUVRxSE5m?=
- =?utf-8?B?MS9CT2h5dWlzWmFlejJkbmFYOE5EanRxei9QNXg1RHBDc2lFT1ZrY1pnRU92?=
- =?utf-8?B?bnhvQWdQR3Z6NEtjMFVDTEladzZGeUtHTUlCdTZTbWl2MUQybi9PanFnN0hq?=
- =?utf-8?B?ZWN2RlptUm9BK2dzL0Z0aVBUTENsVHNZdE9LcWJFY2tZSnFSbUx0YXlYblF3?=
- =?utf-8?B?am9FTlZzL1ZzQTNKVVhSajFFaGp6TlhLcTVvRUR0UWV4Z1JNc0kydzc2dlpv?=
- =?utf-8?B?czVvNzJsVGVXUmlHdXFsVHd6WjJzWUtaREk4RG5md1lVTjhGWWFOcDYzZnhF?=
- =?utf-8?B?RytueU5wd2s5T0RiaTE4RkxkTW9yUEV6ZlYzWFZRVTgwQmlCQVVKenBYS2FM?=
- =?utf-8?B?NFhxWFdhTG1FUXN6dmxxU1dCZ3NFMmJYOERMSnJFWXRZNUlGK1pwMUNuUXZP?=
- =?utf-8?B?THcxRWxCMGNlMDc1SEZLRWdJajVlQzFlQS9lMStrTml5eTVGRFQyQUo1UnJN?=
- =?utf-8?B?VU5SYmZ3MCttWlE4Q2ZHaG1ZaHppRnQ2U2cxM0wxUWd3OC9DWW0wVC9CNTQz?=
- =?utf-8?B?MWJGYVlSN3AxTUo3aGpES2JyS2IrUjdRa2ZnQXExeHU5MFB2cWFIK3Z1RkhZ?=
- =?utf-8?B?WXdGWXptTEVUZS9SQ2hFa0hPQzRLN1hURUtBdS9tL2Y3MXNoYzllSHRSV29s?=
- =?utf-8?B?ejdoMVRKTVV6Nit0ZjRTWm9tTFpZMlI5cHo1QzBycGM3NVdEV01iSk9ORWgz?=
- =?utf-8?B?VzFoZWEwWmI3T3N6QVhaV1lXREhFVlFab3p1Y0x6blh0cm52N21kM3VBSXlT?=
- =?utf-8?B?N3dQWnRQVkRzMnZPZ3lVNFg2b0NwTTkrbk5BT2RDaDZubXppeGNLTjI0NTV2?=
- =?utf-8?B?NjUvZEVqOGxkcFRPS0VhY1RWQnkraHpRclNWWmtkSmJycUZXWndPdkdVeVNB?=
- =?utf-8?B?bEFFVXNBaVc1cVRYT1RiY2dpZGljVHZYUHNnejhXQzR1MDFnalNBS3FiUWE3?=
- =?utf-8?B?S1RzQ1NicHZxL1U5MEd0Uk9UQktRdFJFUWxjc05FaFJXejQza2ZETWtNcFZw?=
- =?utf-8?B?bTFUc3U0QnZsRm9XdWVZNkpidVNVaE9RYzNjZFVsUkd6a2NuTC9icXNGUXUw?=
- =?utf-8?B?UlJtQjlDbCs4eStabWYxdys3MkI5NXpicmJWSzRWRmI5QzlkdWpsSHRlVWVi?=
- =?utf-8?B?enNVSlhlakk1RklzKzFrMElvaTZFR2x4UHhNSmJDS0UrTkdQVjk2K1phU0gv?=
- =?utf-8?B?ZnIwWnJLVW03SWZXSENHK0JXTHV0eDYvSVh2YXYya1B1VzRMOFViVXVsYkFU?=
- =?utf-8?B?SDBXaTBLUHJXRkVGMmlwaFVmQkNHQWt6bGxTQ2o5dW54akVycnhNN3ROQUV1?=
- =?utf-8?B?dGh0K21lekZvSjNCZWJXUHFnU0ZTM0xyUmVEcDZpREF0NmVHcTRYK0JIZmRM?=
- =?utf-8?B?TXRMdGM4NUVQTm56Nzk0ck9KS3B2MUJzY0ViQk1IbHh4ZFFBUjZyQ1czK1kz?=
- =?utf-8?B?VFduaFN2NXZ4UW1tZzhhVG1odktoOFFDVWJMdFV5cWc0RTBabkJtTVdveVl5?=
- =?utf-8?B?SzRzSTRLODQvTHVmM21mZ0I4SktZbDd0TGx4eTZ3d2FScFlUY09GTFNpY2E0?=
- =?utf-8?B?blpnaEszZnFEOVZ4K0tsa0ZGWHNpS2FYY0hBRStEOEJJRGg3NGVRT2xIRy9D?=
- =?utf-8?B?bldsaElldy9xYU5pV0tBYUlvVmduN1Via3VxR3pwWVBIOFlEMm1hbmpmUnda?=
- =?utf-8?B?YnIwajdGenByVStJUTZTTHhZaU1TSm0zWmNoZkNRbW1pU2MwMzJZNnFWeXRB?=
- =?utf-8?B?QVNiOGd2RDF1eGhvVi9uWm9zSDlnQndlODNsOTZpNGV4WUlLK2JxbGkxZWFM?=
- =?utf-8?B?Rlc0eFNJNkh1Zk1wU2RtakVjVjRpL3l0Y29wOE0rZitUS2xnV0NCcVhmMVo4?=
- =?utf-8?B?TEgxQXE5aHVEemlzRWZmS3dEVVJvWm9ieDBuTlBRRnVQZlRuK1FCVzc5WjB0?=
- =?utf-8?B?SkozL1E3WUpmaEtWcjhXeDJBaXM4ZFlqYXhpVDM0WnFyM04zSHJZSzFia2hO?=
- =?utf-8?B?NWMwOFB2MlhLK2loS2t3NGh1dGVxckp3c25Uc1loSVQweFdxK3BNWVZwanZh?=
- =?utf-8?B?TzRkcnlFOHBycG5aQmJMQVQzQW8vRXhTd3Y4ZlI3aUhhbThYN3d2dE1xRVV4?=
- =?utf-8?B?dGV0djZPajJFcUgzb0k4L2ZNWTVIdlg5V3pyenZ3SGZFNHl0VjVKdz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3945d184-d992-46a7-3abf-08df5f0cd462
-X-MS-Exchange-CrossTenant-AuthSource: TYSPR03MB8627.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 02:48:01.9766
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xPsLePcGyrvL+iqvWNxchEUXV912EGl6saJkjZO2UrchOYGOXpYye3nsUL56BreDZQgA/WNqHOcuHd3RsA2xqQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU2PPFC7FF6638E
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219133601.1600094-1-matjss3346@gmail.com>
 
-Hi Elkin,
+Hi Mateusz,
 
-Thanks.
+kernel test robot noticed the following build warnings:
 
-On 12/17/26 01:38, Elkin Cruz wrote:
-> [You don't often get email from elkin@google.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> In c3_isp_core_enable_streams(), c3_isp_core_enable(core->isp) is called
-> before media_pad_remote_pad_unique(). If media_pad_remote_pad_unique()
-> fails, core->src_pad is left holding an ERR_PTR() value and the ISP core
-> remains enabled.
->
-> Because c3-isp-core drives multiple video source pads gated by
-> pipe.start_count, starting a first capture node can succeed early while
-> starting the last enabled node fails in media_pad_remote_pad_unique().
-> When the first node later stops streaming, c3_isp_core_disable_streams()
-> sees `if (core->src_pad)` evaluate true and dereferences the ERR_PTR().
->
-> Reset core->src_pad to NULL and call c3_isp_core_disable(core->isp)
-> before returning -EPIPE.
->
-> Fixes: fb2e135208f3 ("media: platform: Add C3 ISP driver")
-> Signed-off-by: Elkin Cruz <elkin@google.com>
+[auto build test WARNING on linus/master]
+[also build test WARNING on v7.4 next-20261218]
+[cannot apply to linux-review/Mateusz-Trzesi-ski/riscv-errata-wait-for-cache-operations-on-the-T-Head-C908/20261218-194613]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Mateusz-Trzesi-ski/riscv-errata-use-the-T-Head-cache-operations-on-the-C908/20261219-133601
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261219133601.1600094-1-matjss3346%40gmail.com
+patch subject: [PATCH v2] riscv: errata: use the T-Head cache operations on the C908
+config: riscv-randconfig-2001-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221040630.gXt5gY02-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221040630.gXt5gY02-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221040630.gXt5gY02-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> arch/riscv/errata/thead/errata.c:121:14: warning: result of comparison of constant 9223372037007084800 with expression of type 'unsigned long' is always true [-Wtautological-constant-out-of-range-compare]
+     121 |         if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
+         |             ~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~
+   1 warning generated.
 
 
-Reviewed-by: Keke Li<keke.li@amlogic.com>
+vim +121 arch/riscv/errata/thead/errata.c
 
+   110	
+   111	static bool errata_probe_cmo(unsigned int stage,
+   112				     unsigned long arch_id, unsigned long impid)
+   113	{
+   114		if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
+   115			return false;
+   116	
+   117		/*
+   118		 * The C908 also has Zicbom, but a fence does not wait until the data
+   119		 * of a cache clean has reached the memory. th.sync.s does.
+   120		 */
+ > 121		if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
+   122			return false;
+   123	
+   124		if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
+   125			return false;
+   126	
+   127		if (stage == RISCV_ALTERNATIVES_BOOT) {
+   128			riscv_cbom_block_size = L1_CACHE_BYTES;
+   129			riscv_noncoherent_supported();
+   130			riscv_noncoherent_register_cache_ops(&thead_errata_cmo_ops);
+   131		}
+   132	
+   133		return true;
+   134	}
+   135	
 
-> ---
->   drivers/media/platform/amlogic/c3/isp/c3-isp-core.c | 2 ++
->   1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c
-> index 553c808f8f3b..e38525958b29 100644
-> --- a/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c
-> +++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-core.c
-> @@ -320,6 +320,8 @@ static int c3_isp_core_enable_streams(struct v4l2_subdev *sd,
->          if (IS_ERR(core->src_pad)) {
->                  dev_dbg(core->isp->dev,
->                          "Failed to get source pad for ISP core\n");
-> +               core->src_pad = NULL;
-> +               c3_isp_core_disable(core->isp);
->                  return -EPIPE;
->          }
->
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
