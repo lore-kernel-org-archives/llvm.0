@@ -1,107 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845597;
-	b=rpNeKbm9hjIzVOJTiGD3bpZxeDCMd0HgFcnEzay1z0kpjTbxHEVzloocZY1Z/VooUAeX
-	 ySL/DjDocCnq7U9zS0VF3P2XHnh4eRLbHsWCWEGc7/9WgYiUS27SRDraFsEnvF6k+ECAj
-	 XV0DbN13Ek8d9XVV+W1E96dBrKCaazZlz1DUSziZS6TvQDYFkW0ewxKcOwVl8YX97/jeq
-	 aJcSlejNW9Nhy2ZcCI2e0Lrlkmb49qXKUT375vRB0PV4SJ5xvTDDmRq2thB1TDUSnNQRc
-	 S5Xcnbe0nUZ8hXBwGLT/jFrfYAD6XFQ837J+kqqAnaT5DXrGIDcZ8UGhVc/NGbG9dSQ==
+	t=1797850764;
+	b=4AOhEEcE2xu1poI6L0oBZ3+H/waHhup7ZFEnAf3A66KnUyPJ/N8gS8ayqiyrBliSLjlE
+	 udcqfVOoQn7/+NNdIDNbBpAGFQF/y1YDnO/Yv10jDHaAhN0OsWzaKNEOFLrulso7JAdXD
+	 V5hKQr+9HPogtIBSsLL2eSpzcSUKhyuTEre6gHbDTqq33ilgXJtT/VvDetey+sS67q3Jh
+	 UM6W1zFfEl0Seg7xk/BuYkqXR/WIiWK2VeVjsM7da+13O0FajvP5w6t65o4IwYwjAAflz
+	 r+oavBpwSiiQjNLsJciltGNRxlAf2kKBb5viOZ/9w1A9FYVu/6ijkQH4XiTXq3Kadng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845597;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
-	b=MpTiA4N6/2HW9EaU15y0IspF/tobprf0QvJD/x6H9cP9I5FQAZkNIRgnxsqXjrz+xckW
-	 DZZh5jicA9jTxLC196JroKbYwDfcoydvAtScZYqFu0bcQjO0HvOBDOnYz3GJNh7VLBTaV
-	 +KtKWJpebWM4ziP5vTvYc3h0oyhyuK8b2vzYnOmtaPhOrGufESFkSsVi3Fdvh8JMySCp3
-	 LPyQX0x2CdB6t5/zDyRSyP8h0yYW1zEf/97r5OoDjPy1N+FuZEz/k7GDOAJJq4ReulSVp
-	 eXt6RuDkdERON5qIlD5pfkjpP0yRAVMuKGSwysA/KPgXzxo8ZAFuqRhCEsbrPD7gTDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
+	b=fJtsUF7gJdy0NFnHnaU+wkXcFYw9yxtQo9m1Yd1LWAO81bWnfCZwIx0Z3TT6wpuwtUtG
+	 EOIT8uPnIC08iFistsmBhul1v3W36R52Omv5bpfSSb5KHCNxxFIdx9fZnSJsy5QlcNvad
+	 DfZJok8B7KIuwHKnhGZ02aKxIIGx0ZR+KiouT2iycIj2SzlWJhKVGI5kYVHmf9Tk/d8Qh
+	 o2kw8iFf3RidOkn1U1Yd46VG+xQAQq2+8VQkxVMVmbxVfwWxqR3xjbWka93atSG2Dd+ER
+	 UP4Dc/m/5uJ9+AunFp9sE8MJzV+ANZ8H6NkNKCkD++t5PSz5pvwMXDGKJgR8YVzZA1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--glider.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrRcJPYQ;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BFD606A31A
-	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 09:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BFD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3680606A332
+	for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 10:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3680606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--glider.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FM7pWFSb
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrRcJPYQ
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c56131d881eso372936466b.0
+        for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 02:59:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797845597; x=1829381597;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
-  b=FM7pWFSbtYxTPLiM3NhEq/O2vHe4/fwgUv0kX4d9uR0VS/KbKOJXigkl
-   K7O6w8RymWZD8YBXyW2PUmNqXbJRniCW+e0rVJf3vSogKcjmJ6wbIIp9I
-   NKtXOX/a9CoPUtVRmJuD4032SyGUPvkuGgjC7suyndc/2h0IimK6HU5SD
-   8kuakPLFQb8+XJpJgwieejd5E8arGfVGSzIZIl0H3uletSbYAikPDEPd4
-   zcCQaqLa3/04e3zpZmNnyuguECh8/74II2YMCeTtd/yoK5844EjFbKk5X
-   hBmz8Kbb2LYHjMiaswpyAmoyMfG/2c+IsYa6H5soIpRQBiMPD9Ro29bfn
-   g==;
-X-CSE-ConnectionGUID: ZA8lGTKpQImVEi1m/Y2BiQ==
-X-CSE-MsgGUID: wq9wCzjKTk+sVJKzKwNQ0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6788354"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6788354"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:16 -0800
-X-CSE-ConnectionGUID: IZcK0qauTdSkTUphcFaS8w==
-X-CSE-MsgGUID: zncLMDGFSYajoPBBCdBSow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18936429"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.123])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:09 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id E0EDF1205E3;
-	Mon, 21 Dec 2026 11:33:10 +0200 (EET)
-Date: Mon, 21 Dec 2026 11:33:10 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Kyrie Wu <kyrie.wu@mediatek.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sebastian Fricke <sebastian.fricke@collabora.com>,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
-	Qianfeng Rong <rongqianfeng@vivo.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Alexandre Courbot <acourbot@chromium.org>,
-	Xiaoyong Lu <xiaoyong.lu@mediatek.com>,
-	George Sun <george.sun@mediatek.com>,
-	linux-remoteproc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, llvm@lists.linux.dev,
-	Mehdi Djait <mehdi.djait@linux.intel.com>
-Subject: Re: [PATCH 30/34] media: mc: pin the request callback owner until
- release returns
-Message-ID: <ayjyVov7NffAv6wG@kekkonen.localdomain>
-References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
- <20261220100028.2627682-31-kyrie.wu@mediatek.com>
+        d=google.com; s=20260707; t=1797850762; x=1798455562; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
+        b=lrRcJPYQQaPltAaRuAqQdvWdF5LcyK34+ie1NJi3RbWzxwuNd3V8KiqziX5kh3ylfN
+         xwscZKfv/jasYB24rjZdWWDX89elUF1SkRDbqyH4Xo6eaD4XoHCQi7sCRA7BhaIx4IQN
+         WL4ec4BDz4rXVl68/RVm+0Snu+z3wOX240iKPkLYF7WXCM9wBj4RxINJGcv2GOzCtLKq
+         Mr25iNjcXfMfcoForRKB2BRVCFHOe4b+E48tMaR2Iqd7N483jclghy9n1rZKSYLm/ZLg
+         ys/4SemxXPbSM6IC9U9Ai8b3Ntz4YdYtpvxtGa6doFrcpQEa2BvMnK4QriVL6Wp6yZZX
+         CiIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797850762; x=1798455562;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lbvvj9fU3Y9TRLkDD4DJu+vNZ/xsq+JzYLxo2xgtIVo=;
+        b=Wi10QdV7UblVqHbE2din1d75R7EZ8JuR1fMT1KOsALR+OM1d1dkDwhPD9wHiYAsfL5
+         CENtGGTe+4y29+HrRjP2G4vZj0gjJBDx64khA03XHDxDNpDncWyneWrMdQnfsifXKUTq
+         6NQchR2S3sIgVYHbDbPxdRY/aQ4C911gxInACrwL5JE+mOyRKoFpWJC+cTdaKaQ8sG8h
+         OL5cf/g1kNebBE/q4O82JAOnPwrcPNS/Ugz5zYY8vfHJ92gv+E5FSaScIJOI0ufwdM2m
+         5RSce6Z0aH595zLWBKCw5QSTdnG2qCWamdPo3CmB/U7jBZ8koySuEllabo5CpebZhEV1
+         v46w==
+X-Forwarded-Encrypted: i=1; AL+hErEzv9nO/JkLcUGYfy6Cf1EmJlxKKSPndY879Pd3VxNiS+V7m4YrSLDJV5FLD/QMb4V5Wvhk@lists.linux.dev
+X-Gm-Message-State: AB4q+uHgkRk3hB6RNTc3hkuUaq5yO8kb5/xDHYXYbXKTEzCSQniBq32V
+	D56OcfkOm0eWxMWAoiJGZNE9eM7QFhLQlI0/P6yLypaDGw1ofBXE1Ehf72oDwnNbCeeCMErMrjI
+	7fKGl/A==
+X-Received: from ejbuo24.prod.google.com ([2002:a17:906:c3f8:b0:c59:894b:ba8d])
+ (user=glider job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:2083:b0:c59:b28a:6240
+ with SMTP id a640c23a62f3a-c59b28ae422mr182591466b.24.1797850762086; Mon, 21
+ Dec 2026 02:59:22 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:59:17 +0000
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -110,171 +75,65 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220100028.2627682-31-kyrie.wu@mediatek.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261221105919.2322182-1-glider@google.com>
+Subject: [PATCH 0/2] entry: Fix KMSAN false positives on interrupt exit
+From: Alexander Potapenko <glider@google.com>
+To: Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Andy Lutomirski <luto@kernel.org>
+Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, Sven Schnelle <svens@linux.ibm.com>, 
+	Jinjie Ruan <ruanjinjie@huawei.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, kasan-dev@googlegroups.com, 
+	Alexander Potapenko <glider@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Kyrie,
+Upstream syzbot KMSAN fuzzing has been broken for over 3 months due to
+false positives on the interrupt exit path (KMSAN: kernel-infoleak in
+irqentry_exit and KMSAN: uninit-value in
+irqentry_exit_to_kernel_mode_preempt), caused by code crossing the
+noinstr / instrumented boundary.
 
-Thanks for the patch.
+An LLVM RFC for re-enabling sanitizer instrumentation inside
+instrumentation_begin()/instrumentation_end() regions is currently
+stalled:
+https://discourse.llvm.org/t/rfc-sanitizer-instrumentation-regions-re-enabling-instrumentation-inside-noinstr-functions/92623
 
-On Sun, Dec 20, 2026 at 06:00:24PM +0800, Kyrie Wu wrote:
-> Media requests can outlive their media file and devnode registration. Pin
-> the module owning the media devnode before entering a custom request
-> allocator and retain that reference until the final request free callback
-> returns.
-> 
-> Snapshot the owner under graph_mutex, reject an unregistered device or
-> unloading module, and balance the reference on allocation and file
-> descriptor failures. Save the owner locally before req_free can release the
-> request memory.
-> 
-> Detach the media devnode under graph_mutex before unregistering it.
-> Request allocation snapshots and pins the callback owner under the same
-> lock, so it cannot look up the node while teardown releases it.
+Rather than keeping KMSAN down indefinitely, this series fixes the two
+immediate entry-path bugs so KMSAN can boot and fuzz again:
 
-Pinning the driver module isn't enough here: you also need to make sure the
-device's context struct stays around. Instead, I'd do this change as part
-of the media device refcounting patches (or after them). Mehdi has been
-working on this most recently (cc'd but don't expect a quick reply).
+1. Mark exit_to_user_mode_loop() noinline instead of __always_inline,
+   so irqentry_exit() calls it out of line like every other translation
+   unit instead of inlining the rseq unsafe_put_user() path into
+   .noinstr.text.
+2. Mark irqentry_exit_to_kernel_mode_preempt() static __always_inline
+   to match its siblings in include/linux/irq-entry-common.h, so Clang
+   does not emit an out-of-line instrumented copy that reads stale
+   param_tls shadow for the by-value irqentry_state_t argument.
 
-> 
-> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-> ---
->  drivers/media/mc/mc-device.c  |  9 ++++++---
->  drivers/media/mc/mc-request.c | 20 +++++++++++++++++++-
->  include/media/media-request.h |  2 ++
->  3 files changed, 27 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
-> index f8ea7cfe10b2..b3234e4226d3 100644
-> --- a/drivers/media/mc/mc-device.c
-> +++ b/drivers/media/mc/mc-device.c
-> @@ -810,6 +810,7 @@ EXPORT_SYMBOL_GPL(media_device_unregister_entity_notify);
->  
->  void media_device_unregister(struct media_device *mdev)
->  {
-> +	struct media_devnode *devnode;
->  	struct media_entity *entity;
->  	struct media_entity *next;
->  	struct media_interface *intf, *tmp_intf;
-> @@ -849,15 +850,17 @@ void media_device_unregister(struct media_device *mdev)
->  		media_gobj_destroy(&intf->graph_obj);
->  	}
->  
-> +	/* Stop request allocators from finding the node before releasing it. */
-> +	devnode = mdev->devnode;
-> +	mdev->devnode = NULL;
->  	mutex_unlock(&mdev->graph_mutex);
->  
->  	dev_dbg(mdev->dev, "Media device unregistered\n");
->  
->  	debugfs_remove_recursive(mdev->media_dir);
-> -	device_remove_file(&mdev->devnode->dev, &dev_attr_model);
-> -	media_devnode_unregister(mdev->devnode);
-> +	device_remove_file(&devnode->dev, &dev_attr_model);
-> +	media_devnode_unregister(devnode);
->  	/* devnode free is handled in media_devnode_*() */
-> -	mdev->devnode = NULL;
->  }
->  EXPORT_SYMBOL_GPL(media_device_unregister);
->  
-> diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
-> index e1387f039780..6de613b8cfdd 100644
-> --- a/drivers/media/mc/mc-request.c
-> +++ b/drivers/media/mc/mc-request.c
-> @@ -13,8 +13,10 @@
->  #include <linux/anon_inodes.h>
->  #include <linux/file.h>
->  #include <linux/refcount.h>
-> +#include <linux/module.h>
->  
->  #include <media/media-device.h>
-> +#include <media/media-devnode.h>
->  #include <media/media-request.h>
->  
->  static const char * const request_state[] = {
-> @@ -63,6 +65,7 @@ static void media_request_release(struct kref *kref)
->  	struct media_request *req =
->  		container_of(kref, struct media_request, kref);
->  	struct media_device *mdev = req->mdev;
-> +	struct module *owner = req->owner;
->  
->  	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
->  
-> @@ -76,6 +79,7 @@ static void media_request_release(struct kref *kref)
->  	else
->  		kfree(req);
->  	atomic_dec(&mdev->num_requests);
-> +	module_put(owner);
->  }
->  
->  void media_request_put(struct media_request *req)
-> @@ -289,19 +293,32 @@ EXPORT_SYMBOL_GPL(media_request_get_by_fd);
->  int media_request_alloc(struct media_device *mdev, int *alloc_fd)
->  {
->  	struct media_request *req;
-> +	struct module *owner;
->  	int ret;
->  
->  	/* Either both are NULL or both are non-NULL */
->  	if (WARN_ON(!mdev->ops->req_alloc ^ !mdev->ops->req_free))
->  		return -ENOMEM;
->  
-> +	/* Snapshot the callback owner before unregister clears the devnode. */
-> +	mutex_lock(&mdev->graph_mutex);
-> +	owner = mdev->devnode ? mdev->devnode->cdev.owner : NULL;
-> +	if (!mdev->devnode || !try_module_get(owner)) {
-> +		mutex_unlock(&mdev->graph_mutex);
-> +		return -ENODEV;
-> +	}
-> +	mutex_unlock(&mdev->graph_mutex);
-> +
->  	if (mdev->ops->req_alloc)
->  		req = mdev->ops->req_alloc(mdev);
->  	else
->  		req = kzalloc_obj(*req);
-> -	if (!req)
-> +	if (!req) {
-> +		module_put(owner);
->  		return -ENOMEM;
-> +	}
->  
-> +	req->owner = owner;
->  	req->mdev = mdev;
->  	req->state = MEDIA_REQUEST_STATE_IDLE;
->  	req->num_incomplete_objects = 0;
-> @@ -337,6 +354,7 @@ int media_request_alloc(struct media_device *mdev, int *alloc_fd)
->  		mdev->ops->req_free(req);
->  	else
->  		kfree(req);
-> +	module_put(owner);
->  
->  	return ret;
->  }
-> diff --git a/include/media/media-request.h b/include/media/media-request.h
-> index 43ed18c11b51..12fba39f2d06 100644
-> --- a/include/media/media-request.h
-> +++ b/include/media/media-request.h
-> @@ -49,6 +49,7 @@ struct media_request_object;
->  /**
->   * struct media_request - Media device request
->   * @mdev: Media device this request belongs to
-> + * @owner: Module owning the request callbacks, pinned until release returns
->   * @kref: Reference count
->   * @debug_str: Prefix for debug messages (process name:fd)
->   * @state: The state of the request
-> @@ -64,6 +65,7 @@ struct media_request_object;
->   */
->  struct media_request {
->  	struct media_device *mdev;
-> +	struct module *owner;
->  	struct kref kref;
->  	char debug_str[TASK_COMM_LEN + 11];
->  	enum media_request_state state;
+Both changes are small annotation cleanups independent of KMSAN.
+Tested with Clang 21.1.8 on x86_64 under both PREEMPT(lazy) and
+preempt=full (0 KMSAN reports on boot, down from 96 on baseline).
 
--- 
-Kind regards,
+Longer term, rather than relying on compiler support for re-enabling
+instrumentation inside noinstr functions, we'll be looking into
+addressing this class of false positives on the kernel side: isolating
+KMSAN contexts across nested interrupts and exceptions, keeping
+instrumented slow paths out of .noinstr.text where practical, and
+clearing stale caller metadata at the noinstr boundary
+(instrumentation_begin()).
+Any follow-ups will be sent separately once KMSAN fuzzing is back up.
 
-Sakari Ailus
+Alexander Potapenko (2):
+  entry: Do not force-inline exit_to_user_mode_loop()
+  entry: Always inline irqentry_exit_to_kernel_mode_preempt()
+
+ include/linux/irq-entry-common.h | 4 ++--
+ kernel/entry/common.c            | 6 ++++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
