@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956741;
-	b=b8dSZFPT9oiiDMxP+w4YAOiNNjl29X+jQMufPhRFwo6cwgESSgmlTxPU6QoN5DcbV6aZ
-	 auuVkboi61xhrffX5q6WL/DhkAszQhd+hy+PaMMf7DcAIL4nt4n0FWByDsXWy0Hk2crl1
-	 pXJ3LLsNUKG2GhOgb3utpbFVewajEgtAmLoK0E34BViZjhVbFSxpdjpkBU7SBCwUG9UnH
-	 waaNUUWgdi0gdjk2vxtb0TiU7o8FZB4CSenUIu1zsWRMwcQ6gztu+ut4N/Xy8jiTHO6Im
-	 bbRVZXrFC/EXMAk9BlzpSF6nb701rXR+GZL5rScAfGYUcykATokn2gqRW0LPHCt33BQ==
+	t=1797973808;
+	b=x9wqnn4zu8YTR1jX4n1PT9n6gPXJrjIAZmZYJNOdxMkuatTnHTGo37w0Y4MlE9MVQiwA
+	 eLrK7qbO1/Ty33skB8P7G27zGzWKZNc6SjJuIrsw6tIwflfgNtSjYqHuTspYjKwdMR08B
+	 g32dAl/Dcn6W4zUurNQMKZY9Ktf+2EZw13R6wdtO2tmAOo8imJYnzGdAMspBmSXdGtnjv
+	 rYeJNMEN4xnvbW9z/aNQTUxPeYnbGk+Z5b+U+IJjcHzIBfYRyJv9ex9w5MlLRR6jidIft
+	 jrq5vzEEt+ZFUzIJHMy7l8JF4kxkO+OvL5aF6M2GKX65y56wRedVqWZE0bOGHt9LEAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956741;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=MSESTI6IOdPzKoNyc2vFCwVDdKwChJkb5KXun923PSg=;
-	b=vECoiDz03Ejqpi+kHjLIQqBHYUBwPdTPkQqFB4bl98lqkMAJjCN2wE1lVf473ei+ZIhG
-	 5sFiwKZw4vGASMpkQ6LV9eagTOV70fRSZx11U8CHAeGcVpWLm81xLkMeia4fPalVMNugL
-	 eU2St4C5iHBJbPxTNcB3vcKc1X3hjeVqgGSZWFetgsUviSJR/TWNLOmcg/Pj142lTi03/
-	 REagSC+JSwuc8YCNQOBgo+bBehlzO37ZbbtmpVImX3fo2HC2AYhAPKyzM4rAiG4o5qfxa
-	 vuPiu3WtpQvNWka4LMWbtRHerAD/nIZdTXnuThUi+n/Pd+ai7dnTdsm+k/+Y4jetwlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973808;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=79cIel4CggDtKFeQmY7hjW/ldQ4lpYf4f3j1b1uuGEQ=;
+	b=Tdsi9Y0vub8zDuSiIViFN6xs58UEpwMsODAwH9qrZEmGb9ZnEFn6d3YEYO0s5AxtFl4u
+	 uNs9uPJo3Rq1zFM/YO6cuICwjS0Ivv2VfwAff2/3fqC1HJYlcKdgAbbIu9q4/FbgvRMbD
+	 csXnTe3j/n5yryaRrBB4J/RkuKotDGtG0TacmKCQP5y/0y6Zeyf+iuSgE9ydgzz41PL24
+	 0Y2XlqPa0lHEeAy0T0Zbul7lHiAwOmeegYe47ggWlgDRGA+HI/i4P5bhPB4n5JHOTrZxd
+	 RyCP74DbGuJNdrjsJA5MPiUF9732XvoE/ER0CfN5Fh2BAtR4mU+AuSefuJaOePv5shQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X+1ZXl1T;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T1/lArip";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97A5606A68A;
-	Tue, 22 Dec 2026 16:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97A5606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AD5606A337;
+	Tue, 22 Dec 2026 21:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X+1ZXl1T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797956739; x=1829492739;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=MSESTI6IOdPzKoNyc2vFCwVDdKwChJkb5KXun923PSg=;
-  b=X+1ZXl1TClNpPW1HIkkpADbRQHa2+UjEhArZM3BKKymduxRAUjRvFghS
-   JQbSORM28BgHFy4ZyufYbzqBbQ0OZCjvLWL4lCJNydeUhioN3GoPdELJV
-   p1lXsLdmDOVQbcLcTfgU8PeMDn9vTKVdofxU65o0jwrY5nBNGcTwIs0Q7
-   dRVELk1Z+0gcp/Q/Iq95HYG0gX9OPWSUaoCRqN5c6FagEzVb3BvI8cCt7
-   jevA3g75E9mB5dl+KbA7JtQ/VXanPCYnnFrHkK2wYj88yoQcFnW4kqoLZ
-   VRF25UiXLXvu80SGU1IGDvKdQJa6AYmhUcAre/AYLyMXrsRi5uTop7Jn3
-   g==;
-X-CSE-ConnectionGUID: fNBA4LT6RqySZ9qlY9f8tw==
-X-CSE-MsgGUID: P799F4SDTpCUTmdbPi1sqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6955199"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6955199"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:25:38 -0800
-X-CSE-ConnectionGUID: SAHuQTTUTjWknR/5JZurtQ==
-X-CSE-MsgGUID: uFGMGprlRM+IStZw1tTrOQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="20804472"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 22 Dec 2026 08:25:36 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xg2g9-000000000wV-2vBB;
-	Tue, 22 Dec 2026 16:25:33 +0000
-Date: Tue, 22 Dec 2026 17:25:01 +0100
-From: kernel test robot <lkp@intel.com>
-To: Xue He <xue01.he@samsung.com>, bhelgaas@google.com, logang@deltatee.com,
-	brauner@kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Xue He <xue01.he@samsung.com>
-Subject: Re: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
-Message-ID: <20261222172334.NkNXyuYG-lkp@intel.com>
-References: <20261221112449.1079529-1-xue01.he@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1/lArip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCFD1F000D9;
+	Tue, 22 Dec 2026 21:10:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797973808;
+	bh=79cIel4CggDtKFeQmY7hjW/ldQ4lpYf4f3j1b1uuGEQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=T1/lAripcDDf/JYPeb5JCKNIZaFTMwe2dgKS+tL/tz5l8OmnSaD+L07zvqCtchq0U
+	 yVq2oZ9MsQmsY6SXTxridA0iujqtvGGtNDId1ucPsvsHCH4t2GoyMPe69V6uBKNH1W
+	 +m7NJJ7UnGZZBzPokjbCq826X520INwV7wQ2zk7uUV4NMtBhf7VT/8VfG9WEeKdRuP
+	 /PyEMxKSlYnqD0+DvR+KHkaOQgRQutfwlKdi6tJAHaRs+T5SZKI4Ny0soubp2DjLEf
+	 Od5sQlXA+X+tZfjcTz0u81YsNLE2GhqSMU3NlUBLmWdjAjK+eqdsJk4Rfb9QlohDQ0
+	 P31+KBxt7abXQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C0C3808236;
+	Tue, 22 Dec 2026 21:10:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -85,122 +53,47 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
+ handlers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179797380674.1280426.16827678147483469850.git-patchwork-notify@kernel.org>
+Date: Tue, 22 Dec 2026 21:10:06 +0000
+References: <20261211171106.2775243-1-irogers@google.com>
+In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
-Hi Xue,
+Hello:
 
-kernel test robot noticed the following build errors:
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-[auto build test ERROR on pci/for-linus]
-[also build test ERROR on brauner-vfs/vfs.all linus/master v7.4 next-20261221]
-[cannot apply to pci/next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On Fri, 11 Dec 2026 09:11:06 -0800 you wrote:
+> proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
+> proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
+> tbl.data at an uninitialized stack variable new_value before calling
+> proc_dointvec() on writes.
+> 
+> proc_dointvec() can return 0 without writing to tbl.data, for example on
+> a zero-length write (*lenp == 0) or a write at a non-zero file offset
+> ignored by proc_first_pos_non_zero_ignore(). What happens next depends
+> on stack auto-initialization:
+> 
+> [...]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Xue-He/PCI-P2PDMA-Add-interface-for-GPU-DIO-of-sparse-file/20261221-192449
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git for-linus
-patch link:    https://lore.kernel.org/r/20261221112449.1079529-1-xue01.he%40samsung.com
-patch subject: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
-config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261222/20261222172334.NkNXyuYG-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222172334.NkNXyuYG-lkp@intel.com/reproduce)
+Here is the summary with links:
+  - [net,v4] sctp: Fix uninitialized new_value in custom sysctl handlers
+    https://git.kernel.org/netdev/net/c/0e2485b4b5b7
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222172334.NkNXyuYG-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/pci/p2pdma.c:105:18: error: call to undeclared function 'iov_iter_extract_will_pin'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     105 |         bool will_pin = iov_iter_extract_will_pin(iter);
-         |                         ^
->> drivers/pci/p2pdma.c:115:17: error: call to undeclared function 'iov_iter_extract_pages'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     115 |                 extract_ret = iov_iter_extract_pages(iter, &pages, remaining,
-         |                               ^
->> drivers/pci/p2pdma.c:116:6: error: use of undeclared identifier 'UIO_MAXIOV'
-     116 |                                         UIO_MAXIOV, ITER_ALLOW_P2PDMA, &offset0);
-         |                                         ^~~~~~~~~~
->> drivers/pci/p2pdma.c:116:18: error: use of undeclared identifier 'ITER_ALLOW_P2PDMA'
-     116 |                                         UIO_MAXIOV, ITER_ALLOW_P2PDMA, &offset0);
-         |                                                     ^~~~~~~~~~~~~~~~~
->> drivers/pci/p2pdma.c:129:4: error: call to undeclared function 'iov_iter_revert'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     129 |                         iov_iter_revert(iter, extract_ret);
-         |                         ^
-   drivers/pci/p2pdma.c:146:5: error: call to undeclared function 'iov_iter_revert'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     146 |                                 iov_iter_revert(iter, extract_ret);
-         |                                 ^
-   6 errors generated.
-
-
-vim +/iov_iter_extract_will_pin +105 drivers/pci/p2pdma.c
-
-   102	
-   103	loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length)
-   104	{
- > 105		bool will_pin = iov_iter_extract_will_pin(iter);
-   106		size_t offset0, remaining = length;
-   107		ssize_t extract_ret;
-   108		loff_t total = 0;
-   109		int i;
-   110	
-   111		while (remaining > 0) {
-   112			struct page **pages = NULL;
-   113			size_t cumulative = 0;
-   114	
- > 115			extract_ret = iov_iter_extract_pages(iter, &pages, remaining,
- > 116						UIO_MAXIOV, ITER_ALLOW_P2PDMA, &offset0);
-   117	
-   118			if (extract_ret <= 0) {
-   119				kfree(pages);
-   120				break;
-   121			}
-   122	
-   123			/* Calculate page count for this batch */
-   124			int nr_pages = DIV_ROUND_UP(extract_ret + offset0, PAGE_SIZE);
-   125	
-   126			if (!device_could_do_p2pdma(pages[0])) {
-   127				if (will_pin)
-   128					unpin_user_pages(pages, nr_pages);
- > 129				iov_iter_revert(iter, extract_ret);
-   130				kfree(pages);
-   131				break;
-   132			}
-   133	
-   134			/* Call device fill for each page in the batch */
-   135			for (i = 0; i < nr_pages; i++) {
-   136				size_t full_len = (i == 0 && offset0 != 0) ? PAGE_SIZE - offset0 : PAGE_SIZE;
-   137				size_t this_len = min(full_len, (size_t)extract_ret - cumulative);
-   138				unsigned long page_off = (i == 0) ? offset0 : 0;
-   139	
-   140				/* Call P2PDMA device fill API */
-   141				int rc = p2pdma_fill_memory(pages[i], page_off, this_len, 0);
-   142	
-   143				if (rc < 0) {
-   144					if (will_pin)
-   145						unpin_user_pages(pages, nr_pages);
-   146					iov_iter_revert(iter, extract_ret);
-   147					kfree(pages);
-   148					return total;
-   149				}
-   150				cumulative += this_len;
-   151				remaining -= this_len;
-   152				total += this_len;
-   153			}
-   154			if (will_pin)
-   155				unpin_user_pages(pages, nr_pages);
-   156			kfree(pages);
-   157		}
-   158	
-   159		return total;
-   160	}
-   161	EXPORT_SYMBOL_GPL(do_p2pdma_hole_iter);
-   162	
-
+You are awesome, thank you!
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
