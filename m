@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948983;
-	b=qF3x/QB7Htfrm97OdBNdgkNXJuGQaqzZzn3RD9Jc0J3glj/ZERQkPrqvo9bv3G7YxhRu
-	 QP+MRQRCA0Hy1Ph00pROhvkMbwhHiC3MaRGGOXNnhWoX7K0m3qmvsxixroLebrWG4C6A5
-	 XoZexvKx8CHDrF6b26RhSRISt0tnloI8tcUiQ5kz08jKEFzUOzi8REn33oarhLtN86CkL
-	 vl7R9u418rwg3Uk9baI/X++/MJ6FNC7FGh1dLjsj3QUmZMxJKqxdPCQLSBLXx36IC080q
-	 O+VJovwGNNwmPx9UXX8BxMZzzHXLTTEGfXDeTRsEAaK+TXyi0Upb56rQ8mCSf8pssGw==
+	t=1797955116;
+	b=0JU3sQ7oBXFVQaxR4/Gn8sgOibzhRRpKIShJloW+Vu1ADoNP+9udv0P/cZJaq92dI44i
+	 CPvMHsJHx6r7VO0/y2Pv/Uwb0Dabzy2eCYrSfm69fAVoh78+hk6+LNQYSBzmO6/DFZjls
+	 t9hnOi1qQPUeUkel8n8sfP+HZh0cd6cqATM/+O55e2emfygcs5Lhxc7SbukEY8txNjyDk
+	 pK4QGKSsnqCTupRsT7FvAnfOmv0BS/h2rB6YVsntcExbFZWBh19mlD8kZKoaMUa2+kclo
+	 H67ZPPOjJbhMPq5jb+kshkU1VkJ+Iz2ryuo6/2YwchDkQC7L9kiZkU8BzglJaPZI6dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
-	bh=d2CpRitvbJ5G6isJPggLVMmdrw7KRXx2fh807Uls4WU=;
-	b=vkpU3PYYfco5YLe2irarnwHtlIQHc4zyb6CisHnWKMMLdcn9le1eJAZfs1ZesDWEsq7F
-	 UG+qxuuOJeFVHXd6pKBvNfspJ/OqIh/QKtm2cPa6R2hmH/kLvCkPBSVCOlpFgXclSlXqG
-	 apGCkFNeB4zwWGXPY4A/GHZlfLmcnCzRmt1FO1VjR4lckjfasJ4uYZm6dEbBcnJck9rEV
-	 U/BfRYKOJ+vlH5sd/Y6+IuiISt7sc95G/iIBqC9mXUKwshUMcuBJh6IX4+TVnwdKVuT7g
-	 hQin9R0Ew93c0T3E+dn08qqLNx2P7lO5pvD0WZiSjUp8F8WheDg4feKpblB9EDw5Gyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955116;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Rq2bh2CuKgYpLEH6uucpN5aa4BXWm2DJ/UsK8EtnQnY=;
+	b=z/JC6YIp48kJ+d20oB/6y5NmakDCqo911dYocqMUXU+PbeDS7yCGlpkbezcWsiPeTtZi
+	 z0Al2s3q7sK175wwJpm4ODuxOqCWAcxLm08TQaUGuwJkqd9HgAelf+gSuyv0GQqjZ0yVr
+	 Cn9habPi9NmbDu/w4Rd36OucXkgs4nwEvqXAaCmQJ6Rp7pAxMgRjHh8h2Mx20ZlJKsPFf
+	 p+URekqdLVpf8ydJHe0tl33gXzwzZtNzAcvvrQ2ZdfLIamdo1qm6RgZ4i/1JkC5SsIjPP
+	 ErVzXuR6IEE4h2psz/cU+YKlGmkPHXlTfwVrJCJUaYB8GsJk2W/rquR/IygCdY3N/UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irNKmzNU;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6Cfk99C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCFA606A338
-	for <llvm@lists.linux.dev>; Tue, 22 Dec 2026 14:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCCFA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B9B606A31A;
+	Tue, 22 Dec 2026 15:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irNKmzNU
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso1570403eec.0
-        for <llvm@lists.linux.dev>; Tue, 22 Dec 2026 06:16:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797948982; x=1798553782; darn=lists.linux.dev;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=d2CpRitvbJ5G6isJPggLVMmdrw7KRXx2fh807Uls4WU=;
-        b=irNKmzNUuq7KSmW1pqclDd1PcMXim+ZzyWBkLjHrjnK2WrxEwGuYll4FUWMfXIrwzU
-         OVH2Pit2Bs6hfMB5vfPjiCT/qdawGinf6LULCGgAWpdcvqlL6rEgMRxQbOEz4GTy551S
-         0bsm+S4twHr9PRziko4qcQsF4tP87ed6N7j7z66Mt0LbtnOC0HG9Kl8x9/OzeZ96W7Xe
-         cMrOLSIqTZqUUJTZMudiUO/WGHK3KcjqvRx1bpvKc0v+Ypq8vXLf3GXSnwfylhNHOvHi
-         RmTSWrNyH2DkSXKewcezfup5fV+EVcU85m+U5gVmyTwwMpKpvvEr6MbLs3Ya4gYvPr9a
-         SQBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797948982; x=1798553782;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d2CpRitvbJ5G6isJPggLVMmdrw7KRXx2fh807Uls4WU=;
-        b=k25lxBKEmOC8hTUCwCtATiWTjxNJR6LHyEN8swJIEJWJYoVQXKj3QRC2ASai64kDfb
-         q01Mmz2iQNXTv3q6At4/ecoEUOfRc410QAy4I1BYJiea0jZwTqd7R7DEkojK0ZjdITba
-         XfDH2PF/J8yIOcwjq1C7dHfOLn1hSJNeGMyEEkUVhUf0eR8tz4DfpOQm2i/19BoqZxIt
-         83185rEz7dl5pGzseZ1wbSYHEFIU0k+2mzHyncKi771Q3RZ9VPh/jSbAonxCBCSt3K0E
-         tKe6N834vM+QL6q7p+WmicObtpvyb8mZ+5r9XKxwUdSaEQTIjihDLATBwcAwe3dur12B
-         4NRw==
-X-Forwarded-Encrypted: i=1; AL+hErHkFV2N2+nhTyXQzu+M12P2ZjW9r86t2QS0ktXOoOTVQEPiCFZ5SFRy7mEj4fzJZIK44h0R@lists.linux.dev
-X-Gm-Message-State: AB4q+uEgsf6wXKY+3edB5JYYbT+j2YUooQMpxPprKIkKmPP92KV/HsS5
-	EAKqJreBcBSc8VBmzmOPpchXeeQ788ECKHjSPVNl5HMeKXkRpgq4qDCO
-X-Gm-Gg: AZFdTZdrxDf3V0uRoQAPm+6pkrY95HsA7cEv27mFkeEJKvoK7GEdAtV0UnEub4GTbUb
-	aXQe331T6PBoMLAG2SAete+LLsUqZ6JCo4+RPepkLj6MUIrWu4phBlOOi3+g9VRCWTOvLqEVgVM
-	nmjyzredGtEjxCc9sz83BzytouiG8CLJqbr2aHFNADDZzFa3KIE8eHRffyaCXsNbgKwcVqPShGB
-	dpukbfEMhycAV9jWmmSdyNmpt9bsNE0i7dCt6rDwrxYyrbqMtapI2hgxsW4DVWqygwIQw0hiljc
-	X++1abAIQqNpoqLP+uNWP2f4oIFeueNS4xr3WeSXxW8Fe5+6Zv52NniSuZc8bAoyg73JA7mjNWB
-	RaQXBZsWtrB8Ngnm5D9Zd+u9s9wdZiQATJZ58PUClL7PBleMqolmyiquOXH5P6VdiP3yssKypvs
-	LnC541Eg2OM9QvSGobldEXXL1mPbiCfag07NUXxgcLRfP3ism9bRMRSUmstqNrycY/nyIAKiWd0
-	K/6juuvhxJ9dYpLAMbv/TSkfrjckd0DC91mm/bdX49+L8Ezx8+qzFGdKx0hF3rcJLtT4HS9bRQz
-	DMKo9Xolv/jA7YZudfYRFHyLwgPd6Nvazm43YR1PMHh0Tagq
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61a with SMTP id 5a478bee46e88-38b180cde8fmr2933271eec.4.1797948981693;
-        Tue, 22 Dec 2026 06:16:21 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm33666206c88.7.2026.12.22.06.16.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:16:21 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Alex Williamson <alex@shazbot.org>, Narayana Murty N <nnmlinux@linux.ibm.com>
-Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>, Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>, Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>, kvm@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org, Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE v2 IOMMU support
-In-Reply-To: <20261221080635.07eba344@shazbot.org>
-Date: Tue, 22 Dec 2026 19:36:03 +0530
-Message-ID: <jyl1csvo.ritesh.list@gmail.com>
-References: <20261221143109.90438-1-nnmlinux@linux.ibm.com> <20261221080635.07eba344@shazbot.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6Cfk99C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B36561F000DA;
+	Tue, 22 Dec 2026 15:58:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955115;
+	bh=Rq2bh2CuKgYpLEH6uucpN5aa4BXWm2DJ/UsK8EtnQnY=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=V6Cfk99CxiNW2TKHWa15ORtOk5Qie5nKLH6QBiCJFKOp2DK84Trdyzb7B10vrgob9
+	 i629DgCUNGTzT+iycLGvWveIp3uZGmyuVLNTcWRZGzoModPhMBbqOTZaDvuNzfbduC
+	 Ril4vNNhabIUOPpBsA79a1bczDB/376d95GSJXLaxbHX6bSgv3g5gRD0hbl2mpIQ5W
+	 d+HApbYU3tdaLTXyrdeEMHL6IapL7Bi8+u6wi8HrJpdQMyoMOo0zgOZjntP04jIcbF
+	 a/z4MPedRBREUgpj3AiZwwJ3YdZrIEWMmDBGlsQh7ADC8BFYtIHv5BeJltGSfQxltR
+	 4hOR92iGH/2WQ==
+Message-ID: <184d7e16-8941-4f45-bcbc-532e05c7a65a@kernel.org>
+Date: Tue, 22 Dec 2026 16:58:29 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -92,22 +50,149 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net] mptcp: fix 32-bit jiffies wraparound in
+ mptcp_reset_tout_timer()
+Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Mat Martineau <martineau@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261214181332.532193-1-irogers@google.com>
+ <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
+ YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
+ c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
+ WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
+ CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
+ nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
+ TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
+ nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
+ VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
+ 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
+ YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
+ AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
+ EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
+ /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
+ MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
+ cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
+ iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
+ jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
+ 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
+ VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
+ BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
+ ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
+ 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
+ 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
+ 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
+ mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
+ Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
+ Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
+ Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
+ x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
+ V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
+ Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
+ HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
+ 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
+ Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
+ voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
+ KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
+ UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
+ vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
+ mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
+ JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Alex Williamson <alex@shazbot.org> writes:
+Hi Ian,
 
-> we can't even
-> get SPAPR support for patches proposed on list[1][2].
+On 18/12/2026 10:03, Matthieu Baerts wrote:
+> Hi Ian,
+> 
+> On 14/12/2026 19:13, Ian Rogers wrote:
+>> In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
+>> `tcp_jiffies32` timestamp (often in the past, e.g. set via
+>> `tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
+>> ("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
+>> an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
+>>
+>>   close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
+>>                   tcp_jiffies32;
+>>   close_timeout += jiffies + mptcp_close_timeout(sk);
+>>
+>> However, promoting `probe_timestamp` to `unsigned long` before
+>> subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
+>> `tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
+>> happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
+>> days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
+>> and `tcp_jiffies32` has wrapped past 0,
+>> `(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
+>> value near 2^32 instead of a small negative delta, arming
+>> `mptcp_tout_timer` ~49.7 days in the future.
+>>
+>> Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
+>> signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
+>> it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
+>> avoids two separate volatile reads of `jiffies` and skips reading
+>> `jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
+> 
+> Thank you for fixing this! It looks good to me, just a small note.
+> 
+> Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> 
+> (...)
+> 
+>> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+>> index cef861ea026e..12ef18ac4734 100644
+>> --- a/net/mptcp/protocol.c
+>> +++ b/net/mptcp/protocol.c
+>> @@ -3123,19 +3123,23 @@ clear_scheduled:
+>>  void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
+>>  {
+>>  	struct sock *sk = (struct sock *)msk;
+>> -	unsigned long timeout, close_timeout;
+>> +	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
+>> +	unsigned long timeout;
+> 
+> Sorry for this picky note, but in net, variables are declared by
+> following the reversed Xmas tree order:
+> 
+>   https://docs.kernel.org/process/maintainer-netdev.html
+> 
+> So it should be:
+> 
+>   struct sock *sk = (struct sock *)msk;
+>   unsigned long timeout;
+>   u32 probe_ts;
+> 
+>   probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
+> 
+>   if (!fail_tout && !probe_ts)
+>           return;
+> 
+> TBH, I would be fine to let this pass, but on the other hand, I guess we
+> will get annoying patches trying to fix this later...
+> 
+> Do you mind fixing this in a v2, please?
 
-> [1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
-> [2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
+Because of the period of the year, plus you are certainly busy with
+other things, I will apply this patch in the MPTCP tree with the two
+small fixes I mention, and send it later. So we don't forget about it :)
 
-Hi Alex,
+pw-bot: cr
 
-These must have fallen through the cracks due to work related travels
-during 1st week of December and then working through several other fixes
-and patches to get in shape before v7.5 merge window.
-
-Will get to those soon! Thanks for bringing it up.
-
--ritesh
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
