@@ -1,81 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902461;
-	b=vJdlhrkYlHOsSSdcBDhKY8FVnETK31uWMA9czCvigS97UIKZSbP6tKRKrQ4Uzp1XX6hv
-	 SuOsw9hEAglmr4+1x7X0FoC4GnYU+BSgsWbIwUmPy2ZOtB6ier6rYMQKZL0ANNxdGds/e
-	 3JnIqrZw0e7gK4MPo290kXCQQyxp2uBbPYxRvmcslAJBYLcPrXlNsWULlyQuvMAIvzDi4
-	 7DxA9QDZkyxwDxze8hEMndiOEjy0ioaMI4P5fD01OfX7k5vl7Qom/JnK9qOULc4V+7xN3
-	 HlhjTw0l103vd8XnkbpyUVffSFl/Qq7S6BIu3fm5gfE50WIpGskjRGEQDgA3aGu75LQ==
+	t=1797920268;
+	b=OujFBOIVH+viNhuJMbaBuQSOIaiWHcyIL56MP7aw/PP3Zgj7Dqi7IV080OqIVbUJfoup
+	 SbbD/gXMu8I8vZpJHXCgEC/hrf6xzVNkVGGBCq+Ro/uhA1kwdvwwlbmGfOvBmbFnwDKBQ
+	 FXbdVMAK3ouzwUP+zanvICtF0KVozW87dFPhjuf68FWVMhwSfEtIq+DXcXSLlPptx72Bs
+	 MTxHl/unHyUo8vxpNxiGCcZoonqq3BAYTPR0Lxu2WoCPt7Qp3fmLetQaL5xJkw6+XqQM6
+	 vQem81PbLbRiSBlO59x5kl5k67iPeiMtDfMRJF3OuUQEhcO+yPEI5z8k7p40FMirPAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902461;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dR4Lke6589ALATVFN/if+gDmS3v3tk0UzbxUzPU0v1w=;
-	b=fx80JzTowwypXf/U6K0/eElMp5yalKxf09bzHkzviRg7r/ITgMfrD2+Cb97JYPzTrk24
-	 SzSB6yvbi1TMWeKZQF3Yy1s66CcCQzYVIagqiQtSIHCX6+Xc+UR5/Qh/Ox/oIuv5pXA5F
-	 0zIXH2P0JNXmu1B15nN87UwtPF3COzB0acF2uGup4vYuSyedY+k1E3aUt1dSHtHIGxNZF
-	 atUb/eVno6THhgVpIjLcesiRzvYmC4l1VMzR70Y0gT3Tuypp7j35WCH9BDE+rThDwXCOs
-	 iES0lGuv0uC27s/ApmyZZYrNl7bsSGxxFd8qjhSeSaxa0zRxj5fTpu7zCoNUKYDp1GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=168IDNDW9GjVRgQbyJ9hWlFgn22i1ZU6OfYqNVDuJDI=;
+	b=Jz+bnaJnXkpy4qmD+PrizCHqXid2Odcss8UnFwDnarBMcnzH2eKrcsxFp0lMKgsTf2x8
+	 D98vch9N9QNz3fKT7SMHq4tup3+QHbt9VsCGc4jSqGpWk4d80/rluFkLewp7Ih1qsG3/d
+	 aXyWX8c+CgtLf3pJiGYtURgCCCZMJ2FQeguj1kgMSj0uLn6mF3XuR9eYV8+JckYRG8qxT
+	 cJRtafpEzfZH55nRFRoieK3XtN3l2cmdpioHsNUoW3iHkrMNdUk7abkCcgrwDKTg0o6c2
+	 AhW8rE6WZUqtdL2AyUol6SCqjJfB2snANrvuvW6jAfmXTmsRpC1fhIuM2qRSLJuwMiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mpUrBgSz;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WJT0Ck/j";
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D51606A336;
-	Tue, 22 Dec 2026 01:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46D51606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403FC606A33C
+	for <llvm@lists.linux.dev>; Tue, 22 Dec 2026 06:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 403FC606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mpUrBgSz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WJT0Ck/j
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso535739c88.1
+        for <llvm@lists.linux.dev>; Mon, 21 Dec 2026 22:17:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797902460; x=1829438460;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dR4Lke6589ALATVFN/if+gDmS3v3tk0UzbxUzPU0v1w=;
-  b=mpUrBgSzQtsjrsViudzP4sENCMfb5j84FoN08kcq/bGsTqNcXEO+XzYe
-   eMuFkbwpvzie6fzCpylFcScOux2ug0PnuIX3Yz1dJUwug+M+EK6T6TqAr
-   Dvl2ixCj+F8lw63bpmofI4SxbG3VgnCxuSp3ZYkDw3k2fzvPanxkOP0c0
-   klT5xdU9OE3ir77aSaU678kIXBMzi1OGeDaELmpb3L7hjaSqbr6bJXa9H
-   3N8oT54FZgO5ahDed3pa+kQRf3G1/LPtPHzKjKe93lMRMFDlFfw29Mpc6
-   kVzV8PyRvCfzcq5ivQJeQuN/1H8h5/fs6MMrt9J/MIAxkzij81vmydG9S
-   g==;
-X-CSE-ConnectionGUID: rEJd8OaGRdeASCHNFpnwZA==
-X-CSE-MsgGUID: NYv4KFsrQeqXBcdVWDtD4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7139669"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7139669"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 17:20:59 -0800
-X-CSE-ConnectionGUID: OXxgK5BQTJyzryanen9t5A==
-X-CSE-MsgGUID: 3vUsne0gTj+HC4sEFYi3GQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19129039"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 21 Dec 2026 17:20:57 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfoYh-000000000bf-0gOI;
-	Tue, 22 Dec 2026 01:20:55 +0000
-Date: Tue, 22 Dec 2026 02:20:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jan Engelhardt <jengelh@inai.de>, sparclinux@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-kernel@vger.kernel.org, glaubitz@physik.fu-berlin.de,
-	stian@itx.no, davem@davemloft.net, unixpro1970@gmail.com,
-	andreas@gaisler.com
-Subject: Re: [PATCH v4] sparc: populate sysfs cache topology information on
- sun4v
-Message-ID: <20261222022016.mXIQdaZK-lkp@intel.com>
-References: <20261221153658.13967-1-jengelh@inai.de>
+        d=gmail.com; s=20260707; t=1797920267; x=1798525067; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=168IDNDW9GjVRgQbyJ9hWlFgn22i1ZU6OfYqNVDuJDI=;
+        b=WJT0Ck/j+y+oQCZPrunBrrnpLUgsQ0Wkfif3fiQuGW+3+kIAhfw+Fbr4+Lab/bNi/a
+         vGqTwTNqMLF+UcjDSgAXmaPm8lvC8xjYCB+PfrLJ9ZDGuvt365pN0YsyrpxOabytvnTX
+         quaz81eeXg1pIe8FcbfbQnzL9xfIyufD/R9ucJfBV9jzAkBHj16NEoK+Ndh8dRI0bBOI
+         5rD0dDmxBFyN/4mzyIRpeY9DEyK2aPUmucpKfuzeRhcBuGlg5NPxrZsxm5mGPOYyM9en
+         HjE3uv4dDT/Off1LxGB9J3UG07QStTSMhYorgmzZXoku7ybJ8vn0NjMBPel5tzdDhtSh
+         NpiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797920267; x=1798525067;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=168IDNDW9GjVRgQbyJ9hWlFgn22i1ZU6OfYqNVDuJDI=;
+        b=ffdsV7MQx9H0BvI4sOmAHl4v1VS4Uq4srQEtAo8EYcoxKuEwqzyZEpGzhAjQOvLMKq
+         NuvQPzqObkg0aTrpllEMgNU8JDnO7LaF6a6yehNIb/J5kDKD0A0y7v0uFY45wHAJVyPg
+         6vJjwft2bkQkt4sbZdlpMNpIGD3mraE1uHgELf83H1EzdFmh9TqTDRSD4OtwkJ/Nh5VN
+         UlCIflqrdAsLeuqyUB2uu6DjJI+Qd9KKaV/4p6zChHyA14ZBqzp4wLsuvuAcpmGuaq9q
+         DNhgrF/tge0ApGx7TCuV3N6Y30dEK6MhbkJEjJc7d93rMYh2kdMDXtOyej0AAP5c5YNm
+         QiYQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0vLk18kGo7RpAZ8AgSoscfFIthh+PBqxeMtuDa4zCKHc4iNSHS6mCDVyHoe3miqDx4/pA@lists.linux.dev
+X-Gm-Message-State: AB4q+uEDD7usWyS99y5CYAzc4d6GIm1Cs6TJD3A2oBTaFjMvMw8RCEvG
+	VkVbRyHBZPfsXoDgRbz112naUT49U9yEOMYjePPZN+TNfVmK2/NQr7yl
+X-Gm-Gg: AZFdTZcWmRxx/nGsIU185kTUU7kqpZzONxD0vBFR9hZVvZ84u1j9IgCe+h0nElXh9xh
+	2Ekx6HV99kupkOxCuLj1SBoGs5pDlDSbzYcPoLadckQVJJE+WG7sLvgX6EnwmHRUsvFev6QEv/M
+	UxAPlw3VFeVAvRNiCqrtV1+56giiUJsGahQw5rmWGYOiGE0zqP3bmBTM5sEbHgfKL3Gr0p0JYTM
+	uIBvJTaTPhFFjAecyYThHGPe7YOS4+LIpjPB4wgpXSQJgxXRs8IwK1v6W+JRORWohMe0aHxOG4o
+	mdYZ6e0WjrbbJ7R9cbh1dtcpYPG1tCX+HpzTKRrzH51vXrydKt0ux2/QIdJJsvrh8EXVNIfYe99
+	g+mhohkbu/vevs0P9Vpzg8oh6H77HbbBTobbDY6NYPGnYQclk67eSXIOY/tO5zMDZj2NwigPtDg
+	2SlSXc9trHcWBd0vSMpoU4iqMt2lxKuL/2JV9b0lFladiYTrplNFpeZcWDn+tEObpz9OwyBN7KU
+	HEJ5RrKnrrnmlok5BFHM7ic3PVIwuUjNONFwH6x9PoYPjSbe0bXz52XWm/coYUVnqdyh4TyMy2P
+	rvf68LJ2Q2OZFOctCOLa/0ME2QgvldOVRlUA0XzrsEgUKOxl+qsXzRnnHyfdIEM7ize+X1QnxzY
+	HZjEcFQ==
+X-Received: by 2002:a05:701a:6958:20b0:1c3:b66d:e147 with SMTP id a92af1059eb24-1c9b7db1eb8mr1027977c88.23.1797920266690;
+        Mon, 21 Dec 2026 22:17:46 -0800 (PST)
+Received: from localhost.localdomain ([133.10.152.21])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm33416595c88.8.2026.12.21.22.17.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 22:17:46 -0800 (PST)
+From: Haruki Maekawa <mahaerukakiwa@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Jeff Chen <jeff.chen_1@nxp.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	linux-hardening@vger.kernel.org,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	llvm@lists.linux.dev
+Subject: [PATCH wireless-next v2] wifi: nxpwifi: Mark region code mapping as nonstring
+Date: Tue, 22 Dec 2026 15:17:33 +0900
+Message-ID: <20261222061733.96580-1-mahaerukakiwa@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -85,46 +103,64 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221153658.13967-1-jengelh@inai.de>
+Content-Transfer-Encoding: 8bit
 
-Hi Jan,
+The region field of struct region_code_mapping holds a three-byte
+country string (IEEE80211_COUNTRY_STRING_LEN) such as "US ", which is
+not NUL-terminated and is only passed to regulatory_hint(), which reads
+the first two characters as an alpha2 code. With
+-Wunterminated-string-initialization enabled (GCC 15+, Clang 21+), GCC
+reports for every entry of region_code_mapping_t[]:
 
-kernel test robot noticed the following build warnings:
+  drivers/net/wireless/nxp/nxpwifi/cfp.c:138:17: warning: initializer-string for array of 'unsigned char' truncates NUL terminator but destination lacks 'nonstring' attribute (4 chars into 3 available) [-Wunterminated-string-initialization]
 
-[auto build test WARNING on v7.4]
-[also build test WARNING on linus/master next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Annotate the field with __nonstring, as was done for the same structure
+in mwifiex by commit c04d96913c88 ("wifi: mwifiex: Add __nonstring
+annotations for unterminated strings"). No functional change.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jan-Engelhardt/sparc-populate-sysfs-cache-topology-information-on-sun4v/20261221-163548
-base:   v7.4
-patch link:    https://lore.kernel.org/r/20261221153658.13967-1-jengelh%40inai.de
-patch subject: [PATCH v4] sparc: populate sysfs cache topology information on sun4v
-config: sparc64-defconfig (https://download.01.org/0day-ci/archive/20261222/20261222022016.mXIQdaZK-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222022016.mXIQdaZK-lkp@intel.com/reproduce)
+This addresses one of the remaining warnings tracked by KSPP #385 ahead
+of enabling -Wunterminated-string-initialization kernel-wide.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222022016.mXIQdaZK-lkp@intel.com/
+Link: https://github.com/KSPP/linux/issues/378
+Link: https://github.com/KSPP/linux/issues/385
+Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+---
 
-All warnings (new ones prefixed by >>):
+Notes:
+    Changes in v2:
+    - Move the AI usage and build testing notes below the '---' line, as
+      suggested by Nathan, and clarify their wording.
+    - Mention the mwifiex commit that added the same annotation, as pointed
+      out by Nathan.
+    - Add Nathan's Reviewed-by.
+    - No code changes.
+    
+    v1: https://lore.kernel.org/all/20261220093657.31143-1-mahaerukakiwa@gmail.com/
+    
+    AI disclosure: this patch was developed with AI coding tools (Claude
+    Code, Codex); I reviewed it and take responsibility for it.
+    
+    Build-tested: the affected object was compiled with GCC 16.2 using
+    allmodconfig for arm64, x86_64 and arm on next-20261218 with the
+    warning enabled. No Clang kernel build was performed.
 
->> Warning: arch/sparc/kernel/mdesc.c:1246 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * Return the MDESC node for a "cpu" object whose "id" property
-   Warning: arch/sparc/kernel/mdesc.c:1261 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * Obtain the properties of a given MDESC cache object node and fill in the
-   Warning: arch/sparc/kernel/mdesc.c:1302 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * Populate the sharedness bitmap of a given struct cacheinfo by walking up the
-   Warning: arch/sparc/kernel/mdesc.c:1344 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * For a given MDESC "cache" object node, copy properties, and recursively
-   Warning: arch/sparc/kernel/mdesc.c:1403 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * For a given Linux CPU @cpuid (hardware strand), find the corresponding "cpu"
+ drivers/net/wireless/nxp/nxpwifi/cfp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/net/wireless/nxp/nxpwifi/cfp.c b/drivers/net/wireless/nxp/nxpwifi/cfp.c
+index 9d18bde01..cdacdc0c7 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/cfp.c
++++ b/drivers/net/wireless/nxp/nxpwifi/cfp.c
+@@ -131,7 +131,7 @@ static const u16 ac_mcs_rate_nss2[8][10] = {
+ 
+ struct region_code_mapping {
+ 	u8 code;
+-	u8 region[IEEE80211_COUNTRY_STRING_LEN];
++	u8 region[IEEE80211_COUNTRY_STRING_LEN] __nonstring;
+ };
+ 
+ static struct region_code_mapping region_code_mapping_t[] = {
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.54.0 (Apple Git-157)
+
