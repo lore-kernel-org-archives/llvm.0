@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036312;
-	b=ODsWWY40vTuQjDBkQ8yDI52GsViLtjO9tmU7tyAYCpxayNjv8UW56XyAkuDdTpbIiIaQ
-	 +Y2JqFCoyNKGSpVvr5EE+NFYY3GfWvYGaXIWZjkZwgP+1i0iat+ZoJAEmh3SF66jCyTWg
-	 BaRq7zSeo/rGjemItE8oqXrkaU6cgVTSXcxjhMKP41a1euJleZWUOOpZCKA5IBjyDlGyy
-	 GGBmCx7TJYo+W1KNH169C6Oe6YHOZhyXNZGdxwU+rSBByQWNSoVOQfrKq9WebKKBo+5dP
-	 97VW6yA8Jgk6d3xUdrTxziHSh5E0PyLOo3oTGT1+rPMW1597a7hCvu71y4sbpj9MzKQ==
+	t=1798082335;
+	b=RFbmQJ9gKn3lkOi8I6SMRmuj7MNRCGgcvqH7YL23zb1/nob8jBhQ1Q3kZ4/hNtxTPgTK
+	 /eL2TpfFbT9GDL+UkG4jOG0dhmEfGCVvsOA0f10M/0FzzaD9eY60GLY2e//T6d0dnhetC
+	 HSDVEYXC68CGyxK78TF1pjxPtK5f+hW/84Fa6hyR2NSHF1YeDWZ3mq17z7PULZxiZqMJQ
+	 aQX409+TzlhNMGAY9uhh0tXg+iftxgikryPeqK9xQaxT5JZE6A1gsKWY1yU0KO4sYmR0S
+	 vQr0mCR/91msfrPWYHwK/AavmQn3KyrbofOGoTqH2EEuMS0SjqgXuHRNmQUo8qzAQaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036312;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
-	b=K1RxT9mKQKAChumgpDm2crKW3PCEQy97yyoiwoigP/keZOJQXswws+U87YZwW5Npo+R5
-	 fFt/oY0byuqZDErR9tcZ4EdHQBuMtZv37q85qaQ5tysdeiw5tL7Kxrt+XzT100EK6ykiP
-	 WVjv7COVs1z+/blfWuniucTVevJuI0TyDrNRoc2I80sX5IzL8NavghUHWnyIeMOI71AW1
-	 GcYScNAAyq2WVy17vBLaJEjojlGjUVgXjQJf2OGxQgKei7HZ0RKj9oD5ufcneJSf2rniQ
-	 Y8PUgRiYHkWVH579FH/YWDGhKjHJJXSEeoKJ7Al3/TJSczDqIKscQoiGPH61vVErbgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082335;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cXiFQoc5ULYDYBtWBo9mqCxrYcFFpjx7T8wGB3dL4JI=;
+	b=pk/ulAPvAxHjh1m0XRk6kxutSrrLmbj9ZhLzqmr4DhvI49hX1GzBkNnirHtzV7ctLbye
+	 fMZU3xXo/FDtwZJwiqJ78gCUsR9enJjM5k0hXqTfCeFMgu4U55p6/nnpNoygCO0ccRGEo
+	 6FDYgtImEinZyoJsLNNUxRmolxpVnPUbU4WLyY/S3ifaUY9XfMtJ1QcL8QE0AUSyjoQhG
+	 UdHu5tP1x7aa2c4pjw5y9zfWtJd1afSnu9mmv4koahRTKRwRpfBtk+sj/L5Fj46RqEy/m
+	 M0ExryfCi1lIoMuQWHXEzpLmJNIwIgI1CMJ8BPiopqM78IsDrPwF7DGqtvorOxOPzDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=illinois.edu;
-	spf=pass smtp.mailfrom=illinois.edu;
-	dkim=pass header.d=illinois-edu.20260707.gappssmtp.com header.i=@illinois-edu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qChINXQm;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPZMTKcU;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD416606A31F
-	for <llvm@lists.linux.dev>; Wed, 23 Dec 2026 14:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD416606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=illinois.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=illinois.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6B6606A33E;
+	Thu, 24 Dec 2026 03:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6B6606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=illinois-edu.20260707.gappssmtp.com header.i=@illinois-edu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qChINXQm
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso211872c88.0
-        for <llvm@lists.linux.dev>; Wed, 23 Dec 2026 06:31:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=illinois-edu.20260707.gappssmtp.com; s=20260707; t=1798036310; x=1798641110; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
-        b=qChINXQm2NFrnMi/DmLmnBFmEywFzXHqyAWz6nawYBoJIzzcf2SoUGs6VtZUdT+En7
-         EEcKiXnMnWRi4S/zUrDO1RbZr/0yt3xJHH6OQxt8e6rxeXEkXux2GdKLlWvjnUTeomCd
-         gMjg6FXj0iLUxbnQUIuUFqHdlZM/vLQwYSYbInaAVIc6uPxU5vkU7gHZEkMcbY4F4Emg
-         li1e3mdRlC0MSRu3f9wF/NuniP5Gr8mA0snq1w/PpvbirZPZgC8h0BXB8wBEANJDuYj+
-         JELkGR306Ed7st8pwLAnN4fTOzoHqurplup25vZ/vTCoLiDc7rXtTF1pdVsetgcttUIG
-         n5Iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798036310; x=1798641110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
-        b=fLJWYS6pg3ccFqLonpgPmkLqPPwQGWSXRTMgIIA1Ddptm5hrEK0A5BxSFMUeqVsf+O
-         lnIjQf7WD2/X/8VLWvMWAnlWZ3bxs0kla1CWLdv9phf7rHwcS0/kRjeTYMsFMTrVttm8
-         UcEnT4NBIkafSMUal4iiS6u1M36Gp2jXAxouICgeE4LhO3pQBrfXoRNFtMN/u8kqMMtc
-         Fn0QuViI+j/zzmy6UPuwngKvz41AGqqwMEUTj7HhFCXDSKusj+sGH4L8WYTXUFlQ3wyZ
-         AUrPDEmnTlCTkhA6foOYXI9qbptuNGFh6pzAZApA+mhtTF+l52J6fLE+fXnQukdvzDQ8
-         7nfg==
-X-Forwarded-Encrypted: i=1; AL+hErFkJNFEtdKpF4QWUw7eBOKXVjOs39I81mtF7V0I6vWs/FXiTMaqmNYEg2VGz6l78/QXYa3x@lists.linux.dev
-X-Gm-Message-State: AB4q+uGq0xZ1iC6KPawLuY8y+zofTysVR4ti+YRgVyZP0u+jrVBixy7i
-	JZDXBi3+RUOW5lUX4eBm5Y/lt626ua2Mx4bj1JI4w7qbZrQBYEgPd+7Sv9g1Akz9Ag==
-X-Gm-Gg: AZFdTZeRyrfXsu8kpijSQlG4Abok6mboWu2zUmLzqppXTK2/P1aXbjJXl4xTDVEHC7+
-	Ey0ZmlF7DL37x+/uj3n/itD68IdTokU3DRaq6eUZcGkLfNODvlrgqKuxdV+efXnxO1j5U2UMzUP
-	wBmfw8s2LbOgAzJi1wSFDgphiEkvRSzvVdKy67cGLfYrHXxvcmcHXUDcXQwc9AMuK1ll0qZpJqX
-	UOQE+H/rA1dHqc7Bkdq1c9WnVFimMjRdurWS9bECMBy0I7i15+1rrL7q7ETbC3RG+rlW3Zt5vwR
-	8wP5L0e8LAtQG341mVhLa/SYOSFJ+mbWFiQJXwL92YBwi2m8jHGXYEswljPz/6kTm5g7gRUVbgJ
-	BdklGC16gO8MAXBOWbfpVVtoSpBj793FYpWv9FmjTni+17IpMKDq3MynkzaAQdVQ1A1PeMp6Ae4
-	xef8JIk4Sk/tFCLPBXO3OO8gd7SUcPigNsMQks3375GmC21k4o29D5WmL9Ags5Cm1P5w0KWpVWe
-	pR9MyGwInQMOMk07r/hFlyH32DOxk2o5jtp6mlW9G2dGIOy8I1/Keig8waOUV88jg8r386s5UQs
-	23Xjd8U2czJUGGCjW9hoypxvaQlRYXiuRTHR3BAUm5jMUW75MUWzUZp2XsX9RpjfiEvZ2A==
-X-Received: by 2002:a05:701a:cbdd:20b0:1c3:b66d:e161 with SMTP id a92af1059eb24-1c9b76f9b86mr5256823c88.11.1798036309677;
-        Wed, 23 Dec 2026 06:31:49 -0800 (PST)
-Received: from localhost.localdomain ([2602:294:1:a858:e2b4:98dc:5b16:ab9b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm40736185c88.9.2026.12.23.06.31.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 06:31:49 -0800 (PST)
-From: Wentao Zhang <wentaoz5@illinois.edu>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Andrey Konovalov <andreyknvl@gmail.com>,
-	Chuck Wolber <chuck@wolber.net>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Marco Elver <elver@google.com>,
-	Alexander Potapenko <glider@google.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Justin Stitt <justinstitt@google.com>,
-	kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Bill Wendling <morbo@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nicolas Schier <nsc@kernel.org>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Wentao Zhang <wentaoz5@illinois.edu>
-Subject: Re: [PATCH v3 15/19] coverage: add MC/DC measurement
-Date: Wed, 23 Dec 2026 22:31:40 +0800
-Message-ID: <20261223143140.43945-1-wentaoz5@illinois.edu>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261125020603.3934222-16-sashal@kernel.org>
-References: <20261125020603.3934222-16-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPZMTKcU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798082335; x=1829618335;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uGCi2QqTOGmP1tDLXKQMBtvdSvuHQ/wGEXv7MoGTy10=;
+  b=dPZMTKcUBz5U5m7RoCg4rRMpADQWpEACrBhlyTnVjgQHgPxQDVVr7YjU
+   uIzsi5VMN/6UGdr9y8lnPDtD6o73dfFddkX/Mk/vcP8D3bE3/D/1G4h77
+   g0OkYuzSee7CbDYKWUsH86vj6h2lLwprM7QxrcUUW5i8TQ98chqdU+u17
+   cXji20z19OUn9/T8JyHKQlf3PjP96cZtaDUUbH90b7UJ7BCAd68p/5AWA
+   Q11LaV2R1uLPOMUAbCiZRPjBMyN0tpbvk4KCxQR5wZCsryrie/116GvM5
+   srK7pqFBq4CEbXqgkt6lF7Z1YNuV2yuDTcYvY1n5+psgUGD5Ds+l8CMqh
+   Q==;
+X-CSE-ConnectionGUID: cRh3hX+ASfK2tSfJFcVaIA==
+X-CSE-MsgGUID: fvSYWiQESgG/WyYxVLSY2A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1097914"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="1097914"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 19:18:53 -0800
+X-CSE-ConnectionGUID: DbuMLYvxTtiAdOouZPCp2g==
+X-CSE-MsgGUID: YfNYdB4FS5GuKVBYW43eRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19588211"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 23 Dec 2026 19:18:52 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgZLt-000000001f1-0H4N;
+	Thu, 24 Dec 2026 03:18:49 +0000
+Date: Thu, 24 Dec 2026 04:18:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
+Message-ID: <20261224041201.Sgwnh38K-lkp@intel.com>
+References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -115,41 +83,45 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 
-On 2026-11-25 10:05, Sasha Levin wrote:
-> Add CONFIG_COVERAGE_MCDC to measure Modified Condition/Decision
-> Coverage (MC/DC) [1], which is required by several automotive and
-> aviation standards for certifying safety critical software [2]. Start
-> with Clang's source-based code coverage, which supports it since Clang
-> 18 [3].
->
-[snip]
+Hi Ruofan,
 
-Hi Sasha,
+kernel test robot noticed the following build errors:
 
-I appreciate your and Chuck's effort in putting things together!
+[auto build test ERROR on xfs-linux/for-next]
+[also build test ERROR on linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-I tested the Clang source-based code coverage part of the v3 series with
-LLVM 23.1.4 and had two assertion failures, both regarding MC/DC, one in
-the compiler [1], the other in llvm-cov [2].
+url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
+base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
+patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
+patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
+config: mips-maltaup_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/reproduce)
 
-[1] https://github.com/llvm/llvm-project/issues/92216#issuecomment-7742882433
-[2] https://github.com/llvm/llvm-project/issues/255403
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224041201.Sgwnh38K-lkp@intel.com/
 
-In those bug reports, you can find how to reproduce them either with the
-whole Linux + MC/DC workflow, or using just reduced C programs. I also
-attach there the bug-triggering expressions I can identify from Linux
-codebase.
+All errors (new ones prefixed by >>):
 
-Even when assertions are off, I believe the toolchain just silently (if not
-segfault) drops coverage mapping regions or computes test vectors wrong.
+>> ld.lld: error: undefined symbol: xfs_zoned_end_io
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+--
+>> ld.lld: error: undefined symbol: xfs_open_zone_put
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
 
-On the other hand, unofficially I have some LLM-generated LLVM fixes that
-let the Linux + MC/DC workflow run from end to end. I will work with LLVM
-developers on them. Source coverage without MC/DC is unaffected and I could
-generate llvm-cov reports using stock LLVM 23.1.4 for defconfig (plus
-coverage, virtio/9p guest and debugfs options).
-
-Thanks,
-Wentao
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
