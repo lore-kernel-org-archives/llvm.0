@@ -1,110 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145760;
-	b=AWK3pxgGgnVXH/7dcsZcLMzV49D0tU0ds1nQUhugpr8IrzMtkU2791ulJq4/MWHq3rbW
-	 KwEW7fHJLLx2bj9P0I7WaJP9nCW+bMCBacL07g59fBXXrmarfexQovNu7np8vuCGr2e0t
-	 AUQgr/UIRYs+rdRjyMiby34oBv6yACLT4fchMe0HrHgqRaSV2MddzAcO+58Ru/0s3xBC6
-	 uFQC2M3VZ32i8wXMxCa6EvCWyQrquh5BuaQxzS+sdtzldFg5vhHc8GKNThgeDZrK6T5qN
-	 fn75CfrDFEi9zLUtZGo1Mqdgg9DcTyTUjmZDpuIBM4KmEKww98IPsGXbKCAC3SutdgQ==
+	t=1798148054;
+	b=Wcv8tTEdNpiPnUvA63cehAoD5+S7J9kwEM7RP3CGdUb4uvwR6AociHynomvQ5SM98bSu
+	 ThHmIUO16MLtTLTfNv0E2qd3SCCjArPdR2cwFROQwsZjiQ2UQkIYadOyVfUFT+qLo4Pee
+	 9AiRNuiWpyKhlWPmbMmvc+KvcqB6EB9lo8bFaKdOA+z0N99vcAEl/8vUrhNP6g4olt8Km
+	 GEXX4O8QuyGqW1zA84e7cKp8917xa3PyjCCDxdhPuxqWSnUJpy7DhdZmd3C2oST4NJYeU
+	 p/GGA+/FJp3sxcP9fDhDRfiq8+t7Tlxha+LeNve3YY5OJ3LsW9ABWuG6UzXstw1HVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-	b=qV5GCPIc+0DGAnMnx1DTdhP0Tjjy0AtD6TW9uWSFutvw8B3YWTzbbkDfSdxnJMJsa8Gi
-	 OuHxmG5/pMY32s9hD5EDXY8TUYsC8KDSVYk4M1DJVk/dQLTnG687WX6scg5YJwCpjj1Sh
-	 P5dt6VSoHYt01JaJDyalVIB9TYZHl0ErvDXetLJVu/I0vgQSRNnfzAefHVjQR+TzNh8Ms
-	 sfNeDWZvJhKh6WqRqA25f0PfvlStvudiW3PuezURldMNKj3gw9gd6EWFUaPi+3ai+QSqg
-	 OdTgMQtHKYg3RBptuUe+ElK2d+/DUk3ZBDiE5PIgB0h13wKCyn1DnXxT9ZN0JHvOhgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148054;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent;
+	bh=u4JhH+WLJRE4U0RbyRSIkNnmr3FhPbaM2P6zog0ob5Y=;
+	b=ivtIaPPeCL07OIjPyo0O6J9nppeA5YygWDusz+IZ8UxsdBwvFmex6PAA82kfVhMgt7cD
+	 9Er7xVDs3DIP6K3QOBr/cCgCe34EDi3BpUcEYlthnTkf397pcFBX1p7hbL/Z3KgG6fGgi
+	 VE9TIvSWtD5xysWlxxyiO32UvEd3ndGiZHb6IvyRG7GR2zW9pPxaVF7i/7n6Y+i5s//fA
+	 L/UArPO5RzcLtiQyyIelr7R6RGJ/9SdK9wSyOdGKPscccdwcUBiRkJ9+C/KrAp/qmAFs/
+	 gnapgG5q+PbTwUxVQR4yJ/J7N01HPgCLDprJTnh+jBVKSogkInRp0573Gs/L9FFkF+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G/RhTWPb";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AFREileh;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B9A606A6AD
-	for <llvm@lists.linux.dev>; Thu, 24 Dec 2026 20:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B9A606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81B4606A33B;
+	Thu, 24 Dec 2026 21:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81B4606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G/RhTWPb
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso24726815e9.1
-        for <llvm@lists.linux.dev>; Thu, 24 Dec 2026 12:56:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AFREileh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798145759; x=1798750559; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=G/RhTWPbaIOMdDmExHCAhA8Gas7GfrdJtaZsdrILcSD8sZG4VG7CzAw3vyJWeV9SyO
-         uMyOROaTTPp4tmRCFFFf0jjyyiqRKpvqbczn4Q/CFQqe0zJpRIP2nFIvfMSm0xxIVraF
-         H46T+AnkoEZpbseScBvTDt8PnZIm5wE6GZSijFG/vzde2w8P/3f5Hf/rJscRgxSxIOLE
-         7v6BqNtbj4SIrXvrrkA1PGzHCZT7ti0Cfhy5JjPlmKMLM1HI0vobS5k1VUU9gxn9tA15
-         K8A/Zcgz5qCGXs/tQj4rBKnu71/O168gLQds7yWN8FHQ0ERAwnsWWCRRl1hRWf+DxrmF
-         u6zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145759; x=1798750559;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1gIIl0NjvFo2x1crf1+pTFhrkEz2iYDVVFp+jhILhGQ=;
-        b=kzscnxu/EbGHA6PPrz59jZ+yft9fAvfUbwyDBq1n+WepRA1UX8BWWaY3hxtf3z0+cp
-         cTrv80W5UUxpN6zuwRuUFnY5iFFsLcYYxL77inlYUL+v1zLIzE5mkV6GefiqFBw6Ng0G
-         8Hkzy5w1crVX63eQYLB66YtVlmrnkkfPRHYl9bW1yApwwRaCUVX2/Z42qYRcu59hPHDf
-         Sto3zbdtG3lyWQfWXOfV4wcl7KBaOw5TIBbFno6i1iOcJS76kNx+Ck4e6dj4j9414B/g
-         SoST5uvAeUD5sScpT8963JpVE6PitohWMrZDh/JsZg85YdI7KzrysFnAj+ylD+0oQqgg
-         CcGA==
-X-Forwarded-Encrypted: i=1; AL+hErEWSbSKOqMQP7SPJet9LeUOnG6kX9x2Rkv8U54R16gzZXAKpOE4o8HOVvK5J0Ouw6LxUz1k@lists.linux.dev
-X-Gm-Message-State: AB4q+uEwbtvSWB0z64PlsLf7qYVc50lOMiXAAQgDDkhUK/Pr6GDtwjh+
-	bsFyorw/dCt/fvEmyz7CYsXYN1fYv5uku/ZYEgyP9sxQ/m7IUHXszOww
-X-Gm-Gg: AZFdTZfwjcPJSTmA0MYGnhK9QgFinuFiLkAmOZVbouGOLdwUfFW8BLIAtFZcleyKMZm
-	GFlOYA7/RnhHlIoJDL71c2CEYMu/DsQ3duPjg0SWODqgZyYIOWsj8938cUo7knfCAS6c9LdSac3
-	+8DWw7n0KDMcx5JGYuBBrkY3Fg10L7dlLxtl3NshyVi7hnvd2G2frcs0NEZ2XRuuU0U1FvMX8o3
-	+PJutfzEH+gfcUwvkoockcfBg8CedY0vB/X5mmFKLpBL3Ret3z3+EJfYV/uNWHxOODw/opjjV4Y
-	lvus97oxJm4ch99tdJKJq2+J4RS6td8Czc3ERnbheGRS3oVNWn28KpCTmhFdh7jV9NS8PJ4+naB
-	bQZV5LVKpgBEBwQbcBB0/AwP/IRFFJZBU6vSq/K/oPL9xF7klQxsjfX7VTA9g4JrowRRNwUKYrR
-	BTUXMNHvBwcyWMvJquoJy+2Nty1CivaQ46w+RP8B9EvSArmoMKdaFk3YmZDmyzbNteDLcLoHwNL
-	l1J+82n7fcH1wHyF0emGDIic/AuLIXtATR/h1ayjAsI0+zhSl1V/4PEu5nOyJoFOh0cKL6BJHtZ
-	GMHpOKEdx4tRl6/fIXz7JU6svh/5Ms0QxezKvGceXKgIToEWH6+vvv0ydh/vyBcf7cmoYZtFmuM
-	nlgUp7dda6iB/G2nXHDx98WJ3ujd5DXDVvrz6RoKDh2ZhX7k5jSJkJxpjZvNRTToT9lVErODGhB
-	yHTibkc9Hq+FC0Ko36zpFxRrgsXCAqJedruok4LJcTcVAmmc5dxbocelUCa4XRyacxNkBthLwzI
-	/8b7bST69Z7s5/FV9SOpO66
-X-Received: by 2002:a05:600c:620c:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bdcf8e49ffmr189708795e9.30.1798145758581;
-        Thu, 24 Dec 2026 12:55:58 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm19283151f8f.15.2026.12.24.12.55.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 12:55:58 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Anatolij Gustschin <agust@denx.de>,
-	David Howells <dhowells@redhat.com>,
-	Scott Wood <oss@buserror.net>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 4/4] powerpc/module_32: Set the type and the flags of the .plt sections
-Date: Thu, 24 Dec 2026 21:55:52 +0100
-Message-ID: <20261224205552.40369-5-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261224205552.40369-1-pepe.schlehofer@gmail.com>
-References: <20261224205552.40369-1-pepe.schlehofer@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798148052; x=1829684052;
+  h=date:from:cc:subject:message-id;
+  bh=u4JhH+WLJRE4U0RbyRSIkNnmr3FhPbaM2P6zog0ob5Y=;
+  b=AFREilehUEElO7OxuDyIhq0ZHbZ+Ilvxd/tr3WPFhYsnLNqBFbSIoGXd
+   20I59TRUTfUjkm+MqZLjg9uvTrsXi7nfJW0uNWwqHRsc/p+/ef/sHlcYj
+   RmcIncSE6GY6fyhC39rn0p9GOLzaiwq0l8F/pbAVVLtD1DaiGKI03D0B3
+   j13/ewHvW3k0rzvJTAqf7YSfxDzGH1+mea2OaQ8ZjMycSNc4AkVDA76k8
+   I1KWxuK5NlrjjJpOmaABzS2uz778WjHFI+pQI26mrZeaTXVM6uHf+WUt1
+   2bQmBjPvgjmBnKezbc+lv4m+OSvc7zbNlFNeyRhNbejuw2CS0LqAr2LcH
+   A==;
+X-CSE-ConnectionGUID: ehBz004BSk+focFMtwTlXQ==
+X-CSE-MsgGUID: YsqBwqEpTOW9NszxNO2Lbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7171687"
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="7171687"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 13:34:11 -0800
+X-CSE-ConnectionGUID: YBzypVm0RsqZBFbqCHMGuA==
+X-CSE-MsgGUID: W5aYkVa8RQmhNzvqMrT2xg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="19920069"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa009.fm.intel.com with ESMTP; 24 Dec 2026 13:34:10 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgqRr-000000001yx-3jd9;
+	Thu, 24 Dec 2026 21:34:07 +0000
+Date: Thu, 24 Dec 2026 22:33:50 +0100
+From: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, llvm@lists.linux.dev
+Subject: [drm-i915:topic/core-forCI 2/13] ld.lld: error:
+ vmlinux.a(kernel/panic.o):(function vpanic: .text.unlikely.+0x170):
+ relocation R_RISCV_HI20 out of range: 536346 is not in [-524288, 524287];
+ references '__cpu_online_mask'
+Message-ID: <20261224222700.UJbCPtAL-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -113,71 +80,31 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The module loader expects two empty sections for its trampolines in a
-module, .plt and .init.plt, and sets only their size. ld.lld has its own
-.plt section on 32-bit PowerPC, a writable table of addresses, and merges
-it into the one of the module:
+CC: intel-gfx@lists.freedesktop.org
+CC: dri-devel@lists.freedesktop.org
+TO: Chris Wilson <chris@chris-wilson.co.uk>
+CC: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+CC: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-  ld.bfd: .plt  NOBITS    AX
-  ld.lld: .plt  PROGBITS  WAX
+tree:   https://gitlab.freedesktop.org/drm/i915/kernel.git topic/core-forCI
+head:   9fa2f96677178cdbfe83b7fc714c081312f482bf
+commit: 340ce7939ea2a819762e4d2c44a596980fa46598 [2/13] kernel/panic: Show the stacktrace after additional notifier messages
+config: riscv-randconfig-2003-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224222700.UJbCPtAL-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224222700.UJbCPtAL-lkp@intel.com/reproduce)
 
-With CONFIG_STRICT_MODULE_RWX no module can be loaded then:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224222700.UJbCPtAL-lkp@intel.com/
 
-  nfnetlink: section .plt (index 7) has invalid WRITE|EXEC flags
+All errors (new ones prefixed by >>):
 
-Without it, the loader copies data from the file into the table instead
-of leaving it empty, and do_plt_call() can write new entries past its
-end.
+>> ld.lld: error: vmlinux.a(kernel/panic.o):(function vpanic: .text.unlikely.+0x170): relocation R_RISCV_HI20 out of range: 536346 is not in [-524288, 524287]; references '__cpu_online_mask'
+   >>> referenced by panic.c
+   >>> defined in vmlinux.a(kernel/cpu.o)
 
-Set the type and the flags too, like arm, arm64, loongarch and riscv do.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- arch/powerpc/kernel/module_32.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
-diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
-index 61152deff..d367460a9 100644
---- a/arch/powerpc/kernel/module_32.c
-+++ b/arch/powerpc/kernel/module_32.c
-@@ -125,6 +125,7 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 			      char *secstrings,
- 			      struct module *me)
- {
-+	Elf32_Shdr *plt;
- 	unsigned int i;
- 
- 	/* Find .plt and .init.plt sections */
-@@ -139,11 +140,20 @@ int module_frob_arch_sections(Elf32_Ehdr *hdr,
- 		return -ENOEXEC;
- 	}
- 
--	/* Override their sizes */
--	sechdrs[me->arch.core_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 0);
--	sechdrs[me->arch.init_plt_section].sh_size
--		= get_plt_size(hdr, sechdrs, secstrings, 1);
-+	/*
-+	 * Override their sizes. ld.lld merges its own writable .plt into the
-+	 * one of the module, so set the type and the flags too.
-+	 */
-+	plt = &sechdrs[me->arch.core_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 0);
-+
-+	plt = &sechdrs[me->arch.init_plt_section];
-+	plt->sh_type = SHT_NOBITS;
-+	plt->sh_flags = SHF_EXECINSTR | SHF_ALLOC;
-+	plt->sh_size = get_plt_size(hdr, sechdrs, secstrings, 1);
-+
- 	return 0;
- }
- 
 -- 
-2.54.0 (Apple Git-157)
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
