@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164203;
-	b=vpap2DYTb9EzJw1mt9JEWHL3ei0yYJVuXO1Xk4QGfkipmhY7O9AaD8lhMzf5pe+gGtuc
-	 NzdCUzvLXgVBB6+3rCAPorPiRrtzBl3ZwNtvu63i0btQmWWC5NZSP7IitWsexPKNqVXil
-	 r2DxMtie+Wk27DeHDsjyVaDHi+pshb+oSSpLn31EFxCLu9pnL1krgAhifxySqsiveYOIo
-	 FbUqJox1leyHgfM9VY4fgr2mvaaohCPF6s2GiK1XH4OpKbZ64AWcWBQv4KeakopP7w0NT
-	 d2JWfoLmO5MkM4xLr1Ee71pIcahHpbbS/JKhPt1tHVBExspo60hfPUWrHZSM59j8gyg==
+	t=1798177287;
+	b=yQfcx+TRfHdqR9G4lGHedTG5KJCYOJecnbjgBcJ1H7Py0hTIhSUZo2CbbrnzB/4bInWV
+	 aEjrWfEGKmBIw8PQWL1F22z6XGsOSaEX2HrLXY8wVI2GAlkSCob5AeVwgQAA4jIDwZASW
+	 O7T08l+zdfc7JdqO+QtSyLoSbS0Itwn9L++mJxoOvON+yh5u3OZXcpzXhaGrPFbFtiQPc
+	 9pJtmay1vbCTvmADSKx9/gOROHN1g5A/aEWW4rfG3VgBt5MYu4zayItGz0VMNT3qpKcsR
+	 zyoEQX/xO/m0AExbrmFAXQHoMpHuSag8C+1+S69roHKrhRPsk0MtzHBMEj7A8NmyaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798177287;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=YCXozVgCjs23heRIxYE8D9tibi0hDzAmD8ao3ZfZLwY=;
-	b=4jAsXCPEIYncs2Q7duiNb1lzB0H+rvbvNrlHW/cmDaObUOGI6kg1/V7zxEDO6gk/RRaR
-	 QJvwO4BqjkLrneuM8/6qMH0ROsP/jkEjPRKpbhsqQcUnEHy/8fP3tNlsVKt+LOGxHuP3e
-	 4dgqKIryxhVhcdZ9X6bMLkRbMsGuZbnTUt+LTDMfkbtB2HDboWsk5Th3PpnZSQo1sOKzD
-	 LY30+1iTRJQXPQmP//5Pwz6COdd8iWNy+uEfxuWuI+Artmehd+8xlbE7Pc2IIHEhuUwYd
-	 GP3oNb7Pw33JogvaUK4+Y/V0iTs6Mf78v5aCCUCeNJ+An7jd/vIdJHduiyH3pmae52g==
+	bh=RPI10b0JrjylY6B/wZ18rSFFl3F3s0ELrCOXbnj6EH8=;
+	b=JWXXHumYSEJAuItzKQTZO+AdYt51xk76gP6ff0QE0UbhftHSZJPKc3r5gyUQwKHSRi+9
+	 zXBRiqUlwgAxLiUdJ13d4N7g79iwA0FBHq0+ARNrQnUZi2zF56B9rrN7acAVfKLs6W+8s
+	 lTPAhSfrcXYH5xp+hR8Li6mkp8R07y2U/BU3wGAFYDTDeobBloO2Tjwmg0N5B61jJn8+i
+	 IW/ac3kj3j/3nqq5BYNADCu6eIQ2G+Di0j0fPbffUJDvTNQ5TsHjvztWVSsP0rWymq1cn
+	 FtiWWRkMQEhx4A/03I+NoR7cyFZIzIpJG2/TEWUN2rIU+fvDGDIiZIL8Afqtjb0qv9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g8c5gQZz;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="eTNk/Gwx";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D06A606A31F;
-	Fri, 25 Dec 2026 02:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D06A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834EE606A31A;
+	Fri, 25 Dec 2026 05:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834EE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g8c5gQZz
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eTNk/Gwx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798164202; x=1829700202;
+  t=1798177287; x=1829713287;
   h=date:from:to:cc:subject:message-id;
-  bh=YCXozVgCjs23heRIxYE8D9tibi0hDzAmD8ao3ZfZLwY=;
-  b=g8c5gQZzkABFmv8XFc1dhs5wCnQayMbPfmtFV1k0z0ctmdGpbrnykGnC
-   23fPWU4YpR5t5nRL1HGeOQJIqky5NSbe4mEijqST2oM+qVTvt2h4KSKbl
-   83O/+UIqlakaWUatU3Cf/JoSEKA+BE4n0KgQFnMHaGZTSqxfJ319Ui960
-   NbQUNx/uhY9eskCvL9TqBi6B+eycG0rHUzI+qDi+byL6bdBUYMKUKODo5
-   qtQeYywYgueagkcOey5DRU9ZO80L7maA8uMbeGyI1EGksG/foTR5arnVe
-   4kNvMfEcGhnYHXV9Aqe1H1vzd/BiHqCq2ySBf67xwYY+1FUbbTARIjaYp
-   w==;
-X-CSE-ConnectionGUID: EqZBBSzCS+uvZYXaoMY7Pg==
-X-CSE-MsgGUID: 6+fEjjnyQ6uGzIZyFrgjFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7299055"
+  bh=RPI10b0JrjylY6B/wZ18rSFFl3F3s0ELrCOXbnj6EH8=;
+  b=eTNk/GwxcasHC/lEkl0Ef41BiyxOSHIvckEY1vRNRZ8IrdmyatKyr9ZP
+   v3wJRFUzcLpf4t9+b11CSCzLK8qRl2/wBRdH6Et4UvY+ArwnzMsyyhd3k
+   0cmhLN6PYXkPIG9bTaCqjagNv7kdk4/8j37+Uvbk/7kl+oLih4sfIbOCe
+   bNW6R/ah9s5t/7b+H6lvu97ORBMpweP+dCtuKmiK/r5x1BDPKEXEU50So
+   n7XDc6/iRVhlPvDeI9LTv/HiABs4Sqw3rpAsZ3+VEoaTESBcwudm9dU1I
+   G9l/HgyehByWIilDMi0vDn6YlyVBdv5kAzmg6RQhlOHfCG3t2O9awtX81
+   g==;
+X-CSE-ConnectionGUID: 9z2djBC4TbKT3NWrI3unMQ==
+X-CSE-MsgGUID: I/9NlSRjTgmbRtr2wmjcWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7238883"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7299055"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 18:03:21 -0800
-X-CSE-ConnectionGUID: fTR+uIV/TFKHL3BSVv4UUA==
-X-CSE-MsgGUID: uha4DgJUSx+SvVzeMJgPqg==
+   d="scan'208";a="7238883"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:41:26 -0800
+X-CSE-ConnectionGUID: MjZOjQOQRZKp7FuW0H+yxQ==
+X-CSE-MsgGUID: 5VuGIbQeTPy2wIp6V6O1RQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="17447258"
+   d="scan'208";a="19754564"
 Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 18:03:20 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 24 Dec 2026 21:41:25 -0800
 Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xgueL-0000000027j-3wpB;
-	Fri, 25 Dec 2026 02:03:17 +0000
-Date: Fri, 25 Dec 2026 03:02:27 +0100
+	id 1xgy3O-000000002Cv-2w1O;
+	Fri, 25 Dec 2026 05:41:22 +0000
+Date: Fri, 25 Dec 2026 06:40:47 +0100
 From: kernel test robot <lkp@intel.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 16/84]
- ERROR: modpost: drivers/spi/spi-amlogic-spifc-a1.ko: symbol
- 'spi_mem_compat_dummy_buswidth' undefined!
-Message-ID: <20261225025525.UM2XPVMp-lkp@intel.com>
+Subject: [miquelraynal:macronix/upstreaming/spi-mem-cycles 26/84]
+ ERROR: modpost: drivers/spi/spi-bcm-qspi.ko: symbol
+ 'spi_mem_compat_dummy_nbytes' undefined!
+Message-ID: <20261225063241.iGeW8MGj-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
@@ -83,20 +83,21 @@ Precedence: list
 
 tree:   https://github.com/miquelraynal/linux-0day.git macronix/upstreaming/spi-mem-cycles
 head:   f3ae4ecf33642ae2cfbdf230fab1a66d39f74d44
-commit: 545b4374125f06a3e87a3916df5a160c07f65f64 [16/84] spi: amlogic-spifc-a1: Consume dummy cycles directly
-config: riscv-randconfig-2000-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225025525.UM2XPVMp-lkp@intel.com/config)
+commit: c0aba5446e0b473caec7d97c7947561b69b5aef3 [26/84] spi: bcm-qspi: Consume dummy cycles directly
+config: riscv-randconfig-2000-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225063241.iGeW8MGj-lkp@intel.com/config)
 compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225025525.UM2XPVMp-lkp@intel.com/reproduce)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225063241.iGeW8MGj-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225025525.UM2XPVMp-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225063241.iGeW8MGj-lkp@intel.com/
 
 All errors (new ones prefixed by >>, old ones prefixed by <<):
 
->> ERROR: modpost: drivers/spi/spi-amlogic-spifc-a1.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
+ERROR: modpost: drivers/spi/spi-amlogic-spifc-a1.ko: symbol 'spi_mem_compat_dummy_buswidth' undefined!
+>> ERROR: modpost: drivers/spi/spi-bcm-qspi.ko: symbol 'spi_mem_compat_dummy_nbytes' undefined!
 
 -- 
 0-DAY CI Kernel Test Service
