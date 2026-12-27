@@ -1,80 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798403027;
-	b=1aw13uMPFFxLkS8jwUfqZRQVkoSeFDUqbiM1IHPDx8EBggELHhRvl2gM2iZztA6Nyipu
-	 YPss2RF42MIvqODhaDCX+I3ibZ6pgJXHLqSqZ1kkbh21q8ZUnWd9PwPfHvJZStbmo12GW
-	 7TBc5rQXGP7G9wQLIayUpIokQedDXKLkiZl3ZVwFaaNv4dVzetmHrZoI1yAf7Tp67RywY
-	 PVafT7/Io4yjDY5SAeV3IGdIJ5tZboZwbH8RII6bmALobDKOJRB3ZWUawi7Yh3IaeWJ/6
-	 25oKrEnsMUoePkF5GxvZHNtFsX5V4Db3kv6/9qrXSXsh9iJKzaGeH/FYxO2O0IusE9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798403027;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=l8yXzLZ4zjbhCTJAeI8Cwd9mmUHYnDlkJ0fkoYI2EfE=;
-	b=vL3O9HwlaniSUQ7gC34gARH5QbFxLy+MHatzhA/ltiLre3vUUb7txbDSSy4VdrpxY1a1
-	 hmfUCAqpP5LmusaQTDgAj9nlebYjH/PMrqQIeUEJZMjdGqS+KQMDtrBM+Acs/rzjZbF2p
-	 t9NK2FYr5MyuEBb9Shl7L8k0CODyq5+C8tCmSEuNnHdo6OT98REu6dDUQl0Ba2/WfFcox
-	 099N2pYfdPCV/Yz4H3Uyb7Rwupr4HnBnORDsVkQ02kTR6+/kScroPqPBnGqnfvgDHoCn9
-	 PkP0cWpLZKX998sdfNOM+eN0tHv5mYuqqrKEcMJ41PayC2Gadf7SfIEhnPGs8XbLMeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq8tLAzR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D296F606A31A;
-	Sun, 27 Dec 2026 20:23:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq8tLAzR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798403027;
-	b=qv6cwQBIRzFznFiARz+imW3HvgqpgCkJ/s/tMD8CE+59zHUq+DdEOEjcIlBYMDy09/k9
-	 E1oZj+859vJsBUFErItRIWCmVOkG3Y4JeW2/rsRqOdZw5+btfSJKsNUIgzt8XUlVTrf8e
-	 aaVx4ivm1+V/q5jVCNy5BCy4umAni83Ax6AbM3Owt6N/oBV6K7znMyO6AXTE9xunfNkZx
-	 1Dlu2SNF3JoUVR1xjBupHalWnAqRWLIXhsx7z6Hs4ETRmmHZOOs46ClCFuTf9AuTXR+VN
-	 jYeznx/FoWGqsUPvtbeEeh0/8wpC8w2n4TjBCfboezNZRRg2A/WhWKLmWmWEPsM91bg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798403027;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=l8yXzLZ4zjbhCTJAeI8Cwd9mmUHYnDlkJ0fkoYI2EfE=;
-	b=nJY+nWl2v6zLkB48puykQnHex8xcVsk8ozoMo9QxtyRpx4BN9cvOX65Ft2r5z8jtMV1B
-	 OIEnJMcyfrUfyZR5PE+SHmZ1eS6mahrEwdcoYs+VZqD8odMgFMEjP7/9BriZpzRvr7umB
-	 plg5O5CVcumOONQoJ/ICPmfiJF9y9V2y8X58TcbmYUr33w9rVmROiDIF1pqlUDxkcS3En
-	 6KN6KI/J5sHRpOrLF0kTcZwx4/KQQ5oPlshPJ0ffi2llfaypborIsqLjRSNQM5AVzj+YB
-	 JiRSSiROC/+vHmyU/GcZuZbWtvs+QvCMPq5+uJsAxh5K7WNA2kypo1qe/vIDQbk0UBg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798408029;
+	b=2+jUlY2Ri9Tf7w3ZonN5NY/7XGP8AgI8KhDXnkTJBKj8XuqwyRbUlGV23rVo7duUFbJb
+	 vX1SSR4gDW6Y4msHS4DnXnfGA1ntsLKywSVnXzvJCXnSFnr5s9cM6nYpPErIzAWmPN1b5
+	 AZCESi85lGH95x2bvI3553OTAzrzz60dz++WvXCUqMMqvqeSs8hYRAuMws+rxtHp1imqg
+	 zhIL595CF8oUlf629SEO18J+HemF7sGFI0DjCcrCbbvk2zBJYd+xhqOwxylrVZ2AMflTn
+	 3IEwqftZ1P9KWqrGC9fpaIfnvDLAYwzvtvjnu4yQMf/e+Rl3UHvz1/QLUiGqZAhmE/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408029;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lDLCRDWYbZx3EEy9RAvdRCRjW0jWoWpVsqxH9lFbOro=;
+	b=4ZuYqGiVQBRj3z+1yIqH0vptJVJocGqWm59JT78Hy1hrNgt0DjxzGYO/xGN+a/wPF/e/
+	 fSSRUIr1sYnf7Zc6BQDF8hYMtGOy9gJlZKUgFU/CQDisDVW/2ObP/WDL0nVEzlB0IE4MT
+	 DWIL7FLWCW4aoEWWwJ4ndHYV8cLs1q3Z9t0/r0uipr7ibKQwZ/DMtpfJhj0gE6r2WciDU
+	 HfQvG5LB3OssePi/GH3jSVlLQjs63LMIGBcg0elkBtS9+Ad4mNteYSACsXBFOix546im0
+	 C370MrvX1nwZepbYWsLf9XKVgmUEws6dYbfCzfDDnno8EabM2Gb4gn/X1dN+VDTlaEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2lDpINC;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2041F1F000D9;
-	Sun, 27 Dec 2026 20:23:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798403027;
-	bh=l8yXzLZ4zjbhCTJAeI8Cwd9mmUHYnDlkJ0fkoYI2EfE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=oq8tLAzRpJ5xh9Zy2Dj0d8IUfBkT/SrrK7bKy0hbSnMyqPXG63nz45/At14K+2vJz
-	 CtWp7odKO31E6e34Cr+A05PTo0guArV/wQuLKgcHm+SVsbzutLpHamT+AnlSJL9K9H
-	 axoWv7CBIhBQQwpWc9RoVT//WthuULfKCNAp9pFiBZC20cICJz+yajr5LDGBtriLYU
-	 14MGafyJiO/lAqdYGf7YglU2G1Xqdp/1/3RNgM1+mrMR5CGonDbz839Wh97oHxkaXl
-	 1DRPuO/HyUwFF8rHl41umFfGi77q+dNUpA9koXqh0iuQG0YCMdSdSjTbPy+Ni01bra
-	 Rxg+san4P9dRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70BA1581BC;
-	Sun, 27 Dec 2026 20:23:46 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Subject: [PATCH v2 0/3] dyndbg: defensive RO-string cleanup and
- __dynamic_*_dbg() fast path
-Date: Sun, 27 Dec 2026 13:23:43 -0700
-Message-Id: <20261227-dd-rc0-v2-0-6bb93d685fe7@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0583E606A31F
+	for <llvm@lists.linux.dev>; Sun, 27 Dec 2026 21:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0583E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2lDpINC
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso33486975e9.0
+        for <llvm@lists.linux.dev>; Sun, 27 Dec 2026 13:47:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798408027; x=1799012827; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lDLCRDWYbZx3EEy9RAvdRCRjW0jWoWpVsqxH9lFbOro=;
+        b=f2lDpINCLx0ErVeZXQA+Iomad7Yy+LnjqXu/lXlYLBchXXbkZzhjd44lTiZssi8f2L
+         zWCBdFl0S+sQzy0rSGOVTR1l88bYkj3ZrgUZQEFutKue/XOiP51WU4o6MXdTndERXQTI
+         m2l3Ki0E9TaPLblEl+2baDB4sn1iU3IJfrITlvb9+ENsZfwJoibjVkZ3c77dQyhWal0f
+         qrGhwzs6yflcaAZUKGF32fd+u9oehNtaBAddsOLafx5fHpTzgWNlEkzcFZDWavE5q85n
+         ybutpjALDvHyXC2rHj2yOlJnldWrQT1+5r5IQDB0SyzmwhczXjGNdQwT3HS1iVRsPw1r
+         q+Jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798408027; x=1799012827;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lDLCRDWYbZx3EEy9RAvdRCRjW0jWoWpVsqxH9lFbOro=;
+        b=EpN3j5Zfr63csGmp2YpJDlDTZJ2mNbzuN/R9VOnAtihv2EoINIv9WPsEwWRx+IEBau
+         9o4nbOalzvdNAW5s3aGufi0Wd0vGufZ81Wfc/wGlC5zerb0QwirDWmPcFKk3POy0GF58
+         Q0R9Z2SSVuejX1yuhqrj23Z/r9qCzoNPjnUN+6XNOrGmyJAGZ4ajUlmUYOtXMWmQ/Dzf
+         qrM0SVNPq5BI/GQGdV+/+2KYy3qCtiCpP2CQjr73WxNAt1Sycrk0pqu4+Nea3PMU86cf
+         XCq1IfYDCT5Xsf1zhWdLHDO/gO0XxFo1pm1P4SkJzNqr52AE5ALwv3JebNuhrJ9YaI75
+         1Suw==
+X-Forwarded-Encrypted: i=1; AL+hErEm1utwE0Ojthsl4QnM6pa0IAAf8DmpPgk4In2lMkuM5Xx/v7r70c2W5UfJhUC4KZuVtztc@lists.linux.dev
+X-Gm-Message-State: AB4q+uGZIBeLW68ojKAYoWC+C6Vgn2dAGzE6rOJBA6ZVue/LqA4f4QGa
+	xkjIrzCsgSSEuHmqJgXH90LOO45pCZ4/O5QItgZ73gJ2YmmdD1i+3FTK
+X-Gm-Gg: AZFdTZfEBC4bu9ASB1ryLdgE1qLi4SeEbbl1t2N3UyhwhbS6lR1jwKG7oH5Yust7DY5
+	KuSn75x6OGbHqhDFzapc5ZB+hPUydX+LfIx/eAhSbjyBlTdsinepGQh/NMYn8MzC/OGLHKrYB0h
+	jTrGWhplUXCoYdi+2Q4LuUO0MtVW46+mZirIOGCek4PvOCUfxiN9Itkw/AC6SBsLhHEVA5V5XWO
+	Q8YmEP9Xt7TBF9DCkT4tvcyJGNufttuVg444YZ5rxWztD+mzOpRhFkum12m7xUaCivLWe2lnnOH
+	EZo+HUzPzCVLiFtL/aGYI2vD0lC3XN8b/nWC2RgsD81YDclkjS6gAn/IRneIAfA/f9m8QMd2wG8
+	21WRiUNRRgbWCA0/9v3n0eK81+jS2BuSHiLAB7H9AX4Syh//7wZx9Xx0VsNDp2NLWLm8bUqF1XC
+	cMU3teUVGnQZiTo52aFxjyVuzO3tDsndMHiLhkaAD5uh3GfB0fKaJ5o8BJzvQ3KdU1+sJrtcZHa
+	UKXvH6uq5LU/4ldRpROZvPoZ7BmrLonHKVJJX/CM3JSRvs26lNkN5EpCA465vJ4YL0WGozPkDWf
+	qgGVQHVCsIlDfEWDeJP/XPwKLaLAzpGjFgwR+A2XBkKT6pVpc/TPgiJcQN/sZ/k7j6ZD5vvLpIM
+	AERjpNBqE+xlvUdv7lXxEUXR1M2s6ROsc4QJ+U8ZkuIxXhOetFxHC7d4+VGC2PWSWuuDreG3jQj
+	uxiQPrCiYKQKhI2xESprWja9BjilGt9mYXv87rV6D1KdEBahHEzbsZHCWvJEgaXEVvOb4KRZyni
+	g==
+X-Received: by 2002:a05:600c:4f4c:b0:4bf:341a:a8 with SMTP id 5b1f17b1804b1-4bf341a0169mr37639505e9.28.1798408027143;
+        Sun, 27 Dec 2026 13:47:07 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46af74bsm454854855e9.2.2026.12.27.13.47.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 13:47:06 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Linus Walleij <linusw@kernel.org>,
+	Imre Kaloz <kaloz@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ARM: allow big-endian kernels to be linked with LLD
+Date: Sun, 27 Dec 2026 22:47:05 +0100
+Message-ID: <20261227214705.1537-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261227193039.GA885922@ax162>
+References: <20261226182336.25194-1-pepe.schlehofer@gmail.com> <20261227193039.GA885922@ax162>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -84,90 +109,28 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XMMQrDIBQA0Kt8/qxFjWjq1HuUDKma5EMTgxZpC
- d69NGvXN7wDS8wUCzo4MMdKhdKGDhQD9Mu4zZFTQAeohDJSqY6HwLMXXNvJaKtl761HBrjnONH
- 7jO4DA1yovFL+nG+VP/0rquSCi6ClvXozdv3jNq8jPS8+rTi01r7TGNi7nAAAAA==
-X-Change-ID: 20261223-dd-rc0-47f647418c7c
-To: Jason Baron <jbaron@akamai.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, 
- Jason Wessel <jason.wessel@windriver.com>, 
- Daniel Thompson <danielt@kernel.org>, 
- Douglas Anderson <dianders@chromium.org>, printk@lists.linux.dev, 
- kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798403026; l=2527;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=Vg2re1a8zffAS8t9c2csbWsRsJm4tL0KWs/vn1u5Nyc=;
- b=GVeqytV0rjjWhgtwc8Hlwg9lWeWr1NpC78X1gNlSYHRyqt3265o8+RwWLlbkR3gy3nTbuDY4x
- 6LigT6PGFS7Cr1tqW4AcEGY/v0AbaD9ODv5J3LLMFRYS4i1m7vrMb7Q
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Three small follow-ups on top of akpm/mm-nonmm-unstable (following the
-mod_ct fix and dynamic_debug_init() cleanup already queued there):
+Hi Nathan,
 
-1. Pass a mutable stack buffer instead of the "+p" string literal to
-   ddebug_exec_queries() in ddebug_dyndbg_param_cb().
+On Sun, Dec 27, 2026 at 12:30:39PM -0700, Nathan Chancellor wrote:
+> I don't think there is a point in taking this patch now that this symbol
+> is deprecated and made not selectable with the dependency on BROKEN
+> added by commit fe91e4e9da70 ("ARM: mark CPU_ENDIAN_BE8 as deprecated")
+> in 7.3.
 
-2. Move char buf[PREFIX_SIZE] out of the fast path into static noinline
-   __dynamic_*_dbg_prefix() helpers for all four __dynamic_*_dbg()
-   functions so CONFIG_INIT_STACK_ALL_ZERO=y no longer zero-initializes
-   128 bytes on every enabled callsite.  Measured on x86_64:
+It is deprecated, but still selectable on ARMv5. The dependency is
+ARCH_MULTI_V5 || BROKEN, and ixp4xx_defconfig explicitly enables
+big-endian. The patch leaves BE8 behind BROKEN.
 
-     __dynamic_dev_dbg():     264 B -> 112 B (-152 B)
-     __dynamic_netdev_dbg():  280 B -> 136 B (-144 B)
+I checked that defconfig on a79543c10b20 with Clang 23.1.8. With GNU ld
+it stays big-endian, while with ld.lld it silently switches to
+little-endian. With the patch it stays big-endian with both.
 
-3. Bypass %pV in __dynamic_pr_debug() by calling vprintk_emit(0,
-   LOGLEVEL_DEBUG, NULL, fmt, args) directly when no prefix flags are
-   set (96 B -> 80 B on x86_64), guarded under CONFIG_KGDB_KDB so
-   unprefixed pr_debug() calls still route through printk() ->
-   vkdb_printf() when kdb is trapping printk.
+IXP4xx can also run little-endian since commit 2262f02ac2aa ("ARM:
+ixp4xx: Relax endianness"), but OpenWrt still uses it in big-endian
+mode. So I think the patch makes sense as long as BE32 is supported.
 
-Changes in v2:
-- Rebase onto akpm/mm-nonmm-unstable (f25f1bf7666d); drop the mod_ct
-  fix and dynamic_debug_init() cleanup already queued there.
-- Patch 1/3: tighten commit message (remove inaccurate key=val and
-  ddebug_parse_query() skip phrasing).
-- Patch 2/3: move char buf[PREFIX_SIZE] into static noinline slow-path
-  helpers for all four __dynamic_*_dbg() functions to eliminate the
-  128-byte stack zero-init under CONFIG_INIT_STACK_ALL_ZERO=y (Sashiko
-  v1 review); drop unused dynamic_emit_prefix(); add x86_64 frame sizes.
-- Patch 3/3: add CONFIG_KGDB_KDB guard matching vprintk() so unprefixed
-  pr_debug() calls do not bypass kdb printk trapping (Sashiko v1
-  review); rebase onto updated Patch 2/3.
-- Compile-checked with real Kconfig builds for CONFIG_KGDB_KDB=y +
-  CONFIG_INFINIBAND=m (dd-kdb-ib) and CONFIG_NET=n +
-  CONFIG_JUMP_LABEL=n (dd-nonet-nojl).
-- Link to v1: https://lore.kernel.org/r/20261223-dd-rc0-v1-0-0d4179c6a38b@gmail.com
-
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
-Jim Cromie (3):
-      dyndbg: avoid passing RO string literal to ddebug_exec_queries()
-      dyndbg: move prefix buffer into noinline slow path for __dynamic_*_dbg()
-      dyndbg: bypass %pV in __dynamic_pr_debug() fast path
-
- lib/dynamic_debug.c | 132 ++++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 93 insertions(+), 39 deletions(-)
----
-base-commit: f25f1bf7666d8caa94132a39f4d7508745176405
-change-id: 20261223-dd-rc0-47f647418c7c
-
-Best regards,
--- 
-Jim Cromie <jim.cromie@gmail.com>
-
-
+Thanks,
+Josef
