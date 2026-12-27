@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376495;
-	b=dPa4pvOg8qh0FhkOwY+9FshxSN53hgd+/xtfteu7NZrluFzXS9g4nKU+F6A24p5g5zrj
-	 J8UkbbvpX3nY3shK5OFXQfVSReRyaEJlL1tZnKPish+5iwrijVslM3JY4zqxnTBhEYWdB
-	 MbNEh2voEUW6oWJCEX4UMa6Xj0qQjnDJ1SZCi6rzT0yVnh67c+lVMHXKFQYF2uU1hz7Rt
-	 //owaZJpVNQqXstnGXmvY7nA4hDaGo1N9UR9UyAV84c4IeW4sjYd6rXGrJk8XRynKfGLV
-	 7WM9b92Ly5oISmqlq9ECbTCxiIK5jvwx1f32Ymaw4sP+afLa5ZJ2BvrKWsHEHLS6xnw==
+	t=1798399845;
+	b=2+lmRvRrJP3bF14TQ2CCbIXQqIg9I9pEeB0n3hydxqE6cfcQVrYghCKGaoC4R8aIKKDx
+	 ZkEBdqnezRGrL7dEqecfk5Q2n1N9nUq998kZRVbJR2qseQ5JmA1jTdQqe6ORdIL1SSqRc
+	 /5TU4EJ9LEDG7UB+nBTobe6NHBIFH7o5k6KhCAXmplCnUMb4gXPoEroYGn6vsPblZi+YM
+	 eSIOUkIZE6vj4B300oLQmDAkLBnzififyQENPk75G8MOjPrOWmb+0qlZ35+QbKLWVpYt0
+	 h5wV8KXEH/LYHB0oc9+0+dlrZhin+QC8P07N4qwz3MiKAyAb7Y4l6UqJuLImWWLdDQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JiR8Y0AwMV/PvKw8HPxVn/6R2AFHPam35r3zd3s69Ek=;
-	b=zxttNMawNvyp5D9TbikVEeMXeBNw2O7fisHhl3hsDJ6LpLE0Qn15CIle46FLNHvyknF+
-	 qRCBdK1tJ8tPR9w671xdzqbibmoYgkSEBtt/W50Pz3iULSsXP3BJdZ141HFvKZHNOH31S
-	 aKxqda3X0LZ3zZLsZVdZjtCQOQ3GTXKQNGCW6mK9sV9CRKcQ/uktwNYgAfNjWnMpra6br
-	 7eYA7k9r3XPjlpdp3fqtfgYM1Icnh5s/IQsG/BoorS2WzsC2Z7Ye2tN0irVAh66Q651aJ
-	 Oqm0Rrz3AU/hs+CHQAU6IQz/iBivmQ08BkhEGV0HP+Acr3NqGVMSqeJLH8GmyRipplA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798399845;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LMxDXN6TG8GaNuKHt5vzErdhIXEpFtzLE3uZxAz8pK0=;
+	b=Snl0PbzpFXZdBqTpmZUXZsXeA57IwImjxGkIGQpY4Qkp53OkmpLzmqfBDitAlAfj2aus
+	 A0BGN46285WIBCOuD6lOlfDb4mmYQpU13pB/qcdWlSMTC553RqOBCyj1Hn2eFOqz8TNrA
+	 0fK5p6SLtbzewL0BhvDLXvRD29iL8RzfxV49AVQgc7WWa6zWE+wd0j5hguwmwl7eMYwR8
+	 55jHyQXKUbB/WFZpIOj2C+Bri6/vU4PWJBS0LIjIQNud7bnwJXmB2dt5ua71NE1MyuxPy
+	 cze7cBmallHpfU1i8TuO35D/13HF0ClnGBzzkzYBCXJGllelhD6NFmJFi0N+nHplZSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbDFlYZj;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR9sQR7D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39992606A31A
-	for <llvm@lists.linux.dev>; Sun, 27 Dec 2026 13:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39992606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCC0606A31A;
+	Sun, 27 Dec 2026 19:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbDFlYZj
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so42258625e9.1
-        for <llvm@lists.linux.dev>; Sun, 27 Dec 2026 05:01:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798376493; x=1798981293; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JiR8Y0AwMV/PvKw8HPxVn/6R2AFHPam35r3zd3s69Ek=;
-        b=xbDFlYZjuipsT4xDAU3Wcbw5FwFAsV/bVv1+FLf1KN4yhBSmNURn1dCTSpGHggU8CF
-         8ZmBBqTAif4ffj8tiC6bQw+23hwteR5sr6hRTzaiFvnZkHyK7figH4FK4qAdBNOogjIr
-         fG3XQPd9DVSLu5kxLQ3zcjEHgdbkDAm9G55bj9gkn0Eopvqf8ImSSv0fb2PGVIkLnvCt
-         2vqcoV+ms/iFB1FoHzXgqPPQv1yRzCQDBupY9XhL+kAQ4Jp9+2/4B5Ih4zoRdQLypUAP
-         uOc0DErbh6LBQhcxV11wp+RwAr9W8274FBSUsh1X8KXu55rpmqrfrui2bSHnsu5fIHPr
-         JzuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798376493; x=1798981293;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JiR8Y0AwMV/PvKw8HPxVn/6R2AFHPam35r3zd3s69Ek=;
-        b=lOYK6KnTEir9X7Di82lTMQ9ToQJQnxjbPkP9DDxqW1SFC0nQXHYmbDkwd2F0AQ22VU
-         ngMJSumDk9nXk/p3NZ4RAbp0nhLTRDkYwtHFRL+s7ZTOXt0ketGmxyfrYHEYtUxdS//Q
-         mMudYjddmSUAsMf6nbRv7VTPHm7hmDRY0C0lRkojEHTYbUmZ9Xj02OavAoLwT0ZoFiCN
-         MDjY1i1gMa1c8bgirvihOk7RPLyVc2RuOtbiunjZp99VPuqd6b4OeJV0KsPXRC6J6Hvp
-         NDeRt2WbGW9NBtPh6MRmK3wDiBiqvhlTbuC2waM4+K8tzg4d0moJ+g5+ep+oi79zOjLc
-         c5jQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEecWeuG1YDIO0GghsZqaw5LVrLF+Kks1zsRbPQgh9y+ZFmjMWYOtq8nt4RSxe5+yXyyh8@lists.linux.dev
-X-Gm-Message-State: AB4q+uGeXIguYIKq6ppJGWORBsSudhIfKmS9/cmvNxHC0pD9rD05300O
-	T5b2PgSXOOhzjSfVV+14F/pHBavCkcCvSqh9kmcCTKEfXKQtlUmXQA4Y
-X-Gm-Gg: AZFdTZcD5hrE+YFzrOl/x8n8bzW1v901JnZomcU/r36UddzzPf4CC/gjoFf4+vPCRMN
-	pmAvFaUVvPnpiWjWB1Smx91KkWaoQC89ibXRla3+uRBjC+Ircp8FwZOeWZiu6PHyZBIXJSl2ani
-	MVh7cjonSx+XHkbHUgrZOaN0kDCB6pHw2J+uXGRG22cQ2G7z9ms5rhgh25sbP/AGQut4W8egeEs
-	uo5Kem9kr/NJtxg7rjkADujXkU1Dp0pl5fjsv2B8cnVXAbQVEsLhO4kCIxZoclSuCSKW+GKepSW
-	SR0tNlnztuDsSwUILSB1bsms5EWJZTYeaCS3YVMCKV6bSDk7gsR+2+e7l32MxAO8cFak45xAWMa
-	4huVH+yUjwpLexhwHVQXZhCtU+i/+9ozYFwpOumyqqkWp5oOpVq6qBtkIrMVzUB/GsjzP9lBWS0
-	G7KkaHkiHU9iX0iPgV1ZEYOgPmAgUkcy5vV4Jm7ZdFWsAk90trAB0E2vvfFKzSzomZdD23CebMc
-	iNnSMhMKCTB+oC+v8hutkjG5GKaJSj7czavoZvVA8fTuCMNroHNo7azHU7uQBLGoxVzVaHfeMmd
-	7ED2kLLhv57L6blK0k+jnKpO2m5mtIPDXlk9oatapQusxZaUntZcNtqEMxkMCrTLfeb8QphLkM2
-	/vXSgbU8mNaRtmlR4Hu+ziVg0/MS0aBkAoXFT0oD19yHGOcSnIsu2puujWV/xfLHegk2BS6/cPk
-	p08vzG3K2wmZZlnM/ik45O7ivC9Jpwb/pC5ZLK1nSSaptrXIUciJUnjvuGUB8C3H4RNeBCIdUNS
-	SGSAE5xqsYFIJAdzXSJoAE=
-X-Received: by 2002:a05:600c:4705:b0:4bd:b317:22e4 with SMTP id 5b1f17b1804b1-4bdcf85c81amr290470685e9.4.1798376493515;
-        Sun, 27 Dec 2026 05:01:33 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm54622164f8f.17.2026.12.27.05.01.32
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 05:01:33 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR9sQR7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E43E1F000D9;
+	Sun, 27 Dec 2026 19:30:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798399844;
+	bh=LMxDXN6TG8GaNuKHt5vzErdhIXEpFtzLE3uZxAz8pK0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HR9sQR7D4B4021L+xw4zIxF1waRJI3fegrWbxoXiGDfD2vT8m3irOa8BExlfLJebh
+	 LMkf2M/x4ubapljFMkxid8Cr62mVA5VLuR/VqOEbzA9R2OmMB4bcqg7OVIqvJ8axOP
+	 H1r7ExlAAdyr9QTs+MaV9XXGU/KYLEzVH/QfHmBB1wjE2qKS4kP+6NiLO9X42vuJSd
+	 0Ja5KHzsWaUlb2P9nTUp6YF9RlKqiTelceHhbSqMszEodPkhhpmAcvfBTmV/KnMhkS
+	 rBVwxc90dGLmqTgbbrqudwHBOjk20bnOXFXKauxVBdS5jzN4w1w46gj50L+kyQN6hD
+	 Kui53Tj/E9Xlg==
+Date: Sun, 27 Dec 2026 12:30:39 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, Linus Walleij <linusw@kernel.org>,
+	Imre Kaloz <kaloz@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
 	Nick Desaulniers <ndesaulniers@google.com>,
 	Bill Wendling <morbo@google.com>,
 	Justin Stitt <justinstitt@google.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	llvm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] powerpc/64e: Align .text to 4 KiB
-Date: Sun, 27 Dec 2026 14:01:32 +0100
-Message-ID: <20261227130132.31195-1-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
+Subject: Re: [PATCH] ARM: allow big-endian kernels to be linked with LLD
+Message-ID: <20261227193039.GA885922@ax162>
+References: <20261226182336.25194-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -107,75 +61,70 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226182336.25194-1-pepe.schlehofer@gmail.com>
 
-The .balign 0x1000 directive in exceptions-64e.S gives its input .text
-section a 4 KiB alignment. On 64-bit Book3E, the linker script uses
-ALIGN(0) to place the output .text section right after the 256-byte
-.head.text.
+Hi Josef,
 
-The vectors themselves are correctly aligned, but LLD warns about the
-address of the output section:
+On Sat, Dec 26, 2026 at 07:23:36PM +0100, Josef Schlehofer wrote:
+> Commit 28187dc8ebd9 ("ARM: 9025/1: Kconfig: CPU_BIG_ENDIAN depends on
+> !LD_IS_LLD") disabled big-endian kernels with LLD, because LLD could not
+> link them at that time. ixp4xx_defconfig asks for a big-endian kernel,
+> but a build with LLVM=1 silently turns it into a little-endian one.
+> 
+> LLD supports big-endian Arm since version 17 [1], and commit
+> ce3267a39a92 ("kbuild: Bump minimum version of LLVM for building the
+> kernel to 17.0.1") made that version the oldest supported one. Remove
+> the dependency.
+> 
+> ixp4xx_defconfig was only built, with LLVM 17.0.1 and 23.1.8. The boot
+> test was done in QEMU with a big-endian kernel for the Versatile PB,
+> which needed local changes.
+> 
+> Link: https://releases.llvm.org/17.0.1/tools/lld/docs/ReleaseNotes.html [1]
+> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+> ---
+> I have no IXP4xx board and QEMU does not emulate one. Mainline does not
+> allow a big-endian Versatile PB either, so I changed its Kconfig and the
+> register accessors in asm/io.h for the test. That kernel boots the
+> OpenWrt root filesystem for IXP4xx in QEMU 10.0, and KUnit gives the same
+> results with LLVM 17.0.1, with LLVM 23.1.8 and with GCC and GNU ld.
+> 
+> BE8 stays behind BROKEN. When I allow it, an ARMv7 kernel linked with LLD
+> 23.1.8 boots in QEMU too, with the same KUnit results as from GCC and
+> GNU ld.
+> 
+> A test on a real board would be welcome.
+> 
+>  arch/arm/mm/Kconfig | 1 -
+>  1 file changed, 1 deletion(-)
+> 
+> diff --git a/arch/arm/mm/Kconfig b/arch/arm/mm/Kconfig
+> index ae4ae680e..856c16d4c 100644
+> --- a/arch/arm/mm/Kconfig
+> +++ b/arch/arm/mm/Kconfig
+> @@ -773,7 +773,6 @@ config CPU_LITTLE_ENDIAN
+>  config CPU_BIG_ENDIAN
+>  	bool "Build big-endian kernel (DEPRECATED)"
+>  	depends on ARCH_MULTI_V5 || BROKEN
 
-  ld.lld: warning: address (0xc000000000000100) of section .text is not
-  a multiple of alignment (4096)
+I don't think there is a point in taking this patch now that this symbol
+is deprecated and made not selectable with the dependency on BROKEN
+added by commit fe91e4e9da70 ("ARM: mark CPU_ENDIAN_BE8 as deprecated")
+in 7.3.
 
-With CONFIG_WERROR=y, this breaks the build. GNU ld lowers the alignment
-of the section instead and does not warn.
+> -	depends on !LD_IS_LLD
+>  	help
+>  	  Say Y if you plan on running a kernel in big-endian mode.
+>  	  This works on many machines using ARMv6 or newer processors
+> 
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> -- 
+> 2.54.0 (Apple Git-157)
+> 
+> 
 
-Align .text to 4 KiB on 64-bit Book3E, leaving 3840 bytes of padding
-after .head.text. Update OPEN_TEXT_SECTION() in head_64.S to match, so
-that ABS_ADDR() computes the correct offsets during early boot.
-
-Reported-by: Nicholas Piggin <npiggin@gmail.com>
-Closes: https://github.com/ClangBuiltLinux/linux/issues/1867
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
-Tested with LLD 23 and GNU ld 2.47 on 7.3.10 (corenet64_smp_defconfig
-with CONFIG_WERROR=y and CONFIG_FRAME_WARN=2048) and on 6.18.68 (the
-OpenWrt config for QorIQ boards, also with CONFIG_LD_HEAD_STUB_CATCH=y).
-All six kernels boot in QEMU (ppce500 with an e5500). The two 7.3.10
-kernels also boot when they are loaded at 64 MiB and have to copy
-themselves to 0. I did not test on real hardware.
-
- arch/powerpc/kernel/head_64.S     | 2 +-
- arch/powerpc/kernel/vmlinux.lds.S | 7 +++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/arch/powerpc/kernel/head_64.S b/arch/powerpc/kernel/head_64.S
-index a54f6f979..63e2eb224 100644
---- a/arch/powerpc/kernel/head_64.S
-+++ b/arch/powerpc/kernel/head_64.S
-@@ -203,7 +203,7 @@ CLOSE_FIXED_SECTION(first_256B)
- #ifdef CONFIG_PPC_BOOK3S
- #include "exceptions-64s.S"
- #else
--OPEN_TEXT_SECTION(0x100)
-+OPEN_TEXT_SECTION(0x1000)
- #endif
- 
- USE_TEXT_SECTION()
-diff --git a/arch/powerpc/kernel/vmlinux.lds.S b/arch/powerpc/kernel/vmlinux.lds.S
-index 8fc11d656..84db2c1e9 100644
---- a/arch/powerpc/kernel/vmlinux.lds.S
-+++ b/arch/powerpc/kernel/vmlinux.lds.S
-@@ -86,9 +86,12 @@ SECTIONS
- #ifdef CONFIG_PPC64
- 	/*
- 	 * ALIGN(0) overrides the default output section alignment because
--	 * this needs to start right after .head.text in order for fixed
--	 * section placement to work.
-+	 * .text has to start at the offset given to OPEN_TEXT_SECTION().
-+	 * On Book3E that is 4 KiB, the alignment of the exception vectors.
- 	 */
-+#ifdef CONFIG_PPC_BOOK3E_64
-+	. = ALIGN(0x1000);
-+#endif
- 	.text ALIGN(0) : AT(ADDR(.text) - LOAD_OFFSET) {
- #ifdef CONFIG_LD_HEAD_STUB_CATCH
- 		KEEP(*(.linker_stub_catch));
-
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
-2.54.0 (Apple Git-157)
-
+Cheers,
+Nathan
