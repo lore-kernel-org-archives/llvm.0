@@ -1,106 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446302;
-	b=cawsFygkOu3W5QbpwPVFklnPgsz8sKYV6qE+1XmGRqJpiRDTgmDkUA8Qp7vGxwRlEma2
-	 qy3F4n4g+8lahQxva1UY/0lcuMk8NHxtO4Tx4lBoIT9O35WnONkSozJ+3aAS7VHEkR7Dj
-	 2nKPl5K+R2WQGH4Qybe0m4+pd9CuD2edKbz33mxnInWhlL7NOKpWFpZvgXoMhpcHFV5ee
-	 c5Y73wJDpzPu6N8cDzZi0glkHiniOKE5KMSa3jdMKXqJtK5ZzzUmYwCE3tqsUn2qkO0Qn
-	 CPxDpAsv193w1ziG2pldlLj1ZA0nVZk35u8BgVOeMPMo+6gL4Kc8T74vgJZmFxbrh0g==
+	t=1798471837;
+	b=blBGVhJnpVU+9GgM/6ORAiS+LyyRq07ecC7fnJW+QADMM1vyoLz8BZ9neXPqtCp1PSWf
+	 XjJ31z5CTrLB39FuDmL8a+zgl/lpzwPymppKmgWNHc5a/ir5K7kgMp3TbKBXFT2VIH3oE
+	 Gt/VXWbpHdtrWf41cUKTKDGkawUnJHN1vbW2CdtDmKXNM+buTYoGc6cqFNuy717LdiWKH
+	 MZYfwjVakPE9LKZHj/dB3evUIILiUTkw0EpuiBDQi468DRKIVg8kFdDavZEpFm4xIOnVh
+	 XHkwRhOTfoqsUzgVedn3RqvL1yOHOjc+E95WsHjjpBECbDXIG+k/7FDcbyHJDy7AHQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
-	b=5K4ZdqgkaugpxKv8UnldmYq6f+B1gY3KkAF+qcdiOfERGY8LA+RGQ8fsYfiaObC77ef4
-	 Zo42Z0MNbaq3+M09ac1ASkD7gJJz+E8xbHoQYLWjYnfpom0wa8V/nr/SFHpe2uPJIte44
-	 2ZULKx09cJpfvXwxDjQO+R0sJ2rUx8WUsV2wyT3w2si8CD5SRTiyBVkJ1N0V87H31nx+y
-	 6j2Q8GQswlaV2Yz8VrF8Nm5A3+YXUL6UHBbEGoAnR27xXk4G51O/PkmXozXMjw3uW7mjh
-	 uVn51y0FzsPhNElji+c6/6re1KX12PWG2utvWXk8AxhyqyUoc8Tiji2Stl3zsfJ/jbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471837;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	b=4hB7HkTjuPP3qWbFEzJb+1BLHmhxucegHrWZ/UEmTuHlIObHosj4o4AMNnF0iObkwwzu
+	 VDVvuy6qUwrlh7rBYT7YOhLGZjND/ac5iCOQFtCMgWl9bqXngiT5Onslqr27M4PIBi0W3
+	 cR5jL2+RQIrwsDcocvv6Czfi9WCfyR3t1YxZGmtGwLRApLXtDUk7gvcctR1OhRzbs33AQ
+	 6rFIcHijKWDVjqFLdiCGEZrGAQAWHkLXtihCEYKEs5/9ZBET/lWB9dH2vDc2RMl44wiDB
+	 TzF3YyJLADZNlgrEdJE5uPiz4/czI/2BMl91m0ZMoV3ry8Vk/Sq8ZQixCxN9D76IxYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWrhaEa+;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6035606A682
-	for <llvm@lists.linux.dev>; Mon, 28 Dec 2026 08:25:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6035606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643EE606A31F
+	for <llvm@lists.linux.dev>; Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643EE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWrhaEa+
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f16f23042fso92566f8f.0
-        for <llvm@lists.linux.dev>; Mon, 28 Dec 2026 00:25:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798446300; x=1799051100; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
-        b=YWrhaEa+4gI+L3Fqy1PwD1JU1OaCwfFzo5SOj/jSDmAZpkSNFdfTwNCGw1DdQ4Y357
-         bbQNtR7CUaXZLr4ETMGjAaHKSQusJRY8a+Wuv1UHcdMoaCW06UJhPWV0jIN113uiJDkg
-         0LrfpbwOylwht8DSy48unNMNl/8LELlHk9VgfBZFVkYIuBBFFaIWMVhx8zv+NtQYr0WI
-         K0C2coMkGlpdiPPR6mVVyxg5U2El72ernYjhoOcp6fDfZV/aRv9cPqKvWIyPHRm2BKsU
-         tuNrLa2cNpj6ROGmrzEwplhufP52aIsbDpIYifn8QXek8hNgaG0vTNG5jc/lCy8wwEL1
-         M66g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798446300; x=1799051100;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
-        b=oNZwYBzOA9MvxkDLYHEu1gK5hC3fDftR120/Er8T6AMsak9RE1sNytQMRP/LCSwfzQ
-         lRdGhAf6Qz3E2RV0DlodJSdV8dRhbfaSq7t6bbt6hqNccxgOCAabG+zMZrcFNyFj3i66
-         JRqoPmfOQOCg79Y6DgSGJTajI8rS05IHEmb7H0AbiDe62qHBrQcdI83UHVSgzKMOv1ea
-         N6q5thdWs94oYvQ0uU3+ixrqfFwKpZ8yrR+NAdKDJJG9NmbrXGve6XXWj2deS8+i4j7/
-         Y6PoYwaBoeSaKQVFGp69zDLGZRxY+PdG/x+5iDH+rACIQVhiXBr/f0mgULpxBWzkOUEa
-         p4Mg==
-X-Forwarded-Encrypted: i=1; AL+hErGiJ+pUFNpjtshI6suosjzhKbtyL7mcODFHYZlph07qQqGjQ1m9NDWeykwc5GEkT0TwL+36@lists.linux.dev
-X-Gm-Message-State: AB4q+uHkGAr6ylt7lG0dYp/tH/nQq82wExoENhmzM4GuwM5mGyo9GUsg
-	XYp68tO6+4VYjTMB53/xTUQESaZIXhO7bmZS7faFnJkbc4Rqnrq8GYw4
-X-Gm-Gg: AZFdTZfVSvp8ZcoQ32vyxIGbxlwq/+cIRsKqogo43OFH+YmW3N0uxpBID/Ui48lR1oO
-	YC/6vE/CFJLMqMQMsFzwQRNBYUlkLd+x8pHgJHU2HmU7ttnLYzsE7UlTtojCaBPkcjHAR0OW2dT
-	WuFS3xFtk0kSbHNWytSrujeYug6BeTbckFfFPC/tNcXFAWgl7hxSFh22UBB+vhC/rC08rHbIgfC
-	x8oJCjs6xR1en/US8fbJ8TKhGTdNXv6SQZBbpWrF69c/tQBqNhNtUIr8BaTS5rXK2EbZNqLwRh1
-	0mM+XN7pYB1HoKRoLLtrUtHKuTghYeX9Quv1rxmhHs3h0PTP0H7Fh6QkzEHkiK0qJyCmasK5JtF
-	8yCOsOQToR/qJTp/RE0x8hgvXcYomRLqwG2DLOSEG1dUsiCpyczECIyzK/q3Ln40Sbnnha+Gdk0
-	oxQ7FuEW6wFrVbE2xG+gCBwgoLQVyISne7MkCqMamHbUMi55KMW4+Pxd9NWvA1jzSh9a/i8L2is
-	9RC4BD8m6iSTT+2o9ouSeajoUlon7Xe33TX3lFWLV1h9TiAIfwpJcyzZ0SEd0gLKdWxXc8HFXSK
-	eIlHwhbycGnkt1kqw9t9ATB3Okw6y2FxqLmh5dFmcmZMfmjrvRyi/W3vepsfhFgf2ntI/EUy6jW
-	Zakcp2JRO9Ow8ODnbIzDTIxJ2Ajm0KaQ7jCkID7cX7LbxeqAPr0JMmtyRmPnFNkm9oxvsVrG35H
-	ACWtoO2YlA+zdYcEtMhF+2kH+XQPNVYmMIwv4Cjs3/vBEvF48X+xvLm9l/0zvNjI2q960+g3mVt
-	w==
-X-Received: by 2002:a05:6000:4387:b0:4f1:6ddc:e1dd with SMTP id ffacd0b85a97d-4f16ddce514mr1362119f8f.11.1798446299885;
-        Mon, 28 Dec 2026 00:24:59 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm35518575f8f.52.2026.12.28.00.24.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 00:24:59 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Paul Burton <paulburton@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Gary Guo <gary@garyguo.net>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	llvm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] MIPS: atomic: Fix the type of the result in atomic64_fetch_*()
-Date: Mon, 28 Dec 2026 09:24:58 +0100
-Message-ID: <20261228082458.97820-1-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
+	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798471834;
+	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
+	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
+	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
+	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
+	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
+Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
+Date: Mon, 28 Dec 2026 16:30:31 +0100
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -110,41 +64,145 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
+	Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
+	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
+	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
+	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 
-ATOMIC_FETCH_OP() creates the 64-bit functions too, but it always keeps
-the old value in an int. Clang sign extends it with a sll instruction,
-so the upper 32 bits are lost. GCC 14 returns the whole register, but it
-assumes that the value fits into an int and optimizes the callers based
-on that.
 
-A 64-bit kernel built with either of them hits a BUG during boot when
-CONFIG_ATOMIC64_SELFTEST is enabled. With Clang, the BPF interpreter
-also returns wrong values for 64-bit atomics with BPF_FETCH, and
-test_bpf fails.
 
-Use the type from the parameter of the macro, as the other macros do.
+On 12/10/26 22:04, Michal Wilczynski wrote:
+> The in-kernel LZ4 is a fork. The decompressor was last synced with
+> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+> hand. Upstream has made over 600 commits against lib/ since, and the gap
+> is maintained one cherry-pick at a time.
+> 
+> That has left real bugs in place: for example, the forked
+> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+> input reads past its end and before the output buffer.
+> 
+> This series vendors the upstream sources unmodified and adapts them at
+> build time, so a re-sync becomes a directory copy:
+> 
+>   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+>   upstream/lz4hc.c, upstream/lz4hc.h
+>   lz4_deps.h                        the build environment
+>   lz4_kernel_api.h                  hands the LZ4 names back
+>   freestanding/                     ISO C headers -nostdinc drops
+>   lz4_compress.c                    the kernel's entry points
+>   lz4_decompress.c
+>   lz4hc_compress.c
+> 
+> 
+> ---
+> Michal Wilczynski (17):
+>       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+>       lib/lz4: remove LZ4_decompress_fast() and its variants
+>       lib/lz4: add lz4hc_mem_compress()
+>       zram: lz4/lz4hc: size the streams by the library's constants
+>       f2fs: size the lz4hc context by the compression level
+>       lib/lz4: import upstream LZ4 sources verbatim
+>       lib/lz4: take upstream's larger in-place decompression margin
+>       lib/lz4: take upstream's rename of the local variable current
+>       lib/lz4: take upstream's lz4hc pattern analysis rework
+>       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
+>       lib/lz4: add the build environment for the vendored sources
+>       arch: boot: put the LZ4 freestanding headers on the decompressor path
+>       lib/lz4: switch the compressor to the vendored sources
+>       lib/lz4: switch the HC compressor to the vendored sources
+>       lib/lz4: switch the decompressor to the vendored sources
+>       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+>       MAINTAINERS: add an entry for the LZ4 compression library
+> 
+> S. Biplab Raut (1):
+>       lib/lz4: add KUnit tests for compression and decompression
+> 
+>  Documentation/filesystems/f2fs.rst   |    2 +
+>  MAINTAINERS                          |   10 +
+>  arch/alpha/boot/compressed/Makefile  |    3 +
+>  arch/arm/boot/compressed/Makefile    |    3 +
+>  arch/mips/boot/compressed/Makefile   |    4 +
+>  arch/parisc/boot/compressed/Makefile |    3 +
+>  arch/s390/boot/Makefile              |    3 +
+>  arch/x86/boot/compressed/Makefile    |    3 +
+>  drivers/block/zram/backend_lz4.c     |    6 +-
+>  drivers/block/zram/backend_lz4hc.c   |   13 +-
+>  fs/f2fs/compress.c                   |    2 +-
+>  include/linux/lz4.h                  |  261 +--
+>  lib/Kconfig                          |   15 +
+>  lib/decompress_unlz4.c               |   22 +-
+>  lib/lz4/.kunitconfig                 |    5 +
+>  lib/lz4/Makefile                     |   17 +-
+>  lib/lz4/freestanding/limits.h        |   14 +
+>  lib/lz4/freestanding/stddef.h        |   15 +
+>  lib/lz4/freestanding/stdint.h        |   14 +
+>  lib/lz4/freestanding/string.h        |   14 +
+>  lib/lz4/lz4_compress.c               |  946 +----------
+>  lib/lz4/lz4_decompress.c             |  724 +--------
+>  lib/lz4/lz4_deps.h                   |  119 ++
+>  lib/lz4/lz4_kernel_api.h             |   34 +
+>  lib/lz4/lz4defs.h                    |  247 ---
+>  lib/lz4/lz4hc_compress.c             |  799 +--------
+>  lib/lz4/tests/Makefile               |    2 +
+>  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
+>  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4.h               |  873 ++++++++++
+>  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
+>  lib/lz4/upstream/lz4hc.h             |  402 +++++
+>  32 files changed, 8038 insertions(+), 2752 deletions(-)
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+> 
+> Best regards,
 
-Fixes: a38ee6bb14a4 ("MIPS: atomic: Use one macro to generate 32b & 64b functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- arch/mips/include/asm/atomic.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi,
 
-diff --git a/arch/mips/include/asm/atomic.h b/arch/mips/include/asm/atomic.h
-index ba188e77768b..9b246de2e2df 100644
---- a/arch/mips/include/asm/atomic.h
-+++ b/arch/mips/include/asm/atomic.h
-@@ -106,7 +106,7 @@ arch_##pfx##_##op##_return_relaxed(type i, pfx##_t * v)			\
- static __inline__ type							\
- arch_##pfx##_fetch_##op##_relaxed(type i, pfx##_t * v)			\
- {									\
--	int temp, result;						\
-+	type temp, result;						\
- 									\
- 	if (!kernel_uses_llsc) {					\
- 		unsigned long flags;					\
+Upstream LZ4 has released v1.12.0, which contains the four upstream
+commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
+rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
+patches go away.
+
+Best regards,
 -- 
-2.54.0 (Apple Git-157)
-
+Michal Wilczynski <m.wilczynski@samsung.com>
