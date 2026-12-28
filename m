@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487569;
-	b=InlZy3F6FtsfPuxHH5TTkOlBSQAa+Y/Ez+q+MlY7d1nEz/t3yVgMBhYHtFymVfybbMkT
-	 Jr1wHc+s8SRyappK1Vz3wuwFP6Vti7gsndgJ7coBdGAxAWdJKe2IwIwbXgRMG3bIokojb
-	 F2NL/IE9T1dgQ7b8wwOUOoPQRwiKAepdP9/MXIYhlfCapCB9c/Evft0Vw/N6HAZubWtqT
-	 g1Q6koPjib9Tx7CLrDimExULkVGozI5b2M8JmZMBcMrFfiwl1nr2d5Sju/Cx3unzfgTKS
-	 HY6HFvaTd4DC7aDGlaC/Eu9p7aIehOzgYwddeqWFXJ7EMeT8R7rrNua2L5k1eVrXrzg==
+	t=1798490616;
+	b=OWItgGTeWpx2lULa5hij/7v5+OTmr8qOasV+DbAjbUXhv5EaAhkb7gvsSrnR5hEZGXVv
+	 hdqD27nvxYtJAiclvEM3Epxwpm00P4s6RPnLwGxDZOwt9Cbi5HH23x630ZoBNUQn8Ae3k
+	 /LfwT+N6qTZLTxYhFOEZ39ge4/T1/I7hMfOBo5ZVxTuIA5lqdPikADYAJg8Q7ZIPvHOOe
+	 NBX1J7HEvPU0Bu5LZuhUPnYytGbSgs+nK34MJL1fiVqPbOHA6B84rWH3Lps3pT7BgQNNA
+	 W5OKFkA90E60fVZioBRFyEuLJ10dx0WH1s5R+0sEN9HthS3nOqyCrKkojV7rO8QvGFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487569;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LPipnLDKAgGntYKSaoKcGrGUItfuAafhKiSW87p9OjA=;
-	b=2biV3datVUZTbrkEPPBDxNM/UICJeToaDg9yIQbLfq7ZL6Fxy/WQOJU3ilRYok0jX6Zl
-	 fVAYjN1tv+egEfDaJl8Hhn/7tLYZDK4ukeRBenBzr8iymLZIWLy6sWRTYgQGZz8WKya/u
-	 quHgsue8Srjm1MQ1IXPFxs2zn0HpnOTeVdCRxp4W/JMRaHg/pxZ3Yc1lllKDxT5uvi4lT
-	 ATl6CuAV8M5qRCsdc+6e2rVa6D959S08LpatV3z2CVnSnV1IykgtumdwprMet+Kqh3KIs
-	 ZPF7VtsBbZUG1DB3yw7TFP25ZF7fWh6tElrofcnGo74kNf7/tbq1hRr99A7IOeeCFBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490616;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=l6aNMcis7ut1idc4imKw/nrtm7TkFVvyAdmrltJ8WVo=;
+	b=Sd8U0XvAq/woXBPBwV2+QVA8dag45ezUw224JtGmYsQ6TwEJw0uA56OsAcKnanQi0ite
+	 nKlM3PC+N+bTdLJWO/RKHSe7dPYsWtqM08J0INOLfXKzyBuzSxUFWrr/7qqHQAZA8DT31
+	 WK81dZXH3N3GVdV12ILaH6CHD6XIKHPkyNePykOovLvEji9RCDlMwilS2EcwCnmvgZXJ8
+	 U85MFJag4+QaWFClW/ifdL58ljOvyqSV/oGywbTEe3UtSiLv6O7qn23MmWfYL/+KrV/p2
+	 WtRaBP98oFDIyD16rQtfs/hbflZjGKIzngQFgWfboeVSrJcis7WaceyWXbTtNlXG2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhpwtRzA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE8qvUyY;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5298C606A31F;
-	Mon, 28 Dec 2026 19:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FC3606A31F;
+	Mon, 28 Dec 2026 20:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FC3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhpwtRzA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E32C91F000DA;
-	Mon, 28 Dec 2026 19:52:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798487569;
-	bh=LPipnLDKAgGntYKSaoKcGrGUItfuAafhKiSW87p9OjA=;
-	h=From:To:Cc:Subject:Date;
-	b=MhpwtRzAZb+YpOoF+rjnpo/ZA5ATXxEkWtohfxMLPU2zPWtGrzl4z3SJZZcvvjZ0K
-	 SWKDHGm3hl11qb7an74qAXXi/qpS2keUgQLucbjd5WQSxXRsJ8dzW4tg9nQrh2mgYN
-	 XdWZgi/0uys+5LXnkUAzhH01C8Fh4LzWyCZ9i4uMTdF8s4iugABbl/s0GFh5a+CkY8
-	 Mcs1Xg8qyHT7lUNjKo4OqZmpbjirdKTrmE/F0JK6HMmTilqsVM3tk9hkt8qvYeM4Zd
-	 a0J0VbYgcksmmPJ6Fg0WYuV0QvMSzkAHh+L3qlJA+wF5FEiVA1/7KJUs18ToU9AcSN
-	 Wqt2Q3AovE8yw==
-From: Eric Biggers <ebiggers@kernel.org>
-To: linux-riscv@lists.infradead.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>,
-	llvm@lists.linux.dev,
-	Zongmin Zhou <zhouzongmin@kylinos.cn>,
-	Eric Biggers <ebiggers@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] riscv: Pass -fno-jump-tables to pre-MMU code
-Date: Mon, 28 Dec 2026 11:52:01 -0800
-Message-ID: <20261228195201.833518-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE8qvUyY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798490615; x=1830026615;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=l6aNMcis7ut1idc4imKw/nrtm7TkFVvyAdmrltJ8WVo=;
+  b=QE8qvUyY1mdEmdJT4r6EMXZrV1HF+DQkvxprxZXuOBwfPVVclgaXLzUu
+   KNibaXA+LQls5mrf31qs4U4tpfw1+Dl0Dw6sLyMQWjmamV8WoSNxqM0Fw
+   f74k75JNBsGZ0cqCyyUfCF0OpW8boUyEBmPJQrkmu+ckJLzxTFd9kQeto
+   x8+LjUopZon4NA54SVKoURD7cbgOBZop/ti0PWkiFEWggSY0kuW/6OQAi
+   rPoIkbnVNtEUVVS+X+QArhzVrVGqQYJM/ogkgpX6be9J50wHLdG60Ayit
+   MyaGnkdw0LX2V3RK49Ys7jtbxJt9z3yHRnV+dZhk5BYD6ws1KVCWmOwwX
+   Q==;
+X-CSE-ConnectionGUID: Uogl8iBNTFayNRa3RV6Zug==
+X-CSE-MsgGUID: DkHn+WJHQM2C52gGKDNuMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7327219"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7327219"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:43:35 -0800
+X-CSE-ConnectionGUID: 0kzGOV/TT/KNfptL7BH4Ww==
+X-CSE-MsgGUID: HQVBlrViS2G+pinWD9UR4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="22263431"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 12:43:33 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiHZ4-000000003sh-26ZZ;
+	Mon, 28 Dec 2026 20:43:30 +0000
+Date: Mon, 28 Dec 2026 21:43:19 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mingyu Liu <Edwardliu0214@outlook.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Mingyu Liu <Edwardliu0214@outlook.com>, keyrings@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep
+ guard
+Message-ID: <20261228214139.C4DGTnQY-lkp@intel.com>
+References: <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -62,92 +88,33 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
 
-Pre-MMU code runs before virtual memory is enabled, so it is built with
--fno-pie and -mcmodel=medany to avoid GOT accesses and absolute
-addresses.  However, even with -mcmodel=medany, Clang still emits jump
-tables in .rodata with absolute virtual addresses in non-PIE code.
+Hi Mingyu,
 
-On 32-bit RISC-V kernels built with Clang, this breaks boot when
-CONFIG_RISCV_ALTERNATIVE_EARLY is enabled.  In __sbi_base_ecall(), Clang
-folds the success check and the sbi_err_map_linux_errno() switch into a
-jump table.  During apply_early_boot_alternatives(), __sbi_base_ecall()
-loads a virtual address from that table and jumps to it with the MMU
-still off, hanging boot.  Commit 298510bbc7c3 ("riscv: errata: select
-RISCV_ALTERNATIVE_EARLY for THEAD GHOSTWRITE") exposed this on RV32.
+kernel test robot noticed the following build warnings:
 
-Pass -fno-jump-tables to the pre-MMU compilation units so the compiler
-emits PC-relative branches instead of jump tables.  Also document this
-requirement in Documentation/arch/riscv/boot.rst.
+[auto build test WARNING on a79543c10b2022bbe6bc557a4c2f945f3b959e9e]
 
-Fixes: 1ff95eb2bebd ("riscv: Fix RISCV_ALTERNATIVE_EARLY")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
----
- Documentation/arch/riscv/boot.rst | 3 +++
- arch/riscv/errata/Makefile        | 1 +
- arch/riscv/kernel/Makefile        | 6 +++---
- arch/riscv/mm/Makefile            | 2 +-
- 4 files changed, 8 insertions(+), 4 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Mingyu-Liu/keys-Enforce-keep-guard-when-moving-keys/20261228-043903
+base:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+patch link:    https://lore.kernel.org/r/ME0P300MB06184CE17E7E9692D2042757AA22A%40ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
+patch subject: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep guard
+config: arm-randconfig-2006-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228214139.C4DGTnQY-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228214139.C4DGTnQY-lkp@intel.com/reproduce)
 
-diff --git a/Documentation/arch/riscv/boot.rst b/Documentation/arch/riscv/boot.rst
-index 6077b587a842e..5ed6cc2faa675 100644
---- a/Documentation/arch/riscv/boot.rst
-+++ b/Documentation/arch/riscv/boot.rst
-@@ -161,6 +161,9 @@ That code must be very carefully compiled as:
-   is only relocated virtually.
- - ``-mcmodel=medany``: Any access to a global symbol must be PC-relative to
-   avoid any relocations to happen before the MMU is setup.
-+- ``-fno-jump-tables``: Jump tables generated for switch statements in non-PIE
-+  code can contain absolute virtual addresses, which cannot be used before the
-+  MMU is enabled.
- - *all* instrumentation must also be disabled (that includes KASAN, ftrace and
-   others).
- 
-diff --git a/arch/riscv/errata/Makefile b/arch/riscv/errata/Makefile
-index 02a7a3335b1d5..fc77d473dbd38 100644
---- a/arch/riscv/errata/Makefile
-+++ b/arch/riscv/errata/Makefile
-@@ -7,6 +7,7 @@ KBUILD_CFLAGS += -fno-pie -mcmodel=medany
- endif
- 
- ifdef CONFIG_RISCV_ALTERNATIVE_EARLY
-+KBUILD_CFLAGS += -fno-jump-tables
- ifdef CONFIG_FORTIFY_SOURCE
- KBUILD_CFLAGS += -D__NO_FORTIFY
- endif
-diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-index f54c336bf547c..9a7ae9c77ab4b 100644
---- a/arch/riscv/kernel/Makefile
-+++ b/arch/riscv/kernel/Makefile
-@@ -12,9 +12,9 @@ endif
- 
- # cmodel=medany and notrace when patching early
- ifdef CONFIG_RISCV_ALTERNATIVE_EARLY
--CFLAGS_alternative.o := -mcmodel=medany
--CFLAGS_cpufeature.o := -mcmodel=medany
--CFLAGS_sbi_ecall.o := -mcmodel=medany
-+CFLAGS_alternative.o := -mcmodel=medany -fno-jump-tables
-+CFLAGS_cpufeature.o := -mcmodel=medany -fno-jump-tables
-+CFLAGS_sbi_ecall.o := -mcmodel=medany -fno-jump-tables
- ifdef CONFIG_FTRACE
- CFLAGS_REMOVE_alternative.o = $(CC_FLAGS_FTRACE)
- CFLAGS_REMOVE_cpufeature.o = $(CC_FLAGS_FTRACE)
-diff --git a/arch/riscv/mm/Makefile b/arch/riscv/mm/Makefile
-index b916a68d324ad..89a4865e178fb 100644
---- a/arch/riscv/mm/Makefile
-+++ b/arch/riscv/mm/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
--CFLAGS_init.o := -mcmodel=medany
-+CFLAGS_init.o := -mcmodel=medany -fno-jump-tables
- ifdef CONFIG_RELOCATABLE
- CFLAGS_init.o += -fno-pie
- endif
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228214139.C4DGTnQY-lkp@intel.com/
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+All warnings (new ones prefixed by >>, old ones prefixed by <<):
+
+>> WARNING: modpost: security/keys/keyring_test.ko: missing MODULE_DESCRIPTION()
+
 -- 
-2.98.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
