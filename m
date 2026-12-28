@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408976;
-	b=Ay5kTrQcYSNtsWem65Dn5LG8VozAyAaClFv12LxRSukyPHDLAdFA4el1mlYzLvvo+CAw
-	 HHeEOExJeI9r+LCXXxlWU/v1Yf971563QZlSJesyh3YqKK11erDyuRk9jpiwLROoprKDC
-	 FnYyjc3A0BHHrgpms3Fa3X7TZlZLsLxX6amHCs6YwO1F/ED4fAHwwfIkgg6fV3SkEW3rT
-	 4hWaPaKi+fp4G92BdxrG1IJFI5pPkSiseZ5o1XaME2I8cIfAGy8nI01YPNTevEpyRjHsd
-	 ssP/JCQCN1lCrPtUtOh87Si1bvbppglhtxgwaFNZOCfed8LDD6jaqE5HOjV9GP0eQsA==
+	t=1798426624;
+	b=KC+p13MclnI5W07xq5jNYCY3uRgBEdhHlAkklMTv0zMevDQRTbojwZNsXec/sJBewwSy
+	 Dj5IV4+1f6TfbmOMfmbF1OPIvXvUTpRoT//jWY9ZL0UWY2ZRxjZiUQV+uCeXuXQFIkrF+
+	 j4ZHnH9kOSEG/9b4vBy8Jr6VvRXNQSF691omolSq8wfbino/FebxxejKQKfa1Q3v8wu8d
+	 kMD+fLlkBPkrNg7hAkgbl+kdByiPIe+n/uSZMJdv9XfuHLJXbKKV9xe5sItlzR7W9UJFM
+	 G8WS9r+S5uFK28Z6xRsmeBFcEhAU5Mdbj8asXJoHvbRbBT/Obu203k4dR4r1DtCkuXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408976;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AKAYvqux3brP3+AnjkL1Cm1Wbe3iuSzlW4DjJ2QLMUM=;
-	b=1nUGMIvFFodr15wzLwTRKBfirZbi4UFp1V1jA2I+BT6vcjkXLCgK2kJxEYN8v0nu1wuH
-	 fTSi9K8EoZAJmX4hUe/PJi1y4GI/BSvuYl0e+hHAikW6Voi4E4nFAUZbK+CP2rGdnNNyK
-	 g1is5LybbDBx5bUPJ4Ccwr2ReCfFPOgZgclKMQmkLsh2HNBrKb1+9K4dieWk2Bcpth9KY
-	 gSgv6iNnhE6i/uUmeTjbs6SfOJjfLYfiTFu3yfqH8G68zcasBW2txCCXMjyMSE6DCnca3
-	 MFIEFAV+LqY2XYoQiLlAxYH0NAv3n0NEOD3czRNwI0p3H8HOarvgkGgkesr4eGFM6JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426624;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jLvhA7dRnjj15+4aJ4R3WCwKUVEKVQaI46elsfh0R1o=;
+	b=pK7UFOVzdLrR45HnM+AVNEfwq/JAdnueTeGtSnrlhEB3xz214+n7eR84D7w6ZjZZhxky
+	 0LxUQZVIqH/ESlhHEpJdVeebwW3NWI+pJtdNdjkRb986MjUuWxBWHE7gePMgRg5bFLCuH
+	 rsbyHu6bYxHgvUFXJ0ZanZx19S4gTAEUjw/0WMMkJr/fpayv7GaMNYdOcKtmHA+gHszRA
+	 GpOslnJWcZiKcD4/UFzn/cwsxopT1QgOVV+ZTtlzpf08vBzfr3R+FZ16rBU+Yva3CsoJB
+	 XNXp2FjQ7QAkz9kZ4LwAw/5kaT0qIXSoQ7FTDQfji64/b95/jkXUr69M7dnoK4kGoeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1tXcEs+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSx6vEZP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82EA606A31F;
-	Sun, 27 Dec 2026 22:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83940606A695;
+	Mon, 28 Dec 2026 02:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1tXcEs+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E49F1F000DA;
-	Sun, 27 Dec 2026 22:02:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSx6vEZP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED2D1F000DB;
+	Mon, 28 Dec 2026 02:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798408976;
-	bh=AKAYvqux3brP3+AnjkL1Cm1Wbe3iuSzlW4DjJ2QLMUM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F1tXcEs+MTIg9t0rQ8NgA73DvE6PEX64JmWs2Do07+j6Xx+AkMs38QIdyT1BNB5yV
-	 3hvzEllleM6xjyDYkpMtrjPCR9stw89YLFGtPtBGtz4Ob2B/kFuSamxRirZfEDUEgo
-	 XySziybXbcMyfx1EkyEt+jjR7OWHyMBaJjtvKxCnP/WbbjeZ3zMZdOtgZSCgTPwzyX
-	 ixPRXTHcM59c8D0dLAWjeE8S60cEGZsmzNvM5QlY+ev1dxMFhWAPRdpT/Qmj8L7zE3
-	 hMiMs0dm4k/+K321Xf6xirIHzm+zO2QYcXtSx1Ssq6A0OuuPIQTHwObCgMoX4wqNl5
-	 94ZQzlmRjeAGQ==
-Date: Sun, 27 Dec 2026 15:02:51 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Russell King <linux@armlinux.org.uk>, Linus Walleij <linusw@kernel.org>,
-	Imre Kaloz <kaloz@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: allow big-endian kernels to be linked with LLD
-Message-ID: <20261227220251.GA3036516@ax162>
-References: <20261226182336.25194-1-pepe.schlehofer@gmail.com>
- <20261227193039.GA885922@ax162>
- <20261227214705.1537-1-pepe.schlehofer@gmail.com>
+	s=k20260515; t=1798426624;
+	bh=jLvhA7dRnjj15+4aJ4R3WCwKUVEKVQaI46elsfh0R1o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PSx6vEZPNbf4CxkQN3MLFQMVHMQSxdXXEBsmSAEYflQy+heR2FRc6vi8/N1Dlc6gT
+	 vScDQjkeyI+olC2TJneHauVzVN9duh9aQ/zFKpr9kKxP9SQYM2xEA571CUwYYMq2rm
+	 v/C0hgmVQCM6/kIGhAFnnfDcA86HKeYTv6eHFVp+8otI0jSxCZYeRRbscxmchVuneG
+	 /hC3DSaO8VJBe7lV274nDejmtcojMIqamr7AjhFb8pDTCUfmnycSP0SIudAXr01q1H
+	 FY6qHgJ4PHTwXXLvS/Jl85WOn5IUhoqthll/DcuQLntrJIb8CgVQIb/mbBOX+MxwhW
+	 i3H6jB0GLoj4w==
+From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+To: Kashyap Desai <kashyap.desai@broadcom.com>,
+	Sumit Saxena <sumit.saxena@broadcom.com>,
+	Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
+	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Ian Rogers <irogers@google.com>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	megaraidlinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH] scsi: megaraid: Fix uninitialized DMA handle and passthru length TOCTOU
+Date: Sun, 27 Dec 2026 21:56:40 -0500
+Message-ID: <179788642759.1776527.18411683422673133560.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261119170522.1516239-1-irogers@google.com>
+References: <20261119170522.1516239-1-irogers@google.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -63,35 +68,29 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227214705.1537-1-pepe.schlehofer@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 10:47:05PM +0100, Josef Schlehofer wrote:
-> Hi Nathan,
+On Thu, 19 Nov 2026 09:05:22 -0800, Ian Rogers wrote:
+
+> In megadev_ioctl(), data_dma_hndl is declared uninitialized. On the DCMD
+> path, when uioc.xferlen == 0, dma_alloc_coherent() is skipped, yet
+> mc.xferaddr = (u32)data_dma_hndl unconditionally writes 32 bits of
+> uninitialized kernel stack into the mailbox command sent to the adapter.
 > 
-> On Sun, Dec 27, 2026 at 12:30:39PM -0700, Nathan Chancellor wrote:
-> > I don't think there is a point in taking this patch now that this symbol
-> > is deprecated and made not selectable with the dependency on BROKEN
-> > added by commit fe91e4e9da70 ("ARM: mark CPU_ENDIAN_BE8 as deprecated")
-> > in 7.3.
+> On the MEGA_MBOXCMD_PASSTHRU path, pthru resides in coherent DMA memory
+> shared with the controller, and pthru->dataxferlen is re-read after
+> mega_internal_command() for both copy_to_user() and dma_free_coherent().
+> If the device modifies pthru->dataxferlen in coherent memory, the cleanup
+> path can over-read data or pass a mismatched size or uninitialized
+> data_dma_hndl to dma_free_coherent().
 > 
-> It is deprecated, but still selectable on ARMv5. The dependency is
-> ARCH_MULTI_V5 || BROKEN, and ixp4xx_defconfig explicitly enables
-> big-endian. The patch leaves BE8 behind BROKEN.
+> [...]
 
-Ah fair, I had misread that as '&&'.
+Applied to 7.5/scsi-queue, thanks!
 
-> I checked that defconfig on a79543c10b20 with Clang 23.1.8. With GNU ld
-> it stays big-endian, while with ld.lld it silently switches to
-> little-endian. With the patch it stays big-endian with both.
-> 
-> IXP4xx can also run little-endian since commit 2262f02ac2aa ("ARM:
-> ixp4xx: Relax endianness"), but OpenWrt still uses it in big-endian
-> mode. So I think the patch makes sense as long as BE32 is supported.
-
-Yes, I agree.
+[1/1] scsi: megaraid: Fix uninitialized DMA handle and passthru length TOCTOU
+      https://git.kernel.org/mkp/scsi/c/a9a2760ff3ce
 
 -- 
-Cheers,
-Nathan
+Martin K. Petersen
