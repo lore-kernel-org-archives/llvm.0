@@ -1,84 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490616;
-	b=OWItgGTeWpx2lULa5hij/7v5+OTmr8qOasV+DbAjbUXhv5EaAhkb7gvsSrnR5hEZGXVv
-	 hdqD27nvxYtJAiclvEM3Epxwpm00P4s6RPnLwGxDZOwt9Cbi5HH23x630ZoBNUQn8Ae3k
-	 /LfwT+N6qTZLTxYhFOEZ39ge4/T1/I7hMfOBo5ZVxTuIA5lqdPikADYAJg8Q7ZIPvHOOe
-	 NBX1J7HEvPU0Bu5LZuhUPnYytGbSgs+nK34MJL1fiVqPbOHA6B84rWH3Lps3pT7BgQNNA
-	 W5OKFkA90E60fVZioBRFyEuLJ10dx0WH1s5R+0sEN9HthS3nOqyCrKkojV7rO8QvGFw==
+	t=1798491381;
+	b=smMJLfb7xWtr6mW8Ywdo8619UBrh2j1sns/pjszPbATamBXCVHGXUORPrtUuPKCWHtWP
+	 sh48ZOy29tnH31mBMZguJflL5RDzx1wiUfuSTBL+2rdqQMoZpfGAlUhUSwovH3IJxGrPr
+	 oYNvUM3dYgtUWgrCkXT6l2uFbDxeP6lb5ACQI7su0oEQ+p4QpdxYSwj7/r6XW9pgloQ9M
+	 0wthECVFgn7XxumJMpvDoBNiAHCL4DqH/gXOs9yC+28oP/mSqsHVVmPcYtz0wm0GJ2wvE
+	 ea0ql8vmFgc9+0p6x/fEaBtO4O3M6aEHHTcSoSDM/paFBAdwVGGS0XExALkZRX8PzxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490616;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=l6aNMcis7ut1idc4imKw/nrtm7TkFVvyAdmrltJ8WVo=;
-	b=Sd8U0XvAq/woXBPBwV2+QVA8dag45ezUw224JtGmYsQ6TwEJw0uA56OsAcKnanQi0ite
-	 nKlM3PC+N+bTdLJWO/RKHSe7dPYsWtqM08J0INOLfXKzyBuzSxUFWrr/7qqHQAZA8DT31
-	 WK81dZXH3N3GVdV12ILaH6CHD6XIKHPkyNePykOovLvEji9RCDlMwilS2EcwCnmvgZXJ8
-	 U85MFJag4+QaWFClW/ifdL58ljOvyqSV/oGywbTEe3UtSiLv6O7qn23MmWfYL/+KrV/p2
-	 WtRaBP98oFDIyD16rQtfs/hbflZjGKIzngQFgWfboeVSrJcis7WaceyWXbTtNlXG2ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491381;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=q9qyEH6xtmyAfRC8u8tqpSC18ERH6yJy9r86OtaAipc=;
+	b=l7aKZVza0SpMRBuaD9b+SIHyJsuKXZSdFNh7tSk5xf+x3eqJav3YYQw+2sN7clM2VFgY
+	 rH3lz/hSlyFjx3b82WMAm9vozO1irS3xiGwy9Z5RKY1DGn4lcBR+RauTaZsNvpC24nKjQ
+	 P5iBxXv3WdLQzWYSIobBYBV0qlNgy+Z3v2ZH7NmoXoBNWzgTwwItzccR0Q1lonBE4H+O+
+	 800hDGeyZg5vBT0jOOLAoUsFI2ndFq+DF/Q5XKllL+wi1XPe9i3c2KezD5C+wpuxjRKqS
+	 AtgOE45qMaolGz5+T7ngbjjPiztrzTMuGRWWYWFaE7IgO487ro+6ylJ6ywQrGqqa08g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE8qvUyY;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=YpWqy66+;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FC3606A31F;
-	Mon, 28 Dec 2026 20:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FC3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF43606A31F
+	for <llvm@lists.linux.dev>; Mon, 28 Dec 2026 20:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF43606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE8qvUyY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490615; x=1830026615;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=l6aNMcis7ut1idc4imKw/nrtm7TkFVvyAdmrltJ8WVo=;
-  b=QE8qvUyY1mdEmdJT4r6EMXZrV1HF+DQkvxprxZXuOBwfPVVclgaXLzUu
-   KNibaXA+LQls5mrf31qs4U4tpfw1+Dl0Dw6sLyMQWjmamV8WoSNxqM0Fw
-   f74k75JNBsGZ0cqCyyUfCF0OpW8boUyEBmPJQrkmu+ckJLzxTFd9kQeto
-   x8+LjUopZon4NA54SVKoURD7cbgOBZop/ti0PWkiFEWggSY0kuW/6OQAi
-   rPoIkbnVNtEUVVS+X+QArhzVrVGqQYJM/ogkgpX6be9J50wHLdG60Ayit
-   MyaGnkdw0LX2V3RK49Ys7jtbxJt9z3yHRnV+dZhk5BYD6ws1KVCWmOwwX
-   Q==;
-X-CSE-ConnectionGUID: Uogl8iBNTFayNRa3RV6Zug==
-X-CSE-MsgGUID: DkHn+WJHQM2C52gGKDNuMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7327219"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7327219"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:43:35 -0800
-X-CSE-ConnectionGUID: 0kzGOV/TT/KNfptL7BH4Ww==
-X-CSE-MsgGUID: HQVBlrViS2G+pinWD9UR4g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22263431"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 12:43:33 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiHZ4-000000003sh-26ZZ;
-	Mon, 28 Dec 2026 20:43:30 +0000
-Date: Mon, 28 Dec 2026 21:43:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mingyu Liu <Edwardliu0214@outlook.com>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Mingyu Liu <Edwardliu0214@outlook.com>, keyrings@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep
- guard
-Message-ID: <20261228214139.C4DGTnQY-lkp@intel.com>
-References: <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=YpWqy66+
+Received: from abreu (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 1F8F24C2C90B5E;
+	Mon, 28 Dec 2026 21:55:59 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Yunfei Dong <yunfei.dong@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH 1/2] media: mediatek: vcodec: Use separate debugfs directory for VP8 encoder
+Date: Mon, 28 Dec 2026 21:55:26 +0100
+Message-ID: <20261228205527.445612-2-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -88,33 +70,66 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798491360; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=q9qyEH6xtmyAfRC8u8tqpSC18ERH6yJy9r86OtaAipc=; 
+	b=YpWqy66+hxCVgrku/8pvwQhDUQnC/fIlUYKGV4j1bSsTUCzvrW4hUOxgMmteymIrCNBaV97PDCgP
+	KTMOuIlBmriIc0IZ5l383TmpfgKDn1gjO0M0VvfGm9Uipy+h/m/4Zcm+PQ7PiiiMKIOQMnwNmjZM2I
+	3bqeRJRVp2Mn+NvU5bhzqhFaSrdaRUv7saxNcD251ZJQSJh0kE1HptaXf+KkSUX1qRKOZDvNZsvhDc
+	ymIoThANZRSTnw1/vqF7JAQVlb9I8fOCuqjWbwwUZVCwC6QzamAsqSygNUYSWHMW6vuDZcQOb3jWQh
+	MsgyzypXHQlMsxRiNlZCq6BQYSbz/e0Q==
 
-Hi Mingyu,
+MT8173 has two encoder devices, one for H.264 and one for VP8. Both
+create the debugfs directory `vcodec-enc`, so the second one fails. On
+the Acer Chromebook R13 (elm) Linux logs:
 
-kernel test robot noticed the following build warnings:
+    debugfs: Directory 'vcodec-enc' with parent '/' already present!
+    mtk-vcodec-enc 19002000.vcodec: create venc dir err:1
 
-[auto build test WARNING on a79543c10b2022bbe6bc557a4c2f945f3b959e9e]
+The encoder itself is not affected, and the two files in the directory
+control module-wide variables.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mingyu-Liu/keys-Enforce-keep-guard-when-moving-keys/20261228-043903
-base:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-patch link:    https://lore.kernel.org/r/ME0P300MB06184CE17E7E9692D2042757AA22A%40ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
-patch subject: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep guard
-config: arm-randconfig-2006-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228214139.C4DGTnQY-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228214139.C4DGTnQY-lkp@intel.com/reproduce)
+Name the directory of the VP8 encoder `vcodec-enc-vp8`, like in its
+compatible string. The path for all other encoders stays the same.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228214139.C4DGTnQY-lkp@intel.com/
+Boot-tested on the Acer Chromebook R13 (elm) as backport on Linux
+6.12.123: the messages are gone, and both encoders are registered.
 
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
+Fixes: 5910584b560b ("media: mediatek: vcodec: Change dbgfs interface to support encode")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
 
->> WARNING: modpost: security/keys/keyring_test.ko: missing MODULE_DESCRIPTION()
+Notes:
+    Written with Claude Code, claude-opus-5-6.
+    
+    Encoding was not tested, and the error path of patch 2/2 was not
+    triggered. On this base only compile-tested (arm64 defconfig, clang,
+    W=1).
+    
+ .../platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c     | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
+index 8528534e41ef4..8afefe87a06cc 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
+@@ -202,8 +202,13 @@ static void mtk_vcodec_dbgfs_vdec_init(struct mtk_vcodec_dec_dev *vcodec_dev)
+ static void mtk_vcodec_dbgfs_venc_init(struct mtk_vcodec_enc_dev *vcodec_dev)
+ {
+ 	struct dentry *vcodec_root;
++	const char *name = "vcodec-enc";
+ 
+-	vcodec_dev->dbgfs.vcodec_root = debugfs_create_dir("vcodec-enc", NULL);
++	/* MT8173 has a second encoder device, which only supports VP8 */
++	if (vcodec_dev->venc_pdata->core_id == VENC_LT_SYS)
++		name = "vcodec-enc-vp8";
++
++	vcodec_dev->dbgfs.vcodec_root = debugfs_create_dir(name, NULL);
+ 	if (IS_ERR(vcodec_dev->dbgfs.vcodec_root))
+ 		dev_err(&vcodec_dev->plat_dev->dev, "create venc dir err:%d\n",
+ 			IS_ERR(vcodec_dev->dbgfs.vcodec_root));
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
