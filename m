@@ -1,80 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577471;
-	b=xhXh3kN/D0NxcTwbdVMea5qBNT+Ke7WDLGNBP2DmLuNL2Z4RfnBRUtw7y7SQIcHzIKx7
-	 00aSiKyrDqLnbwTzUW3SSgA5cI2hSSNjj8j51Ko08VfpUGpFqdRgHP9/wqxjGG95crCFA
-	 FTVWs1dLfx5svqqU+05Rtd0+MVJGwjw4lx/twvvln3IjMfhwxwtJErmggu5pshG2tiNZL
-	 8QjLZpOsjHhVJi9lt1N1/nTHQh1IkUGSxQEUekGSnbqQachD70jBkOwfAotGngnrJS3au
-	 zy6Bjb9i9Uyq5As7nu1DW9y+PvfuGE+t+W4JbMED6dhFNo5GdVT/lrF7gUOJpsx9bkw==
+	t=1798584205;
+	b=EpSUz1FNaVwYNRrHnGYiToQaPK3dfQP7qi5FmvIZG94yQls+JElTUP0yAAZDksdqgKuB
+	 KlDhMl0AweyNB1oy/UQEx3Fy1fzeZwDLDHm7IFOHrLmQLRAIWVR0L58iOTNCVFRNxhweR
+	 UstI9y3SQU5lEBHndUJvLXdSll/sM6hRR14IT+WO8AsFX0gJ5HOchRhJjHNsYME2Tdbiv
+	 Z3ZpFhZP1y7ddK7ajyxgtQYrWS0JjairxO4pt9JTFdZhSVoJXCy0n6/mB27PTx4kkm70w
+	 wHn1RTppZexgy8kMUfF8RoACpTnWopKVP7Y0741xhLK+vJxD24bngvJTgyODNO7DqgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577471;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HpQPQGFWn60ofdRi9XlzwdV3BUDEv0yncmZkXSjvyOs=;
-	b=zujovIEaS2euWRnXyEKUF95PAz8Eg6c1RExrkEF5wMN+FtEp3LOgsjWIoYozQEUo+Og7
-	 bmzBGuJYU7xy2M6SruNEqXBOht8JaUBmMWCIhLDsp05Exn/ag4ylV7UN4BcEfH2WWIoQe
-	 b3f+iejyj3QBWtdcUPb6t8qZcM2BcaH4PMXFcYV5tyX5y57w5AaHEoHp50+17Yuv4R8Hu
-	 f+gK72UfmclMHzhPdhKl0WzR5WBbE0d7E1PBgUzP2ZqTw4Vmyb/uyM+vGDIbKh7dYGYiu
-	 cvOizrEAZwKlRIGoAwNXkg4lhRg66a6VwvX57f5ZzaIrmXGvc9HAKvjYmQW5XydSe+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
+	b=h16nnfBUcW+bNFFIXc7TUJSokZPSRaLzrZS99yVEWJs2Z68nTUogpYo+fTh8ktklD1kJ
+	 7pnc/jeGQNWTX0/kRecglb5DvG79wS8Gl5AeZhLO0DdwQeUcMt0ZPYqxIWu+npn5g9T+6
+	 slLTgV4CSWCX5+WcbMMHosJLtP7uQOp9BrXctA7TXgTgOZwlU26ZgiTjuO+z7cciuRpsD
+	 W8psOOfiA5WYmW83djwqnPMY7+k5LMg/wuSJlDtTlDyoSsPnVTnoB7Un2o2lZLDzDWjF3
+	 TYkw8IwYWmbc6KHuQgdv+BXDKWefSDevYKS8RA8q8jZhZJmY/hfWtQBCVJRnWuNOJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TGQuKc5b;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vyx+60KR;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D3A606A31F;
-	Tue, 29 Dec 2026 20:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D3A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A19606A685
+	for <llvm@lists.linux.dev>; Tue, 29 Dec 2026 22:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A19606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TGQuKc5b
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vyx+60KR
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5a7fbba3ecso107686066b.3
+        for <llvm@lists.linux.dev>; Tue, 29 Dec 2026 14:43:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798577470; x=1830113470;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HpQPQGFWn60ofdRi9XlzwdV3BUDEv0yncmZkXSjvyOs=;
-  b=TGQuKc5b7MtctIIem33/XG5bYk3LXOCxc7IMi3FIwn01i4ulyn+6CMpI
-   CoU3KvcpNVYPpaU5mjB/lgvpVG8sxW8+WQFa9iocc+jSFobHrnOOedzQ3
-   f6hsbEebokEqa1f8xv1Nx2jgNRJCeGMCGnCUum+9WRfDLghUheVM/Xcjx
-   k07l+hx9/IRyu8jo+Q4e9/kyszvLrb0LAWw4hBbpv/gMx0/uTKl4yopOQ
-   ehFpTb92EEWCDVdTOUV3hqr5GhG6obgKriH53pOAWEbsk3NIeEnZl3ppf
-   UzE4BTD4Ydsrz7ic61GuehTEpwdiAVgOpT58SibTOWU7WetT/aaBIIZt4
-   Q==;
-X-CSE-ConnectionGUID: bO5PdTNaR8CZVJ6HlV7Zfw==
-X-CSE-MsgGUID: AWCTIIHMTyWtAlmh6s1i5Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7454993"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7454993"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:51:10 -0800
-X-CSE-ConnectionGUID: fjOyYPuTQuStUQilQWYT9g==
-X-CSE-MsgGUID: Tj2G8y2XRweKh1dswmmd+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20811433"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 29 Dec 2026 12:51:07 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xie9w-000000004LL-1uTN;
-	Tue, 29 Dec 2026 20:51:04 +0000
-Date: Tue, 29 Dec 2026 21:50:37 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongxing Xu <xing1989093@163.com>, loic.poulain@oss.qualcomm.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	mhi@lists.linux.dev, jeff.hugo@oss.qualcomm.com,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
-Message-ID: <20261229214455.tt1Tq2wu-lkp@intel.com>
-References: <20261229134953.1162-1-xing1989093@163.com>
+        d=gmail.com; s=20260707; t=1798584203; x=1799189003; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
+        b=Vyx+60KR5UkJSK/553yj3DC9cBHaEaCJ7aMUnOHFKs/oXZF/b78d2r8U+Rx8a++oth
+         r7lSe90bAY8fm5/1PKnbv/ONiG8LZjPfc9+f45tKIQ4gsNNRdlLb/0nfdOZk92Rb7ELz
+         GMD3BzMbb4Nbb6ffmOotaF1Rlw222wu3wQvWaCWpEnYBsmyK0wPLoIgQqqVz9YvcuQfF
+         Rj0rYZTpATFAFTYS9B59OekpUylB0L2H6GuyxI/4Zr5sy/EHBr0148ilLQbZVXkDjb5m
+         X1domJrmE2YpmWUlWNgI6EMrvdcF1PZfUcOakbTPueVAwEM/V0lmaEcqwNlqi2vjZyW1
+         pHHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798584203; x=1799189003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
+        b=0wAcm1xDwdZ7Y1vjHGMi04PhhKD1RPdGsu78CzrHNoBYjXugSLUXclG0Zy5390YGwB
+         iLEy81EJAfGlRADCzIH0KaVYDYyyWY7Jah9RKgwr2b3a2kirKt6cHaE9UTMFTE471PfF
+         MvCE9t30Ncihu0e1kOpqoGioEKFoBwL8GxtA1KRoVjPTCIDkHjzrvSLNSi8HMAklxhUn
+         4GalzXCK04vD3/I4ZIbalRqaZ2LKiu8sSkp74VLgDK8H2F1zPE0YEFCI2A5OVTT7LFeV
+         BTM4Oe84h1x5BmFdx85qlf08OHx7Op/xvx0FZxIqLWObli8R8YVSszXOcDsFY2rbs9Mx
+         fCyw==
+X-Forwarded-Encrypted: i=1; AL+hErHO3l7LwrwoA3okQds0WHjEzEKe4Yfgr+tecVYPcSCyvOzlJX6Sv0cwsFqFljCv7V6efO+9@lists.linux.dev
+X-Gm-Message-State: AB4q+uHar8SA9dRBAFYAH0uAoLzV//e0zu7ZjUt9wzAYp5aDqPMflVSp
+	4BfMzk4Xk1d57fwj15PbohcyrphnaMB3xmW8/5Al7YsSxDwJziJj+zTc
+X-Gm-Gg: AZFdTZeGlYG9xVnCRSAmAmmBeNlw0D/JEhquraeQ4DzOnjUEm5iYdFN93aFQBBUpnN+
+	LQcjaOuXrvRidE0JQAc37GmAxJy+t9+oi9WDTLZez1Q7+2dYkOAWUgciAJPcI+TNk2wIKi63mHy
+	D4amky3NWGb3IhYWzPIDWu8Wz0aL2Av/F3JWJI6vPRnZxkHXjssTBisMSAvG3xYXPjSZlDzvCpy
+	CkGDbiXjApW1cikmghRKi5SRv1ELLLLB2rQ7u5lEJaUDi0dNQoVxSzoBVfLHrP/W4q3Pi5r4CpB
+	8Uxiq1bLRJnV9KLspAiu8f64F53qqzmI9SZ7Vaw1U/awTgVLXjlRV2lrSXwjI9G8qcW6dB+WF6e
+	ecN3sWXi5bS8qfLZJO3CoXX/mmjAZ7yZoJ3J9RCaw7qKhmetd0bvJxStC7oZXLc6A/zl+eCGSIC
+	G239xWAmMmUHO2YOkNAszahPjvDafEb30NcD2CLoLUxsVzXJ6Of9CGfDvtKbxV9Sj4rY9lFtHiB
+	WnHuIJMhc6edbRttGoslZP1NAKiE0QyQhLKJmeq/wo1Sh8O+vfBkDtsHHBbD012VMpuWoX8tYfm
+	7N+/wbXlTp0A0STKx1p06bZ+k7yxLI7o360jCPy5gQld5rc2KmHA8mzK4V+VYvgf2lxjkVa22dD
+	MsEtIPByc4mCFclS5qMkF3UwoYOIMhbQld2Jis/OEDsxop3jylO7KwYn2YiAvA3DtEk34/PBXQB
+	PtcgmLfmazJXEdgLfyeo3qf0PHPLttImMr0/IDwLG8
+X-Received: by 2002:a17:907:b41d:b0:c59:a8e0:5280 with SMTP id a640c23a62f3a-c59ea82a182mr1305046566b.32.1798584202818;
+        Tue, 29 Dec 2026 14:43:22 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm919317666b.50.2026.12.29.14.43.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:43:21 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: tsbogend@alpha.franken.de,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org
+Cc: mic@digikod.net,
+	bpf@vger.kernel.org,
+	paulburton@kernel.org,
+	will@kernel.org,
+	peterz@infradead.org,
+	boqun@kernel.org,
+	mark.rutland@arm.com,
+	gary@garyguo.net,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] MIPS: atomic: Fix truncated return value of atomic64_fetch_*()
+Date: Wed, 30 Dec 2026 01:43:15 +0300
+Message-Id: <20261229224315.1656672-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -84,73 +112,55 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229134953.1162-1-xing1989093@163.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Hongxing,
+On a mips64 kernel built with clang 20, Landlock domain IDs are wrong and
+its KUnit tests fail. The IDs start at 2^32 plus a random value, but the
+audit log shows, for example, domain=ffffffffac68650f. All IDs seen there
+in three boots were sign-extended 32-bit values. Over six boots, 3 to 6 of
+the 12 landlock_id tests failed; the number varies because the tests use
+random start values.
 
-kernel test robot noticed the following build errors:
+ATOMIC_FETCH_OP() declares its temporaries as int also when it generates
+the atomic64 functions, so atomic64_fetch_{add,sub,and,or,xor}() return
+only the low 32 bits of the old value, sign extended. The value in memory
+is correct. ATOMIC_OP_RETURN() uses the right type.
 
-[auto build test ERROR on v7.4]
-[also build test ERROR on linus/master next-20261229]
-[cannot apply to mani-mhi/mhi-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+clang emits a sll for the conversion, which drops the high word. GCC 10
+happens to return the full register there: with the same config the tests
+pass and the IDs are correct. But GCC assumes the range of an int as well,
+and folds a comparison of the result with 2^32 to false. The path without
+LL/SC truncates with both compilers.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongxing-Xu/bus-mhi-host-pci_generic-Add-ACPI-reset-support/20261229-214953
-base:   v7.4
-patch link:    https://lore.kernel.org/r/20261229134953.1162-1-xing1989093%40163.com
-patch subject: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
-config: x86_64-rhel-9.9-rust (https://download.01.org/0day-ci/archive/20261229/20261229214455.tt1Tq2wu-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229214455.tt1Tq2wu-lkp@intel.com/reproduce)
+Use the type passed to the macro.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229214455.tt1Tq2wu-lkp@intel.com/
+Found using my test setup and fixed with AI assistance (Claude).
+With the fix, all 12 tests pass and the IDs are above 2^32 in three boots,
+with both compilers. The interpreter uses these functions for BPF_ATOMIC as
+well: with clang, 2160 cases of a BPF test of the 64-bit fetch operations
+returned a wrong value before, and none after. All tests were run under
+qemu-system-mips64el (malta).
 
-All errors (new ones prefixed by >>):
+Fixes: a38ee6bb14a4 ("MIPS: atomic: Use one macro to generate 32b & 64b functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+---
+ arch/mips/include/asm/atomic.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
->> drivers/bus/mhi/host/pci_generic.c:1229:40: error: passing 'const char *' to parameter of type 'acpi_string' (aka 'char *') discards qualifiers [-Werror,-Wincompatible-pointer-types-discards-qualifiers]
-    1229 |         status = acpi_evaluate_object(handle, method, NULL, &buffer);
-         |                                               ^~~~~~
-   include/acpi/acpixf.h:557:20: note: passing argument to parameter 'pathname' here
-     557 |                                                  acpi_string pathname,
-         |                                                              ^
-   1 error generated.
-
-
-vim +1229 drivers/bus/mhi/host/pci_generic.c
-
-  1216	
-  1217	static void mhi_pci_acpi_reset(struct mhi_controller *mhi_cntrl)
-  1218	{
-  1219		struct pci_dev *pdev = to_pci_dev(mhi_cntrl->cntrl_dev);
-  1220		struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
-  1221		const char *method = mhi_pci_probe_acpi_reset_method(pdev);
-  1222		acpi_handle handle = ACPI_HANDLE(&pdev->dev);
-  1223		acpi_status status;
-  1224	
-  1225		/* acpi_evaluate_object() allocates and takes ACPICA locks: unsafe here */
-  1226		if (oops_in_progress || !method)
-  1227			return;
-  1228	
-> 1229		status = acpi_evaluate_object(handle, method, NULL, &buffer);
-  1230		if (ACPI_FAILURE(status)) {
-  1231			dev_err(&pdev->dev, "failed to execute ACPI %s: %s\n", method,
-  1232				acpi_format_exception(status));
-  1233			return;
-  1234		}
-  1235	
-  1236		kfree(buffer.pointer);
-  1237	}
-  1238	#endif /* CONFIG_ACPI */
-  1239	
-
+diff --git a/arch/mips/include/asm/atomic.h b/arch/mips/include/asm/atomic.h
+index ba188e77768b..9b246de2e2df 100644
+--- a/arch/mips/include/asm/atomic.h
++++ b/arch/mips/include/asm/atomic.h
+@@ -106,7 +106,7 @@ arch_##pfx##_##op##_return_relaxed(type i, pfx##_t * v)			\
+ static __inline__ type							\
+ arch_##pfx##_fetch_##op##_relaxed(type i, pfx##_t * v)			\
+ {									\
+-	int temp, result;						\
++	type temp, result;						\
+ 									\
+ 	if (!kernel_uses_llsc) {					\
+ 		unsigned long flags;					\
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.34.1
+
