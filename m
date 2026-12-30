@@ -1,71 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630805;
-	b=TDAb0ja0wFe510KM4WPPRhfWpnbPbSYZzeo3i72+0CI7arHO6dFThquwhESMITuPxL2b
-	 S+F67pELZOvYUh2jPNk+MOfBHcnAXO62qj6yaxW/XbpPnDjlizFyAy/xyYDAhw5CGTPq4
-	 QYK7snhNMPe4OFqwAbXXG6sdSzWo7J47Vkk4Qhu+itdwJ0O/D83EV9o0IoPgGTknNEI76
-	 t18pnsWbbsI5ZuGerG7RnH7++MXYkL7gv5faU0O8TJIsWFr4vijCtKWeJKwByxhiGAfBm
-	 lJbuyeQwYXmR07S7tq+dFwT4Q/r0UadUcTJmcQrFsvkbJFMvNwmaevhL9eX7jnT8HtQ==
+	t=1798636882;
+	b=CH+9yplgAs/txSACJNagWcm1OZPHtr2gT2yqjX8h3EuWLq2WsSx86U+b/RcJk1tugvtc
+	 PJp4fCM4kGDuGFmN0ijX5RcckBLfs+RNO1hzSpjDqVln12CQEv9wytiYT+Iz6jnOXPp83
+	 MuD7e4USJbGL3YrI2hTTZ01HRAsyqh2eKnU5qn9QMFG9UX1ITpUzUEVzVX/W5BQDPtm+l
+	 sqqkR1zyKzr1C1hHknDLH7fpH8bAXMq+NurIU6PbDk2BZfeSJZfxqTIebRRANOGZ8Z7LL
+	 W1UVRRe+ZEcCEgIW2IgZjPrs99xCbXJlkH/xOd42AxFRtS1W7MtdEFWJ7zleFrgomIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630805;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=V+G49z+veDpYziCYzSAJQ893GZ+mZXDO85zSVSH9HR0=;
-	b=SjqlgkZW2NvufVw9GCnAMo2veaHHXjB6KrreA7LLAG261fqzk08j8ByFlmXBGgAz7nT4
-	 WDs1f8MSU3ogh1KRpyDO8+IrjBy2MB/8/2dsE/ahf15B/RkHANtAMqtWJVlNobfg5D4Y3
-	 zxdKGBuk1z1bcFA0zLSSg9ws3xMfPz2+Luj+4+b60gfrlA1lFJC66RKYj8kUmlVh9AmL3
-	 09Z/1fWtPozVurWcmL/qqbbN8I3PfphI5rWcp68zzswiNVQaHbscpBuZPXe0JOi+VDoFc
-	 ZbZnqfJhfngWt9IZaXx5724bTfKtkD3ctKk0xOUQqC3JcMbyMNyA+fx4zKUcex5ZwfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636882;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=pyW0dgpBu4hl/1u7jffU8sRU6Tt0sEk4YgD8cSHLkHc=;
+	b=H0BVFMJNPu0Mei/OuVuDLBoQCdpNqHs2+qNEmwdWImhsic33Uv/2BgqTR2oToCon9G+I
+	 5ODg6D/9vkISONhKfMNa4JG0YVg4EjXxAGasutQkjUlzRMm5ge1h9cNGKjcEDxXfJzKj/
+	 r5r+dl1PqZ3izQOrAf74a0VPhHQ+8IJaW0bzmhLJGP1q0/uUbTdfFAH6ljdRDMBjMF8M/
+	 nnbjPS1azzegOQ+S1GAnL2W+fzrAO2hcm/usSlsuYVrcJsE6GWB8JWONYBNpKaBjEnxhP
+	 riXfCZnzCFds8Wm+243E5oHyyerjZITdmy+fTy4AUslGI0TtWn/SZnAgqnCWv7n64JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="Db/xINS3";
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBeOWgot;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07633606A31F
-	for <llvm@lists.linux.dev>; Wed, 30 Dec 2026 11:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07633606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB86606A31F;
+	Wed, 30 Dec 2026 13:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB86606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Db/xINS3
-Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 953E94C5E4F559;
-	Wed, 30 Dec 2026 12:39:09 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Alexei Starovoitov <ast@kernel.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] mm: Build remote string copy only with BPF_SYSCALL
-Date: Wed, 30 Dec 2026 12:38:57 +0100
-Message-ID: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBeOWgot
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798636882; x=1830172882;
+  h=date:from:to:cc:subject:message-id;
+  bh=pyW0dgpBu4hl/1u7jffU8sRU6Tt0sEk4YgD8cSHLkHc=;
+  b=kBeOWgotTzIfNt+LXEPEkB8QCRMzGf8ZfdvZtELhn+syKx+Jjq5DF1R4
+   lhL0XJ2jWHYGId7jiiFGjFrbDSNQySBhC66hnE9DbFtyw4ePdqB985vVA
+   XS8CTF/Q3iZQIaLwzGp+ztnCVxGy6NMbTXk52WvQVIlQXG1/9mL/NN4XM
+   WJ890J4NkwLl4ncTPAOxibchkFYis2X6aeaD461VRQkoMLvVLrBViDdh+
+   SSTMnnxFIFpkpBAPjEL3hGWIig6f7FwdxnPeT6VlEwCvu/qG2bBaSuIYX
+   f9nZJEmtfN7JyT1HkN0BuOvnX1r8X5sMh/rEmeCbugA66xANBun5+qif3
+   Q==;
+X-CSE-ConnectionGUID: qwBhyLSQQzmKmHlqEY0Beg==
+X-CSE-MsgGUID: +p1fCs0YQpCwYi1B6HZ0bQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7478836"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7478836"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 05:21:21 -0800
+X-CSE-ConnectionGUID: lB3OhRTBRGaNUfAwqW5E7w==
+X-CSE-MsgGUID: SL36MKaVQ5u1+2Xt24cceQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="22647544"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by fmviesa013.fm.intel.com with ESMTP; 30 Dec 2026 05:21:20 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xitcD-00000000K06-1sx9;
+	Wed, 30 Dec 2026 13:21:17 +0000
+Date: Wed, 30 Dec 2026 21:20:32 +0800
+From: kernel test robot <lkp@intel.com>
+To: Chao Yu <chao@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
+Subject: [chao:bugfix/misc 2/6] include/trace/events/f2fs.h:2738:19:
+ error: call to undeclared function 'get_pages'; ISO C99 and later do not
+ support implicit function declarations
+Message-ID: <20261230210959.2wQFivgR-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -74,132 +80,84 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798630751; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=V+G49z+veDpYziCYzSAJQ893GZ+mZXDO85zSVSH9HR0=; 
-	b=Db/xINS3gV7Zzo+vc9+UxURHjrqUUBUDeEAGJFx5YdL4VSYAZXlIEJgNn2T2RFlqf8vRmCCDv96F
-	Ms/h03WpcBgH/lVf3v8f8SJW+sf+2fKYqbmWPqtllwibuI810wqohTuksMqFz3ovocdhLYlVN4iDdB
-	3jgvBeofiNcEWRf6Glt8j6amKksHl4u4wo1fHRzs2YF0jJ6BKtU2TUTuoqB36UTRvyM0pnFpjIajyk
-	OCRGci+NonnIIPGT033dzD3r51f2kNF3bZ6QtmpsMF7NLAyj2uAziG9u0FoId8MghFZI6IN6iLFo1X
-	3x72u6k0YN6fl+4kfuR0Mtkh1JpS/ClQ==
 
-copy_remote_mm_str() and copy_remote_vm_str() are only used by BPF
-helpers, and copy_remote_vm_str() used to be built only with
-CONFIG_BPF_SYSCALL. The commit adding copy_remote_mm_str() moved the
-code and dropped the guard, so kernels without BPF got unused code.
-There is no other effect.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git bugfix/misc
+head:   c997a968bbbae7a736cefb029fadbb4292895578
+commit: 6f981eb5e8d2005c3e6a17161f9eefb034414bb4 [2/6] f2fs: introduce trace_f2fs_enable_checkpoint()
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261230/20261230210959.2wQFivgR-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230210959.2wQFivgR-lkp@intel.com/reproduce)
 
-Restore the guard, and cover the new function and the declarations with
-it.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230210959.2wQFivgR-lkp@intel.com/
 
-With GCC 12.5.0, this shrinks the text of tinyconfig by 400 bytes on
-i386 and by 512 bytes on x86_64. For use cases like putting Linux in the
-flash ROM chip, that is a win.
+All errors (new ones prefixed by >>):
 
-Fixes: 69d38c792c53 ("mm: Add copy_remote_mm_str()")
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+   In file included from fs/f2fs/super.c:42:
+   In file included from include/trace/events/f2fs.h:2761:
+   In file included from include/trace/define_trace.h:132:
+   In file included from include/trace/trace_events.h:489:
+>> include/trace/events/f2fs.h:2738:19: error: call to undeclared function 'get_pages'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2738 |                 __entry->meta   = get_pages(sbi, F2FS_DIRTY_META);
+         |                                   ^
+   include/trace/events/f2fs.h:2738:19: note: did you mean 'get_page'?
+   include/linux/mm.h:2266:20: note: 'get_page' declared here
+    2266 | static inline void get_page(struct page *page)
+         |                    ^
+   In file included from fs/f2fs/super.c:42:
+   In file included from include/trace/events/f2fs.h:2761:
+   In file included from include/trace/define_trace.h:133:
+   In file included from include/trace/perf.h:110:
+>> include/trace/events/f2fs.h:2738:19: error: call to undeclared function 'get_pages'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2738 |                 __entry->meta   = get_pages(sbi, F2FS_DIRTY_META);
+         |                                   ^
+   2 errors generated.
 
-Notes:
-    Claude Code (claude-opus-5-6) found the size increase by comparing v7.3
-    and linux-next tinyconfig builds, and wrote the patch and the commit
-    message.
-    
-    i386 and x86_64 tinyconfig and defconfig build without new warnings, and
-    an i386 kernel with a serial console and an initramfs boots in QEMU. For
-    mm/nommu.c, RISC-V nommu_virt_defconfig builds with clang 23.1.3, with
-    and without BPF_SYSCALL.
-    
-    copy_remote_vm_str() is exported, but has no modular user in the tree.
 
- include/linux/mm.h | 2 ++
- mm/memory.c        | 2 ++
- mm/nommu.c         | 2 ++
- mm/util.c          | 2 ++
- 4 files changed, 8 insertions(+)
+vim +/get_pages +2738 include/trace/events/f2fs.h
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index f5c95195de03e..36fbea5da2360 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3585,10 +3585,12 @@ extern int access_process_vm(struct task_struct *tsk, unsigned long addr,
- extern int access_remote_vm(struct mm_struct *mm, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
- 
-+#ifdef CONFIG_BPF_SYSCALL
- int copy_remote_mm_str(struct mm_struct *mm, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
- int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
-+#endif
- 
- long get_user_pages_remote(struct mm_struct *mm,
- 			   unsigned long start, unsigned long nr_pages,
-diff --git a/mm/memory.c b/mm/memory.c
-index 642cc61cc496d..f6b970624132b 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -7590,6 +7590,7 @@ int access_process_vm(struct task_struct *tsk, unsigned long addr,
- }
- EXPORT_SYMBOL_GPL(access_process_vm);
- 
-+#ifdef CONFIG_BPF_SYSCALL
- /*
-  * Copy a string from another process's address space as given in mm.
-  * If there is any error return -EFAULT.
-@@ -7670,6 +7671,7 @@ out:
- 		return err;
- 	return buf - old_buf;
- }
-+#endif /* CONFIG_BPF_SYSCALL */
- 
- /*
-  * Print the name of a VMA.
-diff --git a/mm/nommu.c b/mm/nommu.c
-index a971c12f27321..7ac22d3d3af68 100644
---- a/mm/nommu.c
-+++ b/mm/nommu.c
-@@ -1741,6 +1741,7 @@ int access_process_vm(struct task_struct *tsk, unsigned long addr, void *buf, in
- }
- EXPORT_SYMBOL_GPL(access_process_vm);
- 
-+#ifdef CONFIG_BPF_SYSCALL
- /*
-  * Copy a string from another process's address space as given in mm.
-  * If there is any error return -EFAULT.
-@@ -1780,6 +1781,7 @@ out:
- 	mmap_read_unlock(mm);
- 	return ret;
- }
-+#endif /* CONFIG_BPF_SYSCALL */
- 
- /**
-  * nommu_shrink_inode_mappings - Shrink the shared mappings on an inode
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fbc..4b521bd1823d8 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1073,6 +1073,7 @@ out:
- 	return res;
- }
- 
-+#ifdef CONFIG_BPF_SYSCALL
- /**
-  * copy_remote_mm_str - copy a string from a remote address space.
-  * @mm:         the remote address space
-@@ -1132,6 +1133,7 @@ int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(copy_remote_vm_str);
-+#endif /* CONFIG_BPF_SYSCALL */
- 
- int __weak memcmp_pages(struct page *page1, struct page *page2)
- {
+  2719	
+  2720		TP_PROTO(struct f2fs_sb_info *sbi, u16 phase),
+  2721	
+  2722		TP_ARGS(sbi, phase),
+  2723	
+  2724		TP_STRUCT__entry(
+  2725			__field(dev_t, dev)
+  2726			__field(u16, phase)
+  2727			__field(long long, meta)
+  2728			__field(long long, imeta)
+  2729			__field(long long, nodes)
+  2730			__field(long long, data)
+  2731			__field(long long, dents)
+  2732			__field(long long, qdata)
+  2733		),
+  2734	
+  2735		TP_fast_assign(
+  2736			__entry->dev	= sbi->sb->s_dev;
+  2737			__entry->phase	= phase;
+> 2738			__entry->meta	= get_pages(sbi, F2FS_DIRTY_META);
+  2739			__entry->imeta	= get_pages(sbi, F2FS_DIRTY_IMETA);
+  2740			__entry->nodes	= get_pages(sbi, F2FS_DIRTY_NODES);
+  2741			__entry->data	= get_pages(sbi, F2FS_DIRTY_DATA);
+  2742			__entry->dents	= get_pages(sbi, F2FS_DIRTY_DENTS);
+  2743			__entry->qdata	= get_pages(sbi, F2FS_DIRTY_QDATA);
+  2744		),
+  2745	
+  2746		TP_printk("dev = (%d,%d), phase: %s, meta: %lld, imeta: %lld, "
+  2747			"nodes: %lld, data: %lld, dents: %lld, qdata: %lld",
+  2748			show_dev(__entry->dev),
+  2749			show_enable_cp_phase(__entry->phase),
+  2750			__entry->meta,
+  2751			__entry->imeta,
+  2752			__entry->nodes,
+  2753			__entry->data,
+  2754			__entry->dents,
+  2755			__entry->qdata)
+  2756	);
+  2757	
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
