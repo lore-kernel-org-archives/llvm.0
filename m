@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661376;
-	b=QEleGyPSETPW7WZW4TP2TIY/sYtxFHfxRTEUwywsheQ8CLjksVeP3aQTPsgs/SHu+7RH
-	 3EuPabhassnKmMjAkMgPJiXDK6eDBikYTpOL+ESr7V4YcTN0yjr0DcyUa0Pa2PI/0EzsA
-	 XXKlO9PnCCg7frWxSsn8H8YG8wncfxvYujx8mYD6HWN8nvhAM9ZOdCIApcrToAEVbw0BM
-	 ZHpnhQOo/vO3WaEcu15QsmbNPkHAthG+lV6XT5LjAXbYVpqSThIIDIVnCucThGmZbXcEh
-	 r2z2TDYT71+8BOtsiNt2wFCVoM8LAIW44pyx8ZAKwZX/t8GYbbxNnw6D1a91T6LLqfg==
+	t=1798683409;
+	b=qIxmo4ZTLJtBHwxbqHFQaNNXAcoAxEIUU2pujZiLuZMpEbhmOCBwr/pD5/q2uNjIs00Y
+	 SDSmqDfcKeCVWDXPdbCavk897YY8RqTECqZJR4stwAVuNAvTI6QJni5DJLFyvqvjVz/9r
+	 26KchR6CoHtZVG8O3bAWbV+4d/AIN+xuo10spAqVH/TEp7Bahq0XUKqwAAfG5pswWhzoA
+	 VXY34bQe6vYQCIznhnc1d97nJ2gWY5TTEsFY3eUvqwWTRftZT2dvtK6S4OwWU/LaVgXeH
+	 v6zplUBJoYQk/1y247mxZg7IO2ai6A/vNM0B+WCMtz5h/va5jUzTfIUYiz5tMyUr7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661376;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lsSb5eqoDojKTBQomMCwSaoXqWZtg2t1a6WCGYLtNHQ=;
-	b=a2V2xTNKJaMXhEEbi9fSzVSdN7O1SbOmQFgEQhFnI6QkgbrsrCcWejBqKPBwFtrx02aw
-	 1sxh8wZ/ESs5WKH+4z4+ibdcp/XV8oFYS9jrE0jznBq5AEI0TNO6e5IarupPR7maXbzfn
-	 46jVsE1devU4b/lj7De2bPA+qCxBuxCdwGVMBVDld1ypbbmviBhi0OyDBDo58e52QRTJF
-	 v1pji1dlnGHlmxUwkqOpUmil+vvQcMzUoudD8V1t2/TRcDe4fyljL3Z2PRnBwUYwBbjie
-	 9YjfENkuoWgYQAkIT/uok2R4FRHMkHtthM6SGIj4KSqwQ4IvQi3NL7e0tbK6GOiSnQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683409;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FPxAO6k5n/M+QoG3znw7RzI62Ddany+bC5fim2Ez7bw=;
+	b=Ox2DsU9yflimoBZuvpJnuwVIyAvDH30q+BW6hRgI9roxCxLl2wYAvhLZQjDGs79UB8q+
+	 GtY4P5pQFPXEodWtflz88iBnespKp0MKjrga6koCRpP+WlBQi9EH4F8eLo8GqOCI90qld
+	 98ELGQbAqLNVAQyuK1mUNbA32q3LRDsipMwmVKkmXZo+x6PJckb+9N9q+vxzC0gA1oaM0
+	 vCwE9Ie6qJ9SHsoyY/mLeaUizOE33aU+9qOX/gySnereJisaYMFdC50l8d/0EPDevyEg/
+	 PWeKk5gwTv5h71EJDr9m6jU0baRcGnzjP1GAY/VrdvQ5nUTTE8rR2gUE0Epf3Y02euQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBp2tF+U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GjZNV6cT;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2CF606A31F;
-	Wed, 30 Dec 2026 20:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60605606A68A;
+	Thu, 31 Dec 2026 02:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60605606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBp2tF+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 220A91F000DA;
-	Wed, 30 Dec 2026 20:09:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661375;
-	bh=lsSb5eqoDojKTBQomMCwSaoXqWZtg2t1a6WCGYLtNHQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YBp2tF+UIBIJLHnCSOAqiL3sgc8L0i4SKBVxIIEBJA8e+alTJjfk18ej+jaeOh3BK
-	 4jGH4AjBJqdt16dRLZYAuPChQu35LbmvttSNBmXEMCDt9gc5cFZ94ybQeoQ+Z2IPAg
-	 Jus3dDvF0EGlbgPGAWtE8D9nNwvCEJRgiz9LE5AeRjorB+jLDpyKLpZ7Xwp/VBnF8a
-	 6HX061pzyvDDCUqpzST5pmQ54n/rH4f+h8sFnLCeuNTpm3wTKlNivsKPVcKKf6+crG
-	 MCSOHvARvdyY1vY+WuAFsBf1qQ27UV/lPQdkPgMfwtW1Dh8UdmPzq7D8K3+xjULTQt
-	 ACE++cXAWXnqg==
-Message-ID: <441daa13-9df8-49fe-bff8-f1be9dac7a18@kernel.org>
-Date: Wed, 30 Dec 2026 21:09:27 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GjZNV6cT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798683409; x=1830219409;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FPxAO6k5n/M+QoG3znw7RzI62Ddany+bC5fim2Ez7bw=;
+  b=GjZNV6cTHeARy/IYn7w4zgXf+ChGUN5+vKiA1/RO4BhxH13xx7ILPbdm
+   vikfgqOwg9SgTD0stfsf2/gIvIco3at3ye5fM8UH2mL00hjGk06lbTxOH
+   CzOsFtYiAXRWdl+x0hZUX4j3MYPhnK1EbzBMODz+KU9sBP3ShW4iK9k8Y
+   rY7ttQE9W43kWS+rmO400iEDCm2kKpkIHi6osfeeUSH37004ITrx/kq5H
+   gO/kQ/9KzudnVCzDWk4c1sduP4MTtqyKx51iGsYQlJ10dVkcs64yllmdB
+   +LRmVPPJiBjbVeqlDZKcnm5n9Rx8k05+GVe3D8x5GOeGEjZujzqg9jhFr
+   A==;
+X-CSE-ConnectionGUID: vFb+NzIfTna6wJxPIhCbxw==
+X-CSE-MsgGUID: J+g5zPnTTQeG+sj0Lkrtaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7475864"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7475864"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:16:48 -0800
+X-CSE-ConnectionGUID: ITKSMUzbQB6DknsJH8iC1Q==
+X-CSE-MsgGUID: VoH3vsG1SGSAyqRXIz8lrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20865748"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 30 Dec 2026 18:16:45 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xj5id-000000000DJ-0xwL;
+	Thu, 31 Dec 2026 02:16:43 +0000
+Date: Thu, 31 Dec 2026 03:16:13 +0100
+From: kernel test robot <lkp@intel.com>
+To: Olliver Schinagl <oliver+list@schinagl.nl>,
+	Olliver Schinagl <oliver@schinagl.nl>,
+	Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across
+ system sleep
+Message-ID: <20261231031514.x5mW8Ykr-lkp@intel.com>
+References: <20261230115558.28863-1-oliver+list@schinagl.nl>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -51,93 +86,69 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: Build remote string copy only with BPF_SYSCALL
-To: Paul Menzel <pmenzel@molgen.mpg.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Alexei Starovoitov <ast@kernel.org>
-Cc: linux-mm@kvack.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev
-References: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230115558.28863-1-oliver+list@schinagl.nl>
 
-On 12/30/26 12:38, Paul Menzel wrote:
-> copy_remote_mm_str() and copy_remote_vm_str() are only used by BPF
-> helpers, and copy_remote_vm_str() used to be built only with
-> CONFIG_BPF_SYSCALL. The commit adding copy_remote_mm_str() moved the
-> code and dropped the guard, so kernels without BPF got unused code.
-> There is no other effect.
-> 
-> Restore the guard, and cover the new function and the declarations with
-> it.
-> 
-> With GCC 12.5.0, this shrinks the text of tinyconfig by 400 bytes on
-> i386 and by 512 bytes on x86_64. For use cases like putting Linux in the
-> flash ROM chip, that is a win.
+Hi Olliver,
 
-Sure sure. Who cares in real life?
+kernel test robot noticed the following build errors:
 
-Also, before you send anything else, I'll point you at:
+[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
 
-https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
+url:    https://github.com/intel-lab-lkp/linux/commits/Olliver-Schinagl/usb-xhci-pci-Power-off-Apple-SD-card-reader-across-system-sleep/20261230-125558
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20261230115558.28863-1-oliver%2Blist%40schinagl.nl
+patch subject: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across system sleep
+config: s390-randconfig-2004-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231031514.x5mW8Ykr-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231031514.x5mW8Ykr-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231031514.x5mW8Ykr-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/usb/host/xhci-pci.c:970:22: error: no member named 'runtime_status' in 'struct dev_pm_info'
+     970 |             pdev->dev.power.runtime_status != RPM_SUSPENDING) {
+         |             ~~~~~~~~~~~~~~~ ^
+   1 error generated.
+
+
+vim +970 drivers/usb/host/xhci-pci.c
+
+   950	
+   951		if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
+   952			xhci_pme_quirk(hcd);
+   953	
+   954		if (xhci->quirks & XHCI_SSIC_PORT_UNUSED)
+   955			xhci_ssic_port_unused_quirk(hcd, true);
+   956	
+   957		if (xhci->quirks & XHCI_DISABLE_SPARSE)
+   958			xhci_sparse_control_quirk(hcd);
+   959	
+   960		ret = xhci_suspend(xhci, do_wakeup);
+   961	
+   962		/* synchronize irq when using MSI-X */
+   963		xhci_msix_sync_irqs(xhci);
+   964	
+   965		if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
+   966			xhci_ssic_port_unused_quirk(hcd, false);
+   967	
+   968		/* Runtime suspend leaves the reader powered for card detection */
+   969		if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
+ > 970		    pdev->dev.power.runtime_status != RPM_SUSPENDING) {
+   971			xhci_apple_sdcard_disable_wake(xhci, pdev);
+   972			xhci_apple_sdcard_power(pdev, false);
+   973			xhci->apple_sdcard_off = 1;
+   974		}
+   975	
+   976		return ret;
+   977	}
+   978	
 
 -- 
-Cheers,
-
-David
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
