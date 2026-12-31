@@ -1,91 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709393;
-	b=hIktqrt3O4zzCOPcCZHg3swFPuLXKyWMaBZBEyOE5BtKsc2p7Ym0uFfzyOlhUmslNnyt
-	 FJbgrOwPCRst+yToHvCIfWTdzZRmSp7auq9LXoo4qx0Wg71tY2CdoNQzRS35qYr2Ou6JS
-	 OaZLXehEdEowAksyAd3QjHn92ragGTWPZxtLJn5BgxjzoqAACLkut+++upp+AnWipzY1c
-	 91wqWJPO0mgB6VuF4WBFTsIrwxWOHsxleZ/qzQOK6EiAQsfpyzvc4rTFj5fMWvf+PKlWj
-	 OI6fIbj2N5BiikTVDQMxMyZ9CgfqwclFzeC92ODhGO8NCeMHyeCN+d58NqHu34Sn3Wg==
+	t=1798754595;
+	b=w3JDuIWpBlfLJ+gmgdwYq9YyoE3kpobsKHEInaiojij9SxEBQvq9k4auRwgsa3aVl5yb
+	 GvT9rJJrgRBx0bNjKKY+e36AXdHUVUK0oQIotzY9ucXQKf2pd3e0Gp/K9+N8L4XFHSNu1
+	 ucY3uKQjNEfa2/RqUUygbWNxahzLjy3pLaB+iXypX0171mUF33XKhPxb37O8YkGLqjP60
+	 FLGewxIhPwAFgVi08pKoj9xTaGPqUhXF+obyWbo0sjW6Aa7zqu4T9wjbY67r+ZA65XUFF
+	 4yU40J9GwQeEkHJhrZ0I4QO7UNRoV5YslZ4HLhKmwQkJIuubnvEKibpaVP94KUPbY5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709393;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TBFc706/F946ycRbm8X8ssfMAOBHlYPKApulRGorw0U=;
-	b=gKkxBIwfcCiykg1oBZs6NV71z6ryMwk4sqLLoxNgLNvLNuO1Ph2dK1qHISZKZn4CQ1zk
-	 lhPwtqfy0mJjVxpnEnz0cvx24vznuWMrpogy1XlDCtmUSApVhF4qW/BE/PatQV4exIi06
-	 k1Jf2Pf595JZNZOPYmk99X5uOty02/eTx9xUuZnnGYmL5eXsxvPl+8vbJ1ecm4X9dQ1I0
-	 X+JeU7LFXnOqHbF17DKgGn0YmpvodDKq5W44zLznjsaShPuKPEZtV2SKioWwLUjhFG1hr
-	 fU4wTjHIUQmItKD458uRyq9y76aNbrrjJAQRK9jnOWUnK8FrgUS00Ivs/480Z+S4zEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+	b=fKEgiw2QjrRYHrAYz3ncqOHeb7P0HKxrhN7ocvder+c1SbBTu5YhEhjst1y857rmJfG6
+	 dEqVz6zKjDLXYlZBxq8LnwjfwS/WIvbf/XwsGrxf9KDaEe2PVzWcfC0OnPbQiDV0XAceg
+	 X+wSXGTszvmQumJmFEMtdRQigUVmZGFrW/PFdFc68F3hszRe9JDKNO3bujPoe5ZFAClad
+	 L+LKjduVuf5tjrRUafux2AS8nDy1G2/QZIFKDEqnvebJln+Gf+Dwo1uh5fnx9AiR5oQse
+	 7vgChbya/6WNiEORUz/E9VN7S4lQY3noWgTKV3dKBee6kWSK49LuecGBReyGstxYWSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BweqMbgq;
-	arc=none smtp.remote-ip=43.163.128.47
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556F2606A683
-	for <llvm@lists.linux.dev>; Thu, 31 Dec 2026 09:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 556F2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9375606A683;
+	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9375606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BweqMbgq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798709390; bh=TBFc706/F946ycRbm8X8ssfMAOBHlYPKApulRGorw0U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BweqMbgqxQl2llbrKcvJ/ouTvNoBIbctOv0PP9A265xqcgMpZ7EI1DrPcJUegKVKe
-	 YGW8BvSwg0IpccJeALuaGOdpngEoaSfmL2DK8t+3MDGN1Dzf/rJZA3DvsYleEmGepd
-	 lykppentMtJ7BONz/R74ySGRyCEB++/qALMn9Dco=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 76D8765C; Thu, 31 Dec 2026 17:29:45 +0800
-X-QQ-mid: xmsmtpt1798709385t2ikelm86
-Message-ID: <tencent_29EE18D2092CCBF2C84D14B87262A513B708@qq.com>
-X-QQ-XMAILINFO: M0vdiI0AC4YkblyvplrQmZ6Gx3yx5eGeO1aaQSEH4MOdBxNhcF4esvSuhzS247
-	 sGfRSy1AzrY4AFsGwdpsZxG/BZjw6zCwLQdHjI4JD70W6k+K7HUlgRVA0Voyhxa/wsQtBDjv77yx
-	 SkI/TOvcyjMKpy5hREv7oquZZIsU+Ip3FnOgNP7zetoheQKP5NVJzirOn/f3eX1X6voF9Y9WnT0v
-	 wQTHHLjgMeeLM/+Q+QYybL8FXfuTNgAVRPyaNDRjwmAD1ePNnRrcE0H/J+WoZcKkFrRmTowM/wbh
-	 D1P76Wl4mViX+sf10h5MG8uVInPAiKn60Fer2kB2t+Bfl07618S8pgn1Sh1ymMZGSMOtGrkV5nwX
-	 M6XGnMrvY4bC1SlrZC8k+UDMa5uB0e0eCvbqt0nU/ivRt4+TsvqcC/hNfLYt9+ltsNWVx4f0hfdg
-	 kGnXG0urz4eAszKpGGRaMH60Z1C2RriPCpNtz5vK9WIj//EhUI1S2EY8kJs36b1pDK5UjKGtn8Wg
-	 n2VlmVlPBzM3gUaBit9LcbcaNjV2N5gcCMyHfrvy+tK4n6eL0WgOW3GE1Uwjwh6K9QIg5TWGXgtl
-	 i79FKEK5OODdPk6NOzZ7ZzkYC5SZ03koHHJg6zfGCo2zfwW/cZ6wHd6Zpi0/HVkxYO9SxjxbxzId
-	 jWusVw5rKDDd/4NMC100TG8ALnOG2B9K/qzfhALLJiMV6bgZzgMzhp/qX4V/N3HHb8C/oMGLLiTI
-	 py6ARUUtppx46SKlHrsEiuPgdqSn3sEWxep4ml+R1zNogNgr6D3IE0qZjVLqhDVHDF+hk9x9Eq7E
-	 jaH7tFcygbxxsDXl/m29AYdSH7YUXYSBM9QqeH3gaZj/QswrX0A86f77YhiR0Ocx6gE7wPkGRjG9
-	 MIHGfzDzBSuzkI2TshcpKGyRkbpSHZH5cbqw8w9pLNzqGF9W+BWjgZvfjzwn/gEkFpBMGLvoJcOI
-	 yqKks46Nv6h5Y284PABjfLLBTVTRsKrxUhKKSdfgeYvKC+7pPrd9FGYeOTjyoCz67uamPPOEiUYg
-	 fWOH9a+1Uo6PvwuQE3JHjjfALz3pcvZyGx2z5Cj5j1d6wqFdYyH1VxS7qjYE5ab8MxMp0EpMOx/e
-	 axQVKXcnukeTlSUxrHw3RCbdCa9fUFvJDgTlwybcTSf2MCFXs=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Tejun Heo <tj@kernel.org>,
-	llvm@lists.linux.dev,
-	syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
-Subject: Re: [syzbot] [fs?] KMSAN: kernel-infoleak in read_kcore_iter
-Date: Thu, 31 Dec 2026 17:29:45 +0800
-X-OQ-MSGID: <20261231092945.1774198-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
-References: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798754594; x=1830290594;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
+   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
+   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
+   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
+   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
+   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
+   w==;
+X-CSE-ConnectionGUID: Bi/P3KrkQyKyX51/SKNZNw==
+X-CSE-MsgGUID: 1dMUKZsKTViVhdzskVg00g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695279"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7695279"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
+X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
+X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17756690"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjOEl-000000002Wd-2UuD;
+	Thu, 31 Dec 2026 22:03:07 +0000
+Date: Fri, 1 Jan 2027 06:02:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -95,106 +89,53 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-Hi,
+Hi Karthik,
 
-Apologies for the noise: my two previous posts in this thread went out
-without the maintainers actually Cc'd (a git send-email --suppress-cc
-mistake on my side, both posts only reached LKML and syzbot). This
-resend includes the identical patch with the maintainers properly
-added as recipients.
+kernel test robot noticed the following build errors:
 
-Root cause: commit d32960528702 ("sched/fair: set_load_weight() must
-also call reweight_task() for SCHED_IDLE tasks") introduced a
-stack-allocated struct load_weight lw in set_load_weight() and assigns
-it to p->se.load as a whole. On 64-bit the struct has 4 bytes of
-trailing padding after inv_weight which lw never initializes. When the
-else branch runs (RT tasks updating priority via
-__sched_setscheduler(), or sched_fork()), those uninitialized bytes
-get stored into task_struct. /proc/kcore's read_kcore_iter() then
-memcpy()s the whole of current into the NT_TASKSTRUCT ELF note
-(append_kcore_note()) and copies it to userspace, leaking the bytes.
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Fix is a one-liner: zero-initialize lw.
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
 
-Verified with the syzbot C reproducer on a KMSAN kernel (QEMU,
-clang 18.1.3): unpatched triggers the infoleak 2/2 runs with the exact
-same signature as the syzbot report; patched completes cleanly with 0
-KMSAN reports.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
 
-Best regards,
-Shuai Liu
+All errors (new ones prefixed by >>):
 
-From bcff4fa8a5a592fa3516293b65de438efc44e02d Mon Sep 17 00:00:00 2001
-From: Shuai Liu <847807867@qq.com>
-Date: Thu, 31 Dec 2026 17:23:00 +0800
-Subject: [PATCH] sched/core: Fix KMSAN infoleak in set_load_weight()
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
+     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+         |                                ^
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
+     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+         |                                ^
+   1 error generated.
 
-Commit d32960528702 ("sched/fair: set_load_weight() must also call
-reweight_task() for SCHED_IDLE tasks") rewrote set_load_weight() to
-build the weight in a stack-allocated struct load_weight lw and then
-assign it to p->se.load as a whole. On 64-bit, struct load_weight has
-4 bytes of trailing padding after inv_weight, and lw leaves those
-padding bytes uninitialized.
 
-When the else branch runs (update_load is false, e.g. from
-sched_fork(), or p->sched_class->reweight_task is NULL, e.g. an RT
-task updating its priority via __sched_setscheduler()), the
-whole-struct assignment stores the uninitialized padding bytes into
-task_struct.
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
 
-/proc/kcore exposes the raw bytes of current via the NT_TASKSTRUCT
-ELF note: read_kcore_iter() memcpy()s the whole task_struct with
-append_kcore_note() and copies it to userspace, so reading /proc/kcore
-leaks the uninitialized bytes. KMSAN reports:
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
 
-BUG: KMSAN: kernel-infoleak in _copy_to_iter+0x377/0x3550
- _copy_to_iter+0x377/0x3550
- read_kcore_iter+0x1711/0x3510
- vfs_read+0x903/0xf70
- ksys_read+0x23c/0x490
-Uninit was stored to memory at:
- append_kcore_note+0x1de/0x340
- read_kcore_iter+0x1508/0x3510
-Uninit was stored to memory at:
- set_load_weight+0x237/0x2b0
- __sched_setscheduler+0x211e/0x2d30
-Local variable lw created at:
- set_load_weight+0x48/0x2b0
- __sched_setscheduler+0x211e/0x2d30
-Bytes 672-675 of 11988 are uninitialized
-
-Zero-initialize lw so that both the whole-struct assignment and the
-reweight_task() call never carry uninitialized padding bytes.
-
-Verified with the syzbot C reproducer on a KMSAN kernel (QEMU,
-clang 18.1.3, base f69035c81d74): the reproducer triggers the infoleak
-on the unpatched kernel (2/2 runs, identical signature) and completes
-cleanly with the fix (0 KMSAN reports, no other BUG/WARNING).
-
-Reported-by: syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a00750b3a4f09c3b8092
-Fixes: d32960528702 ("sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
- kernel/sched/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 0547007085be..d190350b2029 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -1565,7 +1565,7 @@ int tg_nop(struct task_group *tg, void *data)
- void set_load_weight(struct task_struct *p, bool update_load)
- {
- 	int prio = p->static_prio - MAX_RT_PRIO;
--	struct load_weight lw;
-+	struct load_weight lw = {};
- 
- 	if (task_has_idle_policy(p)) {
- 		lw.weight = scale_load(WEIGHT_IDLEPRIO);
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
