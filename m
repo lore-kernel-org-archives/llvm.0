@@ -1,81 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823238;
-	b=1gN8mHy2oF+Sl55F5dxZ7txyO9k+2sXsR+C3y/H8TmWp6RY1IyPBydiDirbptkEG1f30
-	 j0JPj0tg7E6sVTZ/pVe8+6jWIBKKDTrLuvkVhbb/JALMKRm2AaY1AZdhRGzn9mAOJiACG
-	 k7ZtmQeF99HbvDp2SOrnnJAQL2a0STPN81tHZSsHhfrs0c+wz63J/sVHZRRkr4UNFzQLI
-	 NHhGpctkYWTFGmv7CBbi5/2zSekEHdAwSGQbh9+mj3wV7AR5OlJsWiHzGIyXSN6i/BuGy
-	 OR2l9yEVN1lNPUNcPyBFkaTanvmX9R+rhYLOCBolslb9xFPe0glptgCNCw/LrkDO0vA==
+	t=1798836779;
+	b=DnTF+EBSP3+HU7Ug+aWkCg1Tt55qwG29cEN6Kk6WwRHmoI9fbj+o27UleV++xVnhiU2F
+	 F54szy0yidhyH1PIjrFF2FWYyC/tIhVNz63srYGcvW3RA7oUTqmqDVyHw9BXrZCf+JQoS
+	 p/dxjoXW1u1gE3nl9mPJ2u3kxuUpHkI99afXusqc2gZeOjz+jg3Q+eA72n4Xirf88ijQX
+	 eHLuqsNijweBF6k6uCqdBsjkc0YwASXw/EU8NzNGEENA0BzW6PXfXUstEfyeJKGgW3ytK
+	 Ca4FoZ8X/A2Bz8mMtbd6c6PU4/uq57q5bxrVOz5AQD90u6hUrwqhh0ZHD3H3M2wpmAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836779;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=v22hM5buxzH25OWpXvSalT6YwPb8ANf0IbauaCEhnjo=;
-	b=QtAgtVlAKWkMTjHu2Vl9nhAp2X02RE9js3H/EZ2eK6cW37zCX5hViLvbcr/7ruQjpAAr
-	 FLUQMbblRM8EwIQV+7bxx2G2T7n7hVsI5xYNgQJSsdXO8ABmGSfuShRU8ZDln0entIADF
-	 Fll/Gqh5J9A/Y39Feq4XpUKlF3A7sikPnpcpwjyjWAUlbBNKPI/es1LL3M5louL+w+sjw
-	 sUKYgaPvYat7Y5uOv+2NpYR+hKJ5NduswxXa/A2fzeWESb+k2+eNsg3saFQk8W4Y1bt3+
-	 ILwvbxOlcvp5LxOv13zM5x2pEEtOcC0ce9vGwPCafgyNVR11Ylk43RbIFUkZs6MiDOw==
+	bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
+	b=tBuL1FaRbY7w/uuT5XnxxdI7WPCV019rU5kcaSj/6B51mhvjQUaoZvAlBKWT5pJAO6At
+	 36qynwb6K0YeP7uMfIwx/7vAbJGsoL9lUDQpEgEhVceqa4PRlNynzGNatjkpkZmtHA8W5
+	 HuFTA2JRqmwwi7Pt2/pDqj05AYwdTWgbHNb2O0B9cqoNIHqzA/NdYakGJqu62n8HnDz77
+	 ldxa9w0MPwnqPcpWBdQiPO1zAz9+k6aB+S0JeUSjXTOT8u5PHQAaLIHXZgfxi8gviU3tY
+	 JlpyLrup+YNBcFkh8us8duNQEyXdjR5M4HrkuJdveOkDkEvsaY0hmpcdYjWBO9R3ouA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jD5MO8n8;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OA0OuBGP;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D37B606A31F;
-	Fri,  1 Jan 2027 17:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D37B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22238606A683;
+	Fri,  1 Jan 2027 20:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22238606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jD5MO8n8
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OA0OuBGP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798823239; x=1830359239;
+  t=1798836778; x=1830372778;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=v22hM5buxzH25OWpXvSalT6YwPb8ANf0IbauaCEhnjo=;
-  b=jD5MO8n8fcnoizcgjCUX6cDK66IH6ENC/MLBaoXUhm1IGvijNM5HgalP
-   n215TG+sWcw3uZa0Xn5/ITz9ZPFt9w0C6iPbmwGzN5be66jdu64kffQYk
-   P1VXoce7IHs3G7WPjhv0ukFxnlslc2DChx2ISH94SC+PAD7OmRsGS3xV3
-   TRfunbywlJ+rhMUj7Fi0/EpdMdNT9z0V9+UUCRQDXPEQRN2TIfwp453WB
-   0h9Llb/y4odwnjiC7A51RegWkZ2Ui4uWSDV7x4clFZDNaTBsWNEfwfzVe
-   6ZEkuVquyrbJKI9lnBZtR7mFJpTx9j1qpg57ZF6bfoOFKH8EY/AIuNWbW
-   Q==;
-X-CSE-ConnectionGUID: mK5AGwD1SuactMm3z49nVw==
-X-CSE-MsgGUID: 5HbV4+1CTJmpPcGOPIy0Gw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7683147"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7683147"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 09:07:18 -0800
-X-CSE-ConnectionGUID: cabqbHOkSOG92QNF2LVNyQ==
-X-CSE-MsgGUID: VAHMTfUcQL+OaDTxqq6Apw==
+  bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
+  b=OA0OuBGPukyo9gZVYWzrNNt4Gqe+mNQyz1kZ/3DeWQWNm4J6acHq+ZGU
+   bmxoLUyppZ6h0o5SFGKeS3MYtSIMs3BsUtZobMovBjskL9igWkjdlOWC6
+   cXKiW55YazlvlVxJCDgCUE6IW+B0Vq4x2kd2dIwJRLFW6xrmhsIIsfVnQ
+   NTAfWtx8i40klDIJxAswmiim61Yvl+Tu5/5tRVW3yVLISAtLVi6MeaxoC
+   NRfS/315lN5USf07vomPYDaBV2o2uWPHODCwnrCZAZS9mmB/jbzoTqlfW
+   UrNB6a2YMAjY5xBsbiOEGUi0DGUTXCI5RyWmcuXXnRest0nSzbv4wWaU+
+   g==;
+X-CSE-ConnectionGUID: 3DhdG2OXTLu6Ct/9hEClUA==
+X-CSE-MsgGUID: Ft1O56qMTcq2Fvib+rAeug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7689252"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7689252"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 12:52:57 -0800
+X-CSE-ConnectionGUID: RjjznBDYThaVP/kTR4dTlQ==
+X-CSE-MsgGUID: OJcaCJOsQMyidXoSbIs2BA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="17776674"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 01 Jan 2027 09:07:16 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="21168331"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 01 Jan 2027 12:52:54 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjg5x-000000003jd-2gER;
-	Fri, 01 Jan 2027 17:07:13 +0000
-Date: Sat, 2 Jan 2027 01:06:55 +0800
+	id 1xjjcJ-00000000123-1D7X;
+	Fri, 01 Jan 2027 20:52:51 +0000
+Date: Fri, 1 Jan 2027 21:52:20 +0100
 From: kernel test robot <lkp@intel.com>
-To: "Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org
+To: Conley Lee <conleylee@foxmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
 Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>
-Subject: Re: [PATCH crypto 3/3] crypto: x86 - fold GHASH and POLYVAL tails
- into the last reduction
-Message-ID: <20270102010206.s1WsLoAO-lkp@intel.com>
-References: <20261227233104.250660-4-Jason@zx2c4.com>
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org,
+	Corentin Labbe <clabbe.montjoie@gmail.com>
+Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
+Message-ID: <20270101214943.MHWZLF5I-lkp@intel.com>
+References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -87,79 +94,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261227233104.250660-4-Jason@zx2c4.com>
+In-Reply-To: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 
-Hi Jason,
+Hi Conley,
 
-kernel test robot noticed the following build errors:
+kernel test robot noticed the following build warnings:
 
-[auto build test ERROR on herbert-cryptodev-2.6/master]
-[also build test ERROR on herbert-crypto-2.6/master v7.4]
-[cannot apply to ebiggers/libcrypto-next ebiggers/libcrypto-fixes linus/master next-20261229]
+[auto build test WARNING on sunxi/sunxi/for-next]
+[also build test WARNING on v7.4]
+[cannot apply to net-next/main net/main linus/master next-20261229]
 [If your patch is applied to the wrong git tree, kindly drop us a note.
 And when submitting patch, we suggest to use '--base' as documented in
 https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jason-A-Donenfeld/crypto-x86-require-SSSE3-for-PCLMULQDQ-GHASH/20261228-003102
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git master
-patch link:    https://lore.kernel.org/r/20261227233104.250660-4-Jason%40zx2c4.com
-patch subject: [PATCH crypto 3/3] crypto: x86 - fold GHASH and POLYVAL tails into the last reduction
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20270102/20270102010206.s1WsLoAO-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102010206.s1WsLoAO-lkp@intel.com/reproduce)
+url:    https://github.com/intel-lab-lkp/linux/commits/Conley-Lee/net-sun4i-emac-add-TX-DMA-support/20261229-183207
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git sunxi/for-next
+patch link:    https://lore.kernel.org/r/tencent_32965FD37C812A1B82C7C4BB70816129C706%40qq.com
+patch subject: [PATCH] net: sun4i-emac: add TX DMA support
+config: arm-defconfig (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102010206.s1WsLoAO-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101214943.MHWZLF5I-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+All warnings (new ones prefixed by >>):
 
->> lib/crypto/tests/ghash_kunit.c:69:12: error: use of undeclared identifier 'test_buf'
-      69 |         u8 *end = test_buf + TEST_BUF_LEN;
-         |                   ^
->> lib/crypto/tests/ghash_kunit.c:69:23: error: use of undeclared identifier 'TEST_BUF_LEN'
-      69 |         u8 *end = test_buf + TEST_BUF_LEN;
-         |                              ^
-   2 errors generated.
---
->> lib/crypto/tests/polyval_kunit.c:96:12: error: use of undeclared identifier 'test_buf'
-      96 |         u8 *end = test_buf + TEST_BUF_LEN;
-         |                   ^
->> lib/crypto/tests/polyval_kunit.c:96:23: error: use of undeclared identifier 'TEST_BUF_LEN'
-      96 |         u8 *end = test_buf + TEST_BUF_LEN;
-         |                              ^
-   2 errors generated.
+>> drivers/net/ethernet/allwinner/sun4i-emac.c:1240:26: warning: unused variable 'db' [-Wunused-variable]
+    1240 |         struct emac_board_info *db = netdev_priv(ndev);
+         |                                 ^~
+   1 warning generated.
 
 
-vim +/test_buf +69 lib/crypto/tests/ghash_kunit.c
+vim +/db +1240 drivers/net/ethernet/allwinner/sun4i-emac.c
 
-    60	
-    61	/* Test the one-shot interface with doing the update interface a single byte at
-    62	 * a time. The input data is always right next to the unmapped guard page, to
-    63	 * make sure that ghash() isn't reading too much, and to test alignments.
-    64	 */
-    65	static void test_ghash_partial_stride(struct kunit *test)
-    66	{
-    67		u8 expected[GHASH_BLOCK_SIZE], actual[GHASH_BLOCK_SIZE];
-    68		const size_t max_len = 16 * GHASH_BLOCK_SIZE;
-  > 69		u8 *end = test_buf + TEST_BUF_LEN;
-    70		struct ghash_ctx ctx;
-    71	
-    72		rand_bytes(end - max_len, max_len);
-    73		for (size_t len = 0; len <= max_len; len++) {
-    74			u8 *data = end - len;
-    75	
-    76			ghash_init(&ctx, &test_key);
-    77			for (size_t i = 0; i < len; i++)
-    78				ghash_update(&ctx, data + i, 1);
-    79			ghash_final(&ctx, expected);
-    80			ghash(&test_key, data, len, actual);
-    81			KUNIT_ASSERT_MEMEQ_MSG(test, actual, expected, sizeof(actual),
-    82					       "len=%zu", len);
-    83		}
-    84	}
-    85	
+492205050d77bc Stefan Roese 2013-05-30  1236  
+492205050d77bc Stefan Roese 2013-05-30  1237  static int emac_resume(struct platform_device *dev)
+492205050d77bc Stefan Roese 2013-05-30  1238  {
+492205050d77bc Stefan Roese 2013-05-30  1239  	struct net_device *ndev = platform_get_drvdata(dev);
+492205050d77bc Stefan Roese 2013-05-30 @1240  	struct emac_board_info *db = netdev_priv(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1241  
+492205050d77bc Stefan Roese 2013-05-30  1242  	emac_init_device(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1243  	netif_device_attach(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1244  
+492205050d77bc Stefan Roese 2013-05-30  1245  	return 0;
+492205050d77bc Stefan Roese 2013-05-30  1246  }
+492205050d77bc Stefan Roese 2013-05-30  1247  
 
 -- 
 0-DAY CI Kernel Test Service
