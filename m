@@ -1,124 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.239
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798798819;
-	b=Qy11N6BoBlCWmZL3JULjk1L2FuGiosOoJCV6IPphir/kiKnifl5wpVuVK/xAQ4whCvs+
-	 WG29KS/2vMytPx9adAyscb5qA3qgB7XzTM/hSF29TJZqxSz6k3Fegohvjg1QExMaG/lWP
-	 slTODqEaTiEuuM+BArKk2O3Crt3IjSxFfFR0bNPA3iRALGdSiqXWNaS+aVJ7k5kF+b8aC
-	 UlWwtcdwg2csdZRrTCp8ZDttP820cbEyrkN6yN4kbqERzA0hD0fmYSEuuOqkjvNJu4mPO
-	 rV4oUo+jZSB0JcY7LD2V3naYjOteod322FvN1+5uIYsrbm20QaPYf99r6KymN/vjKyA==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798819;
-	h=DMARC-Filter:DKIM-Signature:CBR:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-	b=FBXNTznHbZZIavP1qTPhwTGE1i4s1uHSGljipxHtCQO+rC0jL/ZqxsfgTOOxGhKL42+C
-	 VvS8PbkfROmBvNZk8H6Au19tmgNGToMiS3jyENjqefoMdCx9huqrKBl0iRQtgsG/7A5cs
-	 VU9TuhWav8BGHmH5XDL8+pxGlbo71S+vBlOdA8TjS3J9aPM4dUyDqsZFAKA60saGIccnX
-	 of5nYBN3xRSC+YaNCeTqI1yOOZ0W5sS6agx1nVa/VxUGp2NpKISVGbO6671UnXn+WutuX
-	 xTrykOCsPWHcAVNXUy6A6wln6uLqXwbk58KBd6sAynjpDa7CSaxCry2K7W2GNzEIOzQ==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shibaura-it.ac.jp;
-	spf=pass smtp.mailfrom=shibaura-it.ac.jp;
-	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=VQIPI0wl;
-	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=NsC1Wc5f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.239
-Received: from maildeliv2d.shibaura-it.ac.jp (maildeliv2d.shibaura-it.ac.jp [202.18.120.239])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798817221;
+	b=R7aAGsSy2iGsQwjwTwpOI/jlMwfO2OK+4Je+PXS3Y3sVULK/k3S1VnDkdxUZsKVLSoKz
+	 T/qwPojIt9s/YYFiAVEx54EiHP4vZ/Ypffer0FQIc5VehOriUv2K2EUoN//qryKCPRILL
+	 XYB/V4zld153u4JMABl6VdISEDgPXKpo56L7aliWOv+RuvLqkaYLFSXUNwpsiCmWa1yvK
+	 baUxaGwcXLh0XxJLK7puP3Jb14QN6nsJmhoTNuqtQFQAgKBqk+6orJP0f1nBm6oSHNsDW
+	 +H0bFMk5bqwRHt9jv8lJYYptjZOC1n7Z/xTRCAE4nXpiv2loT1q2Gkl3leosZ0+ML0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798817221;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=RneJY0Dm+0K8kh1pfwVgu+OEUp6CxWC5Y/UTPyjEvr0=;
+	b=hCrvV77SBtr0/3+bD5J5yKDVQHMCiFikNbObt243MhWN+awulu6PsbirNlce1m+enQuV
+	 Zlhs7XX7I9SBHC1/XIQqtySUaFZgxRA58s1JjilegM4QfxVh2f68We5WFPpUHp8KKFski
+	 nH9fyE3sY/M1f3v9xl5xiVEJALsjO/ws2+VbMWkkvB9dkD//AQvIa/pCixntceoaETsjS
+	 Vtv5Pi2dmDzyE9pWU+0ODw5dKSNoCVLWdSisKJWg7mQBB6d2ianqjCg9PPdtjSZkPml20
+	 ajLDj+Fg3FCnDZGNou6Q6gGCGBk01ZCxS9ctCrRVVbzm7O0+Qs+PWl73/l+g2P3+XdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFM4jGkx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D8F606A31F
-	for <llvm@lists.linux.dev>; Fri,  1 Jan 2027 10:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D8F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=shibaura-it.ac.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shibaura-it.ac.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84A9606A31F;
+	Fri,  1 Jan 2027 15:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=VQIPI0wl;
-	dkim=pass (1024-bit key) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=NsC1Wc5f
-Authentication-Results: maildeliv2a.shibaura-it.ac.jp; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.200
-ARC-Seal: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp; a=rsa-sha256;
-	cv=pass; t=1798798812;
-	b=qbh6R94px2GGRxXjkSI6LEsU2tf9pa8/vgi5bwFoF434nzBuuMGPFPGCOyNZabfhZg9q
-	 5QUn+FB27ioWH5phpEavylqkfMieVgk9yWTd6ZG6F2Utirn7gaY9qd6+iCUoRi/O3XVSW
-	 mVYmn/zyMOi6lRL/dlMdIctDvn9DRCIbhM=
-ARC-Message-Signature: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798812;
-	h=DKIM-Signature:DKIM-Signature:MIME-Version:From:Date:Message-ID:
-	 Subject:To;
-	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-	b=ssHk/M6+uIK7LxtEYkBJKMKIdVgJCwC7NQv8zjZlJKXj4FCRgORi9EGHXZ7UeAaOvQj1
-	 OhDRI5D0Bp3NzF1krItuwbm3C62A1oQ7oUXsJ5fAuln0vk8v66Gg8o1lACLMny9UnnEzk
-	 naceTloUAed9hEs8DqHTxr4UbEEbJc9aNw=
-ARC-Authentication-Results: i=2; maildeliv2a.shibaura-it.ac.jp; 
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.200
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=shibaura-it.ac.jp;
-	s=shibaura-it.ac.jp; t=1798798812;
-	bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-	h=From:Date:Subject:To:Cc:From;
-	b=VQIPI0wlM/bnBmfcB+8sTZRM+KavAGyi3k0qzJhKg8wFFcnwU2xywiKGWr0ikuHOq
-	 WKnPPo1/Ij5W51RoqAf5v/6so8VfFX8XUGhrzCt9ENajvyhxk3C7D4x6mWMPr6JIJY
-	 Oy8SNjSpEwr8carxbMwyV5PKHZpQqJ/TTfTQ55H0=
-CBR: GWALL_O365
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	by maildeliv2d.shibaura-it.ac.jp (Postfix) with ESMTP id 325B95A00FC
-	for <llvm@lists.linux.dev>; Fri,  1 Jan 2027 19:20:12 +0900 (JST)
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4eb0b989f0eso10150490b6e.0
-        for <llvm@lists.linux.dev>; Fri, 01 Jan 2027 02:20:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798798811; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PM+89YeMQdiBvMk1lk2etb0YlqN+SPR/fYYz6k2nDyWC9h52zjuYCxZ58Zv71iujIK
-         nxKFieHj8h4+nEatQ2njTkHpGsaaA8sLjCOKHvjbm+44hzeFT68W91kmzuJv30T/GINX
-         nDdxA775XcGuI2L7Mec+9vFqyOa2DVqBr02mRoIA0r4KYUeCl/4cXD3O1eXUkRuEf+5Z
-         4cUiUUqQuLlfq7BHKp2doNaQwj1vUzoU3Kfv1B4rPlxb4nkKDdg72XDbiR5m1Jn3ff/Z
-         uVGMYi1OuNz1vBzHINloQAm6cSwn2eiNbMSVmpr3hYRkC2S5bhXGLotu1ZREdpNE4we3
-         MLrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-        fh=gyhrz1mnVYH2RuVrMioiNSTpQswI9HHLQ99+OmfPpWE=;
-        b=KEQT/J1N1w7ddbz/pax3ulblZpZKlE5h1SX5ace77jKvwI3ouVxtztZIITBN0K4qhG
-         Y4O8wbd/+cPpN/i9HfH6v5EjHzmpI+2QXH63WNVsplQC7kHi9uIAg4qMrQGv5Y/+2imT
-         CWP52wRrCfn/pYsNcPTaKKQ663cH+uCfG5JSl5I3gxK14Qgcw+NLZ/4tsaOFMwIvI6/R
-         Qo2cKF3Fg877joI6BbEcH0iV/cdb58xlVLk7UsfUFH1sLRUXcWZRAdKgMI6rLZKcBwUa
-         iPZXihmEj3I5ZFooMh4aeNkqVUzSbZh1hgBDM05UA/7XpqvCk3gYrJ36MKUf50YjrhDJ
-         /crw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=shibaura-it.ac.jp; s=google; t=1798798811; x=1799403611; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-        b=NsC1Wc5fQgYLtrdyjt0e7SkxKI6GbfDYCdYSaa51JwgsU76IaYyM/2HutrcLIhOwCc
-         L8uKuj7ycsqDMMNrdkbGmOX040me1RMRQZZ2M4EUD2OaIzMCNAObDDVr+prlWpXdvaNj
-         KwfakE1SHziPr6l2y91TmbwYcqaZa6ZTBnfco=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798798811; x=1799403611;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yl+g9jWoem+iNjYypTMdMkpFR5l/EZ5FD16F7fgk7gA=;
-        b=snGn7qMl4aUkyAc8E2M2+bscGd7y+deQ4sV27z6dB2af6Sc21nsEfYfAracVhCSh3w
-         iUhIGwO5uF2Jgp7e3do6BrDxdRDGs7hvUdBzvmDIl2SRr6BmbqbcCtz7U2ki5W4eIWS9
-         +LxK/8LSixHzBPgmBP6CH1qFm9udTPzrboWQYMHwGD8oKOYISX4rf+N3F3XfCr7CCKqU
-         DGr1MCEgyJydb3X2MtZsetTkhYZiVm0c9oX3h+9fi2Q/m7PBryXkJ+IpYwdpouvAF/nJ
-         BWfCzPsb/yJNErF7QeFxUcKOiR+hxBEQffTkd8yf9mn4V4PcL+C6wbzMcpDla4sPuPwv
-         JNDA==
-X-Forwarded-Encrypted: i=1; AL+hErG25NeAS24mvSnfc3qQ9R6NUbNnD1XmwrMFDM8QbR3sXqx/zHLCD1EOfGZsMittPGIA99Zu@lists.linux.dev
-X-Gm-Message-State: AB4q+uElJE/2K/dNmSveokGDvop8rncY4EMDDZtck+o0jPdJZCw4/56V
-	c0bBQp0Oc1ny9Rv8hH3P+xScq7OagIyT88/iP09ZBaB0jI2FcoYY2fMdeAQn0llmhFlOdVbGF2u
-	J3NqNXLx2WgBpuPBiYonaTBmbgSsfYpvki7Cu/x4qyJj9/xpBUJ8EipCdEMqsm2jGU3ZOdE5K2x
-	5CRl3BOIjiCwLs30ibbUvNA/Sjg3cGxVKNuWdMkt3MKgH0WUOHxYGgkNXsUIakva0=
-X-Gm-Gg: AZFdTZfT4xgtkpIVCOrxV4KoYvkDMUiU53crfPI3Yn7pFPNjlUTDWY6oJ2hIrq472dL
-	Sn/svtRLWtcvDQp8WVPjhbTfp5qJQb2qlzbpUVmldfNfiKdu/JFgcoiUji3JM6ZKSAgf90x3p/y
-	kBPjyiBCLWgnYX7uVoQysz7sBPGvENSZTP9M1/jiNqh8zeM4DNF/aPZwpD3cAhSvfnOjRoFlhP/
-	1pIZ+bj17pmoMWkZcLbvSV30+0=
-X-Received: by 2002:a05:6808:6616:b0:521:561a:8e90 with SMTP id 5614622812f47-58929937682mr23292467b6e.3.1798798811271;
-        Fri, 01 Jan 2027 02:20:11 -0800 (PST)
-X-Received: by 2002:a05:6808:6616:b0:521:561a:8e90 with SMTP id
- 5614622812f47-58929937682mr23292458b6e.3.1798798810842; Fri, 01 Jan 2027
- 02:20:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFM4jGkx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455DF1F000CA;
+	Fri,  1 Jan 2027 15:27:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798817221;
+	bh=RneJY0Dm+0K8kh1pfwVgu+OEUp6CxWC5Y/UTPyjEvr0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eFM4jGkx5aAG+3z4H1AJcYgx+xluTvCCBSFrCfDFB9Duo8q0ghh27NrG+yDake+za
+	 clIlZ/f2rhChDisn+YroBnOqrXdNMRRmyGngLEpuYhwEbQ1LFw/sW0qlMPTGO0Myt3
+	 zZ3u/vSxKA7YqASddOXAZAi+fUf7gSuacY1na2BtwjZcA7dAYG70+BFF5lXW2SKDJN
+	 PnLKg33LeA+ph0MWnRlvWhJsE0blIN503GwCMG9g+DYynMnOtXfcTbepXVNsUIT70o
+	 i299uliWRzzUYUMaOLdTeCy2WCUKMaxlas2/WXnDJpKGifkvyqRovXwXPMB2mi9r3R
+	 MjbIz49Fhq8YA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjeWx-0000000GswF-0CfX;
+	Fri, 01 Jan 2027 15:26:59 +0000
+Date: Fri, 01 Jan 2027 15:29:08 +0000
+Message-ID: <87fqvcf8vv.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Cc: kvmarm@lists.linux.dev,
+	oupton@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	llvm@lists.linux.dev,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	Sascha.Bischoff@arm.com,
+	jic23@kernel.org,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	lkp@intel.com,
+	julia.lawall@inria.fr
+Subject: Re: [PATCH 1/2] KVM: arm64: vgic: Define struct vgic_irq before struct irq_ops
+In-Reply-To: <20261229021809.1852928-1-zengwenzheng@ncti-gba.cn>
+References: <20261228210719.1808973-1-zengwenzheng@ncti-gba.cn>
+	<20261229021809.1852928-1-zengwenzheng@ncti-gba.cn>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -127,35 +86,35 @@ List-Subscribe: <mailto:llvm+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-From: "Tasuku, ARAI" <mf20005@shibaura-it.ac.jp>
-Date: Fri, 1 Jan 2027 19:20:00 +0900
-X-Gm-Features: Aa3M54o4vRWs6HVQi0-uA0v7hIa5nCgZH7YvTnNTb628dDbCvGB5w8_VpV29teg
-Message-ID: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
-Subject: [PATCH] gen_compile_commands: Drop *.o from the help text
-To: Nathan Chancellor <nathan@kernel.org>, nsc@kernel.org
-Cc: linux-kbuild@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: zengwenzheng@ncti-gba.cn, kvmarm@lists.linux.dev, oupton@kernel.org, linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, Sascha.Bischoff@arm.com, jic23@kernel.org, nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, justinstitt@google.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, lkp@intel.com, julia.lawall@inria.fr
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Commit 321648455061 ("kbuild: use obj-y instead extra-y for objects
-placed at the head") removed support for passing individual object
-files, but the help text still lists *.o. Such paths are rejected
-with "unknown file type".
+On Tue, 29 Dec 2026 02:18:08 +0000,
+zengwenzheng <zengwenzheng@ncti-gba.cn> wrote:
+> 
+> With Clang context analysis enabled for vgic-v5.o, the build fails
+> when parsing the __releases(&irq->irq_lock) annotation on the
+> queue_irq_unlock callback:
+> 
+>   include/kvm/arm_vgic.h:259:41: error: incomplete definition of type
+>   'struct vgic_irq'
+> 
+> Only a forward declaration of struct vgic_irq is visible at that
+> point.  Move struct irq_ops below the definition of struct vgic_irq
+> so Clang can resolve irq_lock.  The reverse dependency only needs
+> a pointer to struct irq_ops.
+> 
+> Developed with assistance from OpenAI Codex.
+> 
+> Fixes: 4a9a32d3538a ("KVM: arm64: gic: Introduce queue_irq_unlock to irq_ops")
 
-Update the help text to match the accepted inputs without changing
-input processing or compilation database generation.
+This isn't a fix. Nothing is broken. You are *adding* functionality.
 
-ChatGPT assisted with the source and history review, reproduction
-tests, and preparation of this change. Claude assisted in reviewing
-the proposed fix.
+	M.
 
-Fixes: 321648455061 ("kbuild: use obj-y instead extra-y for objects
-placed at the head")
-Reported-by: Omer Zalman <omerzalman42@gmail.com>
-Closes: https://lore.kernel.org/all/CAGLNFZfd65P3C7wd=ShsG3BwVqx56-3FTXRARvFXVoXEJmj6Lg@mail.gmail.com/
-Signed-off-by: Tasuku Arai mf20005@shibaura-it.ac.jp
----
-Omer proposed restoring *.o support in the original report. This
-patch instead corrects the help text, since support was removed
-intentionally in the 2022 change.
+-- 
+Jazz isn't dead. It just smells funny.
