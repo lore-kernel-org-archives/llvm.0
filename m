@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798914949;
-	b=CNRMaRrOHQiTKF4qlmeoqab6ygd2aPl5eSDAh7zLz9Ct68I8IxODRRfOLYnHUoGJjf6g
-	 FdzZr836vii30ecVd3N2ArPz2G6Ra87QbErqN5BPh5VC8NbvpB98PjewM70PD1yPeKjl0
-	 ooKy+bQAJbpG9DPyxjaH1c2yyLLD6zjIbDK9NfDbX2qFmh8+x/b4erjGD2H5fnfRg3u5P
-	 vGDsDum6dLNFErTdAT3bpmfI9sWubGTSJNwQWOa6Gcymah0d+ttNcJk4lKhAJjo/glmQz
-	 l1RydB7fxugjCODbaY++oPfx7x3Sg6jv/74ekLkEDQ/qEuRM5msYmdlI9z1hwriUzhQ==
+	t=1798914952;
+	b=Fu7wtTlc23znte5DcC7ku1TGgrkInyiQRwhiGEVx12yFXsfsgsAurklasVQM9gdQIlVw
+	 6YTbAsl94wZbRXIWjNbYHiiNzBaqa/h+gQNMTUbscIRPiY0C5PhPniqBx6SKzqSYYRk0S
+	 hqd0Dp1bpUeQIeZ9oxIC0zIrlHcrdOixCXHkENEwvVVkZyioOJDxHZmV+mp3/tCJp0Kkj
+	 rZPxE7buH2SdwyzeTMZsoDuW6cEakVS1dVTssgmz7qgeKzEkS1cv6aSZDzXQowK4K23my
+	 TMH6iN/0OfvPp1fgeSUlwFnESDK0JGHrqe/8K322YZ6JMuUGfqYtHRB/n7//AkwhVOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798914949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798914952;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=37gXZcMhZxlDeFpYw7Xy7H846uYKQxHEZNXEeJwsQLA=;
-	b=K/0y9mVRQA0r7CWFIhIXD4ZkOUrvdvGWOD4w0oJwltc4I1pSBIaGkYBMI2owyq4bpPvU
-	 RgDF8Lk9n/12WJnfejny0taOTgQGqthH3Ko/U645Se2ZbxwLn8IkvZeTcqe+ECBfIBKwN
-	 nS8eciafXzd7LzUbYPIEJyqqtq9jZH2868wjnVbaji152vpXqXaKu1TjxLN3xCg01+sG5
-	 mH5dwuq4ngnXxoOt/ZhFcZY5pQMeQxnxdSRD51mK2d2Hwqn/NHgIUnF2KYeORmRzIWlys
-	 bHFmWf3U3YJ7KEfPFM8piPRyHzumomYYueCRNp/snelAPFT5UqHicY3h+Svq/ob538w==
+	bh=503eNEvgUoW5QxR3UChsK+D3GjgeMVhZyBwEepegjaM=;
+	b=TZAgJIMyvxcqYaxJQzKNYvs/f+1ysmfNW1pDdQM9K+3Unn9+S6VltQ1PzTdauhyWEAuV
+	 IzynYVhxmx1Tu4K8Y7xvg/gHZ91ieiaCXMRbnzk8DBXXtgMmMGPMFupt0kml/r+uTjXUq
+	 rkkG2SVqfxXtIkH38hB0y+C6zGncpkheCrqpc/gU01WolINLa5iiTBBQaLwxFep526t2T
+	 3mloPig5VPjGGy1zP0EvNT6ihcIOxGyokARn31hhO/UsCI7M3qt5JeUaegWkj0ZmuPQyR
+	 5kPsBBTgvP89hZGzy20ON++wR3Wuczv6Iae96htO+A1cbw97rFpoouhoaqEBA4IzmDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHOH9TtH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJU0BbUJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F57606A31F;
-	Sat,  2 Jan 2027 18:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E675606A31F;
+	Sat,  2 Jan 2027 18:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHOH9TtH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDDAF1F000CA;
-	Sat,  2 Jan 2027 18:35:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJU0BbUJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B70EF1F000E1;
+	Sat,  2 Jan 2027 18:35:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798914949;
-	bh=37gXZcMhZxlDeFpYw7Xy7H846uYKQxHEZNXEeJwsQLA=;
+	s=k20260515; t=1798914951;
+	bh=503eNEvgUoW5QxR3UChsK+D3GjgeMVhZyBwEepegjaM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=dHOH9TtHiwe676oqS7ACtHb0PBcQRX4YsRGFwPXJqxXNZ1l5TujuZx3hzCzMJBn7n
-	 aqAfQyu7KNeB2Ranz2rjzglPgMts9+xNq6gJT/YTenYeqYham2pvEIFWD0TgfrnDXT
-	 JNGJmG6ufMKvu7o50+A+FAEUFcFdL8TvKIEECtR1k1dh/2OJ2vWfjhKA0pmyCL87xA
-	 1NxX20XVZX0rTHXUsMa7+f6tKcZXuggMTzwaPzpj3HRvjOYi3LywVJMzcr5si2+YF9
-	 yx9Qsn3MgnEfdlpx4yNAQ9t2xW36Sl4KI3ONSjR5domAMsN7nndpM+geewCsU5uLuO
-	 KGfdEHIOyEQbw==
+	b=JJU0BbUJqI4bJq8Xu5kC0d3CVtIMXRl1MsvQ5XP0YoAADt9A9gy9tv8Qigt0096ux
+	 f00J+slDvFpWutkd3rPsRX3W4GIcGWynLOV31OWRRLaqu09i1pcTMFWAnJATg5z4uq
+	 d7n/SuD2rKRs5cw0kr+JFbcLRVEt0Q43JSJXjpAsTcSZ9AZAetVyO4f/VwlNNTtQaM
+	 cRvHyhP1gSTdCtD4/4qntStCxp8hQevuhsIvj2xcgknmI96DcRsAjS6FXOhyh4171z
+	 KyZ+a3uLg8iiSvbOtdvx6o3h2/IgtEmbmyLzaDYn0E3Tcy9xwmiPvtvvCGVMKW40o7
+	 c9weQPdt9bKCg==
 From: Chuck Lever <cel@kernel.org>
-Date: Sat, 02 Jan 2027 13:35:30 -0500
-Subject: [PATCH 11/27] NFSD: Annotate the state revocation entry points
- with __must_hold()
+Date: Sat, 02 Jan 2027 13:35:31 -0500
+Subject: [PATCH 12/27] NFSD: Annotate the clientid assignment helpers with
+ __must_hold()
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-nfsd-must-hold-v1-11-10e1aa1d514f@kernel.org>
+Message-Id: <20270102-nfsd-must-hold-v1-12-10e1aa1d514f@kernel.org>
 References: <20270102-nfsd-must-hold-v1-0-10e1aa1d514f@kernel.org>
 In-Reply-To: <20270102-nfsd-must-hold-v1-0-10e1aa1d514f@kernel.org>
 To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
@@ -64,70 +64,82 @@ To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
  Nathan Chancellor <nathan@kernel.org>, 
  Nick Desaulniers <ndesaulniers@google.com>, 
  Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: linux-nfs@vger.kernel.org, llvm@lists.linux.dev, 
- kernel test robot <lkp@intel.com>
+Cc: linux-nfs@vger.kernel.org, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1904; i=cel@kernel.org;
- h=from:subject:message-id; bh=7GyehgipRzyYkRLO/9ApbjJGFQ04hh0ME7SD+3sAU5U=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrOUNwIeAbboUWmGUVJEMwc8q1OBOlKgHrgKO9L
- 9fjZK2DQCGJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazlDcAAKCRAzarMzb2Z/
- lymCEAC6l/jrXbFxHCYBZybckCgI+bzmoPGouutHi0kK+Whs/lAgtviCg/h5igCMyyoGU0Qieax
- k1313gZcAcash0x2MRLclPdkvAq95l8BU7Pg5P0S6/KOmNNma5Opk2w63QSY2UObdYLxzOHhhDJ
- Oa43eT/VyffxxgmFV/KRb0uOW5YPQPJZ5PDT6ER2OZHnPWtD9/YnFn0KncAdJEzKza5VeqxMAP2
- LAYXpVWAYnmGV1Te3sXuhbT0C5OdvUMYCq0E8qyAGN/QapHDxD0BXT2kL02FCMtpylU0AKS1TQR
- 3BH8frXx2NH/21vsqa192e++TtPFN9PbtHlheCiAblhAoRR1G9j5eDikWw1Sc/Bcg/ZNeX67iv1
- FBOAaSa6qsUkXWA2+xvZwj5dB17POvk8NJdnqkRXTy5n7r3BhRwImQMlt7UJ30AQEEBp7ch1Ry6
- 8s4ZqYZFtSOsH0z9QrKLKPGzfbAx+99RBjMbQTFM1WOL2nLIdwTL9cCuCwYSovdKk9OOlvy+dh8
- qGva3so+CfU88LLo+MgD/FameAi1u3e0P17RijqougPzxW+Xy2TRkUB0LQAUy5TlPkDLdTiOlvZ
- St3hhZdFhUYtvsrRae9nk92DKoCXLPhxgomUP7t7kycXLU0oUMSpfiTQBBxg3Uy/0A59RkVic2R
- +W76qAcEkehEXKQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2429; i=cel@kernel.org;
+ h=from:subject:message-id; bh=nJv5tui8KVnQj/0XYrPyWeIPsxb6gQW8vb0/wYE/Lbo=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrOUNwHcfSqlzpBbGHbf2v4xq+PZoyfjKoBgkkm
+ cC5c+0TJZKJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazlDcAAKCRAzarMzb2Z/
+ l7pnD/wJ2us0ny+0dyOPQa4G0uvaZEPh0oa16K6Fpws9gsBZOhC4BLgwVCXUy+2MgfqtDOKLCMA
+ sS13GDQAh4h8x+OfErOsX66A2WD+Lm6lhV97f0TXxfparmiOmbBd6IwffK3dVYyXIaBDpamUrkp
+ Rs5MIaI5Lf91V6uV2pWv5pr+fgjadsA4WKJPup54L9+XDS3/QSTDwLEsvK830wAjnGRduUBflMS
+ 2R6KKUeydWxAAou1mdAvuT9yVeKuuCwgXxtByzXBsia4Mmv3B8w+bBPOqc9Mq6B1NvhTpyOS5Pb
+ jidw+rUaBJ7ETr+mlODg9FUVIbjZeRzwB8kHoX1vRyNvn1T+VKcmPOAyFr4Sgf8xIHOJ8lpSlk/
+ UcUaJ9dSth98exSHKYHbBWvFUk/7/AiOR+m3WUw13OE4jBZyvQPuJ+z6gpcNK9lXnC7cbfxyk8k
+ lby3Lah5eCBR/qOmMvvZRiPBxRc0PkHZQWShhhu3Ofl74/SDKqKR9UjIoOmUbxk+xruF/v+nY/m
+ J5N/Ieh9p7tQNn8rs2KrGwl2+Z2SK2B8bSIX1be49GWrjGexDazykD+IWIvvzb+dkQ/9mMCGr+S
+ QZWSwOmJN3lVeA0+eEw0tFMXDs6VxWMRzHbKUeENYkQAXR/B4ljquNZKL+b69zDA1ZVCiZxFwQJ
+ LsGNam7hDtM+RaA==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-nfsd4_revoke_states() and nfsd4_revoke_export_states() assert with
-lockdep that the caller holds nn->nfsd_mutex. Lockdep checks the
+cl_id_in_use_locked() and nfsd4_assign_clid_locked() assert with
+lockdep that the caller holds nn->client_lock. Lockdep checks the
 assertion only on a kernel built with CONFIG_LOCKDEP, and only at
 call sites that run. Clang's context analysis can check every call
 site at build time, but only for a function annotated with
 __must_hold().
 
-Add the annotation to both prototypes in state.h, where the callers
-in nfsctl.c see it. The annotation dereferences struct nfsd_net, so
-include netns.h in state.h to make that type complete there. Keep
+Add the annotation to both definitions and to the prototypes in
+state.h. Both helpers are static unless CONFIG_KUNIT is enabled, so
+the definitions carry the annotation for the callers in
+nfs4state.c, and the prototypes carry it for the KUnit tests. Keep
 the lockdep assertions for builds that do not run context analysis.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Link: https://lore.kernel.org/oe-kbuild-all/20261231222310.krc0NxJh-lkp@intel.com/
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- fs/nfsd/state.h | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ fs/nfsd/nfs4state.c | 2 ++
+ fs/nfsd/state.h     | 6 ++++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 92a4b83a2288..25bb41fb439b 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -3211,6 +3211,7 @@ static void gen_clid(struct nfs4_client *clp, struct nfsd_net *nn)
+  * expired but not yet unhashed, is still a collision.
+  */
+ VISIBLE_IF_KUNIT bool cl_id_in_use_locked(struct nfsd_net *nn, u32 id)
++	__must_hold(&nn->client_lock)
+ {
+ 	unsigned int idhashval = clientid_hashval(id);
+ 	struct nfs4_client *clp;
+@@ -3238,6 +3239,7 @@ VISIBLE_IF_KUNIT __be32 nfsd4_assign_clid_locked(struct nfs4_client *clp,
+ 						 struct nfsd_net *nn,
+ 						 struct nfs4_client *conf,
+ 						 nfs4_verifier *verf)
++	__must_hold(&nn->client_lock)
+ {
+ 	u32 id;
+ 	int i;
 diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index baa92aad7e4f..6bf1355e1f72 100644
+index 6bf1355e1f72..2f42dc5aeeda 100644
 --- a/fs/nfsd/state.h
 +++ b/fs/nfsd/state.h
-@@ -43,6 +43,7 @@
- 
- #include "nfsfh.h"
- #include "nfsd.h"
-+#include "netns.h"
- 
- /*
-  * Before processing a COMPOUND operation, we have to check that there
-@@ -1030,8 +1031,10 @@ static inline void get_nfs4_file(struct nfs4_file *fi)
- struct nfsd_file *find_any_file(struct nfs4_file *f);
- 
- #ifdef CONFIG_NFSD_V4
--void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb);
--void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path);
-+void nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
-+	__must_hold(&nn->nfsd_mutex);
-+void nfsd4_revoke_export_states(struct nfsd_net *nn, const struct path *path)
-+	__must_hold(&nn->nfsd_mutex);
- void nfsd4_cancel_copy_by_sb(struct net *net, struct super_block *sb);
- int nfsd_net_cb_init(struct nfsd_net *nn);
- void nfsd_net_cb_shutdown(struct nfsd_net *nn);
+@@ -1106,9 +1106,11 @@ int nfs4_init_cp_state(struct nfsd_net *nn, copy_stateid_t *stid,
+ unsigned int clientid_hashval(u32 id);
+ __be32 nfsd4_assign_sessionid_locked(struct net *net, const clientid_t *clid,
+ 				     u64 *rand);
+-bool cl_id_in_use_locked(struct nfsd_net *nn, u32 id);
++bool cl_id_in_use_locked(struct nfsd_net *nn, u32 id)
++	__must_hold(&nn->client_lock);
+ __be32 nfsd4_assign_clid_locked(struct nfs4_client *clp, struct nfsd_net *nn,
+-				struct nfs4_client *conf, nfs4_verifier *verf);
++				struct nfs4_client *conf, nfs4_verifier *verf)
++	__must_hold(&nn->client_lock);
+ time64_t nfsd4_next_boot_time(struct nfsd_net *nn);
+ #endif
+ #endif   /* NFSD4_STATE_H */
 
 -- 
 2.98.0
