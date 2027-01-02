@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798888633;
-	b=CYpkKD08/9tnNiBIua+OiHXqPaOAo2S/NEgr298AQYJwj6c19zC4lMJH0C6PJYDjLKj6
-	 cNvsY5YNKnAIGzMCsY5A0fqFZSeBUl7IyOgc+aRxIxPZ1jgAhO1KGyHW8sHZqcNQRXHpl
-	 oxQwpGDvt4GTa6Z1c6Oh/h4Kl2RKRzhxfAQuYDS9UXk9hrziWfkVFiAvozc172rdmP3Sa
-	 cYas/2mCKVBNyFMm1/BFCgHJuPE2ZBPds///NVXOggEOuc2Kjjce2sTdOVPbHCGlxBaoy
-	 tX24g4H5vaqfQgphuPO8RNGtoxvMbPnXeV6pweNXz1WejR/aGEbb8SRqKZKJA1+2Jhg==
+	t=1798914931;
+	b=MjGdgXz+Y2oAQlrVs8qiWWL1j/tdzsPZHG4zBkxXs2Gb3C8iWndPZeCP8DjHWxsRvZlz
+	 0Iyg/H3W7dZhHBa97p0CunNrko9XvL8Xaz2TZoWTpRLfIFjkhdGKs6Xx6vnt/LzsnGAwr
+	 Qu7DWfUo6qjBRbxelY76MPQtR971GXmN06aTUgdw06WiZNNE9TajC5pYCa0KAKTsbI5Iz
+	 g6VrVlfeRuvuuY0eVU3/eX2h4tb4Dbx8r2jg+r/IFD3gmvqGf3EFvElm4pqQW+wFwSHLR
+	 BUAwg+7/ZkA6q4utD78gTkP8GvVw4GvDUR0OhvjqsnWQKIvVoDZyr6uDgetiJgqeo9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798888633;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=tMuSEFNKr7Vx7F2xxGU4hKfuJbksu637ikQn8nLrhic=;
-	b=dOEC3zYBVnOX9SSfc3/CFZ/ZjPmGshUL7aRW7/5nwDRphk9ZEF1xOEWfolTjXC9iN56O
-	 BCNF7FqwLqa+xZEO2iJl1bjpfJE47ggjupyTtRHzBAtamqD1GH7aUYfoMO/EJJvvlaazr
-	 peCwMGBSim4C4CLONPkWARgsaB3yvkI7/sSWxXUuocW95YOoo9m5jf90yZR65lCtH4CNt
-	 X4+LmTpJCJCDnUUKixBn2tzvTZSgxgcMF+CsMYMgLRHx5Rakw0lLa5r3IX7kketEHNrwE
-	 qty+v9xvx7MuAVAuZEOUvbcc+ta6ew+BZzoqOnozhjVGfJibegyOK4GUfUCblHR0fKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798914931;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xHS7mYZeXAS0ur3Y6FDtm+zih0KmkPfYvOuP7Tdatos=;
+	b=iVBIguwiffcbPyDyzfTrMefzejs7geoqXn1S/OhPUt/2KQb1FM5iMaLS2S8j0sPy5G96
+	 /aCXitv0m5LWdLlmrU89XTI0PyuJTF/14UbJckjWkktiJRBqQ5wyBoylZ2ZwN8/9JR6PQ
+	 rhKu8aKeaV9tG4CNFzj7u4fnjTvngxukSDjgQdSRauY42f1jnGSW/nlP/WC+dAyEqAGRx
+	 xEXcHc3Q8v3gdgunPU7dNniLZKwvR3anCu4ub9NmZkZbvKoSYWmU5Kze0G3Ay6MNDWkfR
+	 jqm529k+a/PTyPOlL9Q0bGeuKnU6hwT9eFdEYsLQiLuQR9zRle3aiqkfynmAZZsAgSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ghXKQcux;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEe43WEY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AAB606A68A;
-	Sat,  2 Jan 2027 11:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82AAB606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AFD606A31F;
+	Sat,  2 Jan 2027 18:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ghXKQcux
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798888633; x=1830424633;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=tMuSEFNKr7Vx7F2xxGU4hKfuJbksu637ikQn8nLrhic=;
-  b=ghXKQcux2ziVaes8Ce7fehFCHwlp40g0WFVfmxYrAZ2Mh9PNngrhK803
-   thV5ttxZqFylhQfvbuItoYpP1L/0UunFAkw+Nl6vFStxtFmX/91N7xobD
-   7dDufDSJfZbZtaqCOW0O5s+S337Ow42IWXXznOalZzBqJVSs7645VfTU4
-   K4JsTN+0HPKUb7Ke42IbtVd6s1rRWhgkoLp2Kay1CE2fDe5oePCYczNLj
-   9RwMWU6G67QzykNNwCaiuUveHK19arRN+ORvZBUCK+AXeajCB7cagOR08
-   mLgFsPgzEV81rYg628kMeDv2afFOO+K8dYaDT9CGx/b6hI/dvsZ6zDbwh
-   w==;
-X-CSE-ConnectionGUID: amDYGuYuRMWuMZwuLt5ZRw==
-X-CSE-MsgGUID: eC2mhlsfQH6i8r1eQqJ6hg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7722658"
-X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="7722658"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 03:17:10 -0800
-X-CSE-ConnectionGUID: f5EL5GPSTjSJTOl55VIEng==
-X-CSE-MsgGUID: KUE/Lx3WRmutfVDPL6eHuQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,142,1794902400"; 
-   d="scan'208";a="22954366"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 02 Jan 2027 03:17:09 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjx6h-000000001FX-01JB;
-	Sat, 02 Jan 2027 11:17:07 +0000
-Date: Sat, 02 Jan 2027 12:16:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Stefan =?utf-8?Q?D=C3=B6singer"?= <stefandoesinger@gmail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev
-Subject: [stefandoesinger-zx297520:dlink 17/154]
- arch/arm/kernel/head.S:129:2: error: invalid instruction, any one of the
- following would fix this:
-Message-ID: <20270102121351.RMTqAOfk-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEe43WEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FDA41F000C4;
+	Sat,  2 Jan 2027 18:35:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798914931;
+	bh=xHS7mYZeXAS0ur3Y6FDtm+zih0KmkPfYvOuP7Tdatos=;
+	h=From:Subject:Date:To:Cc;
+	b=eEe43WEYR2qP9axdQy7Q/uzfB9gY+hP6nehLC+wD40IKNoE+ZRjpHfeObA4bszdv7
+	 VLfMY1cUsP7cG//fDISlGYNYztM6OFJZrd0DVX1sihNy2SBZxptg7akYjaHIbuyEtE
+	 uML9yqnh+xmyDmDpWXRSoseqckjmc/Lq4T2zOyHoa1y+PQQgAz1UraLK8EOLG0kNkr
+	 UtnBb798mjgsBXT5O76EqCEEMyI9cskSsDH2hBqNuaP+gKCmr3dG15aIcA2Q47+9XO
+	 Fd//nTW6mxX6mxVsW7wW+nU0K3ygTGKv9ZHJ0AIvgDsRNA52tME4Pgz0DLPc0UaIMg
+	 aJTHYuH4l07mg==
+From: Chuck Lever <cel@kernel.org>
+Subject: [PATCH 00/27] NFSD: Enable Clang's context analysis in fs/nfsd/
+Date: Sat, 02 Jan 2027 13:35:19 -0500
+Message-Id: <20270102-nfsd-must-hold-v1-0-10e1aa1d514f@kernel.org>
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -81,106 +53,123 @@ List-Unsubscribe: <mailto:llvm+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:llvm+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMywrDIBCF4VeRWUeq9pLiq5QuvEzilNQEx5RCy
+ LsX0+X5OXwbMBZCBis2KPghpjmDFboTEJLLI0qKYAUYZXqllZF54CjfK1eZ5inKqw7nW4x3Zfo
+ LdAKWggN9D/Dx/G9e/QtDbUp7eMcofXE5pJYCTqfDrMiV8gj7/gPCB8SnlQAAAA==
+X-Change-ID: 20270102-nfsd-must-hold-51c36dd80274
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: linux-nfs@vger.kernel.org, llvm@lists.linux.dev, 
+ kernel test robot <lkp@intel.com>, Julia Lawall <julia.lawall@inria.fr>
+X-Mailer: b4 0.17-dev-9c833
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4549; i=cel@kernel.org;
+ h=from:subject:message-id; bh=ARdtzlta4f9ztixkd6kAYBWql34/Mi7BfjFDkRR0BGI=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrOUNpIiWYEuHjWCxsRywddqKK4lBQf4H0rj+kA
+ Aya821UKGaJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazlDaQAKCRAzarMzb2Z/
+ l9q9D/4riiHVnF9mDXZgqFuJrAKpgGGVRWQNZfWUNB5SnlVptNiGMddBrWhKoVl1+7QMD75o23f
+ 1FWlWr7ZI0esUbMkbMYXNZYfH9Lo+Dbhor2mRkQvdMwSC81LdWjTH4Lgvew4ib6UE/cuz+6Wk1Y
+ cxC5bfODCQg1y14kitT1xIZLBQiApeRcCXatPJrYUHz5OyeCG9Ug2NI8fZ8PmvHnkVvudVasb5K
+ sG8gUWOgYN21yf9D8eCUA7P12L5n00Cb13dzoHal+oP2uJjc35Xxrqhm7P2f2EtHSlUh+Atp3DE
+ 9mUwTJS/f5IIbRSy7GXb9xqSYExPlKWzql0kmh2J07nR6UPxguimkjPgdb3uvs9LbSUeqqDRKn4
+ HEClWEhdcNKMIfb8n+uklXtkLD18j1ss5TfdG4Xc+hIwTMSnYLJrvTbKbUPyWKur4kWAxIKQ9MX
+ l2Tc0aeTxMUTGJmgoXJVpR7hbGukM67UM9Q8gEg+J28lmWHMZ9DfraZoaG7+o3U5Vik7yPJbuMN
+ lI+znuOizsDfREyWzpBazJRtxKozE0Lya077/HjLxR5l5ex9JX1rAzPqdX9ySKuCv6B5jcPulyY
+ S5xoiQsiTIxqyetVrSfU+DmeX49F07nuA0wRF9Pim2ye+kgsWgGB2QBROdIgZ7EAOtYgtRNjwiX
+ 7GEXziSKFYAPvrg==
+X-Developer-Key: i=cel@kernel.org; a=openpgp;
+ fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-tree:   https://gitlab.com/stefandoesinger/zx297520-kernel dlink
-head:   e670c28bf33fb8a93621dd2537cffbcac687087d
-commit: 00109eb7253b6260ef1f3272a4e933a1f886e3d7 [17/154] ARM: zte: HACK: Set up GICv3.
-config: arm-randconfig-2001-20270102 (https://download.01.org/0day-ci/archive/20270102/20270102121351.RMTqAOfk-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270102/20270102121351.RMTqAOfk-lkp@intel.com/reproduce)
+The kernel test robot reports NFSD functions that assert a lock
+with lockdep_assert_held() but carry no __must_hold() annotation.
+Lockdep checks an assertion only at call sites that run, on a
+kernel built with CONFIG_LOCKDEP. Clang's context analysis checks
+every call site at build time, but only for an annotated function.
+fs/nfsd does not enable context analysis today, so the compiler
+has never evaluated the annotations NFSD already carries, and some
+of them do not compile once it does (patches 18-20).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102121351.RMTqAOfk-lkp@intel.com/
+Clang compares the lock expression in a __must_hold() annotation
+with the caller's lock expression structurally, and the annotation
+can name only a parameter or a global. A helper that finds its lock
+through a pointer chain or through net_generic() therefore cannot
+be annotated in a form its callers satisfy. After this series, such
+a helper takes the lock's owner as a parameter (patches 13-16).
+Each caller passes the object that the helper derived before.
 
-All errors (new ones prefixed by >>):
+nfsd_net_try_get() and nfsd_net_put() lose their RCU annotations
+instead of gaining corrected ones (patch 20), because
+nfsd_open_local_fh() calls both functions without holding the RCU
+read lock.
 
->> arch/arm/kernel/head.S:129:2: error: invalid instruction, any one of the following would fix this:
-    mov r3, #0x131 @ non-secure
-    ^
-   arch/arm/kernel/head.S:129:11: note: invalid operand for instruction
-    mov r3, #0x131 @ non-secure
-             ^
-   arch/arm/kernel/head.S:129:11: note: operand must be a register in range [r0, r15]
-    mov r3, #0x131 @ non-secure
-             ^
-   arch/arm/kernel/head.S:129:2: note: instruction requires: armv6t2
-    mov r3, #0x131 @ non-secure
-    ^
+Context analysis does not follow a lock that one function takes
+and its caller releases unless the hand-off is annotated. Most
+such functions in NFSD return a status and take __cond_acquires().
+init_open_stateid() and init_lock_stateid() return the locked
+stateid instead, so their bodies are exempt from analysis (patch
+24). Only nfsd4_lock() changes its control flow (patch 25).
 
+The last patch sets CONTEXT_ANALYSIS in fs/nfsd/Makefile, and the
+patches before it exist to make that build clean. However,
+fh_fill_pre_attrs() stays unannotated. Its callers take the
+inode's i_rwsem with inode_lock(), start_creating(),
+start_removing(), or start_renaming(), and none of those VFS
+helpers is annotated, so context analysis would warn at every call
+site.
 
-vim +129 arch/arm/kernel/head.S
+The series was created and reviewed by LLM agents. After this series
+is applied, fs/nfsd/ builds on arm64 with clang 23.1.8 and
+CONFIG_WARN_CONTEXT_ANALYSIS=y without a warning.
 
-   105	
-   106		@ FIXME: This needs to go into the bootloader, it has no business being here.
-   107		@ zx297520v3 has essentially an ARMv8 CPU with a GICv3 and secure mode support, but there's
-   108		@ no ARM TrustZone firmware. So we have to set up the CPU and GIC according to arm64 boot
-   109		@ requirements specified in Documentation/arch/arm64/booting.rst.
-   110		@ Leave r0, r1 and r2 alone to preserve the DTB pointer.
-   111	
-   112		@ This allows EL1 to handle ints hat are normally handled by EL2/3.
-   113		@ Detect sane bootloaders and skip the hack
-   114		ldr	r3, =0xf2000000
-   115		ldr	r3, [r3]
-   116		ldr	r4, =(GICD_CTLR_ARE_NS | GICD_CTLR_DS)
-   117		cmp	r3, r4
-   118		beq	skip_zx_hack
-   119		ldr	r3, =0xf2000000
-   120		str	r4, [r3]
-   121	
-   122		cps	#MON_MODE
-   123	
-   124		@ Work in non-secure physical addres space: SCR_EL3.NS = 1. At least the UART seems to
-   125		@ respond only to non-secure addresses. I have taken insipiration from Raspberry pi's
-   126		@ armstub7.S here.
-   127		@
-   128		@ ARM docs say modify this bit in monitor mode only...
- > 129		mov	r3, #0x131			@ non-secure
-   130		mcr	p15, 0, r3, c1, c1, 0
-   131	
-   132		@ AP_PPI_MODE_REG: Configure timer PPIs (10, 11, 13, 14) and the PMU PPI (7)
-   133		@ to active-low.
-   134		ldr	r3, =0xF22020a4
-   135		ldr	r4, =0x40
-   136		str	r4, [r3]
-   137		ldr	r3, =0xF22020a8
-   138		ldr	r4, =0x50
-   139		str	r4, [r3]
-   140		ldr	r3, =0xF22020ac
-   141		ldr	r4, =0x14
-   142		str	r4, [r3]
-   143	
-   144		@ Enable EL access to ICC_SRE (bit 3, ICC_SRE_EL3.Enable). Enable system reg access to
-   145		@ GICv3 registers (bit 0, ICC_SRE_EL3.SRE).
-   146		mrc	p15, 6, r3, c12, c12, 5		@ ICC_SRE_EL3
-   147		orr	r3, #0x9			@ FIXME: No defines for SRE_EL3 values?
-   148		mcr	p15, 6, r3, c12, c12, 5
-   149		mrc	p15, 0, r3, c12, c12, 5		@ ICC_SRE_EL1
-   150		orr	r3, #(ICC_SRE_EL1_SRE)
-   151		mcr	p15, 0, r3, c12, c12, 5
-   152	
-   153		@ Like ICC_SRE_EL3, enable non-secure access and allow register based access.
-   154		mrc	p15, 4, r3, c12, c9, 5		@ ICC_SRE_EL2 aka ICC_HSRE
-   155		orr	r3, r3, #(ICC_SRE_EL2_ENABLE | ICC_SRE_EL2_SRE)
-   156		mcr	p15, 4, r3, c12, c9, 5
-   157		isb
-   158	
-   159		@ Back to SVC mode. TODO: Doesn't safe_svcmode_maskall do this for us anyway?
-   160		cps	#SVC_MODE
-   161	skip_zx_hack:
-   162	
-   163		@ ensure svc mode and all interrupts masked
-   164		safe_svcmode_maskall r9
-   165	
-   166		mrc	p15, 0, r9, c0, c0		@ get processor id
-   167		bl	__lookup_processor_type		@ r5=procinfo r9=cpuid
-   168		movs	r10, r5				@ invalid processor (r5=0)?
-   169	 THUMB( it	eq )		@ force fixup-able long branch encoding
-   170		beq	__error_p			@ yes, error 'p'
-   171	
+---
+Chuck Lever (27):
+      NFSD: Annotate nfsd_file_dispose_list_delayed() with __must_hold()
+      NFSD: Annotate nfsd_nl_listener_set_msgsize() with __must_hold()
+      NFSD: Annotate __nfsd_startup_generic() with __must_hold()
+      NFSD: Annotate nfsd4_unhash_cpntf_state() with __must_hold()
+      NFSD: Annotate nfsd4_recall_file_layout_locked() with __must_hold()
+      NFSD: Annotate nfsd4_fence_backoff() with __must_hold()
+      NFSD: Annotate the fi_lock helpers in nfs4state.c with __must_hold()
+      NFSD: Annotate the client lookup helpers with __must_hold()
+      NFSD: Annotate the stateowner hash helpers with __must_hold()
+      NFSD: Annotate revoke_ol_stid() with __must_hold()
+      NFSD: Annotate the state revocation entry points with __must_hold()
+      NFSD: Annotate the clientid assignment helpers with __must_hold()
+      NFSD: Pass the nfs4_client to helpers that need its cl_lock
+      NFSD: Pass the nfsd_net to helpers that need client_lock
+      NFSD: Pass the nfs4_file to two helpers that need its fi_lock
+      NFSD: Pass the nfsd_net to helpers that need deleg_lock
+      NFSD: Annotate the copy-notify revoke helpers with __must_hold()
+      NFSD: Name the seq_file in the states_start() lock annotations
+      NFSD: Annotate nfsd_file_cond_queue() as holding RCU shared
+      NFSD: Remove the RCU annotations from nfsd_net_try_get() and nfsd_net_put()
+      NFSD: Annotate nfsd_file_lookup_locked() with __must_hold_shared()
+      NFSD: Annotate nfsd4_preprocess_layout_stateid() with __cond_acquires()
+      NFSD: Pass the nfs4_client to nfsd4_drop_revoked_stid()
+      NFSD: Annotate the functions that return with st_mutex held
+      NFSD: Leave nfsd4_lock() early when there is no lock stateid
+      NFSD: Tell context analysis about the nfsd_mutex hand-off in nfsd()
+      NFSD: Enable context analysis
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+ fs/nfsd/Makefile      |   2 +
+ fs/nfsd/filecache.c   |   4 +-
+ fs/nfsd/nfs4layouts.c |   2 +
+ fs/nfsd/nfs4state.c   | 414 +++++++++++++++++++++++++++++---------------------
+ fs/nfsd/nfsctl.c      |   1 +
+ fs/nfsd/nfssvc.c      |  11 +-
+ fs/nfsd/pnfs.h        |   3 +-
+ fs/nfsd/state.h       |  13 +-
+ 8 files changed, 264 insertions(+), 186 deletions(-)
+---
+base-commit: c3895162afa51010800d513bc0a2b77b2914f943
+change-id: 20270102-nfsd-must-hold-51c36dd80274
+
+Best regards,
+--  
+Chuck Lever <cel@kernel.org>
+
