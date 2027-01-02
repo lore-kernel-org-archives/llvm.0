@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798914968;
-	b=T51Y29w6Pb2FEE4SN+fv6FLK3BzNpw7Nm/G0MSaKOFou7Xj7SgR9fdivh/WblPiWBlQZ
-	 5YJD5yAuWIS/JTICe/wkdrn6dONNsouBaVMsPbiqYztnAfPc5x2joFsgT7Uj+enu2l48T
-	 BPZGkDlAZuvz2CPaBp6lvykJ9UYkeu/SBl+cHEvwXncvhvOwS4CFqdGlMJEztQ8T2f9rV
-	 cQetyucqo8mDDm/CxuCJe5xsMEkGIvRRRtCHkj8noz4YAf+UPItHKFuCL7blySnWqftjO
-	 g+UJfPuk3TnaySLla8Qg1y9bvWaLSaZHAVXePqzBE5qlMLsBXOWWEVsWinpgfA4qocg==
+	t=1798914969;
+	b=ZaNhzFkIEVFLoxdgBQIcbA4dJFjULCn4/j1ZyuOflQSRIqs4zSLIhI/g4RK2aXVhuw1g
+	 LTdR21Qlt6BV8yagUnlFZhr2Q5x4+AFwF85oMD3dbf+kmHQorKwzcszRaWaidiHUtwqNd
+	 MxpaFdXFqRcmT3LyE1T9+pCm1zcgBmkLHtDkNSgwHlkAv7PWG9H8F+9keRE0MeLBBU/6m
+	 62eRMZctEnFngWY8olNMTlxh7VxOdDSn/ylQGcqIbg7Zu10fpWwIAT5VVjxczK2F8wBi+
+	 ze5zHP/ABJkr28AWwimpDRxw0W9dSecaRqotWHGc2sjtKLwAfsbUGn6FnPnVJxfiG7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798914968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798914969;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Cf80jmjPJfwud3cShAB/GV38Fz16dKV1eX3jmV0KMUM=;
-	b=h5K133jTW1XRsxnbCFho8CQz2q/ecvZtZFkfqSgLmg38MM1aLjPOVIfKzWKcO25TBros
-	 FtWLz7Z30Mc2Fxy9bg7OOf/25yn4QtdrqFy08ZOe94Bp+seP7h1xthK8i6XSuyLBHR6sk
-	 8mW0SAdUSa2N55vbMHVBOjtf4SrQRe9hP3hI0Qs87Es81TH9n2T0ub60yrWCygETNXT0i
-	 d8uwMLH2wEJLFadVXSe6pWGiLsr2nSe8JQiQceVmwwTmBMLIV0urf1uXAo6wFgVuoX/WF
-	 BiXa438X12nKm6i8yzgr9EGBsdzZQCqLhU9Pm4w07Ax5DD70U8TTPb/rFcYNXaRIRIA==
+	bh=7yGZm2Lm5VCrk4q1z+qkUCuE/zBAN67NWvKfot/qSMk=;
+	b=sJnNWWh9YeA0UztG1U2brKtuRgzGoEfkv9nBwYmBS/doulYTvhgZqc4Tz00PtrUJecFf
+	 S4YBuuOOEVEc0uxwFtrLNywMZ/Xhnpg11RFlTxqgCRJYdQ8+Gi+DIM94JybzTy3sRv35I
+	 2g3izuPdD7zAwNscwSvXESqv7PPzlk5znSsp4iSuVvi4cU/ivf/DkoycjZK8P8vBqpALJ
+	 Z6D7Kq586ozBV90P5QFYBSxHjaLja3hzmVlQCn/q5JOYNfAICU54pTlvGq5SsHQ2jrI9h
+	 WNJk4WMWZGErBypAkKgICYge2uzOVCytjC4oxlf+YHcksg425ZTgn8BpBk7vTUFyQ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gts3AHGr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KM9cto49;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F285606A683;
-	Sat,  2 Jan 2027 18:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8326606A683;
+	Sat,  2 Jan 2027 18:36:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gts3AHGr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 248B31F000D1;
-	Sat,  2 Jan 2027 18:36:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KM9cto49
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779611F000CA;
+	Sat,  2 Jan 2027 18:36:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798914968;
-	bh=Cf80jmjPJfwud3cShAB/GV38Fz16dKV1eX3jmV0KMUM=;
+	s=k20260515; t=1798914969;
+	bh=7yGZm2Lm5VCrk4q1z+qkUCuE/zBAN67NWvKfot/qSMk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gts3AHGrC53wKJvMX3OH94q0u/0ZONTzlR3uVZ9dtqrSuu/sPX2+pMfveRHjMrlK9
-	 TqAStEEJxa7ipGvgeD5AtssmskQzUQExKGfXxaGVVFinlvusew1y66oeaesMnGJ9BW
-	 ZJZN9k50/nXTwBnyYzi34U2kQ+IMabnIMG7i3LUXwt80eAiO1MOHd5YOEe5Ru2NGhO
-	 Fu1nlksPDOHr7FjnTPNj5dllP5KrHJam7qRIyt0odx4DWPJlhrjUxj/vDdeku/ZW58
-	 KbH+SnXxIOWiHjuDFsURnjnDdXJOa7WI60caVBuX0nmnGf22Xi9FED9Lqk0sovBD/+
-	 D2x4BXO052cLQ==
+	b=KM9cto49XNsf/BC17s2SoK1F5rnrinOeQrBTmw91RggjeNvma5zgo8y22tnFbZyee
+	 grHGNwd6ZrKZUAmhDHPgNv1rT8CczTI6xcQxo+QS8euj2T2x5TTy1Cmmo/yPs+D19S
+	 fryT364V3PfamWXW382Ob79gqnIqOiSvwNo3GOUYj1Cm6XI1g2ZAnTp9vtq6TPIeXd
+	 eM4R493qT8OSPJ1hSgkerZjBvT/UwEk27MmyZZZSvhdWMQDNbbXt6ZhNHZ5jekoCu9
+	 vpwUhfwgrYcPqYfLX71BCM72SB0AMOO5HjrBUlUk0me5vHQ79vhXgxGR/nQbEHuLyV
+	 vHr23XXgGcElQ==
 From: Chuck Lever <cel@kernel.org>
-Date: Sat, 02 Jan 2027 13:35:43 -0500
-Subject: [PATCH 24/27] NFSD: Annotate the functions that return with
- st_mutex held
+Date: Sat, 02 Jan 2027 13:35:44 -0500
+Subject: [PATCH 25/27] NFSD: Leave nfsd4_lock() early when there is no lock
+ stateid
 X-Mailing-List: llvm@lists.linux.dev
 List-Id: <llvm.lists.linux.dev>
 List-Post: <mailto:llvm@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-nfsd-must-hold-v1-24-10e1aa1d514f@kernel.org>
+Message-Id: <20270102-nfsd-must-hold-v1-25-10e1aa1d514f@kernel.org>
 References: <20270102-nfsd-must-hold-v1-0-10e1aa1d514f@kernel.org>
 In-Reply-To: <20270102-nfsd-must-hold-v1-0-10e1aa1d514f@kernel.org>
 To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
@@ -66,112 +66,125 @@ To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
  Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
 Cc: linux-nfs@vger.kernel.org, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3633; i=cel@kernel.org;
- h=from:subject:message-id; bh=6OpC2UtWJv5u2nuIh9Cm1i8ROMdRf0SutZKX+Z5beWo=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrOUNwOJHDIdHWquZzkZNyoN81xX4E7zF6wLOHe
- V5HOkR+nKiJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazlDcAAKCRAzarMzb2Z/
- l1wrEACg5M/8/TxuqjpT5hk18RFH1A71anzfugo3zhT5YUno14uMJZYydYA65scsmVpFRGyuNJ+
- 32WINJ3g04ASK9X15SvKHf1T2HUz5kxs2vJiFVMbNVze3ONy5CQxsSdPgmJ0WjfL1c0/Qt6G55l
- bvrwyhyiMAqi4AnUKYhabodu/pw2EcpxDoMSKhZLfRQKBX/C5BBs8mU/l/XgSxNt+1vMe/nOQkT
- eQqpujhQyAF9nYToRCllsNoIlKZHY2zmAe5iuKoZL8g1AzRW4sDWnyHkADsuAG//oQYJAPFyTQl
- StDsSOMGv9Ze7sO2D12lY3y/8GlqjRWx/DD/mSvu289GIXJ+1lfovKVqmFtH0zsb4kMBIpSh1kI
- His7akNlu9gM/Ccm/58ItSRVI+l5kuiPYSa3PT4OTCMW2j4sdhD8gR3xI9mWcuY3wwKhb7wCqbq
- 4iSQFxBxDpy0wf6B/3p3iN6qDEwDEt8rgLD9wzDDTqWHwc6BANvARFcCcKTOPjTw4owb2N+CigX
- cOd5ItJVGRyZYafLcCqPHA4DSKAo3BZrPtcctkwR/rEwwwvnVQdq68k1oM+7vLKAu7PMeK4WoJn
- 3bnCo2lmdxDP3y4iozPC+rrz/4lG6JafQ7J7Q//fiXbWC+3NatO1NnRl0G51EYT57suu04DsZS+
- gZu4FB2xdeLtS5g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3533; i=cel@kernel.org;
+ h=from:subject:message-id; bh=mOZSjEISkVYU2Wuf7PJXtCu2GZltibdpy5MlpslGZJc=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrOUNwQvPqQk4wUst1NnLq/l8w4Qc9Rf3DZdO9b
+ fDq/TU3BVqJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCazlDcAAKCRAzarMzb2Z/
+ l/J/EACo1HgyOVK0ZMHmh+XWYhuH/UXNL7QDrJVe6IFAHVpo+z8xf1Ty9jj8Ea24U+/MsVxUTqe
+ QWeZPJ0/83NZ2aGuLZ9nWv2NPSdOeajE5EL/MG1xz2mG3QICTwgJ1eQEw9XhYlo3jQAcaTX+f/S
+ cbdzF6aJ7FXQo2/nLWBitGZWTVfSpVPFxzZ3E2XOSWK3qymcxkFICvkNcbtv7dI30FsuMnwFQkx
+ 73ILJfX+VeZX/WHBrAvvrHeb71YwXf1phRrEesU/VY4iwmqSjSMR0Q3Rj93OfxPiWGeTl+CG4cU
+ NiUy+IcsYD1rXEocYk9/6SGVN7Ef742ek4z9tTrvUxKMGE8QXJ2hpDmSHpYUr5S9vr8AEX8qvDT
+ q5tVOK/o56uBNsoJcIt1kmtWRd0uUp8xUDqHr89I+Vbj/sRcMHKLSkA212oXoSBSAc5iWtbTVfk
+ erAEOn2WI2zVyv197T7cieLZgAfmXKrca0kfV3T8ILqABuW+UuiW+3aMu4SguPK8UTJ3Xj3koZi
+ ChAoJ6LrY0VqO4K7ulIKRqPXnwpn8fbd5uch+pm4RbGZ/Nq4dXMTfWJW4YllaO2UOrihwaWb004
+ Zunf1tEX3yvxTI1SsI3vtPpTX0uKDExMxuz5qu7CORv2ahGK0LbX+yz+kU5dN5eaDhHk8LACdwb
+ /6QyjJhHZZ4Y4vA==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-nfsd4_lock_ol_stateid() and the functions built on it return with
-an open or lock stateid's st_mutex held, and their callers release
-the mutex. No annotation records that. Clang's context analysis
-therefore reports each caller's mutex_unlock() as releasing a mutex
+nfsd4_lock() sends every error to one exit label, where it tests
+lock_stp to decide whether to release st_mutex. Clang's context
+analysis cannot relate a non-NULL lock_stp to a held mutex. It also
+loses the result of a conditional acquire when the status is tested
+after the if/else that made the call. Context analysis therefore
+reports the mutex_unlock() in the exit path as releasing a mutex
 that is not held.
 
-Annotate the functions that return a status with __cond_acquires().
-init_open_stateid() and init_lock_stateid() return the locked
-stateid itself, and the stateid they lock is not always the one
-they were passed, so mark them __acquires_ret, which exempts their
-bodies from context analysis. nfsd4_process_open2() gets its
-stateid, already locked, from nfsd4_find_and_lock_existing_open()
-or init_open_stateid(). Neither function tells context analysis
-that st_mutex is held, so add an __acquire() to
-nfsd4_process_open2().
+Test the status in each branch, and send the exits taken before
+lock_stp is set to a new label below the unlock. nfsd4_lock() sets
+nbl and nf only after lock_stp, so those exits skip nothing that
+they ran before.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- fs/nfsd/nfs4state.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/nfsd/nfs4state.c | 42 ++++++++++++++++++++++--------------------
+ 1 file changed, 22 insertions(+), 20 deletions(-)
 
 diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 67649ea4eacb..93171a787fe8 100644
+index 93171a787fe8..3eb07d40313c 100644
 --- a/fs/nfsd/nfs4state.c
 +++ b/fs/nfsd/nfs4state.c
-@@ -6120,6 +6120,7 @@ nfsd4_verify_open_stid(struct nfs4_stid *s)
- /* Lock the stateid st_mutex, and deal with races with CLOSE */
- static __be32
- nfsd4_lock_ol_stateid(struct nfs4_ol_stateid *stp)
-+	__cond_acquires(0, &stp->st_mutex)
- {
- 	__be32 ret;
+@@ -9790,7 +9790,7 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		return status;
+ 	if (exportfs_cannot_lock(cstate->current_fh.fh_dentry->d_sb->s_export_op)) {
+ 		status = nfserr_notsupp;
+-		goto out;
++		goto out_put_open;
+ 	}
  
-@@ -6195,6 +6196,7 @@ find_or_alloc_open_stateowner(unsigned int strhashval, struct nfsd4_open *open,
+ 	if (lock->lk_is_new) {
+@@ -9806,24 +9806,26 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		                        &lock->lk_new_open_stateid,
+ 					&open_stp, nn);
+ 		if (status)
+-			goto out;
++			goto out_put_open;
+ 		mutex_unlock(&open_stp->st_mutex);
+ 		open_sop = openowner(open_stp->st_stateowner);
+ 		status = nfserr_bad_stateid;
+ 		if (!same_clid(&open_sop->oo_owner.so_client->cl_clientid,
+ 						&lock->lk_new_clientid))
+-			goto out;
++			goto out_put_open;
+ 		status = lookup_or_create_lock_state(cstate, open_stp, lock,
+ 							&lock_stp, &new);
++		if (status)
++			goto out_put_open;
+ 	} else {
+ 		status = nfs4_preprocess_seqid_op(cstate,
+ 						  lock->lk_old_lock_seqid,
+ 						  &lock->lk_old_lock_stateid,
+ 						  SC_TYPE_LOCK, 0, &lock_stp,
+ 						  nn);
++		if (status)
++			goto out_put_open;
+ 	}
+-	if (status)
+-		goto out;
+ 	lock_sop = lockowner(lock_stp->st_stateowner);
  
- static struct nfs4_ol_stateid *
- init_open_stateid(struct nfs4_file *fp, struct nfsd4_open *open)
-+	__acquires_ret
- {
+ 	lkflg = setlkflg(lock->lk_type);
+@@ -9961,24 +9963,24 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 	}
+ 	if (nf)
+ 		nfsd_file_put(nf);
+-	if (lock_stp) {
+-		/* Bump seqid manually if the 4.0 replay owner is openowner */
+-		if (cstate->replay_owner &&
+-		    cstate->replay_owner != &lock_sop->lo_owner &&
+-		    seqid_mutating_err(ntohl(status)))
+-			lock_sop->lo_owner.so_seqid++;
  
- 	struct nfs4_openowner *oo = open->op_openowner;
-@@ -7718,6 +7720,7 @@ nfsd4_process_open2(struct svc_rqst *rqstp, struct svc_fh *current_fh, struct nf
- 	 *
- 	 * stp is already locked.
- 	 */
-+	__acquire(&stp->st_mutex);
- 	if (!new_stp) {
- 		/* Stateid was found, this is an OPEN upgrade */
- 		status = nfs4_upgrade_open(rqstp, fp, current_fh, stp, open);
-@@ -9038,6 +9041,7 @@ setlkflg (int type)
- }
+-		/*
+-		 * If this is a new, never-before-used stateid, and we are
+-		 * returning an error, then just go ahead and release it.
+-		 */
+-		if (status && new)
+-			release_lock_stateid(lock_stp);
++	/* Bump seqid manually if the 4.0 replay owner is openowner */
++	if (cstate->replay_owner &&
++	    cstate->replay_owner != &lock_sop->lo_owner &&
++	    seqid_mutating_err(ntohl(status)))
++		lock_sop->lo_owner.so_seqid++;
  
- static __be32 nfs4_seqid_op_checks(struct nfsd4_compound_state *cstate, stateid_t *stateid, u32 seqid, struct nfs4_ol_stateid *stp)
-+	__cond_acquires(0, &stp->st_mutex)
- {
- 	struct svc_fh *current_fh = &cstate->current_fh;
- 	struct nfs4_stateowner *sop = stp->st_stateowner;
-@@ -9077,6 +9081,7 @@ nfs4_preprocess_seqid_op(struct nfsd4_compound_state *cstate, u32 seqid,
- 			 unsigned short typemask, unsigned short statusmask,
- 			 struct nfs4_ol_stateid **stpp,
- 			 struct nfsd_net *nn)
-+	__cond_acquires(0, &(*stpp)->st_mutex)
- {
- 	__be32 status;
- 	struct nfs4_stid *s;
-@@ -9106,6 +9111,7 @@ nfs4_preprocess_seqid_op(struct nfsd4_compound_state *cstate, u32 seqid,
+-		mutex_unlock(&lock_stp->st_mutex);
++	/*
++	 * If this is a new, never-before-used stateid, and we are
++	 * returning an error, then just go ahead and release it.
++	 */
++	if (status && new)
++		release_lock_stateid(lock_stp);
  
- static __be32 nfs4_preprocess_confirmed_seqid_op(struct nfsd4_compound_state *cstate, u32 seqid,
- 						 stateid_t *stateid, struct nfs4_ol_stateid **stpp, struct nfsd_net *nn)
-+	__cond_acquires(0, &(*stpp)->st_mutex)
- {
- 	__be32 status;
- 	struct nfs4_openowner *oo;
-@@ -9604,6 +9610,7 @@ static struct nfs4_ol_stateid *
- init_lock_stateid(struct nfs4_ol_stateid *stp, struct nfs4_lockowner *lo,
- 		  struct nfs4_file *fp, struct inode *inode,
- 		  struct nfs4_ol_stateid *open_stp)
-+	__acquires_ret
- {
- 	struct nfs4_client *clp = lo->lo_owner.so_client;
- 	struct nfs4_ol_stateid *retstp;
-@@ -9707,6 +9714,7 @@ lookup_or_create_lock_state(struct nfsd4_compound_state *cstate,
- 			    struct nfs4_ol_stateid *ost,
- 			    struct nfsd4_lock *lock,
- 			    struct nfs4_ol_stateid **plst, bool *new)
-+	__cond_acquires(0, &(*plst)->st_mutex)
- {
- 	__be32 status;
- 	struct nfs4_file *fi = ost->st_stid.sc_file;
+-		nfs4_put_stid(&lock_stp->st_stid);
+-	}
++	mutex_unlock(&lock_stp->st_mutex);
++
++	nfs4_put_stid(&lock_stp->st_stid);
++out_put_open:
+ 	if (open_stp)
+ 		nfs4_put_stid(&open_stp->st_stid);
+ 	nfsd4_bump_seqid(cstate, status);
 
 -- 
 2.98.0
